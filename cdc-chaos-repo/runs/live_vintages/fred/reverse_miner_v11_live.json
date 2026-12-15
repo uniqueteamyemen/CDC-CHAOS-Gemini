@@ -1,0 +1,190 @@
+{
+  "engine": "CHAOS-Reverse-Miner v1.1 (FRED + Yahoo S_01/S_02 Live)",
+  "calibration_window": "2000-09-01..2004-12-31 (pre-2005 frozen)",
+  "is_imputed": false,
+  "weekly_fridays": 1372,
+  "latest": {
+    "date": "2026-12-11",
+    "breadth": 0,
+    "state": "QUIET",
+    "stressed_layers": [],
+    "z_scores": {
+      "S_01": 1.263,
+      "S_02": -0.618,
+      "S_03": 0.717,
+      "S_04": 0.976,
+      "S_05": 1.059,
+      "S_06": 0.254,
+      "S_07": 1.497,
+      "S_08": 0.784
+    }
+  },
+  "last_8_weeks": [
+    {
+      "date": "2026-10-23",
+      "breadth": 0,
+      "state": "QUIET",
+      "stressed_layers": [],
+      "z_scores": {
+        "S_01": 0.149,
+        "S_02": -2.184,
+        "S_03": -0.262,
+        "S_04": 0.527,
+        "S_05": 0.326,
+        "S_06": 1.12,
+        "S_07": -0.594,
+        "S_08": 1.267
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "breadth": 1,
+      "state": "QUIET",
+      "stressed_layers": [
+        "S_05"
+      ],
+      "z_scores": {
+        "S_01": 0.192,
+        "S_02": -1.458,
+        "S_03": -0.003,
+        "S_04": -0.708,
+        "S_05": 1.642,
+        "S_06": 1.042,
+        "S_07": -0.003,
+        "S_08": 1.168
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "breadth": 3,
+      "state": "WATCH",
+      "stressed_layers": [
+        "S_02",
+        "S_03",
+        "S_08"
+      ],
+      "z_scores": {
+        "S_01": 1.061,
+        "S_02": 2.075,
+        "S_03": 2.795,
+        "S_04": 0.415,
+        "S_05": 0.825,
+        "S_06": 1.042,
+        "S_07": -0.487,
+        "S_08": 3.635
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "breadth": 0,
+      "state": "WATCH",
+      "stressed_layers": [],
+      "z_scores": {
+        "S_01": -1.044,
+        "S_02": -2.434,
+        "S_03": -2.833,
+        "S_04": 0.976,
+        "S_05": -2.303,
+        "S_06": 0.884,
+        "S_07": 1.305,
+        "S_08": 0.497
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "breadth": 3,
+      "state": "WATCH",
+      "stressed_layers": [
+        "S_01",
+        "S_03",
+        "S_05"
+      ],
+      "z_scores": {
+        "S_01": 3.61,
+        "S_02": -5.041,
+        "S_03": 6.0,
+        "S_04": -0.147,
+        "S_05": 3.665,
+        "S_06": 0.726,
+        "S_07": -0.003,
+        "S_08": 0.463
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "breadth": 1,
+      "state": "WATCH",
+      "stressed_layers": [
+        "S_02"
+      ],
+      "z_scores": {
+        "S_01": -2.25,
+        "S_02": 1.611,
+        "S_03": -4.119,
+        "S_04": 0.527,
+        "S_05": -1.197,
+        "S_06": 0.726,
+        "S_07": -1.311,
+        "S_08": 1.298
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "breadth": 1,
+      "state": "QUIET",
+      "stressed_layers": [
+        "S_02"
+      ],
+      "z_scores": {
+        "S_01": -0.038,
+        "S_02": 1.808,
+        "S_03": -0.91,
+        "S_04": 0.415,
+        "S_05": 0.055,
+        "S_06": 0.49,
+        "S_07": -1.259,
+        "S_08": 0.552
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "breadth": 0,
+      "state": "QUIET",
+      "stressed_layers": [],
+      "z_scores": {
+        "S_01": 1.263,
+        "S_02": -0.618,
+        "S_03": 0.717,
+        "S_04": 0.976,
+        "S_05": 1.059,
+        "S_06": 0.254,
+        "S_07": 1.497,
+        "S_08": 0.784
+      }
+    }
+  ],
+  "repo_parity_2026_11_27": {
+    "date": "2026-11-27",
+    "breadth": 1,
+    "state": "WATCH",
+    "stressed_layers": [
+      "S_02"
+    ],
+    "z_scores": {
+      "S_01": -2.25,
+      "S_02": 1.611,
+      "S_03": -4.119,
+      "S_04": 0.527,
+      "S_05": -1.197,
+      "S_06": 0.726,
+      "S_07": -1.311,
+      "S_08": 1.298
+    }
+  },
+  "series_separation": {
+    "credit_spread_series": "BAA10Y (full history since 1986-01-02; used for S_05)",
+    "high_yield_oas_series": "BAMLH0A0HYM2 (strictly separate; FRED caps download to trailing 3y window)",
+    "equity_series_s01": "Yahoo ^GSPC (2000-01-03..present for pre-2005 calibration; never blended into FRED SP500)",
+    "fred_sp500_audit_only": "FRED SP500 (trailing 10y cap; logged separately for price cross-verification)"
+  }
+}

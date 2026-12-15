@@ -1,0 +1,77 @@
+name: CDC-CHAOS Live Platform Ingestion (Isolated Cron)
+
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Platform to refresh (all or single isolated platform)'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - noaa_cpc
+          - wb_pink_sheet
+          - fred
+          - federal_register
+          - gdelt
+          - nasa_power
+
+permissions:
+  contents: read
+
+jobs:
+  ingest-isolated:
+    name: Ingest ${{ matrix.platform }} (Isolated)
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'schedule' || inputs.platform == 'all' || inputs.platform == matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - noaa_cpc
+          - wb_pink_sheet
+          - fred
+          - federal_register
+          - gdelt
+          - nasa_power
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12 (stdlib only; zero external pip packages)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run isolated platform ingestion (non-destructive on 429/outage)
+        continue-on-error: true
+        run: python3 src/live_ingestion/ingest_platforms.py --platform ${{ matrix.platform }}
+
+      - name: Verify non-imputation & series separation provenance
+        run: |
+          python3 -c "
+          import json
+          from pathlib import Path
+          reg = json.loads(Path('runs/live_vintages/platform_registry.json').read_text())
+          entry = reg['platforms'].get('${{ matrix.platform }}', {})
+          assert entry.get('is_imputed', False) is False, 'Imputed live record rejected'
+          print(json.dumps({
+            'platform': '${{ matrix.platform }}',
+            'status': entry.get('status'),
+            'vintage_id': entry.get('vintage_id'),
+            'published_at': entry.get('published_at'),
+            'ingested_at': entry.get('ingested_at')
+          }, indent=2))
+          "
+
+      - name: Upload dated platform vintage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-vintage-${{ matrix.platform }}-${{ github.run_id }}
+          path: |
+            runs/live_vintages/${{ matrix.platform }}/
+            runs/live_vintages/platform_registry.json
+          retention-days: 30

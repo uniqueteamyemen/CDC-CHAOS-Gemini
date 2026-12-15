@@ -1,0 +1,133 @@
+{
+  "adr_id": "ADR-0001",
+  "bridge_id": "ENSO_NINO34_TO_WB_PALM_OIL",
+  "as_of_reference_period": "2026-11",
+  "generated_at": "2026-12-13T18:42:17Z",
+  "is_imputed": false,
+  "engine_upgrade": "Causal Relative Nino 3.4 + Regime-Gated (|anom| >= 0.5C)",
+  "enso_state": {
+    "source_id": "NOAA-CPC-NINO34+RONI",
+    "published_at": "2026-12-05T00:00:00Z",
+    "nino34_raw_total_C": 29.53,
+    "nino34_raw_expanding_1950_anom_C": 2.9290909090909167,
+    "tropical_background_offset_C": 0.58,
+    "nino34_causal_rel_anom_C": 2.3490909090909167,
+    "nino34_causal_rel_3m_anom_C": 2.319956709956705,
+    "nino34_causal_rel_3m_change_C": 0.48181818181818814,
+    "oni_latest_SON_2026": 2.73,
+    "roni_latest_SON_2026": 2.15,
+    "oni_rev_final_JAS_2026": 2.16,
+    "roni_rev_final_JAS_2026": 1.69,
+    "regime_gate_active": true,
+    "regime_classification": "EXTREME_EL_NINO"
+  },
+  "palm_oil_state": {
+    "source_id": "WB-PINK-SHEET-PALM-OIL",
+    "published_at": "2026-12-02T00:00:00Z",
+    "price_usd_mt": 1086.0,
+    "prev_month_price_usd_mt": 1125.0,
+    "historical_peak_usd_mt": 1777.0,
+    "momentum_1m_pct": -3.4666666666666623,
+    "momentum_3m_pct": -4.063604240282681,
+    "momentum_6m_pct": -7.02054794520548,
+    "momentum_12m_pct": 10.478128179043743
+  },
+  "forecasts": {
+    "L6": {
+      "lag_months": 6,
+      "entry_month": "2026-12",
+      "target_month": "2027-06",
+      "n_train": 784,
+      "regime_gate": {
+        "threshold_C": 0.5,
+        "active": true,
+        "current_rel_anom_C": 2.3491,
+        "mode": "CLIMATE_ACTIVE"
+      },
+      "baseline_seasonal_ar_mom": {
+        "log_return": -0.003585277467793496,
+        "pct_change": -0.3578858034640864,
+        "prob_up": 0.4930962744001328
+      },
+      "causal_linear_forecast": {
+        "log_return": 0.16192161539350666,
+        "pct_change": 17.5768075590927,
+        "prob_up": 0.7990593863403768,
+        "rmse_log": 0.1931625297714476
+      },
+      "empirical_analog_band": {
+        "condition": "causal_relative_nino34_anom >= +1.5 C",
+        "n_analogs": 50,
+        "up_rate": 0.72,
+        "mean_pct": 14.878481778160403,
+        "median_pct": 11.11841384598533,
+        "iqr_p25_pct": 0.0,
+        "iqr_p75_pct": 23.30252571676443,
+        "min_pct": -14.285714285714269,
+        "max_pct": 123.11320754716975
+      }
+    },
+    "L9": {
+      "lag_months": 9,
+      "entry_month": "2026-12",
+      "target_month": "2027-09",
+      "n_train": 781,
+      "regime_gate": {
+        "threshold_C": 0.5,
+        "active": true,
+        "current_rel_anom_C": 2.3491,
+        "mode": "CLIMATE_ACTIVE"
+      },
+      "baseline_seasonal_ar_mom": {
+        "log_return": -0.04274448282732583,
+        "pct_change": -4.184381584969287,
+        "prob_up": 0.4341077216847193
+      },
+      "causal_linear_forecast": {
+        "log_return": 0.224733907023261,
+        "pct_change": 25.198952624419334,
+        "prob_up": 0.8305156898654928,
+        "rmse_log": 0.23502688426332177
+      },
+      "empirical_analog_band": {
+        "condition": "causal_relative_nino34_anom >= +1.5 C",
+        "n_analogs": 50,
+        "up_rate": 0.84,
+        "mean_pct": 24.69870055617225,
+        "median_pct": 19.6924882629108,
+        "iqr_p25_pct": 3.352357595375527,
+        "iqr_p75_pct": 38.976979345955286,
+        "min_pct": -18.49791376912384,
+        "max_pct": 144.74885844748852
+      }
+    }
+  },
+  "tail_extrapolation_safeguard": "Causal Relative Nino 3.4 (+2.35C, RONI SON=+2.15C after stripping +0.58C tropical SST warming from +2.93C raw expanding anomaly) lies in the strong El Nino tail. Report BOTH regime-gated linear forecast and empirical_analog_band (anom >= +1.5C).",
+  "provenance": {
+    "detrend.nino34.ascii.txt": {
+      "source_uri": "https://www.cpc.ncep.noaa.gov/data/indices/detrend.nino34.ascii.txt",
+      "raw_sha256": "6d07d63d9d621906f4ec5e8fc72af354d80b4c331ae8cc6da7f0719e253c6da0",
+      "is_imputed": false
+    },
+    "oni.ascii.txt": {
+      "source_uri": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+      "raw_sha256": "437ecb9a1775e8954a4cb88abbf52d6f436077b0e3799c637228d364768c14e8",
+      "is_imputed": false
+    },
+    "RONI.ascii.txt": {
+      "source_uri": "https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt",
+      "raw_sha256": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c",
+      "is_imputed": false
+    },
+    "CMO-Historical-Data-Monthly.xlsx": {
+      "source_uri": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "is_imputed": false
+    },
+    "fao_ffpi.csv": {
+      "source_uri": "https://www.fao.org/media/docs/default-source/worldfoodsituation/food_price_indices_data_nov26.csv?sfvrsn=1596f13a_43",
+      "raw_sha256": "9e18f4614b8fc917264809c0a2f697b7758d96de78105d8642d1faf0964fcd81",
+      "is_imputed": false
+    }
+  }
+}

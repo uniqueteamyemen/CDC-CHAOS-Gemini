@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CDC-CHAOS Domain-Agnostic As-Of Observation Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "source_id",
+    "series_id",
+    "geo_id",
+    "reference_period",
+    "value",
+    "unit",
+    "is_imputed",
+    "time",
+    "vintage_id",
+    "source_uri",
+    "raw_sha256",
+    "ingest_run_id",
+    "epistemic_status"
+  ],
+  "x-temporal-invariants": [
+    "event_time <= published_at",
+    "published_at <= first_seen_at",
+    "first_seen_at <= ingested_at",
+    "published_at <= decision_time",
+    "in mode='live' (default): ingested_at <= decision_time (mode='historical_replay' requires published_at <= decision_time)",
+    "if revised_at != null then published_at <= revised_at and revised_at <= decision_time"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "series_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geo_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "is_imputed": {
+      "type": "boolean",
+      "const": false,
+      "description": "ART-01 / ACT-03A hard gate: imputed values are disqualified as ground truth."
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_time",
+        "reference_period",
+        "published_at",
+        "first_seen_at",
+        "ingested_at",
+        "revised_at",
+        "decision_time"
+      ],
+      "properties": {
+        "event_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reference_period": {
+          "type": "string",
+          "minLength": 1
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "first_seen_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ingested_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revised_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision_time": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "vintage_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "ingest_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "epistemic_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "hypothesis",
+        "deferred",
+        "rejected"
+      ]
+    }
+  }
+}

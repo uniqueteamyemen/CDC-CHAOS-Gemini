@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-14-a191ad4291",
+  "raw_sha256": "a191ad42910724c4f33b259b7ff3b3290523db4b22509a69ea6225a4531432fe",
+  "file_sha256": {
+    "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
+    "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
+    "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+    "tariff_sanction_all": "aaaee0e43a3189fa47d7db6b56a1fa30ff346796a47cf4ac4c61f6030c7540d6",
+    "latest_relevant_docs": "fa9f008d04c2fe06a3f671162824474cd36a14c685c7311a619fb1b07fe1063c"
+  },
+  "published_at": "2026-12-14T00:00:00Z",
+  "fetched_at": "2026-12-14T15:01:24Z",
+  "ingested_at": "2026-12-14T15:01:24Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-14",
+    "recent_docs_count": 20,
+    "biofuel_months": 396,
+    "tariff_sanction_months": 396,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-25398",
+        "type": "Notice",
+        "publication_date": "2026-12-14",
+        "effective_on": null,
+        "title": "Forged Steel Fittings From India and South Korea; Determinations"
+      },
+      {
+        "document_number": "2026-25375",
+        "type": "Notice",
+        "publication_date": "2026-12-14",
+        "effective_on": null,
+        "title": "Oil Country Tubular Goods From the Republic of Korea: Preliminary Results and Rescission, in Part, of Countervailing Duty Administrative Review; 2024"
+      },
+      {
+        "document_number": "2026-25374",
+        "type": "Notice",
+        "publication_date": "2026-12-14",
+        "effective_on": null,
+        "title": "Crystalline Silicon Photovoltaic Cells, Whether or Not Assembled Into Modules, From the People's Republic of China: Final Results of Countervailing Duty Administrative Review; 2023"
+      },
+      {
+        "document_number": "2026-25373",
+        "type": "Notice",
+        "publication_date": "2026-12-14",
+        "effective_on": null,
+        "title": "Certain Oil Country Tubular Goods From Mexico: Amended Final Results of Antidumping Duty Administrative Review; 2023-2024"
+      },
+      {
+        "document_number": "2026-25372",
+        "type": "Notice",
+        "publication_date": "2026-12-14",
+        "effective_on": null,
+        "title": "Large Diameter Welded Pipe From Canada: Rescission of Changed Circumstances Review"
+      }
+    ]
+  }
+}

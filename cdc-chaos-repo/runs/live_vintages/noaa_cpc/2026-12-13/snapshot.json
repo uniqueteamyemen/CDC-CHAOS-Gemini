@@ -1,0 +1,27 @@
+{
+  "platform": "noaa_cpc",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-NOAA-2026-12-13-392084ced3",
+  "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
+  "file_sha256": {
+    "detrend.nino34.ascii.txt": "6d07d63d9d621906f4ec5e8fc72af354d80b4c331ae8cc6da7f0719e253c6da0",
+    "oni.ascii.txt": "437ecb9a1775e8954a4cb88abbf52d6f436077b0e3799c637228d364768c14e8",
+    "RONI.ascii.txt": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c"
+  },
+  "published_at": "2026-12-03T19:31:56Z",
+  "ingested_at": "2026-12-13T18:44:13Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "source_urls": {
+    "detrend.nino34.ascii.txt": "https://www.cpc.ncep.noaa.gov/data/indices/detrend.nino34.ascii.txt",
+    "oni.ascii.txt": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+    "RONI.ascii.txt": "https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt"
+  },
+  "reading": {
+    "latest_nino34_ym": "2026-11",
+    "nino34_total_C": 29.53,
+    "latest_oni": "SON 2026 = 2.73",
+    "latest_roni": "SON 2026 = 2.15",
+    "nino34_rows": 924
+  }
+}

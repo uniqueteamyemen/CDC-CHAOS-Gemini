@@ -1,0 +1,54 @@
+{
+  "platform": "gdelt",
+  "status": "STALE",
+  "vintage_id": "VINTAGE-GDELT-2026-12-15-add1ceb247",
+  "raw_sha256": "add1ceb24755792b594673b142e042d503b298a4b37aefa88aa8cc4e689b8937",
+  "published_at": "2026-12-15T18:36:11Z",
+  "fetched_at": "2026-12-15T18:36:11Z",
+  "ingested_at": "2026-12-15T18:36:11Z",
+  "reconstructed_at": "2026-12-15T18:36:11Z",
+  "is_imputed": false,
+  "queries": {
+    "fertwheat": {
+      "http_status": 429,
+      "error": "HTTP Error 429: Too Many Requests",
+      "cache_used": true,
+      "points": 39,
+      "latest_date": "20261213T000000Z",
+      "latest_value": 2,
+      "raw_sha256": "431c423738f5b9c2e0eb03d89e640b36d22d2a275ee4a713908ad6b2f9888248"
+    },
+    "palm_el_nino": {
+      "http_status": 200,
+      "points": 39,
+      "latest_date": "20261213T000000Z",
+      "latest_value": 0,
+      "raw_sha256": "2f4a6d5167582634fe87ac767f44d79c06a5794e59bada9af7ff6c465bd58954",
+      "cache_used": false
+    }
+  },
+  "errors": [
+    "fertwheat: HTTP Error 429: Too Many Requests"
+  ],
+  "reading": {
+    "succeeded_queries": 1,
+    "total_queries": 2,
+    "fertwheat_latest": {
+      "http_status": 429,
+      "error": "HTTP Error 429: Too Many Requests",
+      "cache_used": true,
+      "points": 39,
+      "latest_date": "20261213T000000Z",
+      "latest_value": 2,
+      "raw_sha256": "431c423738f5b9c2e0eb03d89e640b36d22d2a275ee4a713908ad6b2f9888248"
+    },
+    "palm_el_nino_latest": {
+      "http_status": 200,
+      "points": 39,
+      "latest_date": "20261213T000000Z",
+      "latest_value": 0,
+      "raw_sha256": "2f4a6d5167582634fe87ac767f44d79c06a5794e59bada9af7ff6c465bd58954",
+      "cache_used": false
+    }
+  }
+}

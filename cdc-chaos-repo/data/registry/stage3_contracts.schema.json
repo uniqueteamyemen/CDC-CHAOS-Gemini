@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CDC-CHAOS Stage 3 Contracts (ACT-03B, ACT-03C, ACT-03D, ACT-03E)",
+  "$defs": {
+    "ReserveObservation": {
+      "description": "ACT-03E / IDEA-01: Measured non-imputed buffer and erosion observation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reserve_id",
+        "system_id",
+        "measured_capacity",
+        "current_level",
+        "unit",
+        "measurement_method",
+        "is_imputed",
+        "as_of_record"
+      ],
+      "properties": {
+        "reserve_id": { "type": "string", "minLength": 1 },
+        "system_id": { "type": "string", "minLength": 1 },
+        "measured_capacity": { "type": "number", "exclusiveMinimum": 0 },
+        "current_level": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "minLength": 1 },
+        "measurement_method": {
+          "type": "string",
+          "enum": ["direct_gauge", "audited_stock", "instrumented_inventory"]
+        },
+        "is_imputed": { "type": "boolean", "const": false },
+        "as_of_record": { "$ref": "./as_of_record.schema.json" }
+      }
+    },
+    "EvidenceDependencyGraph": {
+      "description": "ACT-03B / ART-03: Source lineage graph to block shared-upstream false confirmation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_id", "upstream_root_ids"],
+            "properties": {
+              "source_id": { "type": "string", "minLength": 1 },
+              "upstream_root_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "CanonicalOutput": {
+      "description": "ACT-03B / IDEA-04: Three-part epistemic map with explicit absence class.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "independent_cluster_count",
+        "convergence",
+        "divergence",
+        "blind_spots",
+        "epistemic_absence_class",
+        "abstain_reason"
+      ],
+      "properties": {
+        "independent_cluster_count": { "type": "integer", "minimum": 0 },
+        "convergence": { "type": "array", "items": { "type": "string" } },
+        "divergence": { "type": "array", "items": { "type": "string" } },
+        "blind_spots": { "type": "array", "items": { "type": "string" } },
+        "epistemic_absence_class": {
+          "type": "string",
+          "enum": [
+            "PRESENT",
+            "NO_EVIDENCE",
+            "EVIDENCE_OF_ABSENCE",
+            "EVIDENCE_OF_SUPPRESSION"
+          ]
+        },
+        "abstain_reason": { "type": ["string", "null"] }
+      }
+    },
+    "CouplingEvaluationInput": {
+      "description": "ACT-03C / IDEA-02 + IDEA-03: Deterministic coupling and assimilation lag check.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system_id",
+        "absorption_class",
+        "fragility_threshold",
+        "reserve_observation",
+        "reserve_at_published_at",
+        "operational_degradation_post_published",
+        "shocks"
+      ],
+      "properties": {
+        "system_id": { "type": "string", "minLength": 1 },
+        "absorption_class": {
+          "type": "string",
+          "enum": ["DELAYED_ABSORPTION", "INSTANT_ABSORPTION"]
+        },
+        "fragility_threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "reserve_observation": { "$ref": "#/$defs/ReserveObservation" },
+        "reserve_at_published_at": { "$ref": "#/$defs/ReserveObservation" },
+        "operational_degradation_post_published": { "type": "boolean" },
+        "shocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "shock_id",
+              "source_id",
+              "upstream_root_ids",
+              "load",
+              "noise_floor",
+              "published_at",
+              "decision_time"
+            ],
+            "properties": {
+              "shock_id": { "type": "string", "minLength": 1 },
+              "source_id": { "type": "string", "minLength": 1 },
+              "upstream_root_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "load": { "type": "number", "minimum": 0 },
+              "noise_floor": { "type": "number", "minimum": 0 },
+              "published_at": { "type": "string", "format": "date-time" },
+              "decision_time": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    },
+    "AdrAndRunRecord": {
+      "description": "ACT-03D / ART-04: Separated ADR decision and Rolling-Origin Run evaluation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adr_id",
+        "adr_status",
+        "run_id",
+        "replay_hash",
+        "baseline_model",
+        "min_folds",
+        "min_transitions",
+        "actual_transitions",
+        "kill_gate_min_bss",
+        "rolling_origin_folds"
+      ],
+      "properties": {
+        "adr_id": { "type": "string", "pattern": "^ADR-[0-9]{4}$" },
+        "adr_status": { "type": "string", "enum": ["proposed", "accepted", "closed"] },
+        "run_id": { "type": "string", "pattern": "^RUN-[A-Za-z0-9_-]+$" },
+        "replay_hash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "baseline_model": { "type": "string", "minLength": 1 },
+        "min_folds": { "type": "integer", "minimum": 1 },
+        "min_transitions": { "type": "integer", "minimum": 1 },
+        "actual_transitions": { "type": "integer", "minimum": 0 },
+        "kill_gate_min_bss": { "type": "number", "minimum": 0 },
+        "rolling_origin_folds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fold_id",
+              "train_end",
+              "eval_start",
+              "eval_end",
+              "bs_candidate",
+              "bs_baseline"
+            ],
+            "properties": {
+              "fold_id": { "type": "string", "minLength": 1 },
+              "train_end": { "type": "string", "format": "date-time" },
+              "eval_start": { "type": "string", "format": "date-time" },
+              "eval_end": { "type": "string", "format": "date-time" },
+              "bs_candidate": { "type": "number", "minimum": 0 },
+              "bs_baseline": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

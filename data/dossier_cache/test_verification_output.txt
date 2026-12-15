@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: ROLE-01: ingests raw records, quarantines imputations/lookahead, audits revision drift & seals handover
+ok 1 - ROLE-01: ingests raw records, quarantines imputations/lookahead, audits revision drift & seals handover
+  ---
+  duration_ms: 4.126306
+  type: 'test'
+  ...
+# Subtest: Handover Contract: rejects tampered SHA-256 bundles before ROLE-02 touches data
+ok 2 - Handover Contract: rejects tampered SHA-256 bundles before ROLE-02 touches data
+  ---
+  duration_ms: 1.517235
+  type: 'test'
+  ...
+# Subtest: ROLE-02: collapses CHIRPS+FEWS-NET Shared Data Trap, prunes impossible supply via Q_max, & guarantees replay determinism
+ok 3 - ROLE-02: collapses CHIRPS+FEWS-NET Shared Data Trap, prunes impossible supply via Q_max, & guarantees replay determinism
+  ---
+  duration_ms: 2.714578
+  type: 'test'
+  ...
+# Subtest: ROLE-02: triggers KILL_PERMANENTLY when BSS <= 0 and abstains when Q_max variables are missing
+ok 4 - ROLE-02: triggers KILL_PERMANENTLY when BSS <= 0 and abstains when Q_max variables are missing
+  ---
+  duration_ms: 1.634978
+  type: 'test'
+  ...
+# Subtest: Zero Climatology Leakage: perturbing post-1984 SST rows does not alter 1959-1984 causal anomalies
+ok 5 - Zero Climatology Leakage: perturbing post-1984 SST rows does not alter 1959-1984 causal anomalies
+  ---
+  duration_ms: 79.529342
+  type: 'test'
+  ...
+# Subtest: Zero Sample Lookahead: OOS predictions at t_D are invariant to future Palm_oil shocks and strictly respect matured targets
+ok 6 - Zero Sample Lookahead: OOS predictions at t_D are invariant to future Palm_oil shocks and strictly respect matured targets
+  ---
+  duration_ms: 680.98585
+  type: 'test'
+  ...
+# Subtest: Non-imputation & Stage 3 Gate Integration: rejects is_imputed=true, lookahead, and INSTANT_ABSORPTION while passing live bridge honestly
+ok 7 - Non-imputation & Stage 3 Gate Integration: rejects is_imputed=true, lookahead, and INSTANT_ABSORPTION while passing live bridge honestly
+  ---
+  duration_ms: 7.644617
+  type: 'test'
+  ...
+# Subtest: Empirical Reproducibility Artifacts: Causal Relative Regime-Gated L6+L9 pass MedAE, CW HAC, 4/4 decades, and 9/9 non-overlap
+ok 8 - Empirical Reproducibility Artifacts: Causal Relative Regime-Gated L6+L9 pass MedAE, CW HAC, 4/4 decades, and 9/9 non-overlap
+  ---
+  duration_ms: 0.92722
+  type: 'test'
+  ...
+# Subtest: Registry JSON schemas parse cleanly and enforce is_imputed=false
+ok 9 - Registry JSON schemas parse cleanly and enforce is_imputed=false
+  ---
+  duration_ms: 1.459637
+  type: 'test'
+  ...
+# Subtest: ACT-03A: accepts valid non-imputed 7-timestamp As-Of record
+ok 10 - ACT-03A: accepts valid non-imputed 7-timestamp As-Of record
+  ---
+  duration_ms: 0.476729
+  type: 'test'
+  ...
+# Subtest: ACT-03A: rejects imputed records and published_at > decision_time lookahead
+ok 11 - ACT-03A: rejects imputed records and published_at > decision_time lookahead
+  ---
+  duration_ms: 0.233779
+  type: 'test'
+  ...
+# Subtest: ACT-03A (live default): rejects ingested_at > decision_time even when published_at <= decision_time
+ok 12 - ACT-03A (live default): rejects ingested_at > decision_time even when published_at <= decision_time
+  ---
+  duration_ms: 0.274886
+  type: 'test'
+  ...
+# Subtest: ACT-03A (historical_replay): accepts ingested_at > decision_time when published_at <= decision_time
+ok 13 - ACT-03A (historical_replay): accepts ingested_at > decision_time when published_at <= decision_time
+  ---
+  duration_ms: 0.136856
+  type: 'test'
+  ...
+# Subtest: ACT-03E: classifies measured reserve readiness and rejects estimated/imputed reserves
+ok 14 - ACT-03E: classifies measured reserve readiness and rejects estimated/imputed reserves
+  ---
+  duration_ms: 0.528639
+  type: 'test'
+  ...
+# Subtest: ACT-03B: collapses shared-upstream sources (Shared Data Trap) and preserves No Evidence vs Absence
+ok 15 - ACT-03B: collapses shared-upstream sources (Shared Data Trap) and preserves No Evidence vs Absence
+  ---
+  duration_ms: 0.994774
+  type: 'test'
+  ...
+# Subtest: ACT-03C: excludes instant-absorption systems, requires consequential lag, and allows valid Compound Shock
+ok 16 - ACT-03C: excludes instant-absorption systems, requires consequential lag, and allows valid Compound Shock
+  ---
+  duration_ms: 0.506745
+  type: 'test'
+  ...
+# Subtest: ACT-03D: enforces ADR/Run separation and triggers Kill Gate when failing to beat baseline
+ok 17 - ACT-03D: enforces ADR/Run separation and triggers Kill Gate when failing to beat baseline
+  ---
+  duration_ms: 0.761478
+  type: 'test'
+  ...
+# Subtest: Live platform registry preserves vintage invariants, ReliefWeb exclusion, NASA witness isolation, and convergence diagnostics
+ok 18 - Live platform registry preserves vintage invariants, ReliefWeb exclusion, NASA witness isolation, and convergence diagnostics
+  ---
+  duration_ms: 1.539049
+  type: 'test'
+  ...
+# Subtest: Policy & News evaluation enforces effective_on=null logging, zero PRESDOCU type-only surprise, zero weekly disaggregation, and includes Maize
+ok 19 - Policy & News evaluation enforces effective_on=null logging, zero PRESDOCU type-only surprise, zero weekly disaggregation, and includes Maize
+  ---
+  duration_ms: 0.671953
+  type: 'test'
+  ...
+# Subtest: CLSD-01 verifies Modes A/B/C/D across Approved and Maize Watchlist tiers, D3 crisis rejection, and Obama independence
+ok 20 - CLSD-01 verifies Modes A/B/C/D across Approved and Maize Watchlist tiers, D3 crisis rejection, and Obama independence
+  ---
+  duration_ms: 1.886498
+  type: 'test'
+  ...
+# Subtest: ADR governance collisions are resolved and ACT-04A..04D carry synthetic_contract_verified tag
+ok 21 - ADR governance collisions are resolved and ACT-04A..04D carry synthetic_contract_verified tag
+  ---
+  duration_ms: 1.006761
+  type: 'test'
+  ...
+# Subtest: Diagnostic Experiments 1 & 2 enforce strict causality, zero promotion inflation, and preserve Urea -> Wheat L6/L9 split
+ok 22 - Diagnostic Experiments 1 & 2 enforce strict causality, zero promotion inflation, and preserve Urea -> Wheat L6/L9 split
+  ---
+  duration_ms: 1.24944
+  type: 'test'
+  ...
+# Subtest: Pure-stdlib Break & Anomaly (Stage A) -> Conditional Forecast (Stage B) pipeline enforces non-imputation, v1.1 tail gate, and governance splits
+ok 23 - Pure-stdlib Break & Anomaly (Stage A) -> Conditional Forecast (Stage B) pipeline enforces non-imputation, v1.1 tail gate, and governance splits
+  ---
+  duration_ms: 0.795181
+  type: 'test'
+  ...
+# Subtest: ADR-0003 Governance: live_dashboard promotes ADR-0001 & WB_UREA->Wheat via Pivotal HAC and blocks failing/negative-MedAE watchlist bridges
+ok 24 - ADR-0003 Governance: live_dashboard promotes ADR-0001 & WB_UREA->Wheat via Pivotal HAC and blocks failing/negative-MedAE watchlist bridges
+  ---
+  duration_ms: 2.184558
+  type: 'test'
+  ...
+# Subtest: Reproducibility: Pool G Pivotal CW/DM NW HAC MaxStat, MedAE_skill, and 4-decade stability match frozen archive
+ok 25 - Reproducibility: Pool G Pivotal CW/DM NW HAC MaxStat, MedAE_skill, and 4-decade stability match frozen archive
+  ---
+  duration_ms: 35440.449811
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37112.100479

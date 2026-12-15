@@ -1,0 +1,483 @@
+{
+  "version": "1.1.0",
+  "updated_at": "2026-12-11T20:32:00Z",
+  "goals": [
+    {
+      "id": "GOAL-001",
+      "title": "إرساء الفكرة المتكاملة وميثاق النزاهة والحوكمة التأسيسية (Stages 1–2)",
+      "charter_ref": "IDEA-01",
+      "success_criteria": "اعتماد القدرات الثلاث ومساري الاقتران وفجوة الاستيعاب والميثاق الصارم ومنع الاختلاق دون تناقضات.",
+      "linked_activities": [
+        "ACT-01",
+        "ACT-02"
+      ],
+      "d3_status": "achieved"
+    },
+    {
+      "id": "GOAL-002",
+      "title": "ضبط بوابات التحقق الحتمية ومنع تسرب المستقبل والاعتماد الزائف (Stage 3 Engine)",
+      "charter_ref": "ART-02",
+      "success_criteria": "رفض كل سجل مستكمل (is_imputed=true) أو متسرب زمنياً (published_at > decision_time) وتمرير 7/7 اختبارات و6/6 fixtures.",
+      "linked_activities": [
+        "ACT-03A",
+        "ACT-03E",
+        "ACT-03B",
+        "ACT-03C",
+        "ACT-03D"
+      ],
+      "d3_status": "deferred_stage4"
+    },
+    {
+      "id": "GOAL-003",
+      "title": "اعتماد التصميم المعماري الموحّد ونموذج الكيانات المرتبطة بالأهداف (GOAL-*)",
+      "charter_ref": "ART-04",
+      "success_criteria": "وثيقة ARCHITECTURE_DESIGN.md معتمدة، 0 أنشطة بلا هدف، 0 أهداف غير مخدومة، وفصل D1+D2 عن D3 آلياً في CI.",
+      "linked_activities": [
+        "ACT-03F"
+      ],
+      "d3_status": "achieved"
+    },
+    {
+      "id": "GOAL-004",
+      "title": "إثبات الجدوى التجريبية خارج العينة (V0: SOM-BAY + أول جسر عابر للمجالات ENSO -> Palm_oil) أمام خط الأساس",
+      "charter_ref": "ART-04",
+      "success_criteria": "تجميد ADR-0001-enso-palm-oil-bridge، اجتياز 9-fold non-overlapping وMaxStat 1000-rep وSeasonal AR + Momentum (mean_bss > 0)، مع إبقاء SOM-BAY مؤجلاً لحين تشغيله.",
+      "linked_activities": [
+        "ACT-04",
+        "ACT-04A",
+        "ACT-04B",
+        "ACT-04C",
+        "ACT-04D"
+      ],
+      "d3_status": "in_progress"
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT-01",
+      "stage": 1,
+      "goal_id": "GOAL-001",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": 100,
+      "expected_artifacts": [
+        "docs/IDEA_AND_VISION.md"
+      ],
+      "linked_experiments": [
+        "validate-activities"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "المؤسس + مجلس التأسيس (الجلسات 1–3)",
+      "executed_at": "2026-11-29T13:25:00Z",
+      "kpi": "نسبة تغطية البنود المفهومية (IDEA-01..04): 4/4 بنود (100%)؛ عدد التناقضات المنطقية في الوثيقة: 0 تناقض (الحد الأقصى = 0)",
+      "scope": "4/4 بنود (100%)؛ 0 تناقض (الحد الأقصى = 0)"
+    },
+    {
+      "id": "ACT-02",
+      "stage": 2,
+      "goal_id": "GOAL-001",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": 100,
+      "expected_artifacts": [
+        "AGENTS.md",
+        "docs/CHARTER.md"
+      ],
+      "linked_experiments": [
+        "validate-activities"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "المؤسس + مجلس التأسيس (الجلسات 1–7)",
+      "executed_at": "2026-11-30T09:06:00Z",
+      "kpi": "نسبة تغطية بنود الميثاق (ART-01..04): 4/4 بنود (100%)؛ توثيق جلسات المجلس الهندسي: 7/7 جلسات موثقة حرفياً",
+      "scope": "4/4 بنود (100%)؛ 7/7 جلسات موثقة حرفياً"
+    },
+    {
+      "id": "ACT-03A",
+      "stage": 3,
+      "goal_id": "GOAL-002",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "data/registry/as_of_record.schema.json",
+        "data/registry/fixtures/as_of_accept_min.json",
+        "data/registry/fixtures/as_of_reject_imputed.json",
+        "data/registry/fixtures/as_of_reject_future.json",
+        "data/registry/fixtures/as_of_reject_missing_timestamp.json",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [
+        [
+          "as_of_accept_min.json",
+          "accept"
+        ],
+        [
+          "as_of_reject_imputed.json",
+          "reject"
+        ],
+        [
+          "as_of_reject_future.json",
+          "reject"
+        ],
+        [
+          "as_of_reject_missing_timestamp.json",
+          "reject"
+        ]
+      ],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "الحقول الإلزامية في as_of_record: 14/14 حقل إلزامي؛ نسبة رفض الاستكمال التقديري (is_imputed=true): 100% رفض قطعي؛ نسبة رفض التسرب الزمني (published_at > decision_time): 100% رفض قطعي",
+      "scope": "14/14 حقل إلزامي؛ 100% رفض قطعي؛ 100% رفض قطعي"
+    },
+    {
+      "id": "ACT-03E",
+      "stage": 3,
+      "goal_id": "GOAL-002",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "data/registry/stage3_contracts.schema.json",
+        "data/registry/fixtures/contracts_accept_min.json",
+        "data/registry/fixtures/contracts_reject_imputed_reserve.json",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [
+        [
+          "contracts_accept_min.json",
+          "accept"
+        ],
+        [
+          "contracts_reject_imputed_reserve.json",
+          "reject"
+        ]
+      ],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "رفض طرق القياس التخمينية (Non-Measured): 100% رفض غير المقيس؛ نسبة تآكل الاحتياطي (erosion_ratio): ضمن [0.00, 1.00] مقابل fragilityThreshold",
+      "scope": "100% رفض غير المقيس؛ ضمن [0.00, 1.00] مقابل fragilityThreshold"
+    },
+    {
+      "id": "ACT-03B",
+      "stage": 3,
+      "goal_id": "GOAL-002",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "data/registry/stage3_contracts.schema.json",
+        "data/registry/fixtures/contracts_accept_min.json",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [
+        [
+          "contracts_accept_min.json",
+          "accept"
+        ]
+      ],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "عناقيد الأدلة المستقلة (independent_cluster_count): >= 2 عناقيد مستقلة للاعتماد؛ دمج المصادر ذات الجذر المشترك: 100% دمج في عنقود وحيد؛ حالات خلط No Evidence بـ Absence: 0 حالات خلط مسموحة",
+      "scope": ">= 2 عناقيد مستقلة للاعتماد؛ 100% دمج في عنقود وحيد؛ 0 حالات خلط مسموحة"
+    },
+    {
+      "id": "ACT-03C",
+      "stage": 3,
+      "goal_id": "GOAL-002",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "data/registry/stage3_contracts.schema.json",
+        "data/registry/fixtures/contracts_reject_imputed_reserve.json",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [
+        [
+          "contracts_reject_imputed_reserve.json",
+          "reject"
+        ]
+      ],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "استبعاد الأنظمة فورية الامتصاص (INSTANT_ABSORPTION): 100% استبعاد تلقائي؛ فجوة الاستيعاب بعد published_at: lag > 0 مع تآكل تشغيلي موثق؛ شرط الصدمة المركبة (Compound Shock): مجموع الحملين > current_level",
+      "scope": "100% استبعاد تلقائي؛ lag > 0 مع تآكل تشغيلي موثق؛ مجموع الحملين > current_level"
+    },
+    {
+      "id": "ACT-03D",
+      "stage": 3,
+      "goal_id": "GOAL-002",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "data/registry/stage3_contracts.schema.json",
+        "docs/SOP_STAGE3.md",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "استقلال سجل القرار عن التشغيل (adr_id !== run_id): 100% فصل تام؛ طيّات التقييم التاريخي (Rolling-Origin): >= min_folds مع train_end <= eval_start؛ التفوق على خط الأساس (mean_bss): > kill_gate_min_bss (وإلا إغلاق نهائي)",
+      "scope": "100% فصل تام؛ >= min_folds مع train_end <= eval_start؛ > kill_gate_min_bss (وإلا إغلاق نهائي)"
+    },
+    {
+      "id": "ACT-03F",
+      "stage": 3,
+      "goal_id": "GOAL-003",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "docs/ARCHITECTURE_DESIGN.md",
+        "data/registry/activities_matrix.json",
+        "scripts/validate-activities.mjs"
+      ],
+      "linked_experiments": [
+        "validate-activities"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (validate-activities.yml) + القرار المعماري",
+      "executed_at": "2026-12-01T12:45:00Z",
+      "kpi": "تغطية ربط الأنشطة بالأهداف (GOAL-001..004): 100% تغطية (0 يتيمة، 0 غير مخدومة)؛ حسم القرارات المعمارية في الوثيقة الموحّدة: 5/5 قرارات محسومة في ARCHITECTURE_DESIGN.md",
+      "scope": "100% تغطية (0 يتيمة، 0 غير مخدومة)؛ 5/5 قرارات محسومة في ARCHITECTURE_DESIGN.md"
+    },
+    {
+      "id": "ACT-04",
+      "stage": 4,
+      "goal_id": "GOAL-004",
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": 100,
+      "expected_artifacts": [
+        "docs/STAGE4_ENGINE_BACKLOG.md",
+        "docs/decisions/ADR-0001-enso-palm-oil-bridge.md",
+        ".github/workflows/stage4-heavy-experiments.yml",
+        "src/bridges/enso_palm_oil/run_bridge.py",
+        "src/bridges/enso_palm_oil/verify_stage3_gates.mjs",
+        "runs/stage4/enso_palm_oil/grid_results.csv",
+        "runs/stage4/enso_palm_oil/non_overlapping_folds.csv",
+        "runs/stage4/enso_palm_oil/maxstat_summary.json",
+        "runs/stage4/enso_palm_oil/live_signal.json",
+        "runs/stage4/enso_palm_oil/stage3_gate_receipt.json",
+        "tests/enso_palm_oil_bridge.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage4-heavy-experiments"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": true
+      },
+      "executed_by": "CDC-CHAOS Engineer",
+      "executed_at": "2026-12-11T20:32:00Z",
+      "kpi": "نجاح بوابات المرحلة 3 (7/7 PASS) + اجتياز أول جسر ENSO -> Palm_oil (L=6,9,12): MaxStat p=0.001، 9/9 non-overlapping folds موجب، تفوق فوق Seasonal AR + Momentum (L9 oos_skill=+0.1648, p=0.001)، وStage 3 Kill Gate PASS (mean_bss=+0.1372)",
+      "scope": "7/7 اختبارات Stage 3؛ 6/6 أنشطة Stage 3 مقفولة (locked)؛ 9/9 طيّات غير متداخلة؛ mean_bss=+0.1372 PASS"
+    },
+    {
+      "id": "ACT-04A",
+      "stage": 4,
+      "goal_id": "GOAL-004",
+      "status": "synthetic_contract_verified",
+      "workflow_status": "not_run",
+      "completion_percent": null,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "docs/EXECUTION_AND_STAFFING_PLAN.md",
+        "src/agents/role01_data_intake.mjs",
+        "src/agents/handover_contract.mjs",
+        "tests/agents_v0_contract.test.mjs",
+        ".github/workflows/stage4-heavy-experiments.yml"
+      ],
+      "linked_experiments": [],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]",
+        "empirical_execution": "NOT_YET_RUN_SYNTHETIC_CONTRACT_ONLY"
+      },
+      "executed_by": "ROLE-01 Contract Suite (tests/agents_v0_contract.test.mjs) — التنفيذ التجريبي الفعلي لـ SOM-BAY لم يُشغّل بعد",
+      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; empirical SOM-BAY pending)",
+      "kpi": "سلامة سجلات As-Of (0 تسرب و0 تقدير): 100% اجتياز validateAsOfRecord (اختبار عقد اصطناعي)؛ تغطية النوافذ التاريخية لـ SOM-BAY (D3 التجريبي): مؤجّل لحين سحب الأرشيف الفعلي",
+      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد"
+    },
+    {
+      "id": "ACT-04B",
+      "stage": 4,
+      "goal_id": "GOAL-004",
+      "status": "synthetic_contract_verified",
+      "workflow_status": "not_run",
+      "completion_percent": null,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "docs/EXECUTION_AND_STAFFING_PLAN.md",
+        "src/agents/handover_contract.mjs",
+        "src/agents/role02_structural_analyst.mjs",
+        "tests/agents_v0_contract.test.mjs",
+        ".github/workflows/stage4-heavy-experiments.yml"
+      ],
+      "linked_experiments": [],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]",
+        "empirical_execution": "NOT_YET_RUN_SYNTHETIC_CONTRACT_ONLY"
+      },
+      "executed_by": "ROLE-01 + ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — التنفيذ التجريبي الفعلي لـ SOM-BAY لم يُشغّل بعد",
+      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; empirical SOM-BAY pending)",
+      "kpi": "كشف ودمج Shared Data Trap بين CHIRPS وFEWS NET: 100% دمج في عنقود واحد (اختبار عقد اصطناعي)؛ التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد",
+      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد"
+    },
+    {
+      "id": "ACT-04C",
+      "stage": 4,
+      "goal_id": "GOAL-004",
+      "status": "synthetic_contract_verified",
+      "workflow_status": "not_run",
+      "completion_percent": null,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "docs/EXECUTION_AND_STAFFING_PLAN.md",
+        "src/agents/role02_structural_analyst.mjs",
+        "tests/agents_v0_contract.test.mjs",
+        ".github/workflows/stage4-heavy-experiments.yml"
+      ],
+      "linked_experiments": [],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]",
+        "empirical_execution": "NOT_YET_RUN_SYNTHETIC_CONTRACT_ONLY"
+      },
+      "executed_by": "ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — التنفيذ التجريبي الفعلي لـ SOM-BAY لم يُشغّل بعد",
+      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; empirical SOM-BAY pending)",
+      "kpi": "التزام المخرج الثلاثي (CanonicalOutput) وحد Q_max: 100% مطابق في الاختبار الاصطناعي؛ التنفيذ التجريبي على أرشيف SOM-BAY لم يُشغّل بعد",
+      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد"
+    },
+    {
+      "id": "ACT-04D",
+      "stage": 4,
+      "goal_id": "GOAL-004",
+      "status": "synthetic_contract_verified",
+      "workflow_status": "not_run",
+      "completion_percent": null,
+      "D1_D2_readiness_percent": 100,
+      "D3_attainment_percent": null,
+      "expected_artifacts": [
+        "docs/EXECUTION_AND_STAFFING_PLAN.md",
+        "src/agents/role02_structural_analyst.mjs",
+        "tests/agents_v0_contract.test.mjs",
+        ".github/workflows/stage4-heavy-experiments.yml"
+      ],
+      "linked_experiments": [],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]",
+        "empirical_execution": "NOT_YET_RUN_SYNTHETIC_CONTRACT_ONLY"
+      },
+      "executed_by": "ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — التنفيذ التجريبي الفعلي لـ SOM-BAY لم يُشغّل بعد",
+      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; empirical SOM-BAY pending)",
+      "kpi": "التكذيب التاريخي Kill Gate (BSS <= 0 => KILL_PERMANENTLY): 100% تحقق على بيانات عقدية اصطناعية؛ التشغيل التجريبي الفعلي على SOM-BAY لم يُشغّل بعد",
+      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد"
+    }
+  ],
+  "gates": {
+    "stage3_closed": true,
+    "stage4_open": true,
+    "reason_stage4_closed": null
+  }
+}

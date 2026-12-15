@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-15-5a5b3b6c4c",
+  "raw_sha256": "5a5b3b6c4c25e00a8d71a24a6163799697a6fd2cc7a9f66e79bccc5856be23d0",
+  "file_sha256": {
+    "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
+    "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
+    "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+    "tariff_sanction_all": "4d341617c5e39dd02fb1e7e55777ba9a82e6c06c291c8aba47dde9746dcdda15",
+    "latest_relevant_docs": "4bc551b0b753bdc49b3a6810f22b18ddfd8005804cc12596bec61d6120d18da2"
+  },
+  "published_at": "2026-12-15T00:00:00Z",
+  "fetched_at": "2026-12-15T18:36:11Z",
+  "ingested_at": "2026-12-15T18:36:11Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-15",
+    "recent_docs_count": 20,
+    "biofuel_months": 396,
+    "tariff_sanction_months": 396,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-25528",
+        "type": "Notice",
+        "publication_date": "2026-12-15",
+        "effective_on": null,
+        "title": "Seamless Carbon and Alloy Steel Standard, Line, and Pressure Pipe From India: Postponement of Preliminary Determination in the Countervailing Duty Investigation"
+      },
+      {
+        "document_number": "2026-25527",
+        "type": "Notice",
+        "publication_date": "2026-12-15",
+        "effective_on": null,
+        "title": "Circular Welded Carbon-Quality Steel Pipe From the Sultanate of Oman: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+      },
+      {
+        "document_number": "2026-25525",
+        "type": "Notice",
+        "publication_date": "2026-12-15",
+        "effective_on": null,
+        "title": "Common Alloy Aluminum Sheet From Bahrain: Final Results of Countervailing Duty Administrative Review; 2024"
+      },
+      {
+        "document_number": "2026-25506",
+        "type": "Notice",
+        "publication_date": "2026-12-15",
+        "effective_on": null,
+        "title": "Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest"
+      },
+      {
+        "document_number": "2026-25497",
+        "type": "Notice",
+        "publication_date": "2026-12-15",
+        "effective_on": null,
+        "title": "Determination of Trade Surplus in Certain Sugar and Syrup Goods and Sugar-Containing Products of Chile, Morocco, Costa Rica, the Dominican Republic, El Salvador, Guatemala, Honduras, Nicaragua, Peru, Colombia, and Panama"
+      }
+    ]
+  }
+}

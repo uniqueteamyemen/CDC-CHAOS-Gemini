@@ -1,0 +1,829 @@
+{
+  "project": {
+    "name": "CDC-CHAOS",
+    "repoUrl": "https://github.com/uniqueteamyemen/CDC-CHAOS",
+    "activeStage": 3,
+    "bridgeStatus": "candidate_shortlist",
+    "bridgeRationaleAr": "أُغلقت المرحلتان 1 و2، واكتملت جميع مواصفات المرحلة 3 وعقودها ودليل الإجراءات التنفيذي (SOP_STAGE3.md) ومصفوفة التتبع ومحرك التحقق والاختبارات الآلية (ACT-03A..E)، وهي جاهزة لقفل المرحلة 3 وفتح المرحلة 4 فور اعتماد المؤسس.",
+    "lastSavedAt": "2026-11-30T19:20:09.935Z"
+  },
+  "seats": [
+    {
+      "id": "philosophy",
+      "titleAr": "الفلسفة والمنطق",
+      "titleEn": "Philosophy & Logic",
+      "mandateAr": "فحص شروط الحتمية البنيوية، الفصل الصارم بين السببية والارتباط، وتحديد ما يجوز استبعاده منطقياً قبل أي نمذجة."
+    },
+    {
+      "id": "systems",
+      "titleAr": "هندسة النظم",
+      "titleEn": "Systems Tech",
+      "mandateAr": "تصميم عقود البيانات الزمنية (As-Of)، ضبط التوافر التاريخي وإعادة التعديل (Revisions)، ومنع تسرب المستقبل."
+    },
+    {
+      "id": "sociology",
+      "titleAr": "علم الاجتماع",
+      "titleEn": "Sociology",
+      "mandateAr": "رصد استجابة المجتمعات والأسواق للضغوط المتراكمة، الهشاشة المؤسسية، والانتقال من الكمون إلى الانفجار السلوكي."
+    },
+    {
+      "id": "governance",
+      "titleAr": "الحوكمة المؤسسية",
+      "titleEn": "Institutional Governance",
+      "mandateAr": "ضبط بوابات القرار، منع الانحراف المنهجي أو التضخيم الدعائي، وتحديد قواعد الإيقاف والإغلاق عند الفشل."
+    },
+    {
+      "id": "guest",
+      "titleAr": "المقعد الزائر المرن",
+      "titleEn": "Flexible Guest Seat",
+      "mandateAr": "استدعاء تخصص دقيق مؤقت عند الحاجة لمراجعة نقطة مفهومية أو تاريخية محددة."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-stage1-01",
+      "seatId": "philosophy",
+      "questionAr": "هل يوجد سيناريو تحول حقيقي تفشل فيه قاعدة \"الاقتران المشروط بهشاشة النظام\"؟ وما الشرط الإضافي الذي يسد الثغرة دون فتح باب الضجيج؟",
+      "purposeAr": "اختبار قرار إسقاط \"تقاطع الهمسات الضعيفة\" وإغلاق المرحلة 1.",
+      "status": "answered",
+      "createdAt": "2026-11-29T13:21:00Z"
+    },
+    {
+      "id": "q-stage1-02",
+      "seatId": "sociology",
+      "questionAr": "إذا استبعدنا الأنظمة سريعة الامتصاص وتأجل رصد \"الإخفاء المتعمد للمعلومة\"، ما أخطر نقطة عمى بنيوية قد تضرب فكرة المشروع؟",
+      "purposeAr": "اختبار قرار الزمن من فوق وتحديد شرط الاستيعاب الفعلي لإغلاق المرحلة 1.",
+      "status": "answered",
+      "createdAt": "2026-11-29T13:21:00Z"
+    },
+    {
+      "id": "q-stage2-01",
+      "seatId": "governance",
+      "questionAr": "ما الحدود القاطعة بين ما ينتمي إلى وثيقة التعليمات التشغيلية (AGENTS.md) وما ينتمي إلى الأدبيات الفلسفية (CHARTER.md)؟",
+      "purposeAr": "المرحلة 2: ضبط بنية الأدبيات والميثاق قبل التحويل إلى أنشطة.",
+      "status": "answered",
+      "createdAt": "2026-11-29T12:58:00Z"
+    },
+    {
+      "id": "q-stage2-02",
+      "seatId": "systems",
+      "questionAr": "ما الحد الأدنى من الطوابع الزمنية والحقول الوصفية اللازم لصياغة قاعدة As-Of عامة في الأدبيات دون تقييدها بنوع بيانات واحد؟",
+      "purposeAr": "المرحلة 2: تثبيت الطوابع السبعة في الأدبيات.",
+      "status": "answered",
+      "createdAt": "2026-11-29T12:58:00Z"
+    }
+  ],
+  "councilEntries": [
+    {
+      "id": "ce-s3-phil-sys",
+      "seatId": "philosophy",
+      "guestRoleLabel": "بالمشاركة مع مقعد هندسة النظم",
+      "sessionDate": "2026-11-29",
+      "promptAsked": "الجولة الثالثة — محاولة كسر قاعدة الاقتران المشروط بهشاشة النظام",
+      "verbatimResponse": "مؤيد بشرط محدد: Compound Shock Override. قد يبدو النظام مستقراً ثم تضربه صدمتان مستقلتان ومتزامنتان تتجاوزان معاً احتياطي امتصاصه قبل ظهور الهشاشة المعتادة. يُسمح بتفعيل الاقتران رغم غياب هشاشة سابقة فقط عندما تكون الصدمات مستقلة معلوماتياً وسببياً، وتستهدف النظام نفسه ضمن نافذة زمنية محددة، ويثبت نموذج تشغيلي قابل للقياس أن حملها المشترك تجاوز احتياطي الاستيعاب.",
+      "engineeringCritique": "تعديل جوهري رفيع يُعتمد ويُسجّل في IDEA-02. القيد الهندسي الحاسم لمنع التحايل: لا يُفعّل استثناء Compound Shock إلا إذا كان احتياطي الاستيعاب موثقاً ومقيساً فعلياً (بدون افتراض قيمة الاحتياطي تقديرياً) وإذا تجاوزت كل صدمة حد الضجيج المستقل.",
+      "epistemicStatus": "verified",
+      "decisionSummary": "اعتماد مسار Compound Shock Override كاستثناء منضبط في الفكرة المتكاملة (المرحلة 1).",
+      "createdAt": "2026-11-29T13:23:00Z"
+    },
+    {
+      "id": "ce-s3-soc-gov",
+      "seatId": "sociology",
+      "guestRoleLabel": "بالمشاركة مع الحوكمة وخبير النظم المعقدة",
+      "sessionDate": "2026-11-29",
+      "promptAsked": "الجولة الثالثة — أخطر نقطة عمى عند استبعاد الأسواق السريعة وتأجيل قياس الإخفاء",
+      "verbatimResponse": "مؤيد بشرط محدد: Consequential Assimilation Lag. أخطر نقطة عمى هي الخلط بين تأخر النشر وتأخر الاستيعاب الفعلي. لا تُحتسب فجوة زمنية دليلاً على هشاشة النظام إلا إذا قيس التأخر بين وصول الإشارة الموثق إلى جهة القرار وبدء استجابة تشغيلية فعالة قابلة للرصد، وثبت أن التأخر استهلك احتياطياً أو فاقم التدهور. لا نحتاج إثبات نية الإخفاء؛ نحتاج إثبات أثر تأخر الاستيعاب.",
+      "engineeringCritique": "تشخيص ممتاز يغلق فجوة سوسيولوجية كبرى. القيد الهندسي لإبقائه قابلاً للقياس دون قراءة نوايا سرية: نتحقق من الأثر التراكمي لتأخر الاستيعاب عبر استمرار تآكل الاحتياطيات أو تدهور المؤشرات التشغيلية المرصودة بعد تاريخ توفر الإشارة الأولية (published_at).",
+      "epistemicStatus": "verified",
+      "decisionSummary": "اعتماد شرط Consequential Assimilation Lag في IDEA-03 وإغلاق المرحلة 1.",
+      "createdAt": "2026-11-29T13:23:00Z"
+    },
+    {
+      "id": "ce-s1-unified",
+      "seatId": "governance",
+      "sessionDate": "2026-11-29",
+      "promptAsked": "الجلسة التأسيسية الأولى — المراجعة العدائية لفكرة المستودع المستقل",
+      "verbatimResponse": "تمييز ثلاث قدرات (Sensing, Structural Reasoning, Transition Assessment). فصل الطوابع الزمنية السبعة (event_time, reference_period, published_at, first_seen_at, ingested_at, revised_at, decision_time). التحذير من Correlated Forecast Errors ومن الخلط بين التوقع والدليل ومن No Evidence vs Evidence of Absence. مخرج المرحلة الأولى: Convergence / Divergence / Blind Spots بدلاً من درجة خطر موحدة.",
+      "engineeringCritique": "المكاسب وُزعت على المراحل المناسبة: القدرات الثلاث وConvergence/Divergence/Blind Spots نُقلت إلى المرحلة 1، والطوابع السبعة واعتمادية الأدلة نُقلت إلى المرحلة 2، بينما رُفض التضخم المجلدي (+35 مجلداً) والتحوط غير المنطبق على التجارب المغلقة.",
+      "epistemicStatus": "verified",
+      "decisionSummary": "توزيع مخرجات الجلسة الأولى على المراحل 1 و2 مع إزالة التضخم.",
+      "createdAt": "2026-11-29T12:58:00Z"
+    },
+    {
+      "id": "ce-s2-phil",
+      "seatId": "philosophy",
+      "sessionDate": "2026-11-29",
+      "promptAsked": "الجولة الثانية — تعريف حالة انتقالية واحدة قابلة للقياس + شرط استبعاد حتمي",
+      "verbatimResponse": "اقترح حالة انتقال State A → State B على مضلع محدد (SOM-BAY Phase 2 → 3+ خلال 3 أشهر)، ومعادلة حد فيزيائي Q_max = S_0 + H + I_max - E - L، مع التأكيد أن الاستبعاد لا يُطبق إلا بحدود مادية موثقة لا بتقديرات تخمينية.",
+      "engineeringCritique": "المبدأ المنهجي العام نُقل إلى المرحلتين 1 و2. أما اختيار SOM-BAY ومعادلة الغذاء فقد أُرجئا إلى رف المرحلة 4 لحين إتمام المراحل 1–3.",
+      "epistemicStatus": "deferred",
+      "decisionSummary": "أُخذ المبدأ المنهجي للانتقال، ورُحّل تطبيق SOM-BAY إلى المرحلة 4.",
+      "createdAt": "2026-11-29T13:08:00Z"
+    },
+    {
+      "id": "ce-s2-sys",
+      "seatId": "systems",
+      "sessionDate": "2026-11-29",
+      "promptAsked": "الجولة الثانية — تقليص المستودع إلى V0 (5 مجلدات) وعقد As-Of الأدنى",
+      "verbatimResponse": "هيكل V0 من 5 مجلدات رئيسية (docs, data, src, tests, runs) + AGENTS.md و README.md، وسجل As-Of الأدنى بالطوابع السبعة وvintage_id وraw_sha256 وingest_run_id.",
+      "engineeringCritique": "اعتماد الطوابع السبعة وبصمة التحقق في الأدبيات (المرحلة 2)، وتأجيل بناء مجلدات التنفيذ src/ حتى بلوغ المرحلة 4.",
+      "epistemicStatus": "verified",
+      "decisionSummary": "فصل عقد As-Of العام في المرحلة 2 عن مجلدات الكود المؤجلة للمرحلة 4.",
+      "createdAt": "2026-11-29T13:08:00Z"
+    },
+    {
+      "id": "ce-s2-soc-guest",
+      "seatId": "sociology",
+      "guestRoleLabel": "بالتكامل مع خبير الأرشيفات",
+      "sessionDate": "2026-11-29",
+      "promptAsked": "الجولة الثانية — ترشيح جسرين محددين وتسمية Shared Data Trap",
+      "verbatimResponse": "ترشيح CHIRPS → FEWS NET (فخ التداخل: CHIRPS مدخل لـ FEWS NET) وFAO Cereals → World Bank RTFP (فخ التداخل: دمج WFP/FAO + تقديرات مفقودة Imputations).",
+      "engineeringCritique": "المبدأ العام لرفض البيانات المستكملة تقديرياً (Imputations) وكشف فخ البيانات المشتركة أُدرج في الأدبيات (المرحلة 2). أما المقترحان نفساهما فحُفظا في رف المرحلة 4.",
+      "epistemicStatus": "deferred",
+      "decisionSummary": "تجميد الجسرين في رف المرحلة 4 وتثبيت قاعدة رفض التقديرات في المرحلة 2.",
+      "createdAt": "2026-11-29T13:08:00Z"
+    },
+    {
+      "id": "ce-s2-gov",
+      "seatId": "governance",
+      "sessionDate": "2026-11-29",
+      "promptAsked": "الجولة الثانية — تحديد Baseline وشرط الإغلاق القطعي Kill Gate",
+      "verbatimResponse": "اعتماد نموذج الاستمرارية (Persistence Baseline) وبروتوكول Rolling-Origin Holdout ومقياس Brier Skill Score (BSS ≤ 0 يعني إغلاق المسار نهائياً، مع حد أدنى من الانتقالات الفعلية).",
+      "engineeringCritique": "هذا المبدأ العام لبوابات الإغلاق (عدم التمديد عند الفشل أمام خط الأساس البسيط) يُدرج كمبدأ معياري في المرحلة 2 و3، بينما يُضبط الاختبار الرقمي لكل محرك عند الدخول للمرحلة 4.",
+      "epistemicStatus": "verified",
+      "decisionSummary": "تعميم قاعدة Kill Gate في الأدبيات والأنشطة قبل ربطها بأي محرك بعينه.",
+      "createdAt": "2026-11-29T13:08:00Z"
+    }
+  ],
+  "charterSections": [
+    {
+      "id": "idea-01",
+      "code": "IDEA-01",
+      "titleAr": "المرحلة 1 — جوهر الفكرة: ما هو CDC-CHAOS؟ (القدرات الثلاث)",
+      "category": "idea",
+      "ratification": "ratified",
+      "epistemicStatus": "verified",
+      "bodyAr": "CDC-CHAOS ليس محركاً يعيد نمذجة العالم من الصفر ولا أداة لحساب متوسط التوقعات، بل منظومة تركيب فوقي (Meta-Synthesis) تجمع بين ثلاث قدرات متسلسلة فوق أرشيفات محركات متخصصة مثبتة:\n1. الاستشعار (Sensing): قياس الهشاشة البنيوية وتآكل الهوامش وتأخر الاستيعاب الفعلي، وكشف اعتمادية المصادر.\n2. الاستدلال البنيوي (Structural Reasoning): توظيف الحتمية الهندسية للاستبعاد وتقليص الضجيج (Pruning) وفصل الحالات المستحيلة عن الحالات الممكنة المشروطة.\n3. تقييم التحول (Transition Assessment): رصد جاهزية الأنظمة (Regime Readiness) ومسارات الانتقال القابلة للقياس بين حالة مستقرة وحالة أزمة مع الشروط الفاصلة.",
+      "updatedAt": "2026-11-29T13:25:00Z"
+    },
+    {
+      "id": "idea-02",
+      "code": "IDEA-02",
+      "titleAr": "المرحلة 1 — إسقاط \"الهمسات الضعيفة\" واعتماد مساري الاقتران المنضبط",
+      "category": "idea",
+      "ratification": "ratified",
+      "epistemicStatus": "verified",
+      "bodyAr": "يرفض المشروع تماماً فكرة \"تقاطع الهمسات الضعيفة\" لأن الضجيج يتقاطع إحصائياً طوال الوقت. الإشارة دون العتبة في نظام معافى هي ضجيج يُرمى فوراً.\nلا يُفعّل الاقتران البنيوي عبر الطبقات إلا عبر أحد مسارين منضبطين:\n• المسار الأول — الاقتران المشروط بالهشاشة (Regime-Conditioned Coupling): أن تكون الطبقة المستقبِلة قد دخلت فعلياً منطقة هشاشة أو تآكل احتياطيات (Regime Readiness)، مع دفع سببي من مصدر مستقل لا يشترك في البيانات.\n• المسار الثاني — استثناء الصدمة المركبة (Compound Shock Override): يُسمح بتفعيل الاقتران رغم غياب هشاشة سابقة مثبتة فقط عندما تضرب صدمتان مستقلتان معلوماتياً وسببياً النظام نفسه ضمن نافذة زمنية محددة، ويثبت قياس تشغيلي موثق (دون تخمين) أن حملهما المشترك يتجاوز احتياطي الاستيعاب الموثق.",
+      "updatedAt": "2026-11-29T13:25:00Z"
+    },
+    {
+      "id": "idea-03",
+      "code": "IDEA-03",
+      "titleAr": "المرحلة 1 — نافذة الامتصاص الزمنية والتمييز عن تأخر النشر",
+      "category": "idea",
+      "ratification": "ratified",
+      "epistemicStatus": "verified",
+      "bodyAr": "يقتصر نطاق CDC-CHAOS على الأنظمة ذات فجوة استيعاب زمنية قابلة للرصد (حيث يسبق توفر الإشارة الأولية قدرة النظام المستهدف على امتصاصها أو تقييمها)، ويُستبعد من نطاقه نهائياً أي نظام فوري الامتصاص للمعلومات (كالأسواق المالية عالية السيولة).\n\nشرط الاستيعاب ذي الأثر (Consequential Assimilation Lag): يُمنع الخلط بين بطء النشر الإعلامي/التقريري وبطء الاستيعاب الفعلي. لا تُحتسب فجوة زمنية دليلاً على هشاشة النظام إلا إذا ثبت من خلال المؤشرات التشغيلية والاحتياطية المرصودة بعد توفر الإشارة أن التأخر بين وصول الإشارة والاستجابة الفعالة استهلك احتياطياً أو فاقم التدهور، دون افتراض وجود إخفاء متعمد ما لم يثبت بدليل مستقل.",
+      "updatedAt": "2026-11-29T13:25:00Z"
+    },
+    {
+      "id": "idea-04",
+      "code": "IDEA-04",
+      "titleAr": "المرحلة 1 — المخرج المعرفي وحدود النظام (ما لا يدعيه المشروع)",
+      "category": "idea",
+      "ratification": "ratified",
+      "epistemicStatus": "verified",
+      "bodyAr": "لا يدعي CDC-CHAOS التنبؤ النقطي الحتمي بنسبة 100%، ولا يصدر \"درجة خطر عالمية\" موحدة في نواته الأولى. مخرجه المعرفي الأساسي هو خريطة تركيبية من ثلاثة مكونات: (1) التقارب المستقل للأدلة (Convergence)، (2) التعارض والتناقض البنيوي (Divergence)، و(3) مناطق العمى والفجوات غير المغطاة (Blind Spots) مع تبرير واضح للامتناع عن الحكم عند نقص الدليل.",
+      "updatedAt": "2026-11-29T13:25:00Z"
+    },
+    {
+      "id": "ch-agents-01",
+      "code": "ART-01",
+      "titleAr": "المرحلة 2 — ميثاق النزاهة ومنع الاختلاق (AGENTS.md Core Law)",
+      "category": "integrity",
+      "ratification": "ratified",
+      "epistemicStatus": "verified",
+      "bodyAr": "يُمنع منعاً باتاً اختلاق أو تقدير أو محاكاة أي بيانات أو أرقام أو نتائج أو مخرجات اختبار، أو ادعاء التحقق من أي تشغيل لم يُنفذ فعلياً. كل معلومة أو ربط سببي مقترح يجب أن يُصنَّف صراحةً بين [Verified] و[Hypothesis] و[Deferred] و[Rejected]، مع رفض أي سلسلة تاريخية تعتمد على قيم مستكملة تقديرياً (Imputed) كحقيقة أرضية.",
+      "updatedAt": "2026-11-30T09:06:00Z"
+    },
+    {
+      "id": "ch-asof-02",
+      "code": "ART-02",
+      "titleAr": "المرحلة 2 — الانضباط الزمني الصارم بالطوابع السبعة (As-Of Discipline)",
+      "category": "integrity",
+      "ratification": "ratified",
+      "epistemicStatus": "verified",
+      "bodyAr": "لا تُقبل أي إشارة أو سجل تاريخي إلا بطوابعه الزمنية السبعة المميزة: event_time، reference_period، published_at، first_seen_at، ingested_at، revised_at، و decision_time. ويُلزم كل سجل بحفظ vintage_id وبصمة raw_sha256 ومعرف التشغيل ingest_run_id لمنع تسرب أي مراجعة مستقبلية إلى إعادة التشغيل التاريخية.",
+      "updatedAt": "2026-11-30T09:06:00Z"
+    },
+    {
+      "id": "ch-det-03",
+      "code": "ART-03",
+      "titleAr": "المرحلة 2 — فلسفة الحتمية البنيوية الثلاثية واستقلال الأدلة",
+      "category": "determinism",
+      "ratification": "ratified",
+      "epistemicStatus": "verified",
+      "bodyAr": "تُضبط الحتمية في ثلاثة مستويات: (1) Hard Constraints للاستحالة المنطقية أو الفيزيائية القطعية، (2) Conditional Constraints للحدود المشروطة ببقاء افتراضاتها، (3) Probabilistic/Unknown للمسارات غير المحسومة. القاعدة المركزية: غير الممكن ≠ غير المرجح ≠ غير المعروف.\nكما يلتزم النظام بفحص اعتمادية الأدلة (Evidence Dependency) لمنع احتساب إشارات تشترك في نفس البيانات الأساسية كشهادات مستقلة، والتمييز الصارم بين No Evidence و Evidence of Absence و Evidence of Suppression.",
+      "updatedAt": "2026-11-30T09:06:00Z"
+    },
+    {
+      "id": "ch-gov-04",
+      "code": "ART-04",
+      "titleAr": "المرحلة 2 — حوكمة القرار والنتائج وبوابات الإغلاق (ADRs & Kill Gates)",
+      "category": "philosophy",
+      "ratification": "ratified",
+      "epistemicStatus": "verified",
+      "bodyAr": "تُفصل سجلات القرارات المعمارية (ADRs) عن سجلات نتائج التشغيل (Runs)؛ فلا تُعدّل نتيجة فاشلة لتبرير قرار، ولا يُعاد تدوير فرضية مغلقة دون سبب مبرر. أي مسار تجريبي مستقبلي يُقاس أمام خط أساس بسيط (مثل الاستمرارية) في اختبار زمني خارج العينة (Rolling-Origin Holdout)، وإذا عجز عن تجاوز خط الأساس أو افتقر لعدد كافٍ من التحولات الفعلية يُغلق ويُؤرشف نهائياً.",
+      "updatedAt": "2026-11-30T09:06:00Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-01",
+      "code": "ACT-01",
+      "stageOrder": 1,
+      "titleAr": "إكمال الفكرة المتكاملة وحسم حدودها المفهومية",
+      "charterRefId": "idea-02",
+      "inputsAr": "الرؤية التأسيسية + مخرجات الجلسات 1–3 + نقد الهمسات والزمن من فوق.",
+      "outputsAr": "وثيقة الفكرة المتكاملة IDEA_AND_VISION.md (IDEA-01 حتى IDEA-04) خالية من التناقضات.",
+      "acceptanceGateAr": "اعتماد مساري الاقتران (الهشاشة + Compound Shock Override) وشرط Consequential Assimilation Lag واستبعاد الأسواق الفورية.",
+      "kpisAr": "تغطية البنود المفهومية 4/4 (100%)؛ التناقضات المنطقية = 0",
+      "kpiItems": [
+        {
+          "id": "act-01-kpi-1",
+          "nameAr": "نسبة تغطية البنود المفهومية (IDEA-01..04)",
+          "measurementScopeAr": "4/4 بنود (100%)"
+        },
+        {
+          "id": "act-01-kpi-2",
+          "nameAr": "عدد التناقضات المنطقية في الوثيقة",
+          "measurementScopeAr": "0 تناقض (الحد الأقصى = 0)"
+        }
+      ],
+      "executionMethodAr": "1) صياغة القدرات الثلاث (IDEA-01). 2) إسقاط الهمسات واعتماد مساري الاقتران (IDEA-02). 3) ضبط فجوة الاستيعاب واستبعاد الأسواق الفورية (IDEA-03). 4) تثبيت المخرج الثلاثي (IDEA-04).",
+      "executionStatus": "completed",
+      "workflowStatus": "success",
+      "workflowPath": ".github/workflows/validate-activities.yml",
+      "completionPercent": 100,
+      "executorAr": "المؤسس + مجلس التأسيس (الجلسات 1–3)",
+      "executedAt": "2026-11-29T13:25:00Z",
+      "executionRunner": "governance_review",
+      "realizationStatus": "complete",
+      "epistemicStatus": "verified",
+      "verificationEvidenceAr": "docs/IDEA_AND_VISION.md (معتمد ومقفول)",
+      "status": "locked",
+      "updatedAt": "2026-11-29T13:25:00Z",
+      "goalId": "goal-01"
+    },
+    {
+      "id": "act-02",
+      "code": "ACT-02",
+      "stageOrder": 2,
+      "titleAr": "كتابة واعتماد الأدبيات التأسيسية الكاملة (AGENTS.md و CHARTER.md)",
+      "charterRefId": "ch-agents-01",
+      "inputsAr": "وثيقة الفكرة المعتمدة من ACT-01 + قواعد As-Of السبعة + الحتمية الثلاثية + ميثاق منع الاختلاق.",
+      "outputsAr": "ملفات AGENTS.md و docs/CHARTER.md و docs/IDEA_AND_VISION.md معتمدة وملزمة.",
+      "acceptanceGateAr": "اتساق الأدبيات وخلوها من الخلط بين التعليمات التشغيلية والفلسفة واعتمادها رسمياً من المؤسس.",
+      "kpisAr": "تغطية بنود الميثاق 4/4 (100%)؛ جلسات المجلس الموثقة = 7/7",
+      "kpiItems": [
+        {
+          "id": "act-02-kpi-1",
+          "nameAr": "نسبة تغطية بنود الميثاق (ART-01..04)",
+          "measurementScopeAr": "4/4 بنود (100%)"
+        },
+        {
+          "id": "act-02-kpi-2",
+          "nameAr": "توثيق جلسات المجلس الهندسي",
+          "measurementScopeAr": "7/7 جلسات موثقة حرفياً"
+        }
+      ],
+      "executionMethodAr": "1) فصل القواعد التشغيلية في AGENTS.md. 2) تثبيت بنود ART-01..04 في CHARTER.md. 3) أرشفة مخرجات المجلس السبعة حرفياً مع النقد الهندسي.",
+      "executionStatus": "completed",
+      "workflowStatus": "success",
+      "workflowPath": ".github/workflows/validate-activities.yml",
+      "completionPercent": 100,
+      "executorAr": "المؤسس + مجلس التأسيس (الجلسات 1–7)",
+      "executedAt": "2026-11-30T09:06:00Z",
+      "executionRunner": "governance_review",
+      "realizationStatus": "complete",
+      "epistemicStatus": "verified",
+      "verificationEvidenceAr": "AGENTS.md + docs/CHARTER.md (معتمد ومقفول)",
+      "status": "locked",
+      "updatedAt": "2026-11-30T09:06:00Z",
+      "goalId": "goal-01"
+    },
+    {
+      "id": "act-03a",
+      "code": "ACT-03A",
+      "stageOrder": 3,
+      "titleAr": "تحديد عقد السجل الزمني السباعي ورفض البيانات المقدّرة (As-Of & Provenance Gate)",
+      "charterRefId": "ch-asof-02",
+      "inputsAr": "البند ART-01 (منع الاختلاق/الاستكمال التقديري) + البند ART-02 (الطوابع السبعة).",
+      "outputsAr": "data/registry/as_of_record.schema.json (بشرط is_imputed=false والقيود الزمنية) + validateAsOfRecord في src/stage3/stage3_gate_engine.mjs + اختبارات tests/stage3_gates.test.mjs.",
+      "acceptanceGateAr": "نجاح اختبار الرفض القطعي (Pass/Fail) في tests/stage3_gates.test.mjs لأي سجل ينقصه طابع زمني أو يكون فيه published_at > decision_time أو is_imputed=true.",
+      "kpisAr": "الحقول المفحوصة 14/14؛ رفض is_imputed=true = 100%؛ رفض published_at > decision_time = 100%",
+      "kpiItems": [
+        {
+          "id": "act-03a-kpi-1",
+          "nameAr": "الحقول الإلزامية في as_of_record",
+          "measurementScopeAr": "14/14 حقل إلزامي"
+        },
+        {
+          "id": "act-03a-kpi-2",
+          "nameAr": "نسبة رفض الاستكمال التقديري (is_imputed=true)",
+          "measurementScopeAr": "100% رفض قطعي"
+        },
+        {
+          "id": "act-03a-kpi-3",
+          "nameAr": "نسبة رفض التسرب الزمني (published_at > decision_time)",
+          "measurementScopeAr": "100% رفض قطعي"
+        }
+      ],
+      "executionMethodAr": "1) فحص مخطط as_of_record.schema.json. 2) فحص raw_sha256 (64-hex) وis_imputed === false. 3) فحص ترتيب الطوابع السبعة وشرط published_at <= decision_time عبر GitHub Actions CI.",
+      "executionStatus": "completed",
+      "workflowStatus": "success",
+      "workflowPath": ".github/workflows/stage3-gates-ci.yml",
+      "completionPercent": 100,
+      "executorAr": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executedAt": "2026-11-30T10:35:00Z",
+      "executionRunner": "github_actions",
+      "realizationStatus": "complete",
+      "epistemicStatus": "verified",
+      "verificationEvidenceAr": "data/registry/as_of_record.schema.json + validateAsOfRecord (2/2 PASS)",
+      "status": "in_review",
+      "updatedAt": "2026-11-30T10:35:00Z",
+      "goalId": "goal-02"
+    },
+    {
+      "id": "act-03e",
+      "code": "ACT-03E",
+      "stageOrder": 3,
+      "titleAr": "مواصفة قياس الهشاشة البنيوية وتآكل الاحتياطيات وجاهزية التحول (IDEA-01 Operational Gate)",
+      "charterRefId": "idea-01",
+      "inputsAr": "البند IDEA-01 (القدرات الثلاث: الاستشعار وتقييم التحول) + البند ART-01 (منع القيم المخمنة).",
+      "outputsAr": "عقد ReserveObservation في data/registry/stage3_contracts.schema.json + evaluateReserveAndReadiness في src/stage3/stage3_gate_engine.mjs + القسم 2 في docs/SOP_STAGE3.md.",
+      "acceptanceGateAr": "حساب erosion_ratio وتصنيف FRAGILE / STABLE / ABSTAIN_NO_EVIDENCE حتمياً من قياس حقيقي غير مستكمل ورفض أي طريقة قياس تخمينية في tests/stage3_gates.test.mjs.",
+      "kpisAr": "رفض القياس التخميني = 100%؛ نسبة التآكل erosion_ratio = 1 - (current_level / measured_capacity) ضمن [0, 1]",
+      "kpiItems": [
+        {
+          "id": "act-03e-kpi-1",
+          "nameAr": "رفض طرق القياس التخمينية (Non-Measured)",
+          "measurementScopeAr": "100% رفض غير المقيس"
+        },
+        {
+          "id": "act-03e-kpi-2",
+          "nameAr": "نسبة تآكل الاحتياطي (erosion_ratio)",
+          "measurementScopeAr": "ضمن [0.00, 1.00] مقابل fragilityThreshold"
+        }
+      ],
+      "executionMethodAr": "1) التحقق من as_of_record. 2) قبول طرق القياس المقيسة فقط (direct_gauge / audited_stock / instrumented_inventory). 3) تشغيل اختبارات التحقق في GitHub Actions CI.",
+      "executionStatus": "completed",
+      "workflowStatus": "success",
+      "workflowPath": ".github/workflows/stage3-gates-ci.yml",
+      "completionPercent": 100,
+      "executorAr": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executedAt": "2026-11-30T10:35:00Z",
+      "executionRunner": "github_actions",
+      "realizationStatus": "complete",
+      "epistemicStatus": "verified",
+      "verificationEvidenceAr": "stage3_contracts.schema.json (ReserveObservation) + evaluateReserveAndReadiness (1/1 PASS)",
+      "status": "in_review",
+      "updatedAt": "2026-11-30T10:35:00Z",
+      "goalId": "goal-02"
+    },
+    {
+      "id": "act-03b",
+      "code": "ACT-03B",
+      "stageOrder": 3,
+      "titleAr": "تحديد خريطة استقلال الأدلة والمخرج الثلاثي (Dependency & Canonical Output Gate)",
+      "charterRefId": "ch-det-03",
+      "inputsAr": "البند IDEA-04 (المخرج الثلاثي) + البند ART-03 (استقلالية الأدلة والتمييز الثلاثي للغياب).",
+      "outputsAr": "عقدا EvidenceDependencyGraph وCanonicalOutput في stage3_contracts.schema.json + evaluateEvidenceIndependenceAndOutput + القسم 3 في SOP_STAGE3.md.",
+      "acceptanceGateAr": "دمج المصادر المشتركة في مدخل واحد بعنقود وحيد ومنع التقارب الزائف، والامتناع الصريح عند No Evidence في tests/stage3_gates.test.mjs.",
+      "kpisAr": "independent_cluster_count؛ دمج المصادر المشتركة = 100%؛ خلط No Evidence بـ Absence = 0",
+      "kpiItems": [
+        {
+          "id": "act-03b-kpi-1",
+          "nameAr": "عناقيد الأدلة المستقلة (independent_cluster_count)",
+          "measurementScopeAr": ">= 2 عناقيد مستقلة للاعتماد"
+        },
+        {
+          "id": "act-03b-kpi-2",
+          "nameAr": "دمج المصادر ذات الجذر المشترك",
+          "measurementScopeAr": "100% دمج في عنقود وحيد"
+        },
+        {
+          "id": "act-03b-kpi-3",
+          "nameAr": "حالات خلط No Evidence بـ Absence",
+          "measurementScopeAr": "0 حالات خلط مسموحة"
+        }
+      ],
+      "executionMethodAr": "1) فحص تسجيل upstream_root_ids لكل مصدر في EvidenceDependencyGraph. 2) دمج المصادر المشتركة في عنقود وحيد. 3) تشغيل اختبارات CanonicalOutput في GitHub Actions CI.",
+      "executionStatus": "completed",
+      "workflowStatus": "success",
+      "workflowPath": ".github/workflows/stage3-gates-ci.yml",
+      "completionPercent": 100,
+      "executorAr": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executedAt": "2026-11-30T10:35:00Z",
+      "executionRunner": "github_actions",
+      "realizationStatus": "complete",
+      "epistemicStatus": "verified",
+      "verificationEvidenceAr": "stage3_contracts.schema.json (CanonicalOutput) + evaluateEvidenceIndependenceAndOutput (1/1 PASS)",
+      "status": "in_review",
+      "updatedAt": "2026-11-30T10:35:00Z",
+      "goalId": "goal-02"
+    },
+    {
+      "id": "act-03c",
+      "code": "ACT-03C",
+      "stageOrder": 3,
+      "titleAr": "ترجمة شروط الاقتران والزمن والحتمية إلى قواعد تشغيلية لا تقبل التأويل",
+      "charterRefId": "idea-03",
+      "inputsAr": "IDEA-02 + IDEA-03 + ART-03 + مخرج الاحتياطي المقيس من ACT-03E (ReserveObservation).",
+      "outputsAr": "عقد CouplingEvaluationInput في stage3_contracts.schema.json + evaluateCouplingAndAssimilationLag + القسم 4 في SOP_STAGE3.md.",
+      "acceptanceGateAr": "استبعاد الأنظمة الفورية آلياً، ورفض أي اقتران بلا تآكل احتياطي/تشغيلي بعد published_at، وتشغيل Compound Shock بالاحتياطي المقيس في tests/stage3_gates.test.mjs.",
+      "kpisAr": "استبعاد الأسواق الفورية = 100%؛ إثبات تآكل بعد published_at؛ حمل صدمتين مستقلتين > current_level",
+      "kpiItems": [
+        {
+          "id": "act-03c-kpi-1",
+          "nameAr": "استبعاد الأنظمة فورية الامتصاص (INSTANT_ABSORPTION)",
+          "measurementScopeAr": "100% استبعاد تلقائي"
+        },
+        {
+          "id": "act-03c-kpi-2",
+          "nameAr": "فجوة الاستيعاب بعد published_at",
+          "measurementScopeAr": "lag > 0 مع تآكل تشغيلي موثق"
+        },
+        {
+          "id": "act-03c-kpi-3",
+          "nameAr": "شرط الصدمة المركبة (Compound Shock)",
+          "measurementScopeAr": "مجموع الحملين > current_level"
+        }
+      ],
+      "executionMethodAr": "1) استبعاد INSTANT_ABSORPTION فوراً. 2) استدعاء مخرج ACT-03E. 3) إثبات Consequential Assimilation Lag وتشغيل البوابة عبر GitHub Actions CI.",
+      "executionStatus": "completed",
+      "workflowStatus": "success",
+      "workflowPath": ".github/workflows/stage3-gates-ci.yml",
+      "completionPercent": 100,
+      "executorAr": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executedAt": "2026-11-30T10:35:00Z",
+      "executionRunner": "github_actions",
+      "realizationStatus": "complete",
+      "epistemicStatus": "verified",
+      "verificationEvidenceAr": "stage3_contracts.schema.json (CouplingEvaluationInput) + evaluateCouplingAndAssimilationLag (1/1 PASS)",
+      "status": "in_review",
+      "updatedAt": "2026-11-30T10:35:00Z",
+      "goalId": "goal-02"
+    },
+    {
+      "id": "act-03d",
+      "code": "ACT-03D",
+      "stageOrder": 3,
+      "titleAr": "تثبيت بروتوكول التقييم التاريخي وفصل القرارات عن النتائج (ADRs & Kill Gate)",
+      "charterRefId": "ch-gov-04",
+      "inputsAr": "البند ART-04 (فصل سجلات القرارات ADRs عن سجلات التشغيل Runs وبوابة التقييم أمام خط الأساس).",
+      "outputsAr": "عقد AdrAndRunRecord في stage3_contracts.schema.json + evaluateAdrSeparationAndKillGate + القسم 5 في SOP_STAGE3.md.",
+      "acceptanceGateAr": "فصل adr_id عن run_id، ومنع تسرب طيّات Rolling-Origin، وتفعيل KILL_PERMANENTLY عند العجز أمام خط الأساس في tests/stage3_gates.test.mjs.",
+      "kpisAr": "استقلال adr_id !== run_id = 100%؛ طيّات >= min_folds؛ تحولات >= min_transitions؛ mean_bss = mean(1 - bs_cand/bs_base)",
+      "kpiItems": [
+        {
+          "id": "act-03d-kpi-1",
+          "nameAr": "استقلال سجل القرار عن التشغيل (adr_id !== run_id)",
+          "measurementScopeAr": "100% فصل تام"
+        },
+        {
+          "id": "act-03d-kpi-2",
+          "nameAr": "طيّات التقييم التاريخي (Rolling-Origin)",
+          "measurementScopeAr": ">= min_folds مع train_end <= eval_start"
+        },
+        {
+          "id": "act-03d-kpi-3",
+          "nameAr": "التفوق على خط الأساس (mean_bss)",
+          "measurementScopeAr": "> kill_gate_min_bss (وإلا إغلاق نهائي)"
+        }
+      ],
+      "executionMethodAr": "1) فصل ADR-XXXX عن RUN-ID وتوثيق replay_hash. 2) فحص تسلسل الطيّات بدون تسرب. 3) مقارنة mean_bss بعتبة kill_gate_min_bss داخل GitHub Actions.",
+      "executionStatus": "completed",
+      "workflowStatus": "success",
+      "workflowPath": ".github/workflows/stage3-gates-ci.yml",
+      "completionPercent": 100,
+      "executorAr": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executedAt": "2026-11-30T10:35:00Z",
+      "executionRunner": "github_actions",
+      "realizationStatus": "complete",
+      "epistemicStatus": "verified",
+      "verificationEvidenceAr": "stage3_contracts.schema.json (AdrAndRunRecord) + evaluateAdrSeparationAndKillGate (1/1 PASS)",
+      "status": "in_review",
+      "updatedAt": "2026-11-30T10:35:00Z",
+      "goalId": "goal-02"
+    },
+    {
+      "id": "act-03f",
+      "code": "ACT-03F",
+      "stageOrder": 3,
+      "titleAr": "إقرار وثيقة التصميم المعماري الموحّدة وترقية كيان الأهداف (GOAL-*)",
+      "charterRefId": "ch-gov-04",
+      "goalId": "goal-03",
+      "inputsAr": "مداولات المجلس (1–7) + IDEA-01..04 + ART-01..04 + عقود المرحلة 3 (ACT-03A..E).",
+      "outputsAr": "docs/ARCHITECTURE_DESIGN.md + مصفوفة goals في data/registry/activities_matrix.json + فحص GOAL-* وD1+D2/D3 في scripts/validate-activities.mjs.",
+      "acceptanceGateAr": "وجود docs/ARCHITECTURE_DESIGN.md، ربط 100% من الأنشطة بأهداف GOAL-* (0 أنشطة يتيمة، 0 أهداف غير مخدومة)، وفصل D1+D2 Readiness عن D3 Attainment في CI.",
+      "kpisAr": "ربط الأنشطة بالأهداف (GOAL-001..004) = 100% تغطية (0 يتيمة/غير مخدومة)؛ حسم القرارات المعمارية المعلّقة = 5/5 قرارات في ARCHITECTURE_DESIGN.md",
+      "kpiItems": [
+        {
+          "id": "act-03f-kpi-1",
+          "nameAr": "تغطية ربط الأنشطة بالأهداف (GOAL-001..004)",
+          "measurementScopeAr": "100% تغطية (0 يتيمة، 0 غير مخدومة)"
+        },
+        {
+          "id": "act-03f-kpi-2",
+          "nameAr": "حسم القرارات المعمارية في الوثيقة الموحّدة",
+          "measurementScopeAr": "5/5 قرارات محسومة في ARCHITECTURE_DESIGN.md"
+        }
+      ],
+      "executionMethodAr": "1) توثيق القرارات الخمسة في ARCHITECTURE_DESIGN.md. 2) ترقية Goal إلى كيان أولي GOAL-*. 3) فرض التزامن وفصل D1+D2 عن D3 عبر validate-activities.yml.",
+      "executionStatus": "completed",
+      "workflowStatus": "success",
+      "workflowPath": ".github/workflows/validate-activities.yml",
+      "completionPercent": 100,
+      "executorAr": "GitHub Actions CI (validate-activities.yml) + القرار المعماري",
+      "executedAt": "2026-12-01T12:45:00Z",
+      "executionRunner": "github_actions",
+      "realizationStatus": "complete",
+      "epistemicStatus": "verified",
+      "verificationEvidenceAr": "docs/ARCHITECTURE_DESIGN.md + scripts/validate-activities.mjs (GOAL-* & D1+D2/D3)",
+      "status": "in_review",
+      "updatedAt": "2026-12-01T12:45:00Z"
+    },
+    {
+      "id": "act-04",
+      "code": "ACT-04",
+      "stageOrder": 4,
+      "titleAr": "بوابة فتح المرحلة الرابعة: مراجعة رف المحركات المؤجّلة وبدء التجارب الكبيرة في GitHub Actions",
+      "charterRefId": "ch-gov-04",
+      "goalId": "goal-04",
+      "inputsAr": "إغلاق ACT-03A حتى ACT-03F + نجاح tests/stage3_gates.test.mjs + ARCHITECTURE_DESIGN.md + STAGE4_ENGINE_BACKLOG.md.",
+      "outputsAr": "قرار ADR-0001 + تجميد Frozen Vintage Snapshot + تشغيل التجارب الكبيرة حصرياً عبر .github/workflows/stage4-heavy-experiments.yml.",
+      "acceptanceGateAr": "نجاح اختبارات stage3_gates.test.mjs في GitHub Actions (100%) واعتماد المؤسس لإغلاق ACT-03A..F قبل تشغيل أي تجربة ثقيلة في المرحلة 4.",
+      "kpisAr": "نجاح tests/stage3_gates.test.mjs = 7/7 (100%)؛ نسبة قفل ACT-03A..F = 6/6",
+      "kpiItems": [
+        {
+          "id": "act-04-kpi-1",
+          "nameAr": "نجاح حزمة اختبارات المرحلة 3 في GitHub Actions",
+          "measurementScopeAr": "7/7 اختبارات (100%)"
+        },
+        {
+          "id": "act-04-kpi-2",
+          "nameAr": "قفل أنشطة المرحلة 3 (ACT-03A..F)",
+          "measurementScopeAr": "6/6 أنشطة مقفولة من المؤسس"
+        }
+      ],
+      "executionMethodAr": "1) اعتماد قفل ACT-03A..F من المؤسس. 2) إصدار ADR-0001 مع Frozen Vintage Snapshot. 3) تشغيل التجارب الثقيلة وحزم الاختبار حصرياً عبر GitHub Actions (stage4-heavy-experiments.yml).",
+      "executionStatus": "unavailable",
+      "workflowStatus": "not_run",
+      "workflowPath": ".github/workflows/stage4-heavy-experiments.yml",
+      "completionPercent": null,
+      "executorAr": "GitHub Actions Runner (stage4-heavy-experiments.yml — التجارب والاختبارات الثقيلة)",
+      "executedAt": "غير متاح بعد — بانتظار قفل ACT-03A..F",
+      "executionRunner": "pending_github_actions",
+      "realizationStatus": "none",
+      "epistemicStatus": "deferred",
+      "verificationEvidenceAr": ".github/workflows/stage4-heavy-experiments.yml + docs/ARCHITECTURE_DESIGN.md",
+      "status": "unstarted",
+      "updatedAt": "2026-12-01T12:45:00Z"
+    },
+    {
+      "id": "act-04a",
+      "code": "ACT-04A",
+      "stageOrder": 4,
+      "titleAr": "تنفيذ V0 — تجميد أرشيف SOM-BAY (CHIRPS + FEWS NET) وبناء محوّل As-Of (SYS-L1)",
+      "charterRefId": "ch-asof-02",
+      "goalId": "goal-04",
+      "inputsAr": "قرار ADR-0001 + أرشيف CHIRPS 10-day وFEWS NET IPC الخام + بوابة ACT-03A.",
+      "outputsAr": "لقطة data/archives/<vintage_id>/ ببصمة SHA-256 + محوّل إدخال يمر عبر validateAsOfRecord.",
+      "acceptanceGateAr": "0 سجلات بـ is_imputed=true، 0 خروقات published_at <= decision_time، وتغطية >= 80% من النوافذ الزمنية القابلة للقياس لـ SOM-BAY.",
+      "kpisAr": "نسبة السجلات غير المقدّرة = 100%؛ تغطية النوافذ التاريخية >= 80%",
+      "kpiItems": [
+        {
+          "id": "act-04a-kpi-1",
+          "nameAr": "سلامة سجلات As-Of (0 تسرب و0 تقدير)",
+          "measurementScopeAr": "100% اجتياز validateAsOfRecord"
+        },
+        {
+          "id": "act-04a-kpi-2",
+          "nameAr": "تغطية النوافذ التاريخية لـ SOM-BAY (قبول نسبي)",
+          "measurementScopeAr": ">= 80% نوافذ خام موثقة"
+        }
+      ],
+      "executionMethodAr": "1) سحب الأرشيف الخام وحساب raw_sha256. 2) فصل النسخ الأولية والنهائية وتثبيت decision_time. 3) تمرير 100% من السجلات عبر SYS-L1.",
+      "executionStatus": "unavailable",
+      "workflowStatus": "not_run",
+      "workflowPath": ".github/workflows/stage4-heavy-experiments.yml",
+      "completionPercent": null,
+      "executorAr": "ROLE-01: مهندس بيانات وأرشيف زمني (Data & Provenance Engineer)",
+      "executedAt": "غير متاح بعد — بانتظار قفل ACT-04 وتوظيف ROLE-01",
+      "executionRunner": "pending_github_actions",
+      "realizationStatus": "none",
+      "epistemicStatus": "deferred",
+      "verificationEvidenceAr": "docs/EXECUTION_AND_STAFFING_PLAN.md + .github/workflows/stage4-heavy-experiments.yml",
+      "status": "unstarted",
+      "updatedAt": "2026-12-01T13:42:00Z"
+    },
+    {
+      "id": "act-04b",
+      "code": "ACT-04B",
+      "stageOrder": 4,
+      "titleAr": "تنفيذ V0 — قياس الاحتياطيات ومخطط استقلال الأدلة وكشف Shared Data Trap (SYS-L2/L3)",
+      "charterRefId": "ch-det-03",
+      "goalId": "goal-04",
+      "inputsAr": "مخرجات ACT-04A + عقود ReserveObservation (ACT-03E) وEvidenceDependencyGraph (ACT-03B).",
+      "outputsAr": "تصنيف FRAGILE/STABLE/ABSTAIN + دمج تقاطع CHIRPS∈FEWS NET في عنقود واحد + حصر نقاط العمى.",
+      "acceptanceGateAr": "0 دمج مزيف للمصادر المشتركة، توثيق صريح لحالات ABSTAIN_NO_EVIDENCE، وعدم استخدام أي حد فيزيائي مخمّن.",
+      "kpisAr": "دقة عزل الجذر المشترك = 100%؛ تغطية توثيق Blind Spots = 100%",
+      "kpiItems": [
+        {
+          "id": "act-04b-kpi-1",
+          "nameAr": "كشف ودمج Shared Data Trap بين CHIRPS وFEWS NET",
+          "measurementScopeAr": "100% دمج في عنقود واحد"
+        },
+        {
+          "id": "act-04b-kpi-2",
+          "nameAr": "نسبة التغطية الصريحة لنقاط العمى والامتناع",
+          "measurementScopeAr": "100% توثيق دون تخمين"
+        }
+      ],
+      "executionMethodAr": "1) قياس الاحتياطيات المتاحة عبر SYS-L2 قبل الاقتران. 2) تسجيل نسب المصادر في SYS-L3. 3) عزل حالات غياب الدليل عن إثبات العدم.",
+      "executionStatus": "unavailable",
+      "workflowStatus": "not_run",
+      "workflowPath": ".github/workflows/stage4-heavy-experiments.yml",
+      "completionPercent": null,
+      "executorAr": "ROLE-01 (بيانات) + ROLE-02 (باحث تقييم سببي)",
+      "executedAt": "غير متاح بعد — يعتمد على ACT-04A",
+      "executionRunner": "pending_github_actions",
+      "realizationStatus": "none",
+      "epistemicStatus": "deferred",
+      "verificationEvidenceAr": "docs/EXECUTION_AND_STAFFING_PLAN.md + .github/workflows/stage4-heavy-experiments.yml",
+      "status": "unstarted",
+      "updatedAt": "2026-12-01T13:42:00Z"
+    },
+    {
+      "id": "act-04c",
+      "code": "ACT-04C",
+      "stageOrder": 4,
+      "titleAr": "تنفيذ V0 — فجوة الاستيعاب، مساري الاقتران، والخريطة المعرفية الثلاثية (SYS-L4/L5)",
+      "charterRefId": "idea-04",
+      "goalId": "goal-04",
+      "inputsAr": "مخرجات ACT-04B + بوابة ACT-03C + خريطة CanonicalOutput (ACT-03B).",
+      "outputsAr": "تقييم الاقتران عبر نافذة 3 أشهر (Phase 2 -> 3+) + سجل Convergence / Divergence / Blind Spots.",
+      "acceptanceGateAr": "إسقاط الضجيج تحت العتبة، إثبات Consequential Assimilation Lag، وتقليص الإنذارات الخاطئة نسبياً مقارنة بالتقاطع الساذج.",
+      "kpisAr": "نسبة خفض الإنذارات الخاطئة (نسبياً)؛ اكتمال CanonicalOutput = 100%",
+      "kpiItems": [
+        {
+          "id": "act-04c-kpi-1",
+          "nameAr": "تقليص الإشارات الخاطئة مقارنة بالتقاطع الإحصائي الساذج",
+          "measurementScopeAr": "تحسن نسبي موثّق دون إخفاء Divergence"
+        },
+        {
+          "id": "act-04c-kpi-2",
+          "nameAr": "التزام المخرج الثلاثي (لا درجة خطر موحدة)",
+          "measurementScopeAr": "100% مطابق لـ CanonicalOutput"
+        }
+      ],
+      "executionMethodAr": "1) فلترة الصدمات فوق noise_floor. 2) التحقق من تآكل التشغيل بعد published_at. 3) توليد الخريطة الثلاثية عند كل نقطة زمنية.",
+      "executionStatus": "unavailable",
+      "workflowStatus": "not_run",
+      "workflowPath": ".github/workflows/stage4-heavy-experiments.yml",
+      "completionPercent": null,
+      "executorAr": "ROLE-02: باحث تقييم سببي وإحصائي (Temporal Validation Analyst)",
+      "executedAt": "غير متاح بعد — يعتمد على ACT-04B",
+      "executionRunner": "pending_github_actions",
+      "realizationStatus": "none",
+      "epistemicStatus": "deferred",
+      "verificationEvidenceAr": "docs/EXECUTION_AND_STAFFING_PLAN.md + .github/workflows/stage4-heavy-experiments.yml",
+      "status": "unstarted",
+      "updatedAt": "2026-12-01T13:42:00Z"
+    },
+    {
+      "id": "act-04d",
+      "code": "ACT-04D",
+      "stageOrder": 4,
+      "titleAr": "تنفيذ V0 — التكذيب التاريخي (Rolling-Origin) وبوابة Kill Gate في GitHub Actions (SYS-L6)",
+      "charterRefId": "ch-gov-04",
+      "goalId": "goal-04",
+      "inputsAr": "مخرجات ACT-04C + قرار ADR-0001 + خط أساس Persistence وML1 + بوابة ACT-03D.",
+      "outputsAr": "تقرير RUN-GHA-* بمقياس mean_bss عبر طيّات خارج العينة وقرار PASS أو KILL_PERMANENTLY.",
+      "acceptanceGateAr": "قبول نسبي محكوم بقاع قطعي: تحولات فعلية >= 5 وmean_bss > 0 (0..0.05 إشارة أولية؛ >0.10 نجاح للتوسع؛ <=0 إغلاق نهائي).",
+      "kpisAr": "عدد التحولات الفعلية >= 5؛ mean_bss أمام Persistence/ML1 > 0؛ تسرب طيّات = 0",
+      "kpiItems": [
+        {
+          "id": "act-04d-kpi-1",
+          "nameAr": "التفوق النسبي أمام خط الأساس (mean_bss)",
+          "measurementScopeAr": "> 0 (0..0.05 حذر، > 0.10 قوي، <= 0 KILL)"
+        },
+        {
+          "id": "act-04d-kpi-2",
+          "nameAr": "عدد التحولات الحقيقية خارج العينة",
+          "measurementScopeAr": ">= 5 تحولات (Phase 2 -> 3+)"
+        }
+      ],
+      "executionMethodAr": "1) تشغيل طيّات Rolling-Origin في GitHub Actions حصراً. 2) تمرير النتيجة عبر evaluateAdrSeparationAndKillGate. 3) اعتماد التوسع أو الإغلاق النهائي.",
+      "executionStatus": "unavailable",
+      "workflowStatus": "not_run",
+      "workflowPath": ".github/workflows/stage4-heavy-experiments.yml",
+      "completionPercent": null,
+      "executorAr": "ROLE-02 + ROLE-01 عبر GitHub Actions (مراجعة المؤسس ROLE-03)",
+      "executedAt": "غير متاح بعد — يعتمد على ACT-04C",
+      "executionRunner": "pending_github_actions",
+      "realizationStatus": "none",
+      "epistemicStatus": "deferred",
+      "verificationEvidenceAr": ".github/workflows/stage4-heavy-experiments.yml + docs/EXECUTION_AND_STAFFING_PLAN.md",
+      "status": "unstarted",
+      "updatedAt": "2026-12-01T13:42:00Z"
+    }
+  ],
+  "engineCandidates": [
+    {
+      "id": "eng-chirps-som",
+      "name": "[مؤجّل للمرحلة 4] CHIRPS 10-day → FEWS NET (SOM-BAY)",
+      "provider": "مقترح المجلس في الجولة الثانية (Bay, Somalia)",
+      "domainAr": "هطول الأمطار ← تصعيد الأمن الغذائي Phase 2 → 3+ خلال 3 أشهر",
+      "publicationCadence": "كل 10 أيام / دوري",
+      "revisionBehaviorAr": "نسخة أولية ثم نهائية لـ CHIRPS؛ تصنيف حالي مقابل توقعات ML1 لـ FEWS NET.",
+      "asOfConstraintAr": "فخ التداخل: تستخدم FEWS NET بيانات CHIRPS؛ يلزم إثبات قيمة إضافية فوق الاستمرارية وML1.",
+      "deliberationNoteAr": "مجمّد في رف المرحلة 4 — لا يُفتح قبل إغلاق المرحلة 3."
+    },
+    {
+      "id": "eng-fao-rtfp",
+      "name": "[مؤجّل للمرحلة 4] FAO Cereals → World Bank RTFP (Somalia)",
+      "provider": "مقترح المجلس في الجولة الثانية (45 سوقاً)",
+      "domainAr": "أسعار الحبوب العالمية ← أسعار الغذاء المحلية (1–3 أشهر)",
+      "publicationCadence": "شهري",
+      "revisionBehaviorAr": "يحتوي RTFP على استكمالات تقديرية للبيانات المفقودة (Imputations) ويجمع WFP وFAO.",
+      "asOfConstraintAr": "مقيّد بقاعدة ART-01: مرفوض للاستخدام المباشر ما لم تُعزل القيم المرصودة الخام.",
+      "deliberationNoteAr": "مجمّد في رف المرحلة 4 — لا يُفتح قبل إغلاق المرحلة 3."
+    },
+    {
+      "id": "eng-noaa-enso",
+      "name": "[مؤجّل للمرحلة 4] NOAA CPC ENSO (ONI / RONI)",
+      "provider": "NOAA Climate Prediction Center",
+      "domainAr": "أرشيف التذبذب المناخي والاحترار المحيطي",
+      "publicationCadence": "شهري (متوسط متحرك 3 أشهر)",
+      "revisionBehaviorAr": "تخضع القراءات الأولية لمراجعات طفيفة مع اكتمال الشهرين اللاحقين.",
+      "asOfConstraintAr": "تسجيل تاريخ إصدار النشرة الشهرية لا مركز النافذة.",
+      "deliberationNoteAr": "مجمّد في رف المرحلة 4 — مرشح مستقبلي عام."
+    },
+    {
+      "id": "eng-usgs-pager",
+      "name": "[مؤجّل للمرحلة 4] USGS PAGER / ComCat",
+      "provider": "U.S. Geological Survey",
+      "domainAr": "النشاط الزلزالي وتقدير الأثر",
+      "publicationCadence": "فوري مع تحديثات متتالية",
+      "revisionBehaviorAr": "تتغير التقديرات بين التنبيه الأولي والتقييم المستقر.",
+      "asOfConstraintAr": "التقاط نسخة التنبيه الزمنية لتفادي التحيز الرجعي.",
+      "deliberationNoteAr": "مجمّد في رف المرحلة 4 — مرشح مستقبلي عام."
+    },
+    {
+      "id": "eng-philly-spf",
+      "name": "[مؤجّل للمرحلة 4] Philadelphia Fed SPF & Anxious Index",
+      "provider": "Federal Reserve Bank of Philadelphia",
+      "domainAr": "مسح المتنبئين المحترفين ومؤشر القلق الاقتصادي",
+      "publicationCadence": "ربع سنوي",
+      "revisionBehaviorAr": "أرشيف Real-Time Data موثق بتاريخ الإصدار.",
+      "asOfConstraintAr": "اعتماد موعد إغلاق المسح وإصداره الرسمي كطابع As-Of.",
+      "deliberationNoteAr": "مجمّد في رف المرحلة 4 — مرشح مستقبلي عام."
+    }
+  ],
+  "goals": [
+    {
+      "id": "goal-01",
+      "code": "GOAL-001",
+      "titleAr": "إرساء الفكرة المتكاملة وميثاق النزاهة والحوكمة التأسيسية (Stages 1–2)",
+      "charterRefId": "idea-01",
+      "successCriteriaAr": "اعتماد القدرات الثلاث ومساري الاقتران وفجوة الاستيعاب والميثاق الصارم ومنع الاختلاق دون تناقضات.",
+      "d3Status": "achieved"
+    },
+    {
+      "id": "goal-02",
+      "code": "GOAL-002",
+      "titleAr": "ضبط بوابات التحقق الحتمية ومنع تسرب المستقبل والاعتماد الزائف (Stage 3 Engine)",
+      "charterRefId": "ch-asof-02",
+      "successCriteriaAr": "رفض كل سجل مستكمل (is_imputed=true) أو متسرب زمنياً (published_at > decision_time) وتمرير 7/7 اختبارات و6/6 fixtures.",
+      "d3Status": "deferred_stage4"
+    },
+    {
+      "id": "goal-03",
+      "code": "GOAL-003",
+      "titleAr": "اعتماد التصميم المعماري الموحّد ونموذج الكيانات المرتبطة بالأهداف (GOAL-*)",
+      "charterRefId": "ch-gov-04",
+      "successCriteriaAr": "وثيقة ARCHITECTURE_DESIGN.md معتمدة، 0 أنشطة بلا هدف، 0 أهداف غير مخدومة، وفصل D1+D2 عن D3 آلياً في CI.",
+      "d3Status": "achieved"
+    },
+    {
+      "id": "goal-04",
+      "code": "GOAL-004",
+      "titleAr": "إثبات الجدوى التجريبية خارج العينة (V0: SOM-BAY) أمام خط الأساس في GitHub Actions",
+      "charterRefId": "ch-gov-04",
+      "successCriteriaAr": "تجميد Vintage Snapshot في ADR-0001، تحقيق >= 5 تحولات فعلية، وتجاوز خط الأساس (mean_bss > 0) وإلا Kill Gate نهائي.",
+      "d3Status": "deferred_stage4"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "record_id": "r-reject-imputed",
+  "source_id": "FAO",
+  "series_id": "RTFP",
+  "geo_id": "SOM",
+  "reference_period": "2026-08",
+  "value": 42.1,
+  "unit": "index",
+  "time": {
+    "event_time": "2026-08-01T00:00:00Z",
+    "reference_period": "2026-08",
+    "published_at": "2026-09-15T00:00:00Z",
+    "first_seen_at": "2026-09-15T01:00:00Z",
+    "ingested_at": "2026-09-15T02:00:00Z",
+    "revised_at": null,
+    "decision_time": "2026-09-20T00:00:00Z"
+  },
+  "vintage_id": "FAO-RTFP-2026-09",
+  "source_uri": "https://www.fao.org/",
+  "raw_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "ingest_run_id": "run-2026-09-15-002",
+  "epistemic_status": "verified",
+  "is_imputed": true
+}

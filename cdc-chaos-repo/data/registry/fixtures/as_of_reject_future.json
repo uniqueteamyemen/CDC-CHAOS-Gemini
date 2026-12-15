@@ -1,0 +1,24 @@
+{
+  "record_id": "r-reject-future",
+  "source_id": "FEWS-NET",
+  "series_id": "IPC-PHASE",
+  "geo_id": "SOM-BAY",
+  "reference_period": "2026-10",
+  "value": "Phase 3",
+  "unit": "ipc_phase",
+  "time": {
+    "event_time": "2026-10-01T00:00:00Z",
+    "reference_period": "2026-10",
+    "published_at": "2026-12-01T00:00:00Z",
+    "first_seen_at": "2026-12-01T01:00:00Z",
+    "ingested_at": "2026-12-01T02:00:00Z",
+    "revised_at": null,
+    "decision_time": "2026-10-15T00:00:00Z"
+  },
+  "vintage_id": "FEWS-NET-IPC-2026-12",
+  "source_uri": "https://fews.net/",
+  "raw_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "ingest_run_id": "run-2026-12-01-003",
+  "epistemic_status": "verified",
+  "is_imputed": false
+}

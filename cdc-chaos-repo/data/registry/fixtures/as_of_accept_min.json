@@ -1,0 +1,24 @@
+{
+  "record_id": "r-accept-001",
+  "source_id": "NOAA-CPC",
+  "series_id": "ONI",
+  "geo_id": "GLOBAL",
+  "reference_period": "2026-09",
+  "value": 0.8,
+  "unit": "celsius_anomaly",
+  "time": {
+    "event_time": "2026-09-01T00:00:00Z",
+    "reference_period": "2026-09",
+    "published_at": "2026-10-10T00:00:00Z",
+    "first_seen_at": "2026-10-10T01:00:00Z",
+    "ingested_at": "2026-10-10T02:00:00Z",
+    "revised_at": null,
+    "decision_time": "2026-10-15T00:00:00Z"
+  },
+  "vintage_id": "NOAA-CPC-ONI-2026-10",
+  "source_uri": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/",
+  "raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "ingest_run_id": "run-2026-10-10-001",
+  "epistemic_status": "verified",
+  "is_imputed": false
+}

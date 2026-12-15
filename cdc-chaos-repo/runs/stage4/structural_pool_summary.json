@@ -1,0 +1,901 @@
+{
+  "adr_id": "ADR-0003",
+  "supersedes_gate_from": "ADR-0002",
+  "generated_at": "2026-12-13T18:43:09Z",
+  "protocol": {
+    "blind_structural_rules": [
+      "Physical/input-output match ONLY (WB_PALM->OIL, WB_RICE->RICE, WB_WHEAT->WHEAT, WB_MAIZE->MAIZE, WB_SUGAR->SUGAR, WB_UREA/WB_DAP->Global Wheat/Maize & Local Rice/Wheat/Maize)",
+      "n_oos >= 120 months, lag_pub <= 3 months, priceflag == actual only, pure_future ln(P[D+L]) - ln(P[D])",
+      "ENSO engine: Causal Relative Nino 3.4 (tropical background subtracted <= t) + Regime-Gated |anom| >= 0.5C",
+      "MaxStat: 1000 seasonal-phase-preserving circular shifts (12*k, |k|>=2, seed=20260828)"
+    ],
+    "promotion_kill_gate": "Pivotal CW_NW_HAC p_pool < 0.05 AND DM_NW_HAC p_pool < 0.05 AND MedAE_skill > 0 AND >= 3/4 decades positive (non-overlap reported as diagnostic)",
+    "new_bridges_promoted": 1,
+    "promoted_bridge_ids": [
+      "ENSO_NINO34_TO_WB_PALM_OIL",
+      "WB_UREA_TO_WB_WHEAT_US_HRW"
+    ]
+  },
+  "pool_g_global_fert": {
+    "bridges_count": 4,
+    "cells_count": 9,
+    "null_p95_cw_t": 2.6814,
+    "null_p99_cw_t": 3.4259,
+    "null_p95_dm_t": 1.7396,
+    "null_p99_dm_t": 2.5495,
+    "null_p95_skill": 0.040121,
+    "promoted_bridges": [
+      "WB_UREA -> Wheat, US HRW (L=6, L=9)"
+    ],
+    "exact_reproducible_cells": [
+      {
+        "driver": "Urea",
+        "target": "Wheat, US HRW",
+        "lag": 9,
+        "n_oos": 494,
+        "oos_range": "1985-01..2026-02",
+        "oos_skill": 0.08303,
+        "medae_skill": 0.148394,
+        "cw_nw_hac_tstat": 4.0157,
+        "dm_nw_hac_tstat": 2.2503,
+        "p_pool_cw": 0.001,
+        "p_pool_dm": 0.023,
+        "p_pool_skill": 0.001,
+        "p_cell_cw": 0.001,
+        "p_cell_dm": 0.001,
+        "dir_acc": 0.5506,
+        "baseline_acc": 0.4798,
+        "lift": 0.0709,
+        "half1_skill": 0.133,
+        "half2_skill": 0.0569,
+        "decades_oos_skill": {
+          "1985_1994": 0.23876,
+          "1995_2004": 0.027562,
+          "2005_2014": 0.067898,
+          "2015_2026": 0.05157
+        },
+        "decades_positive": 4,
+        "non_overlap_pos": 7,
+        "non_overlap_total": 9,
+        "non_overlap_pct": 77.8,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 55,
+            "oos_skill": 0.082095,
+            "lift": 0.054545
+          },
+          {
+            "offset": 1,
+            "n_oos": 55,
+            "oos_skill": 0.097562,
+            "lift": 0.072727
+          },
+          {
+            "offset": 2,
+            "n_oos": 55,
+            "oos_skill": 0.108723,
+            "lift": 0.109091
+          },
+          {
+            "offset": 3,
+            "n_oos": 54,
+            "oos_skill": 0.163101,
+            "lift": 0.185185
+          },
+          {
+            "offset": 4,
+            "n_oos": 55,
+            "oos_skill": 0.169077,
+            "lift": 0.072727
+          },
+          {
+            "offset": 5,
+            "n_oos": 55,
+            "oos_skill": 0.051361,
+            "lift": 0.072727
+          },
+          {
+            "offset": 6,
+            "n_oos": 55,
+            "oos_skill": -0.021487,
+            "lift": -0.018182
+          },
+          {
+            "offset": 7,
+            "n_oos": 55,
+            "oos_skill": -0.006706,
+            "lift": 0.072727
+          },
+          {
+            "offset": 8,
+            "n_oos": 55,
+            "oos_skill": 0.053356,
+            "lift": 0.018182
+          }
+        ],
+        "pivotal_verdict": "PROMOTED_ADR_0003"
+      },
+      {
+        "driver": "Urea",
+        "target": "Wheat, US HRW",
+        "lag": 6,
+        "n_oos": 497,
+        "oos_range": "1985-01..2026-05",
+        "oos_skill": 0.080643,
+        "medae_skill": 0.144043,
+        "cw_nw_hac_tstat": 3.8407,
+        "dm_nw_hac_tstat": 2.3488,
+        "p_pool_cw": 0.001,
+        "p_pool_dm": 0.023,
+        "p_pool_skill": 0.001,
+        "p_cell_cw": 0.001,
+        "p_cell_dm": 0.023,
+        "dir_acc": 0.5895,
+        "baseline_acc": 0.5272,
+        "lift": 0.0624,
+        "half1_skill": 0.1182,
+        "half2_skill": 0.059,
+        "decades_oos_skill": {
+          "1985_1994": 0.145934,
+          "1995_2004": 0.084895,
+          "2005_2014": 0.078617,
+          "2015_2026": 0.033997
+        },
+        "decades_positive": 4,
+        "non_overlap_pos": 5,
+        "non_overlap_total": 6,
+        "non_overlap_pct": 83.3,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 82,
+            "oos_skill": 0.092022,
+            "lift": 0.036585
+          },
+          {
+            "offset": 1,
+            "n_oos": 83,
+            "oos_skill": 0.035177,
+            "lift": 0.024096
+          },
+          {
+            "offset": 2,
+            "n_oos": 83,
+            "oos_skill": -0.008361,
+            "lift": 0.0
+          },
+          {
+            "offset": 3,
+            "n_oos": 83,
+            "oos_skill": 0.071531,
+            "lift": 0.048193
+          },
+          {
+            "offset": 4,
+            "n_oos": 83,
+            "oos_skill": 0.141314,
+            "lift": 0.168675
+          },
+          {
+            "offset": 5,
+            "n_oos": 83,
+            "oos_skill": 0.124969,
+            "lift": 0.096386
+          }
+        ],
+        "pivotal_verdict": "PROMOTED_ADR_0003"
+      },
+      {
+        "driver": "Urea",
+        "target": "Wheat, US HRW",
+        "lag": 3,
+        "n_oos": 500,
+        "oos_range": "1985-01..2026-08",
+        "oos_skill": 0.037884,
+        "medae_skill": 0.013429,
+        "cw_nw_hac_tstat": 2.5258,
+        "dm_nw_hac_tstat": 1.3724,
+        "p_pool_cw": 0.0869,
+        "p_pool_dm": 0.1069,
+        "p_pool_skill": 0.0759,
+        "p_cell_cw": 0.023,
+        "p_cell_dm": 0.023,
+        "dir_acc": 0.584,
+        "baseline_acc": 0.558,
+        "lift": 0.026,
+        "half1_skill": 0.0469,
+        "half2_skill": 0.0327,
+        "decades_oos_skill": {
+          "1985_1994": 0.046477,
+          "1995_2004": 0.04486,
+          "2005_2014": 0.04209,
+          "2015_2026": 0.019569
+        },
+        "decades_positive": 4,
+        "non_overlap_pos": 3,
+        "non_overlap_total": 3,
+        "non_overlap_pct": 100.0,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 166,
+            "oos_skill": 0.054005,
+            "lift": 0.048193
+          },
+          {
+            "offset": 1,
+            "n_oos": 167,
+            "oos_skill": 0.0288,
+            "lift": -0.017964
+          },
+          {
+            "offset": 2,
+            "n_oos": 167,
+            "oos_skill": 0.03011,
+            "lift": 0.047904
+          }
+        ],
+        "pivotal_verdict": "KILLED_BY_PIVOTAL_HAC"
+      },
+      {
+        "driver": "DAP",
+        "target": "Maize",
+        "lag": 6,
+        "n_oos": 497,
+        "oos_range": "1985-01..2026-05",
+        "oos_skill": 0.05097,
+        "medae_skill": 0.119962,
+        "cw_nw_hac_tstat": 2.2112,
+        "dm_nw_hac_tstat": 1.1706,
+        "p_pool_cw": 0.1069,
+        "p_pool_dm": 0.1379,
+        "p_pool_skill": 0.038,
+        "p_cell_cw": 0.023,
+        "p_cell_dm": 0.023,
+        "dir_acc": 0.5996,
+        "baseline_acc": 0.5755,
+        "lift": 0.0241,
+        "half1_skill": 0.0562,
+        "half2_skill": 0.0471,
+        "decades_oos_skill": {
+          "1985_1994": 0.055236,
+          "1995_2004": 0.056536,
+          "2005_2014": -0.003862,
+          "2015_2026": 0.148573
+        },
+        "decades_positive": 3,
+        "non_overlap_pos": 5,
+        "non_overlap_total": 6,
+        "non_overlap_pct": 83.3,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 82,
+            "oos_skill": 0.077508,
+            "lift": 0.04878
+          },
+          {
+            "offset": 1,
+            "n_oos": 83,
+            "oos_skill": 0.063323,
+            "lift": 0.156627
+          },
+          {
+            "offset": 2,
+            "n_oos": 83,
+            "oos_skill": 0.040594,
+            "lift": -0.024096
+          },
+          {
+            "offset": 3,
+            "n_oos": 83,
+            "oos_skill": -0.00317,
+            "lift": -0.024096
+          },
+          {
+            "offset": 4,
+            "n_oos": 83,
+            "oos_skill": 0.047414,
+            "lift": -0.024096
+          },
+          {
+            "offset": 5,
+            "n_oos": 83,
+            "oos_skill": 0.070556,
+            "lift": 0.012048
+          }
+        ],
+        "pivotal_verdict": "KILLED_BY_PIVOTAL_HAC"
+      },
+      {
+        "driver": "DAP",
+        "target": "Maize",
+        "lag": 3,
+        "n_oos": 500,
+        "oos_range": "1985-01..2026-08",
+        "oos_skill": 0.029562,
+        "medae_skill": 0.057972,
+        "cw_nw_hac_tstat": 2.0816,
+        "dm_nw_hac_tstat": 1.19,
+        "p_pool_cw": 0.1069,
+        "p_pool_dm": 0.1379,
+        "p_pool_skill": 0.0859,
+        "p_cell_cw": 0.023,
+        "p_cell_dm": 0.001,
+        "dir_acc": 0.594,
+        "baseline_acc": 0.564,
+        "lift": 0.03,
+        "half1_skill": 0.021,
+        "half2_skill": 0.0367,
+        "decades_oos_skill": {
+          "1985_1994": 0.015716,
+          "1995_2004": 0.026081,
+          "2005_2014": -0.001588,
+          "2015_2026": 0.09954
+        },
+        "decades_positive": 3,
+        "non_overlap_pos": 3,
+        "non_overlap_total": 3,
+        "non_overlap_pct": 100.0,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 166,
+            "oos_skill": 0.008308,
+            "lift": 0.024096
+          },
+          {
+            "offset": 1,
+            "n_oos": 167,
+            "oos_skill": 0.043538,
+            "lift": 0.047904
+          },
+          {
+            "offset": 2,
+            "n_oos": 167,
+            "oos_skill": 0.036932,
+            "lift": 0.017964
+          }
+        ],
+        "pivotal_verdict": "KILLED_BY_PIVOTAL_HAC"
+      },
+      {
+        "driver": "Urea",
+        "target": "Maize",
+        "lag": 6,
+        "n_oos": 497,
+        "oos_range": "1985-01..2026-05",
+        "oos_skill": 0.048561,
+        "medae_skill": -0.055686,
+        "cw_nw_hac_tstat": 2.8691,
+        "dm_nw_hac_tstat": 1.5681,
+        "p_pool_cw": 0.023,
+        "p_pool_dm": 0.0869,
+        "p_pool_skill": 0.038,
+        "p_cell_cw": 0.023,
+        "p_cell_dm": 0.023,
+        "dir_acc": 0.6137,
+        "baseline_acc": 0.5835,
+        "lift": 0.0302,
+        "half1_skill": 0.0495,
+        "half2_skill": 0.0479,
+        "decades_oos_skill": {
+          "1985_1994": 0.08939,
+          "1995_2004": 0.021165,
+          "2005_2014": 0.010699,
+          "2015_2026": 0.119163
+        },
+        "decades_positive": 4,
+        "non_overlap_pos": 4,
+        "non_overlap_total": 6,
+        "non_overlap_pct": 66.7,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 82,
+            "oos_skill": 0.06721,
+            "lift": 0.060976
+          },
+          {
+            "offset": 1,
+            "n_oos": 83,
+            "oos_skill": 0.034101,
+            "lift": 0.144578
+          },
+          {
+            "offset": 2,
+            "n_oos": 83,
+            "oos_skill": -0.005726,
+            "lift": 0.012048
+          },
+          {
+            "offset": 3,
+            "n_oos": 83,
+            "oos_skill": -0.00534,
+            "lift": -0.060241
+          },
+          {
+            "offset": 4,
+            "n_oos": 83,
+            "oos_skill": 0.098659,
+            "lift": 0.036145
+          },
+          {
+            "offset": 5,
+            "n_oos": 83,
+            "oos_skill": 0.097376,
+            "lift": -0.012048
+          }
+        ],
+        "pivotal_verdict": "WATCHLIST_NEGATIVE_MEDAE_AND_DM"
+      },
+      {
+        "driver": "Urea",
+        "target": "Maize",
+        "lag": 3,
+        "n_oos": 500,
+        "oos_range": "1985-01..2026-08",
+        "oos_skill": 0.017012,
+        "medae_skill": 0.028086,
+        "cw_nw_hac_tstat": 2.2337,
+        "dm_nw_hac_tstat": 0.9837,
+        "p_pool_cw": 0.1069,
+        "p_pool_dm": 0.1568,
+        "p_pool_skill": 0.1379,
+        "p_cell_cw": 0.042,
+        "p_cell_dm": 0.042,
+        "dir_acc": 0.57,
+        "baseline_acc": 0.576,
+        "lift": -0.006,
+        "half1_skill": -0.0011,
+        "half2_skill": 0.0319,
+        "decades_oos_skill": {
+          "1985_1994": 0.039612,
+          "1995_2004": -0.033986,
+          "2005_2014": 0.007668,
+          "2015_2026": 0.072392
+        },
+        "decades_positive": 3,
+        "non_overlap_pos": 3,
+        "non_overlap_total": 3,
+        "non_overlap_pct": 100.0,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 166,
+            "oos_skill": 0.017093,
+            "lift": -0.018072
+          },
+          {
+            "offset": 1,
+            "n_oos": 167,
+            "oos_skill": 0.019966,
+            "lift": 0.017964
+          },
+          {
+            "offset": 2,
+            "n_oos": 167,
+            "oos_skill": 0.01412,
+            "lift": -0.017964
+          }
+        ],
+        "pivotal_verdict": "KILLED_BY_PIVOTAL_HAC"
+      },
+      {
+        "driver": "DAP",
+        "target": "Wheat, US HRW",
+        "lag": 6,
+        "n_oos": 497,
+        "oos_range": "1985-01..2026-05",
+        "oos_skill": 0.03784,
+        "medae_skill": 0.01732,
+        "cw_nw_hac_tstat": 1.5517,
+        "dm_nw_hac_tstat": 0.6988,
+        "p_pool_cw": 0.2787,
+        "p_pool_dm": 0.1898,
+        "p_pool_skill": 0.0759,
+        "p_cell_cw": 0.0559,
+        "p_cell_dm": 0.0579,
+        "dir_acc": 0.5734,
+        "baseline_acc": 0.5211,
+        "lift": 0.0523,
+        "half1_skill": 0.0483,
+        "half2_skill": 0.0318,
+        "decades_oos_skill": {
+          "1985_1994": 0.13266,
+          "1995_2004": -0.02932,
+          "2005_2014": 0.02593,
+          "2015_2026": 0.045019
+        },
+        "decades_positive": 3,
+        "non_overlap_pos": 5,
+        "non_overlap_total": 6,
+        "non_overlap_pct": 83.3,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 82,
+            "oos_skill": 0.070024,
+            "lift": 0.036585
+          },
+          {
+            "offset": 1,
+            "n_oos": 83,
+            "oos_skill": 0.011035,
+            "lift": 0.0
+          },
+          {
+            "offset": 2,
+            "n_oos": 83,
+            "oos_skill": -0.022387,
+            "lift": 0.072289
+          },
+          {
+            "offset": 3,
+            "n_oos": 83,
+            "oos_skill": 0.008989,
+            "lift": 0.048193
+          },
+          {
+            "offset": 4,
+            "n_oos": 83,
+            "oos_skill": 0.054791,
+            "lift": 0.13253
+          },
+          {
+            "offset": 5,
+            "n_oos": 83,
+            "oos_skill": 0.085074,
+            "lift": 0.024096
+          }
+        ],
+        "pivotal_verdict": "KILLED_BY_PIVOTAL_HAC"
+      },
+      {
+        "driver": "DAP",
+        "target": "Wheat, US HRW",
+        "lag": 3,
+        "n_oos": 500,
+        "oos_range": "1985-01..2026-08",
+        "oos_skill": 0.01204,
+        "medae_skill": 0.1029,
+        "cw_nw_hac_tstat": 1.3748,
+        "dm_nw_hac_tstat": 0.4056,
+        "p_pool_cw": 0.3027,
+        "p_pool_dm": 0.2617,
+        "p_pool_skill": 0.1928,
+        "p_cell_cw": 0.0739,
+        "p_cell_dm": 0.0689,
+        "dir_acc": 0.578,
+        "baseline_acc": 0.55,
+        "lift": 0.028,
+        "half1_skill": 0.0119,
+        "half2_skill": 0.0121,
+        "decades_oos_skill": {
+          "1985_1994": 0.067292,
+          "1995_2004": -0.025277,
+          "2005_2014": -0.002792,
+          "2015_2026": 0.035628
+        },
+        "decades_positive": 2,
+        "non_overlap_pos": 2,
+        "non_overlap_total": 3,
+        "non_overlap_pct": 66.7,
+        "folds": [
+          {
+            "offset": 0,
+            "n_oos": 166,
+            "oos_skill": -0.005864,
+            "lift": 0.03012
+          },
+          {
+            "offset": 1,
+            "n_oos": 167,
+            "oos_skill": 0.021234,
+            "lift": 0.011976
+          },
+          {
+            "offset": 2,
+            "n_oos": 167,
+            "oos_skill": 0.021455,
+            "lift": 0.041916
+          }
+        ],
+        "pivotal_verdict": "KILLED_BY_PIVOTAL_HAC"
+      }
+    ]
+  },
+  "pool_w_wfp_structural": {
+    "bridges_count": 518,
+    "cells_count": 1132,
+    "all_null_p95_cw_t": 4.333,
+    "all_null_p95_dm_t": 2.646,
+    "usd_only_null_p95_cw_t": 4.098,
+    "usd_only_null_p95_dm_t": 2.51,
+    "passed_pool_structural_count": 0,
+    "top_10": [
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_MAIZE->PHL|Maize flour (white)|usdprice",
+        "iso": "PHL",
+        "comm": "Maize flour (white)",
+        "pmode": "usdprice",
+        "grp": "MAIZE",
+        "lag_pub": 2,
+        "drv": "WB_MAIZE",
+        "L": 6,
+        "n_oos": 167,
+        "range": "2005-01..2019-05",
+        "mse_sk": 0.082939,
+        "med_sk": 0.315825,
+        "cw_t": 3.4733,
+        "dm_t": 1.1421,
+        "h1": 0.0104,
+        "h2": 0.1453,
+        "lift": -0.006,
+        "chunk_pos": 4,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_MAIZE->PHL|Maize flour (white)|local",
+        "iso": "PHL",
+        "comm": "Maize flour (white)",
+        "pmode": "local",
+        "grp": "MAIZE",
+        "lag_pub": 2,
+        "drv": "WB_MAIZE",
+        "L": 6,
+        "n_oos": 167,
+        "range": "2005-01..2019-05",
+        "mse_sk": 0.089272,
+        "med_sk": 0.09951,
+        "cw_t": 3.2197,
+        "dm_t": 1.3272,
+        "h1": 0.0776,
+        "h2": 0.1005,
+        "lift": 0.012,
+        "chunk_pos": 3,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_DAP->SEN|Maize (imported)|local",
+        "iso": "SEN",
+        "comm": "Maize (imported)",
+        "pmode": "local",
+        "grp": "MAIZE",
+        "lag_pub": 2,
+        "drv": "WB_DAP",
+        "L": 6,
+        "n_oos": 211,
+        "range": "2005-01..2026-04",
+        "mse_sk": -0.210846,
+        "med_sk": -0.154542,
+        "cw_t": 3.1541,
+        "dm_t": -1.197,
+        "h1": -0.6844,
+        "h2": 0.149,
+        "lift": 0.1043,
+        "chunk_pos": 2,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_PALM->JOR|Oil (vegetable)|local",
+        "iso": "JOR",
+        "comm": "Oil (vegetable)",
+        "pmode": "local",
+        "grp": "OIL",
+        "lag_pub": 2,
+        "drv": "WB_PALM",
+        "L": 3,
+        "n_oos": 127,
+        "range": "2016-01..2026-07",
+        "mse_sk": 0.159398,
+        "med_sk": 0.101813,
+        "cw_t": 3.0294,
+        "dm_t": 1.7519,
+        "h1": 0.0412,
+        "h2": 0.2598,
+        "lift": 0.0866,
+        "chunk_pos": 2,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_UREA->PHL|Maize flour (yellow)|local",
+        "iso": "PHL",
+        "comm": "Maize flour (yellow)",
+        "pmode": "local",
+        "grp": "MAIZE",
+        "lag_pub": 2,
+        "drv": "WB_UREA",
+        "L": 3,
+        "n_oos": 121,
+        "range": "2005-03..2018-02",
+        "mse_sk": -0.036446,
+        "med_sk": -0.010604,
+        "cw_t": 3.0285,
+        "dm_t": -0.197,
+        "h1": -0.2739,
+        "h2": 0.2644,
+        "lift": -0.0579,
+        "chunk_pos": 3,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_DAP->PHL|Maize flour (white)|local",
+        "iso": "PHL",
+        "comm": "Maize flour (white)",
+        "pmode": "local",
+        "grp": "MAIZE",
+        "lag_pub": 2,
+        "drv": "WB_DAP",
+        "L": 6,
+        "n_oos": 167,
+        "range": "2005-01..2019-05",
+        "mse_sk": -0.051365,
+        "med_sk": 0.008289,
+        "cw_t": 2.9987,
+        "dm_t": -0.2931,
+        "h1": -0.2399,
+        "h2": 0.1297,
+        "lift": -0.018,
+        "chunk_pos": 3,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_UREA->ZMB|Maize (white)|local",
+        "iso": "ZMB",
+        "comm": "Maize (white)",
+        "pmode": "local",
+        "grp": "MAIZE",
+        "lag_pub": 3,
+        "drv": "WB_UREA",
+        "L": 6,
+        "n_oos": 145,
+        "range": "2008-01..2025-03",
+        "mse_sk": -0.152304,
+        "med_sk": 0.00724,
+        "cw_t": 2.9911,
+        "dm_t": -0.9265,
+        "h1": -0.5058,
+        "h2": 0.0926,
+        "lift": -0.0345,
+        "chunk_pos": 3,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_UREA->PHL|Maize flour (white)|local",
+        "iso": "PHL",
+        "comm": "Maize flour (white)",
+        "pmode": "local",
+        "grp": "MAIZE",
+        "lag_pub": 2,
+        "drv": "WB_UREA",
+        "L": 6,
+        "n_oos": 167,
+        "range": "2005-01..2019-05",
+        "mse_sk": 0.102285,
+        "med_sk": 0.031172,
+        "cw_t": 2.9792,
+        "dm_t": 2.0375,
+        "h1": 0.0389,
+        "h2": 0.1631,
+        "lift": 0.0,
+        "chunk_pos": 3,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_PALM->JOR|Oil (vegetable)|usdprice",
+        "iso": "JOR",
+        "comm": "Oil (vegetable)",
+        "pmode": "usdprice",
+        "grp": "OIL",
+        "lag_pub": 2,
+        "drv": "WB_PALM",
+        "L": 3,
+        "n_oos": 127,
+        "range": "2016-01..2026-07",
+        "mse_sk": 0.149787,
+        "med_sk": -0.066794,
+        "cw_t": 2.9657,
+        "dm_t": 1.6371,
+        "h1": 0.0269,
+        "h2": 0.2543,
+        "lift": 0.0945,
+        "chunk_pos": 2,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      },
+      {
+        "pool": "WFP_STRUCTURAL",
+        "bridge_id": "W|WB_DAP->SEN|Rice (local)|local",
+        "iso": "SEN",
+        "comm": "Rice (local)",
+        "pmode": "local",
+        "grp": "RICE",
+        "lag_pub": 2,
+        "drv": "WB_DAP",
+        "L": 3,
+        "n_oos": 143,
+        "range": "2014-02..2026-07",
+        "mse_sk": -0.001446,
+        "med_sk": -0.156078,
+        "cw_t": 2.8926,
+        "dm_t": -0.0114,
+        "h1": 0.1612,
+        "h2": -0.2847,
+        "lift": 0.021,
+        "chunk_pos": 2,
+        "passes_cw_pool_p95": false,
+        "passes_dm_pool_p95": false
+      }
+    ]
+  },
+  "two_step_cascade_audit": {
+    "chain": "ENSO_NINO34 -> WB_PALM (L=9) -> JOR|Oil (vegetable)|1.8 L|Retail|JOD (L=6)",
+    "decision": "REJECTED_NEGATIVE_CASCADE_SKILL",
+    "results": {
+      "link1_enso_to_palm_L9_rel_gated": {
+        "n_oos": 494,
+        "oos_skill": 0.1483,
+        "medae_skill": 0.0822,
+        "cw_t": 4.1304,
+        "p_pool_A": 0.001
+      },
+      "link2_palm_to_jor_L6_usdprice": {
+        "n_oos": 124,
+        "oos_skill": 0.2914,
+        "medae_skill": 0.1674,
+        "cw_t": 2.2116,
+        "dm_t": 1.7139,
+        "p_pool_W_cw": 0.876
+      },
+      "link2_palm_to_jor_L6_local": {
+        "n_oos": 124,
+        "oos_skill": 0.2933,
+        "medae_skill": 0.1437,
+        "cw_t": 2.2222,
+        "dm_t": 1.7229,
+        "p_pool_W_cw": 0.87
+      },
+      "cascade_forward_usdprice": {
+        "n_oos": 121,
+        "oos_skill": -0.119,
+        "h1": -0.251,
+        "h2": -0.041,
+        "non_overlap": "0/6",
+        "p_cell": 0.6054
+      },
+      "cascade_forward_JOD": {
+        "n_oos": 121,
+        "oos_skill": -0.1153,
+        "h1": -0.236,
+        "h2": -0.044,
+        "non_overlap": "0/6",
+        "p_cell": 0.6054
+      },
+      "direct_enso_to_jor_L6_usdprice": {
+        "n_oos": 123,
+        "oos_skill": -0.0736,
+        "non_overlap": "1/6",
+        "p_cell": 0.5365
+      }
+    }
+  }
+}

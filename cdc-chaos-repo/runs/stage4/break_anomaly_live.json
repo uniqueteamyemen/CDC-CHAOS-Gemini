@@ -1,0 +1,590 @@
+{
+  "schema_version": "cdc-chaos-break-anomaly-live-v2",
+  "generated_at": "2026-12-15T21:24:41Z",
+  "is_imputed": false,
+  "fred_snapshot_dir": "runs/live_vintages/fred/2026-12-15",
+  "financial_co_fracture": {
+    "engine": "CDC-CHAOS/blind-break-co-fracture (pure stdlib)",
+    "as_of": "2026-12-15",
+    "rows_evaluated": 6860,
+    "co_fracture_now": 1,
+    "tension_now": 3,
+    "co_fracture_20d_mean": 0.2,
+    "co_fracture_20d_change": 1,
+    "regime": "localised stress",
+    "active_break_columns": [
+      "S_01"
+    ],
+    "tension_columns": [
+      "S_02",
+      "S_04",
+      "S_06"
+    ],
+    "snapshot": {
+      "S_01": {
+        "series": "Yahoo ^GSPC",
+        "role": "US Equity Benchmark",
+        "state": "DOWNWARD_BREAK",
+        "level": 6929.1699,
+        "ph_up": 0.0,
+        "ph_down": 222.7174,
+        "drawdown_norm": -12.8001,
+        "trend_slope_z": -3.1956,
+        "l1_slope_break": 0.0045,
+        "up_pressure_ratio": 0.0,
+        "down_pressure_ratio": 1.079,
+        "days_in_break_20d": 2,
+        "days_tension_20d": 10
+      },
+      "S_02": {
+        "series": "Yahoo GC=F",
+        "role": "Gold Safe-Haven Surge",
+        "state": "PRE_BREAK_TENSION",
+        "level": 3742.0,
+        "ph_up": 101.7272,
+        "ph_down": 29.3637,
+        "drawdown_norm": -18.7787,
+        "trend_slope_z": -0.4615,
+        "l1_slope_break": 0.0012,
+        "up_pressure_ratio": 0.411,
+        "down_pressure_ratio": 0.114,
+        "days_in_break_20d": 1,
+        "days_tension_20d": 19
+      },
+      "S_03": {
+        "series": "FRED VIXCLS",
+        "role": "Equity Implied Volatility",
+        "state": "NORMAL",
+        "level": 24.61,
+        "ph_up": 3.4265,
+        "ph_down": 1.5703,
+        "drawdown_norm": -5.8402,
+        "trend_slope_z": 1.7383,
+        "l1_slope_break": 0.003,
+        "up_pressure_ratio": 0.577,
+        "down_pressure_ratio": 0.132,
+        "days_in_break_20d": 1,
+        "days_tension_20d": 10
+      },
+      "S_04": {
+        "series": "FRED T10Y2Y",
+        "role": "10Y-2Y Yield Curve",
+        "state": "PRE_BREAK_TENSION",
+        "level": 0.14,
+        "ph_up": 0.0262,
+        "ph_down": 0.0125,
+        "drawdown_norm": -20.761,
+        "trend_slope_z": -0.9241,
+        "l1_slope_break": 0.0012,
+        "up_pressure_ratio": 0.215,
+        "down_pressure_ratio": 0.101,
+        "days_in_break_20d": 0,
+        "days_tension_20d": 15
+      },
+      "S_05": {
+        "series": "FRED BAA10Y",
+        "role": "Moody's Baa Credit Spread",
+        "state": "NORMAL",
+        "level": 1.6,
+        "ph_up": 0.0385,
+        "ph_down": 0.0072,
+        "drawdown_norm": -11.3113,
+        "trend_slope_z": 1.0378,
+        "l1_slope_break": 0.0015,
+        "up_pressure_ratio": 0.47,
+        "down_pressure_ratio": 0.068,
+        "days_in_break_20d": 0,
+        "days_tension_20d": 1
+      },
+      "S_06": {
+        "series": "FRED NFCI (+4d)",
+        "role": "Chicago Fed Financial Conditions",
+        "state": "PRE_BREAK_TENSION",
+        "level": -0.422,
+        "ph_up": 0.0,
+        "ph_down": 0.0062,
+        "drawdown_norm": 0.0,
+        "trend_slope_z": 2.2496,
+        "l1_slope_break": 0.0195,
+        "up_pressure_ratio": 0.0,
+        "down_pressure_ratio": 0.364,
+        "days_in_break_20d": 0,
+        "days_tension_20d": 20
+      },
+      "S_07": {
+        "series": "FRED ICSA (+4d)",
+        "role": "Initial Jobless Claims",
+        "state": "NORMAL",
+        "level": 193000.0,
+        "ph_up": 9135.5195,
+        "ph_down": 838.6491,
+        "drawdown_norm": -9.0065,
+        "trend_slope_z": -0.1158,
+        "l1_slope_break": 0.0002,
+        "up_pressure_ratio": 0.506,
+        "down_pressure_ratio": 0.041,
+        "days_in_break_20d": 0,
+        "days_tension_20d": 2
+      },
+      "S_08": {
+        "series": "FRED DCOILBRENTEU",
+        "role": "Brent Crude Spot",
+        "state": "NORMAL",
+        "level": 101.36,
+        "ph_up": 3.8412,
+        "ph_down": 0.905,
+        "drawdown_norm": -8.1868,
+        "trend_slope_z": -0.945,
+        "l1_slope_break": 0.0017,
+        "up_pressure_ratio": 0.31,
+        "down_pressure_ratio": 0.061,
+        "days_in_break_20d": 0,
+        "days_tension_20d": 1
+      }
+    },
+    "candidates": [
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "DOWNWARD_BREAK",
+        "direction": "downward",
+        "score": 1.879,
+        "days_in_break_20d": 2,
+        "days_tension_20d": 10,
+        "up_pressure": 0.0,
+        "down_pressure": 1.079
+      },
+      {
+        "column": "S_02",
+        "series": "Yahoo GC=F",
+        "state": "PRE_BREAK_TENSION",
+        "direction": "upward",
+        "score": 1.511,
+        "days_in_break_20d": 1,
+        "days_tension_20d": 19,
+        "up_pressure": 0.411,
+        "down_pressure": 0.114
+      },
+      {
+        "column": "S_06",
+        "series": "FRED NFCI (+4d)",
+        "state": "PRE_BREAK_TENSION",
+        "direction": "downward",
+        "score": 1.364,
+        "days_in_break_20d": 0,
+        "days_tension_20d": 20,
+        "up_pressure": 0.0,
+        "down_pressure": 0.364
+      },
+      {
+        "column": "S_03",
+        "series": "FRED VIXCLS",
+        "state": "NORMAL",
+        "direction": "upward",
+        "score": 1.227,
+        "days_in_break_20d": 1,
+        "days_tension_20d": 10,
+        "up_pressure": 0.577,
+        "down_pressure": 0.132
+      },
+      {
+        "column": "S_04",
+        "series": "FRED T10Y2Y",
+        "state": "PRE_BREAK_TENSION",
+        "direction": "upward",
+        "score": 0.965,
+        "days_in_break_20d": 0,
+        "days_tension_20d": 15,
+        "up_pressure": 0.215,
+        "down_pressure": 0.101
+      }
+    ],
+    "recent_90d_episodes": [
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-05",
+        "end": "2026-11-06",
+        "days": 2
+      },
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-17",
+        "end": "2026-11-17",
+        "days": 1
+      },
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-19",
+        "end": "2026-11-19",
+        "days": 1
+      },
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "DOWNWARD_BREAK",
+        "start": "2026-11-20",
+        "end": "2026-11-20",
+        "days": 1
+      },
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-23",
+        "end": "2026-11-24",
+        "days": 2
+      },
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-27",
+        "end": "2026-12-03",
+        "days": 5
+      },
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-12-10",
+        "end": "2026-12-10",
+        "days": 1
+      },
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-12-14",
+        "end": "2026-12-14",
+        "days": 1
+      },
+      {
+        "column": "S_01",
+        "series": "Yahoo ^GSPC",
+        "state": "DOWNWARD_BREAK",
+        "start": "2026-12-15",
+        "end": "2026-12-15",
+        "days": 1
+      },
+      {
+        "column": "S_02",
+        "series": "Yahoo GC=F",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-22",
+        "end": "2026-10-26",
+        "days": 3
+      },
+      {
+        "column": "S_02",
+        "series": "Yahoo GC=F",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-28",
+        "end": "2026-11-03",
+        "days": 5
+      },
+      {
+        "column": "S_02",
+        "series": "Yahoo GC=F",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-10",
+        "end": "2026-11-19",
+        "days": 8
+      },
+      {
+        "column": "S_02",
+        "series": "Yahoo GC=F",
+        "state": "DOWNWARD_BREAK",
+        "start": "2026-11-20",
+        "end": "2026-11-20",
+        "days": 1
+      },
+      {
+        "column": "S_02",
+        "series": "Yahoo GC=F",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-23",
+        "end": "2026-12-15",
+        "days": 17
+      },
+      {
+        "column": "S_03",
+        "series": "FRED VIXCLS",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-05",
+        "end": "2026-11-06",
+        "days": 2
+      },
+      {
+        "column": "S_03",
+        "series": "FRED VIXCLS",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-17",
+        "end": "2026-11-17",
+        "days": 1
+      },
+      {
+        "column": "S_03",
+        "series": "FRED VIXCLS",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-19",
+        "end": "2026-11-19",
+        "days": 1
+      },
+      {
+        "column": "S_03",
+        "series": "FRED VIXCLS",
+        "state": "UPWARD_BREAK",
+        "start": "2026-11-20",
+        "end": "2026-11-20",
+        "days": 1
+      },
+      {
+        "column": "S_03",
+        "series": "FRED VIXCLS",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-23",
+        "end": "2026-12-02",
+        "days": 8
+      },
+      {
+        "column": "S_03",
+        "series": "FRED VIXCLS",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-12-10",
+        "end": "2026-12-10",
+        "days": 1
+      },
+      {
+        "column": "S_04",
+        "series": "FRED T10Y2Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-09-16",
+        "end": "2026-09-25",
+        "days": 8
+      },
+      {
+        "column": "S_04",
+        "series": "FRED T10Y2Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-09-29",
+        "end": "2026-10-05",
+        "days": 5
+      },
+      {
+        "column": "S_04",
+        "series": "FRED T10Y2Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-07",
+        "end": "2026-10-07",
+        "days": 1
+      },
+      {
+        "column": "S_04",
+        "series": "FRED T10Y2Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-15",
+        "end": "2026-10-15",
+        "days": 1
+      },
+      {
+        "column": "S_04",
+        "series": "FRED T10Y2Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-27",
+        "end": "2026-10-27",
+        "days": 1
+      },
+      {
+        "column": "S_04",
+        "series": "FRED T10Y2Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-10",
+        "end": "2026-11-12",
+        "days": 3
+      },
+      {
+        "column": "S_04",
+        "series": "FRED T10Y2Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-25",
+        "end": "2026-12-15",
+        "days": 15
+      },
+      {
+        "column": "S_05",
+        "series": "FRED BAA10Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-09-25",
+        "end": "2026-09-28",
+        "days": 2
+      },
+      {
+        "column": "S_05",
+        "series": "FRED BAA10Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-01",
+        "end": "2026-10-01",
+        "days": 1
+      },
+      {
+        "column": "S_05",
+        "series": "FRED BAA10Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "days": 1
+      },
+      {
+        "column": "S_05",
+        "series": "FRED BAA10Y",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-20",
+        "end": "2026-11-20",
+        "days": 1
+      },
+      {
+        "column": "S_06",
+        "series": "FRED NFCI (+4d)",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-22",
+        "end": "2026-12-15",
+        "days": 39
+      },
+      {
+        "column": "S_07",
+        "series": "FRED ICSA (+4d)",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-12-02",
+        "end": "2026-12-03",
+        "days": 2
+      },
+      {
+        "column": "S_08",
+        "series": "FRED DCOILBRENTEU",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-09-18",
+        "end": "2026-09-22",
+        "days": 3
+      },
+      {
+        "column": "S_08",
+        "series": "FRED DCOILBRENTEU",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-02",
+        "end": "2026-10-02",
+        "days": 1
+      },
+      {
+        "column": "S_08",
+        "series": "FRED DCOILBRENTEU",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-16",
+        "end": "2026-10-16",
+        "days": 1
+      },
+      {
+        "column": "S_08",
+        "series": "FRED DCOILBRENTEU",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-10-20",
+        "end": "2026-10-20",
+        "days": 1
+      },
+      {
+        "column": "S_08",
+        "series": "FRED DCOILBRENTEU",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "days": 1
+      },
+      {
+        "column": "S_08",
+        "series": "FRED DCOILBRENTEU",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-04",
+        "end": "2026-11-04",
+        "days": 1
+      },
+      {
+        "column": "S_08",
+        "series": "FRED DCOILBRENTEU",
+        "state": "PRE_BREAK_TENSION",
+        "start": "2026-11-27",
+        "end": "2026-11-27",
+        "days": 1
+      }
+    ]
+  },
+  "co_fracture_quiet_telemetry": {
+    "evaluation_span": "2005-01-07..2026-12-15",
+    "matrix_total_business_days": 6860,
+    "common_post_2005_days": 5723,
+    "v11_quiet_days": 5113,
+    "years_common_span": 21.94,
+    "years_in_v11_quiet": 19.6,
+    "co_fracture_or_tension_during_quiet_days": 1797,
+    "co_fracture_or_tension_pct_of_quiet_days": 35.15,
+    "co_fracture_or_tension_episodes_during_quiet": 332,
+    "co_fracture_or_tension_episodes_per_quiet_year": 16.94,
+    "co_fracture_or_tension_episodes_per_total_year": 15.14,
+    "hard_break_cf_ge_1_during_quiet_days": 184,
+    "hard_break_cf_ge_1_pct_of_quiet_days": 3.6,
+    "hard_break_cf_ge_1_episodes_during_quiet": 92,
+    "hard_break_cf_ge_1_episodes_per_quiet_year": 4.69
+  },
+  "financial_v11_breadth": {
+    "as_of": "2026-12-11",
+    "state": "QUIET",
+    "breadth": 0,
+    "stressed_layers": [],
+    "z_scores": {
+      "S_01": 1.263,
+      "S_02": -0.618,
+      "S_03": 0.717,
+      "S_04": 0.976,
+      "S_05": 1.059,
+      "S_06": 0.254,
+      "S_07": 1.497,
+      "S_08": 0.784
+    }
+  },
+  "climate_and_physical_anomalies": {
+    "noaa_latest_nino34_ym": "2026-11",
+    "noaa_latest_roni": "SON 2026 = 2.15",
+    "causal_rel_nino34_C": 2.3490909090909167,
+    "climate_break_gate_active": true,
+    "nasa_palm_belt_witness": {
+      "reference_period": "2026-10",
+      "precip_mm_day": 11.843,
+      "tmax_C": 32.1,
+      "root_wetness": 0.9267,
+      "soil_deficit_z": -0.5918,
+      "temp_z": 1.4204
+    },
+    "wb_pink_sheet_reference_period": "2026M11",
+    "wb_latest_prices_usd_mt": {
+      "Palm oil": 1086.0,
+      "Wheat, US HRW": 281.0,
+      "Maize": 211.8,
+      "Urea": 414.4,
+      "DAP": 779.8
+    }
+  },
+  "unified_trigger_summary": {
+    "financial_break_active": false,
+    "tail_gate_source": "Reverse-Miner v1.1 (WATCH/ALARM only)",
+    "co_fracture_telemetry_status": "UNBACKTESTED_LOCAL_TENSION",
+    "co_fracture_overrides_forecast_tails": false,
+    "climate_break_active": true,
+    "co_fracture_regime": "localised stress",
+    "v11_state": "QUIET",
+    "recommended_mode": "CLIMATE_BREAK_FORECAST_ACTIVE"
+  }
+}

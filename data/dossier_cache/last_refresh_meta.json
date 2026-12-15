@@ -1,0 +1,76 @@
+{
+  "refreshedAt": "2026-12-14T15:01:25.801Z",
+  "succeeded": 8,
+  "totalSources": 8,
+  "noaaCheck": {
+    "ok": true,
+    "latestNino34Row": "2026  11   29.53   26.71    2.82",
+    "latestRoniRow": "SON  2026  2.15"
+  },
+  "sources": [
+    {
+      "id": "reverse_miner_breadth_v11_report",
+      "url": "https://raw.githubusercontent.com/uniqueteamyemen/CHAOS-Reverse-Miner/main/results/breadth_engine_v11_report_20261127.md",
+      "ok": true,
+      "status": 200,
+      "bytes": 2559,
+      "sha256": "b2d1fe3fd3e826e0e47cceedd4e4514ce6870cbbf1990e30a8177935c000d77d"
+    },
+    {
+      "id": "obama_v3_manifest",
+      "url": "https://raw.githubusercontent.com/uniqueteamyemen/Obama-juncture/main/outputs/v3_corpus_manifest.json",
+      "ok": true,
+      "status": 200,
+      "bytes": 1771,
+      "sha256": "6b55eae9b988172a8d1aefe04f17073e1e41a3601e78e67dcc6affbc5c1e1626"
+    },
+    {
+      "id": "obama_v3_report",
+      "url": "https://raw.githubusercontent.com/uniqueteamyemen/Obama-juncture/main/outputs/v3_abandonment_report.md",
+      "ok": true,
+      "status": 200,
+      "bytes": 2777,
+      "sha256": "b94810143c6eea9bdf754da91f765f9b93153b477e9c669379a61cf83af30e8c"
+    },
+    {
+      "id": "reverse_miner_c6_radar_state",
+      "url": "https://raw.githubusercontent.com/uniqueteamyemen/CHAOS-Reverse-Miner/main/results/live_engine_v2_state.json",
+      "ok": true,
+      "status": 200,
+      "bytes": 6722,
+      "sha256": "1534873c1e1715d60f13c262ac509e9eebf1a4ffc4d2c14b29af5d8669c6c1f7"
+    },
+    {
+      "id": "reverse_miner_composite_router",
+      "url": "https://raw.githubusercontent.com/uniqueteamyemen/CHAOS-Reverse-Miner/main/results/composite_router.json",
+      "ok": true,
+      "status": 200,
+      "bytes": 1362,
+      "sha256": "3d4ef47a39fb1fa2d524ebafba6cfc89b3137ef3986420fe5b710fdbd111326e"
+    },
+    {
+      "id": "obama_juncture_v2_summary",
+      "url": "https://raw.githubusercontent.com/uniqueteamyemen/Obama-juncture/main/outputs/juncture_summary.json",
+      "ok": true,
+      "status": 200,
+      "bytes": 4333,
+      "sha256": "593bcf339dfcd029e833e13da18f6427c38406311796e68c717befd3609e599a"
+    },
+    {
+      "id": "reverse_miner_breadth_v11_20261127",
+      "url": "https://raw.githubusercontent.com/uniqueteamyemen/CHAOS-Reverse-Miner/main/results/breadth_engine_v11_state_20261127.json",
+      "ok": true,
+      "status": 200,
+      "bytes": 12276,
+      "sha256": "00b6ac888e211714d1c4dac10f38aeb702ee4b3e3039af297943a19f4c1630ac"
+    },
+    {
+      "id": "reverse_miner_c6_radar_report",
+      "url": "https://raw.githubusercontent.com/uniqueteamyemen/CHAOS-Reverse-Miner/main/results/c6_hierarchical_radar_report.md",
+      "ok": true,
+      "status": 200,
+      "bytes": 18388,
+      "sha256": "b7bd1df8492558bb822564874746af457ca0cf5d1562860f21ffef33126226e8"
+    }
+  ]
+}

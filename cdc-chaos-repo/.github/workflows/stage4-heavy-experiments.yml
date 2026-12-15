@@ -1,0 +1,97 @@
+name: CDC-CHAOS Stage 4 Heavy Experiments (Gated)
+
+on:
+  workflow_dispatch:
+    inputs:
+      adr_id:
+        description: 'Architectural Decision Record ID (e.g. ADR-0001)'
+        required: true
+        default: 'ADR-0001'
+      stage3_locked_confirmed:
+        description: 'Confirm Founder locked ACT-03A..E before heavy experiments'
+        required: true
+        type: boolean
+        default: false
+      experiment_target:
+        description: 'Frozen backlog target or experiment scope from STAGE4_ENGINE_BACKLOG.md'
+        required: true
+        default: 'STAGE4_PENDING_LOCK'
+
+permissions:
+  contents: read
+
+jobs:
+  stage3-governance-gate:
+    name: Enforce Stage 3 Lock & Deterministic Tests Before Heavy Compute
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Stage 3 founder lock confirmation & ADR ID format
+        run: |
+          if [ "${{ inputs.stage3_locked_confirmed }}" != "true" ]; then
+            echo "BLOCKED: Heavy Stage 4 experiments cannot start until Stage 3 (ACT-03A..E) is locked."
+            exit 1
+          fi
+          if ! echo "${{ inputs.adr_id }}" | grep -Eq '^ADR-[0-9]{4}$'; then
+            echo "BLOCKED: Invalid adr_id format (expected ADR-XXXX)."
+            exit 1
+          fi
+
+      - name: Re-verify Stage 3 deterministic gate suite
+        run: node --test tests/stage3_gates.test.mjs
+
+  heavy-experiment-runner:
+    name: Execute Large-Scale Historical Replay & Kill Gate on GitHub Runner
+    needs: stage3-governance-gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python 3.12 (stdlib only; zero external pip packages)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify frozen ENSO -> Palm_oil bridge invariants and Stage 3 receipts
+        run: |
+          python3 --version
+          node --test tests/enso_palm_oil_bridge.test.mjs
+          node src/bridges/enso_palm_oil/verify_stage3_gates.mjs > /dev/null
+
+      - name: Prepare isolated GitHub Actions Run Manifest (ADR != RUN)
+        run: |
+          mkdir -p runs/stage4
+          node -e "
+            const fs = require('fs');
+            const manifest = {
+              adr_id: '${{ inputs.adr_id }}',
+              run_id: 'RUN-GHA-${{ github.run_id }}',
+              github_actor: '${{ github.actor }}',
+              git_sha: '${{ github.sha }}',
+              experiment_target: '${{ inputs.experiment_target }}',
+              execution_environment: 'github-actions-ubuntu-latest',
+              started_at: new Date().toISOString()
+            };
+            fs.writeFileSync('runs/stage4/run_manifest.json', JSON.stringify(manifest, null, 2));
+            console.log(JSON.stringify(manifest, null, 2));
+          "
+
+      - name: Upload heavy experiment manifest & logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4-experiment-${{ inputs.adr_id }}-run-${{ github.run_id }}
+          path: runs/stage4/run_manifest.json
+          retention-days: 90

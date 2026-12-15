@@ -1,0 +1,1591 @@
+{
+  "generated_at": "2026-12-14T13:11:27Z",
+  "is_imputed": false,
+  "protocol_safeguards": {
+    "no_post_hoc_peak_selection": true,
+    "no_monthly_to_weekly_price_disaggregation": true,
+    "strict_official_api_field_classification": true,
+    "presdocu_not_labeled_surprise_by_type_alone": true,
+    "effective_on_null_logged_explicitly_without_fabrication": true
+  },
+  "federal_register": {
+    "metadata": {
+      "span": "1994-01..2026-11",
+      "is_imputed": false,
+      "classification_basis": "Official Federal Register API fields only (type, publication_date, effective_on, agencies)",
+      "presdocu_classified_as_surprise_by_type_alone": false,
+      "missing_effective_on_handling": "explicitly_logged_as_null_unknown_never_inferred",
+      "counts": {
+        "Telegraphed_Proposed_PRORULE": 361,
+        "Immediate_Action_PRESDOCU": 726,
+        "Immediate_Action_RULE_eff_le_pub_plus_7d": 998,
+        "Immediate_Action_Total": 1724,
+        "Unmatched_Final_Residual_RULE": 551,
+        "inspected_docs_total": 3274,
+        "effective_on_null_total": 2016,
+        "effective_on_null_by_type": {
+          "RULE": 322,
+          "RULE_inspected": 1551,
+          "PRESDOCU": 723,
+          "PRESDOCU_inspected": 723,
+          "PRORULE": 971,
+          "PRORULE_inspected": 1000
+        }
+      },
+      "source_hashes": {
+        "fedreg_bio_prorule": "e5e887f7e86a6fb8f44d0b800ae3ccb040040176b6f7ffbc2211586007b23a30",
+        "fedreg_bio_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+        "fedreg_bio_rules_docs": "6aa3306f0c40c6ea81057c3230b175b5e3444dc6e6b962786d8e13ae08ac9677",
+        "fedreg_trade_prorule": "1437787ee6f78217432e7da3845106741c10a6d84ff9f8af979c7ab1509444fb",
+        "fedreg_trade_presdocu": "0f6ea8160e234dbe7352cf3e4f6b23902501b08f52194cc20750f30c49587556",
+        "fedreg_trade_rules_p1": "e5738a793dc628c3e68ac4ad7f48465cf48511f224f0a5bf6dcd883f5af2e904",
+        "fedreg_trade_rules_p2": "5694683b8d599779ab706e8513cbdaa0a64b4165fb1cb9c46ab698ab95e47412",
+        "fedreg_presdocu_docs": "1a552782e2869293691fcb2fc168c749e75d1cac45bd92ee996f520313bbb272",
+        "fedreg_prorule_docs": "8bcc16d9fb0e03102efca0680227e7ad3c7e4fd11a5f644ce5d257fff6dbef13"
+      }
+    },
+    "evaluations": [
+      {
+        "cohort": "Telegraphed_Proposed",
+        "target": "Palm_oil",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.01369,
+        "medae_skill": 0.06348,
+        "rmse_baseline": 0.14908,
+        "rmse_model": 0.1501,
+        "dir_acc": 0.5349,
+        "baseline_acc": 0.5698,
+        "dir_lift": -0.0349,
+        "cw_nw_hac_t": 0.6071,
+        "cw_p_value": 0.271899,
+        "dm_nw_hac_t": -0.4841,
+        "dm_p_value": 0.685844,
+        "p10_tail_pct": -14.38,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.18221,
+            "rmse_model": 0.1809,
+            "dir_lift": -0.0167,
+            "p10_tail_pct": -12.56
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.13908,
+            "rmse_model": 0.14157,
+            "dir_lift": -0.0438,
+            "p10_tail_pct": -12.36
+          }
+        }
+      },
+      {
+        "cohort": "Telegraphed_Proposed",
+        "target": "Palm_oil",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.02889,
+        "medae_skill": -0.01804,
+        "rmse_baseline": 0.2275,
+        "rmse_model": 0.23077,
+        "dir_acc": 0.4839,
+        "baseline_acc": 0.522,
+        "dir_lift": -0.0381,
+        "cw_nw_hac_t": 0.1332,
+        "cw_p_value": 0.447017,
+        "dm_nw_hac_t": -0.8567,
+        "dm_p_value": 0.804208,
+        "p10_tail_pct": -19.86,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.29723,
+            "rmse_model": 0.2947,
+            "dir_lift": 0.0167,
+            "p10_tail_pct": -20.14
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.19786,
+            "rmse_model": 0.20386,
+            "dir_lift": -0.0524,
+            "p10_tail_pct": -14.67
+          }
+        }
+      },
+      {
+        "cohort": "Telegraphed_Proposed",
+        "target": "Palm_oil",
+        "window": "post2015_biofuel_regime",
+        "lag_months": 3,
+        "n_oos": 140,
+        "oos_skill": -0.02515,
+        "medae_skill": -0.08535,
+        "rmse_baseline": 0.13872,
+        "rmse_model": 0.14045,
+        "dir_acc": 0.5714,
+        "baseline_acc": 0.6071,
+        "dir_lift": -0.0357,
+        "cw_nw_hac_t": -1.4281,
+        "cw_p_value": 0.923369,
+        "dm_nw_hac_t": -1.8693,
+        "dm_p_value": 0.96921,
+        "p10_tail_pct": -12.46,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 29,
+            "rmse_baseline": 0.18993,
+            "rmse_model": 0.19111,
+            "dir_lift": -0.0345,
+            "p10_tail_pct": -15.6
+          },
+          "during_v11_calm": {
+            "n": 111,
+            "rmse_baseline": 0.12185,
+            "rmse_model": 0.12385,
+            "dir_lift": -0.036,
+            "p10_tail_pct": -11.57
+          }
+        }
+      },
+      {
+        "cohort": "Telegraphed_Proposed",
+        "target": "Palm_oil",
+        "window": "post2015_biofuel_regime",
+        "lag_months": 6,
+        "n_oos": 137,
+        "oos_skill": -0.07491,
+        "medae_skill": 0.00693,
+        "rmse_baseline": 0.19,
+        "rmse_model": 0.19699,
+        "dir_acc": 0.5474,
+        "baseline_acc": 0.562,
+        "dir_lift": -0.0146,
+        "cw_nw_hac_t": -1.6535,
+        "cw_p_value": 0.950889,
+        "dm_nw_hac_t": -2.2191,
+        "dm_p_value": 0.98676,
+        "p10_tail_pct": -15.07,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 29,
+            "rmse_baseline": 0.26162,
+            "rmse_model": 0.2687,
+            "dir_lift": 0.0,
+            "p10_tail_pct": -24.9
+          },
+          "during_v11_calm": {
+            "n": 108,
+            "rmse_baseline": 0.16558,
+            "rmse_model": 0.17274,
+            "dir_lift": -0.0185,
+            "p10_tail_pct": -14.06
+          }
+        }
+      },
+      {
+        "cohort": "Telegraphed_Proposed",
+        "target": "Wheat_US_HRW",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.02938,
+        "medae_skill": -0.06962,
+        "rmse_baseline": 0.13003,
+        "rmse_model": 0.13193,
+        "dir_acc": 0.4651,
+        "baseline_acc": 0.4797,
+        "dir_lift": -0.0145,
+        "cw_nw_hac_t": -0.6214,
+        "cw_p_value": 0.732843,
+        "dm_nw_hac_t": -1.9628,
+        "dm_p_value": 0.975167,
+        "p10_tail_pct": -13.1,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.13836,
+            "rmse_model": 0.14049,
+            "dir_lift": -0.0333,
+            "p10_tail_pct": -9.46
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.1316,
+            "rmse_model": 0.1332,
+            "dir_lift": 0.0,
+            "p10_tail_pct": -13.3
+          }
+        }
+      },
+      {
+        "cohort": "Telegraphed_Proposed",
+        "target": "Wheat_US_HRW",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.04166,
+        "medae_skill": -0.14834,
+        "rmse_baseline": 0.19295,
+        "rmse_model": 0.19692,
+        "dir_acc": 0.4545,
+        "baseline_acc": 0.4751,
+        "dir_lift": -0.0205,
+        "cw_nw_hac_t": -1.2302,
+        "cw_p_value": 0.890696,
+        "dm_nw_hac_t": -2.5414,
+        "dm_p_value": 0.99448,
+        "p10_tail_pct": -18.08,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.20586,
+            "rmse_model": 0.20975,
+            "dir_lift": -0.0667,
+            "p10_tail_pct": -20.25
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.19656,
+            "rmse_model": 0.2006,
+            "dir_lift": -0.0161,
+            "p10_tail_pct": -18.36
+          }
+        }
+      },
+      {
+        "cohort": "Telegraphed_Proposed",
+        "target": "Urea",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.04824,
+        "medae_skill": 0.07138,
+        "rmse_baseline": 0.24202,
+        "rmse_model": 0.24779,
+        "dir_acc": 0.5087,
+        "baseline_acc": 0.5291,
+        "dir_lift": -0.0203,
+        "cw_nw_hac_t": -0.1439,
+        "cw_p_value": 0.557194,
+        "dm_nw_hac_t": -1.5828,
+        "dm_p_value": 0.943271,
+        "p10_tail_pct": -19.17,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.24206,
+            "rmse_model": 0.24952,
+            "dir_lift": -0.0667,
+            "p10_tail_pct": -21.76
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.24286,
+            "rmse_model": 0.24474,
+            "dir_lift": -0.004,
+            "p10_tail_pct": -18.8
+          }
+        }
+      },
+      {
+        "cohort": "Telegraphed_Proposed",
+        "target": "Urea",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.06918,
+        "medae_skill": -0.034,
+        "rmse_baseline": 0.31955,
+        "rmse_model": 0.33042,
+        "dir_acc": 0.4956,
+        "baseline_acc": 0.4927,
+        "dir_lift": 0.0029,
+        "cw_nw_hac_t": 0.1344,
+        "cw_p_value": 0.44654,
+        "dm_nw_hac_t": -1.4179,
+        "dm_p_value": 0.921888,
+        "p10_tail_pct": -23.94,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.30128,
+            "rmse_model": 0.30995,
+            "dir_lift": 0.05,
+            "p10_tail_pct": -27.9
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.31719,
+            "rmse_model": 0.32124,
+            "dir_lift": -0.0121,
+            "p10_tail_pct": -21.5
+          }
+        }
+      },
+      {
+        "cohort": "Immediate_Action",
+        "target": "Palm_oil",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.01381,
+        "medae_skill": -0.17727,
+        "rmse_baseline": 0.14908,
+        "rmse_model": 0.15011,
+        "dir_acc": 0.5436,
+        "baseline_acc": 0.5698,
+        "dir_lift": -0.0262,
+        "cw_nw_hac_t": 0.3459,
+        "cw_p_value": 0.364726,
+        "dm_nw_hac_t": -0.6314,
+        "dm_p_value": 0.736116,
+        "p10_tail_pct": -14.38,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.18221,
+            "rmse_model": 0.18216,
+            "dir_lift": 0.0,
+            "p10_tail_pct": -12.56
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.13908,
+            "rmse_model": 0.13974,
+            "dir_lift": -0.0359,
+            "p10_tail_pct": -12.36
+          }
+        }
+      },
+      {
+        "cohort": "Immediate_Action",
+        "target": "Palm_oil",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.01501,
+        "medae_skill": 0.05856,
+        "rmse_baseline": 0.2275,
+        "rmse_model": 0.22921,
+        "dir_acc": 0.5132,
+        "baseline_acc": 0.522,
+        "dir_lift": -0.0088,
+        "cw_nw_hac_t": 0.0114,
+        "cw_p_value": 0.495456,
+        "dm_nw_hac_t": -0.744,
+        "dm_p_value": 0.771563,
+        "p10_tail_pct": -19.86,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.29723,
+            "rmse_model": 0.29781,
+            "dir_lift": -0.0167,
+            "p10_tail_pct": -20.14
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.19786,
+            "rmse_model": 0.19834,
+            "dir_lift": -0.0081,
+            "p10_tail_pct": -14.67
+          }
+        }
+      },
+      {
+        "cohort": "Immediate_Action",
+        "target": "Palm_oil",
+        "window": "post2015_biofuel_regime",
+        "lag_months": 3,
+        "n_oos": 140,
+        "oos_skill": -0.03005,
+        "medae_skill": -0.29185,
+        "rmse_baseline": 0.13872,
+        "rmse_model": 0.14079,
+        "dir_acc": 0.5571,
+        "baseline_acc": 0.6071,
+        "dir_lift": -0.05,
+        "cw_nw_hac_t": -0.1153,
+        "cw_p_value": 0.54588,
+        "dm_nw_hac_t": -0.6335,
+        "dm_p_value": 0.73679,
+        "p10_tail_pct": -12.46,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 29,
+            "rmse_baseline": 0.18993,
+            "rmse_model": 0.19459,
+            "dir_lift": -0.0345,
+            "p10_tail_pct": -15.6
+          },
+          "during_v11_calm": {
+            "n": 111,
+            "rmse_baseline": 0.12185,
+            "rmse_model": 0.12291,
+            "dir_lift": -0.0541,
+            "p10_tail_pct": -11.57
+          }
+        }
+      },
+      {
+        "cohort": "Immediate_Action",
+        "target": "Palm_oil",
+        "window": "post2015_biofuel_regime",
+        "lag_months": 6,
+        "n_oos": 137,
+        "oos_skill": -0.02621,
+        "medae_skill": -0.05466,
+        "rmse_baseline": 0.19,
+        "rmse_model": 0.19248,
+        "dir_acc": 0.5547,
+        "baseline_acc": 0.562,
+        "dir_lift": -0.0073,
+        "cw_nw_hac_t": -0.0754,
+        "cw_p_value": 0.530069,
+        "dm_nw_hac_t": -0.5018,
+        "dm_p_value": 0.692099,
+        "p10_tail_pct": -15.07,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 29,
+            "rmse_baseline": 0.26162,
+            "rmse_model": 0.27122,
+            "dir_lift": -0.069,
+            "p10_tail_pct": -24.9
+          },
+          "during_v11_calm": {
+            "n": 108,
+            "rmse_baseline": 0.16558,
+            "rmse_model": 0.16505,
+            "dir_lift": 0.0093,
+            "p10_tail_pct": -14.06
+          }
+        }
+      },
+      {
+        "cohort": "Immediate_Action",
+        "target": "Wheat_US_HRW",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.02365,
+        "medae_skill": -0.12045,
+        "rmse_baseline": 0.13003,
+        "rmse_model": 0.13156,
+        "dir_acc": 0.4651,
+        "baseline_acc": 0.4797,
+        "dir_lift": -0.0145,
+        "cw_nw_hac_t": 0.7414,
+        "cw_p_value": 0.229213,
+        "dm_nw_hac_t": -0.7191,
+        "dm_p_value": 0.76396,
+        "p10_tail_pct": -13.1,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.13836,
+            "rmse_model": 0.14164,
+            "dir_lift": -0.1,
+            "p10_tail_pct": -9.46
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.1316,
+            "rmse_model": 0.13309,
+            "dir_lift": 0.012,
+            "p10_tail_pct": -13.3
+          }
+        }
+      },
+      {
+        "cohort": "Immediate_Action",
+        "target": "Wheat_US_HRW",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.03014,
+        "medae_skill": 0.00654,
+        "rmse_baseline": 0.19295,
+        "rmse_model": 0.19583,
+        "dir_acc": 0.4487,
+        "baseline_acc": 0.4751,
+        "dir_lift": -0.0264,
+        "cw_nw_hac_t": -0.2398,
+        "cw_p_value": 0.594751,
+        "dm_nw_hac_t": -1.2038,
+        "dm_p_value": 0.885666,
+        "p10_tail_pct": -18.08,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.20586,
+            "rmse_model": 0.21029,
+            "dir_lift": -0.05,
+            "p10_tail_pct": -20.25
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.19656,
+            "rmse_model": 0.19924,
+            "dir_lift": -0.0161,
+            "p10_tail_pct": -18.36
+          }
+        }
+      },
+      {
+        "cohort": "Immediate_Action",
+        "target": "Urea",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.04248,
+        "medae_skill": -0.05917,
+        "rmse_baseline": 0.24202,
+        "rmse_model": 0.24711,
+        "dir_acc": 0.5174,
+        "baseline_acc": 0.5291,
+        "dir_lift": -0.0116,
+        "cw_nw_hac_t": -1.9357,
+        "cw_p_value": 0.97355,
+        "dm_nw_hac_t": -2.4043,
+        "dm_p_value": 0.991897,
+        "p10_tail_pct": -19.17,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.24206,
+            "rmse_model": 0.25069,
+            "dir_lift": -0.05,
+            "p10_tail_pct": -21.76
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.24286,
+            "rmse_model": 0.24566,
+            "dir_lift": -0.008,
+            "p10_tail_pct": -18.8
+          }
+        }
+      },
+      {
+        "cohort": "Immediate_Action",
+        "target": "Urea",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.03113,
+        "medae_skill": -0.08507,
+        "rmse_baseline": 0.31955,
+        "rmse_model": 0.32449,
+        "dir_acc": 0.4985,
+        "baseline_acc": 0.4927,
+        "dir_lift": 0.0059,
+        "cw_nw_hac_t": -0.6553,
+        "cw_p_value": 0.743856,
+        "dm_nw_hac_t": -1.2598,
+        "dm_p_value": 0.896128,
+        "p10_tail_pct": -23.94,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.30128,
+            "rmse_model": 0.30694,
+            "dir_lift": -0.0167,
+            "p10_tail_pct": -27.9
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.31719,
+            "rmse_model": 0.31888,
+            "dir_lift": 0.0161,
+            "p10_tail_pct": -21.5
+          }
+        }
+      },
+      {
+        "cohort": "Unmatched_Final",
+        "target": "Palm_oil",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.01708,
+        "medae_skill": -0.0988,
+        "rmse_baseline": 0.14908,
+        "rmse_model": 0.15035,
+        "dir_acc": 0.5552,
+        "baseline_acc": 0.5698,
+        "dir_lift": -0.0145,
+        "cw_nw_hac_t": 0.0439,
+        "cw_p_value": 0.482505,
+        "dm_nw_hac_t": -0.8986,
+        "dm_p_value": 0.815565,
+        "p10_tail_pct": -14.38,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.18221,
+            "rmse_model": 0.18448,
+            "dir_lift": 0.0,
+            "p10_tail_pct": -12.56
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.13908,
+            "rmse_model": 0.13986,
+            "dir_lift": -0.0319,
+            "p10_tail_pct": -12.36
+          }
+        }
+      },
+      {
+        "cohort": "Unmatched_Final",
+        "target": "Palm_oil",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.02572,
+        "medae_skill": -0.04014,
+        "rmse_baseline": 0.2275,
+        "rmse_model": 0.23041,
+        "dir_acc": 0.4809,
+        "baseline_acc": 0.522,
+        "dir_lift": -0.0411,
+        "cw_nw_hac_t": -0.6444,
+        "cw_p_value": 0.740343,
+        "dm_nw_hac_t": -1.269,
+        "dm_p_value": 0.897773,
+        "p10_tail_pct": -19.86,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.29723,
+            "rmse_model": 0.30454,
+            "dir_lift": -0.0833,
+            "p10_tail_pct": -20.14
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.19786,
+            "rmse_model": 0.19973,
+            "dir_lift": -0.0242,
+            "p10_tail_pct": -14.67
+          }
+        }
+      },
+      {
+        "cohort": "Unmatched_Final",
+        "target": "Palm_oil",
+        "window": "post2015_biofuel_regime",
+        "lag_months": 3,
+        "n_oos": 140,
+        "oos_skill": -0.01655,
+        "medae_skill": -0.36815,
+        "rmse_baseline": 0.13872,
+        "rmse_model": 0.13986,
+        "dir_acc": 0.5643,
+        "baseline_acc": 0.6071,
+        "dir_lift": -0.0429,
+        "cw_nw_hac_t": 0.2433,
+        "cw_p_value": 0.403897,
+        "dm_nw_hac_t": -0.5619,
+        "dm_p_value": 0.712922,
+        "p10_tail_pct": -12.46,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 29,
+            "rmse_baseline": 0.18993,
+            "rmse_model": 0.18799,
+            "dir_lift": 0.0345,
+            "p10_tail_pct": -15.6
+          },
+          "during_v11_calm": {
+            "n": 111,
+            "rmse_baseline": 0.12185,
+            "rmse_model": 0.12425,
+            "dir_lift": -0.0631,
+            "p10_tail_pct": -11.57
+          }
+        }
+      },
+      {
+        "cohort": "Unmatched_Final",
+        "target": "Palm_oil",
+        "window": "post2015_biofuel_regime",
+        "lag_months": 6,
+        "n_oos": 137,
+        "oos_skill": -0.05903,
+        "medae_skill": -0.40338,
+        "rmse_baseline": 0.19,
+        "rmse_model": 0.19553,
+        "dir_acc": 0.5182,
+        "baseline_acc": 0.562,
+        "dir_lift": -0.0438,
+        "cw_nw_hac_t": -0.943,
+        "cw_p_value": 0.827169,
+        "dm_nw_hac_t": -1.3362,
+        "dm_p_value": 0.909266,
+        "p10_tail_pct": -15.07,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 29,
+            "rmse_baseline": 0.26162,
+            "rmse_model": 0.26926,
+            "dir_lift": -0.069,
+            "p10_tail_pct": -24.9
+          },
+          "during_v11_calm": {
+            "n": 108,
+            "rmse_baseline": 0.16558,
+            "rmse_model": 0.17038,
+            "dir_lift": -0.037,
+            "p10_tail_pct": -14.06
+          }
+        }
+      },
+      {
+        "cohort": "Unmatched_Final",
+        "target": "Wheat_US_HRW",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.0479,
+        "medae_skill": -0.0941,
+        "rmse_baseline": 0.13003,
+        "rmse_model": 0.13311,
+        "dir_acc": 0.4506,
+        "baseline_acc": 0.4797,
+        "dir_lift": -0.0291,
+        "cw_nw_hac_t": -0.1734,
+        "cw_p_value": 0.568828,
+        "dm_nw_hac_t": -2.1966,
+        "dm_p_value": 0.985974,
+        "p10_tail_pct": -13.1,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.13836,
+            "rmse_model": 0.14123,
+            "dir_lift": -0.1,
+            "p10_tail_pct": -9.46
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.1316,
+            "rmse_model": 0.13431,
+            "dir_lift": -0.0239,
+            "p10_tail_pct": -13.3
+          }
+        }
+      },
+      {
+        "cohort": "Unmatched_Final",
+        "target": "Wheat_US_HRW",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.03277,
+        "medae_skill": -0.10742,
+        "rmse_baseline": 0.19295,
+        "rmse_model": 0.19608,
+        "dir_acc": 0.4457,
+        "baseline_acc": 0.4751,
+        "dir_lift": -0.0293,
+        "cw_nw_hac_t": -1.2754,
+        "cw_p_value": 0.898914,
+        "dm_nw_hac_t": -2.0418,
+        "dm_p_value": 0.979416,
+        "p10_tail_pct": -18.08,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.20586,
+            "rmse_model": 0.20724,
+            "dir_lift": -0.0833,
+            "p10_tail_pct": -20.25
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.19656,
+            "rmse_model": 0.20057,
+            "dir_lift": -0.0363,
+            "p10_tail_pct": -18.36
+          }
+        }
+      },
+      {
+        "cohort": "Unmatched_Final",
+        "target": "Urea",
+        "window": "full_1998_2026",
+        "lag_months": 3,
+        "n_oos": 344,
+        "oos_skill": -0.04847,
+        "medae_skill": 0.04049,
+        "rmse_baseline": 0.24202,
+        "rmse_model": 0.24782,
+        "dir_acc": 0.5203,
+        "baseline_acc": 0.5291,
+        "dir_lift": -0.0087,
+        "cw_nw_hac_t": -0.6139,
+        "cw_p_value": 0.730368,
+        "dm_nw_hac_t": -1.4563,
+        "dm_p_value": 0.927343,
+        "p10_tail_pct": -19.17,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.24206,
+            "rmse_model": 0.24212,
+            "dir_lift": -0.0167,
+            "p10_tail_pct": -21.76
+          },
+          "during_v11_calm": {
+            "n": 251,
+            "rmse_baseline": 0.24286,
+            "rmse_model": 0.24974,
+            "dir_lift": -0.004,
+            "p10_tail_pct": -18.8
+          }
+        }
+      },
+      {
+        "cohort": "Unmatched_Final",
+        "target": "Urea",
+        "window": "full_1998_2026",
+        "lag_months": 6,
+        "n_oos": 341,
+        "oos_skill": -0.05982,
+        "medae_skill": -0.02735,
+        "rmse_baseline": 0.31955,
+        "rmse_model": 0.32897,
+        "dir_acc": 0.4633,
+        "baseline_acc": 0.4927,
+        "dir_lift": -0.0293,
+        "cw_nw_hac_t": -1.0232,
+        "cw_p_value": 0.846899,
+        "dm_nw_hac_t": -1.5814,
+        "dm_p_value": 0.943106,
+        "p10_tail_pct": -23.94,
+        "classification": "Killed",
+        "v11_interaction": {
+          "during_v11_stress": {
+            "n": 60,
+            "rmse_baseline": 0.30128,
+            "rmse_model": 0.29976,
+            "dir_lift": -0.0333,
+            "p10_tail_pct": -27.9
+          },
+          "during_v11_calm": {
+            "n": 248,
+            "rmse_baseline": 0.31719,
+            "rmse_model": 0.32518,
+            "dir_lift": -0.0444,
+            "p10_tail_pct": -21.5
+          }
+        }
+      }
+    ],
+    "biofuel_only_palm_post2015_L6": {
+      "n_oos": 137,
+      "oos_skill": 0.00361,
+      "medae_skill": -0.00688,
+      "rmse_baseline": 0.19,
+      "rmse_model": 0.18966,
+      "dir_acc": 0.5766,
+      "baseline_acc": 0.562,
+      "dir_lift": 0.0146,
+      "cw_nw_hac_t": 0.9013,
+      "cw_p_value": 0.183718,
+      "dm_nw_hac_t": 0.1615,
+      "dm_p_value": 0.435843,
+      "p10_tail_pct": -15.07,
+      "classification": "Killed"
+    },
+    "promotable_count": 0,
+    "verdict": "Killed (0/24 under Pivotal CW+DM HAC)"
+  },
+  "gdelt": {
+    "status": "CONNECTED_RECONSTRUCTED",
+    "is_imputed": false,
+    "monthly_price_disaggregation": false,
+    "raw_sha256": "c70ca2686b21a906245284a9e5e6812ca5bd29b7c924a94b2e5d5ff3e5f4d5c5",
+    "span": "2017-01..2026-12",
+    "missing_gdelt_weeks_logged_non_imputed": 1,
+    "missing_fred_source_weeks_logged_non_imputed": 1,
+    "total_target_fridays_2017_2026": 519,
+    "weekly_fred_metadata": {
+      "cadence_origin": "source_derived_weekly",
+      "series": [
+        "DCOILBRENTEU",
+        "DHHNGSP"
+      ],
+      "fred_api_params": "fq=Weekly, Ending Friday & f=wef & agg=avg",
+      "gdelt_alignment": "7-day causal window [Friday-6d .. Friday] mean matching FRED wef avg",
+      "brent_wef_sha256": "0d873c64571916426c8e69396a8b5a04d85855f790c7bb493c4acccbdc899dea",
+      "hh_gas_wef_sha256": "6026d57b54a970a14a37e45280f2ed2ee85ddfefffbf4706e141a42e2e61e03a"
+    },
+    "monthly_wb_evaluations": [
+      {
+        "target": "Palm_oil",
+        "lag_months": 1,
+        "n_oos": 94,
+        "exhaustion_reversal": {
+          "n_oos": 94,
+          "oos_skill": -0.01296,
+          "medae_skill": 0.01134,
+          "rmse_baseline": 0.1116,
+          "rmse_model": 0.11232,
+          "dir_acc": 0.5319,
+          "baseline_acc": 0.5319,
+          "dir_lift": 0.0,
+          "cw_nw_hac_t": 0.0136,
+          "cw_p_value": 0.494586,
+          "dm_nw_hac_t": -0.6698,
+          "dm_p_value": 0.748508,
+          "p10_tail_pct": -7.88,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 94,
+          "oos_skill": -0.17113,
+          "medae_skill": 0.25272,
+          "rmse_baseline": 0.1116,
+          "rmse_model": 0.12077,
+          "dir_acc": 0.5426,
+          "baseline_acc": 0.5319,
+          "dir_lift": 0.0106,
+          "cw_nw_hac_t": 0.7053,
+          "cw_p_value": 0.240322,
+          "dm_nw_hac_t": -0.5719,
+          "dm_p_value": 0.716315,
+          "p10_tail_pct": -7.88,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Palm_oil",
+        "lag_months": 3,
+        "n_oos": 92,
+        "exhaustion_reversal": {
+          "n_oos": 92,
+          "oos_skill": -0.01228,
+          "medae_skill": -0.11334,
+          "rmse_baseline": 0.29296,
+          "rmse_model": 0.29476,
+          "dir_acc": 0.5217,
+          "baseline_acc": 0.5217,
+          "dir_lift": 0.0,
+          "cw_nw_hac_t": 0.0747,
+          "cw_p_value": 0.470227,
+          "dm_nw_hac_t": -1.055,
+          "dm_p_value": 0.854297,
+          "p10_tail_pct": -14.67,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 92,
+          "oos_skill": -0.49852,
+          "medae_skill": -0.24837,
+          "rmse_baseline": 0.29296,
+          "rmse_model": 0.35863,
+          "dir_acc": 0.5109,
+          "baseline_acc": 0.5217,
+          "dir_lift": -0.0109,
+          "cw_nw_hac_t": 0.0779,
+          "cw_p_value": 0.468957,
+          "dm_nw_hac_t": -0.9115,
+          "dm_p_value": 0.818994,
+          "p10_tail_pct": -14.67,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Palm_oil",
+        "lag_months": 6,
+        "n_oos": 89,
+        "exhaustion_reversal": {
+          "n_oos": 89,
+          "oos_skill": -0.00624,
+          "medae_skill": -0.3385,
+          "rmse_baseline": 0.42197,
+          "rmse_model": 0.42329,
+          "dir_acc": 0.5169,
+          "baseline_acc": 0.5056,
+          "dir_lift": 0.0112,
+          "cw_nw_hac_t": -1.24,
+          "cw_p_value": 0.892512,
+          "dm_nw_hac_t": -1.2423,
+          "dm_p_value": 0.892944,
+          "p10_tail_pct": -16.63,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 89,
+          "oos_skill": -0.98211,
+          "medae_skill": -0.68563,
+          "rmse_baseline": 0.42197,
+          "rmse_model": 0.59408,
+          "dir_acc": 0.5618,
+          "baseline_acc": 0.5056,
+          "dir_lift": 0.0562,
+          "cw_nw_hac_t": -1.4313,
+          "cw_p_value": 0.923827,
+          "dm_nw_hac_t": -1.859,
+          "dm_p_value": 0.96849,
+          "p10_tail_pct": -16.63,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Wheat_US_HRW",
+        "lag_months": 1,
+        "n_oos": 94,
+        "exhaustion_reversal": {
+          "n_oos": 94,
+          "oos_skill": -0.00571,
+          "medae_skill": -0.01331,
+          "rmse_baseline": 0.08084,
+          "rmse_model": 0.08107,
+          "dir_acc": 0.5213,
+          "baseline_acc": 0.5319,
+          "dir_lift": -0.0106,
+          "cw_nw_hac_t": -0.1685,
+          "cw_p_value": 0.566907,
+          "dm_nw_hac_t": -0.8252,
+          "dm_p_value": 0.795364,
+          "p10_tail_pct": -6.23,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 94,
+          "oos_skill": -0.46726,
+          "medae_skill": 0.1617,
+          "rmse_baseline": 0.08084,
+          "rmse_model": 0.09792,
+          "dir_acc": 0.6064,
+          "baseline_acc": 0.5319,
+          "dir_lift": 0.0745,
+          "cw_nw_hac_t": 1.3993,
+          "cw_p_value": 0.080866,
+          "dm_nw_hac_t": -1.468,
+          "dm_p_value": 0.928943,
+          "p10_tail_pct": -6.23,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Wheat_US_HRW",
+        "lag_months": 3,
+        "n_oos": 92,
+        "exhaustion_reversal": {
+          "n_oos": 92,
+          "oos_skill": -0.06351,
+          "medae_skill": -0.02629,
+          "rmse_baseline": 0.15284,
+          "rmse_model": 0.15762,
+          "dir_acc": 0.4783,
+          "baseline_acc": 0.4891,
+          "dir_lift": -0.0109,
+          "cw_nw_hac_t": -1.1821,
+          "cw_p_value": 0.881425,
+          "dm_nw_hac_t": -1.353,
+          "dm_p_value": 0.911977,
+          "p10_tail_pct": -9.19,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 92,
+          "oos_skill": -0.70685,
+          "medae_skill": -0.21783,
+          "rmse_baseline": 0.15284,
+          "rmse_model": 0.19968,
+          "dir_acc": 0.587,
+          "baseline_acc": 0.4891,
+          "dir_lift": 0.0978,
+          "cw_nw_hac_t": 0.3583,
+          "cw_p_value": 0.360046,
+          "dm_nw_hac_t": -1.3985,
+          "dm_p_value": 0.919019,
+          "p10_tail_pct": -9.19,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Wheat_US_HRW",
+        "lag_months": 6,
+        "n_oos": 89,
+        "exhaustion_reversal": {
+          "n_oos": 89,
+          "oos_skill": -0.03262,
+          "medae_skill": -0.03174,
+          "rmse_baseline": 0.2469,
+          "rmse_model": 0.2509,
+          "dir_acc": 0.382,
+          "baseline_acc": 0.382,
+          "dir_lift": 0.0,
+          "cw_nw_hac_t": -1.1158,
+          "cw_p_value": 0.867736,
+          "dm_nw_hac_t": -1.1741,
+          "dm_p_value": 0.879827,
+          "p10_tail_pct": -14.04,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 89,
+          "oos_skill": -1.19701,
+          "medae_skill": 0.03914,
+          "rmse_baseline": 0.2469,
+          "rmse_model": 0.36597,
+          "dir_acc": 0.382,
+          "baseline_acc": 0.382,
+          "dir_lift": 0.0,
+          "cw_nw_hac_t": -0.6746,
+          "cw_p_value": 0.750036,
+          "dm_nw_hac_t": -1.4523,
+          "dm_p_value": 0.926796,
+          "p10_tail_pct": -14.04,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Urea",
+        "lag_months": 1,
+        "n_oos": 94,
+        "exhaustion_reversal": {
+          "n_oos": 94,
+          "oos_skill": 0.00286,
+          "medae_skill": 0.08916,
+          "rmse_baseline": 0.24849,
+          "rmse_model": 0.24814,
+          "dir_acc": 0.4574,
+          "baseline_acc": 0.4362,
+          "dir_lift": 0.0213,
+          "cw_nw_hac_t": 0.8241,
+          "cw_p_value": 0.204939,
+          "dm_nw_hac_t": 0.3293,
+          "dm_p_value": 0.370947,
+          "p10_tail_pct": -11.99,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 94,
+          "oos_skill": 0.59877,
+          "medae_skill": -0.18224,
+          "rmse_baseline": 0.24849,
+          "rmse_model": 0.1574,
+          "dir_acc": 0.5851,
+          "baseline_acc": 0.4362,
+          "dir_lift": 0.1489,
+          "cw_nw_hac_t": 1.1128,
+          "cw_p_value": 0.132902,
+          "dm_nw_hac_t": 0.9996,
+          "dm_p_value": 0.15876,
+          "p10_tail_pct": -11.99,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Urea",
+        "lag_months": 3,
+        "n_oos": 92,
+        "exhaustion_reversal": {
+          "n_oos": 92,
+          "oos_skill": -0.01535,
+          "medae_skill": -0.04484,
+          "rmse_baseline": 0.3404,
+          "rmse_model": 0.343,
+          "dir_acc": 0.4565,
+          "baseline_acc": 0.4565,
+          "dir_lift": 0.0,
+          "cw_nw_hac_t": -0.0569,
+          "cw_p_value": 0.522684,
+          "dm_nw_hac_t": -0.4842,
+          "dm_p_value": 0.685879,
+          "p10_tail_pct": -20.87,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 92,
+          "oos_skill": -0.01196,
+          "medae_skill": -0.27829,
+          "rmse_baseline": 0.3404,
+          "rmse_model": 0.34243,
+          "dir_acc": 0.5543,
+          "baseline_acc": 0.4565,
+          "dir_lift": 0.0978,
+          "cw_nw_hac_t": 2.1262,
+          "cw_p_value": 0.016741,
+          "dm_nw_hac_t": -0.0746,
+          "dm_p_value": 0.529732,
+          "p10_tail_pct": -20.87,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Urea",
+        "lag_months": 6,
+        "n_oos": 89,
+        "exhaustion_reversal": {
+          "n_oos": 89,
+          "oos_skill": -0.00833,
+          "medae_skill": 0.25563,
+          "rmse_baseline": 0.48655,
+          "rmse_model": 0.48858,
+          "dir_acc": 0.4831,
+          "baseline_acc": 0.4494,
+          "dir_lift": 0.0337,
+          "cw_nw_hac_t": 0.0844,
+          "cw_p_value": 0.466352,
+          "dm_nw_hac_t": -0.3246,
+          "dm_p_value": 0.627245,
+          "p10_tail_pct": -29.44,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 89,
+          "oos_skill": 0.02649,
+          "medae_skill": 0.08046,
+          "rmse_baseline": 0.48655,
+          "rmse_model": 0.48007,
+          "dir_acc": 0.5056,
+          "baseline_acc": 0.4494,
+          "dir_lift": 0.0562,
+          "cw_nw_hac_t": 2.4062,
+          "cw_p_value": 0.008059,
+          "dm_nw_hac_t": 0.126,
+          "dm_p_value": 0.449884,
+          "p10_tail_pct": -29.44,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Maize",
+        "lag_months": 1,
+        "n_oos": 94,
+        "exhaustion_reversal": {
+          "n_oos": 94,
+          "oos_skill": -0.03518,
+          "medae_skill": -0.08578,
+          "rmse_baseline": 0.08732,
+          "rmse_model": 0.08884,
+          "dir_acc": 0.5319,
+          "baseline_acc": 0.5532,
+          "dir_lift": -0.0213,
+          "cw_nw_hac_t": -1.55,
+          "cw_p_value": 0.939431,
+          "dm_nw_hac_t": -1.5379,
+          "dm_p_value": 0.937959,
+          "p10_tail_pct": -7.88,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 94,
+          "oos_skill": -0.79567,
+          "medae_skill": -0.18567,
+          "rmse_baseline": 0.08732,
+          "rmse_model": 0.11701,
+          "dir_acc": 0.5319,
+          "baseline_acc": 0.5532,
+          "dir_lift": -0.0213,
+          "cw_nw_hac_t": 0.2181,
+          "cw_p_value": 0.41369,
+          "dm_nw_hac_t": -1.9316,
+          "dm_p_value": 0.973293,
+          "p10_tail_pct": -7.88,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Maize",
+        "lag_months": 3,
+        "n_oos": 92,
+        "exhaustion_reversal": {
+          "n_oos": 92,
+          "oos_skill": -0.03911,
+          "medae_skill": -0.26874,
+          "rmse_baseline": 0.20201,
+          "rmse_model": 0.20592,
+          "dir_acc": 0.4239,
+          "baseline_acc": 0.4239,
+          "dir_lift": 0.0,
+          "cw_nw_hac_t": -1.0771,
+          "cw_p_value": 0.859278,
+          "dm_nw_hac_t": -1.3347,
+          "dm_p_value": 0.909016,
+          "p10_tail_pct": -13.93,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 92,
+          "oos_skill": -0.44069,
+          "medae_skill": -0.34976,
+          "rmse_baseline": 0.20201,
+          "rmse_model": 0.24247,
+          "dir_acc": 0.4565,
+          "baseline_acc": 0.4239,
+          "dir_lift": 0.0326,
+          "cw_nw_hac_t": 1.3734,
+          "cw_p_value": 0.084819,
+          "dm_nw_hac_t": -1.1911,
+          "dm_p_value": 0.883192,
+          "p10_tail_pct": -13.93,
+          "classification": "Killed"
+        }
+      },
+      {
+        "target": "Maize",
+        "lag_months": 6,
+        "n_oos": 89,
+        "exhaustion_reversal": {
+          "n_oos": 89,
+          "oos_skill": -0.05555,
+          "medae_skill": -0.00924,
+          "rmse_baseline": 0.35343,
+          "rmse_model": 0.36312,
+          "dir_acc": 0.4157,
+          "baseline_acc": 0.4157,
+          "dir_lift": 0.0,
+          "cw_nw_hac_t": -1.4059,
+          "cw_p_value": 0.920118,
+          "dm_nw_hac_t": -1.4324,
+          "dm_p_value": 0.923979,
+          "p10_tail_pct": -16.54,
+          "classification": "Killed"
+        },
+        "raw_attention_level": {
+          "n_oos": 89,
+          "oos_skill": -0.31125,
+          "medae_skill": -0.36237,
+          "rmse_baseline": 0.35343,
+          "rmse_model": 0.40471,
+          "dir_acc": 0.4607,
+          "baseline_acc": 0.4157,
+          "dir_lift": 0.0449,
+          "cw_nw_hac_t": -0.1539,
+          "cw_p_value": 0.561152,
+          "dm_nw_hac_t": -1.3773,
+          "dm_p_value": 0.915797,
+          "p10_tail_pct": -16.54,
+          "classification": "Killed"
+        }
+      }
+    ],
+    "native_weekly_fred_evaluations": [
+      {
+        "fred_target": "brent",
+        "cadence_origin": "source_derived_weekly",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 1,
+        "n_oos_weeks": 460,
+        "oos_skill": 0.00054,
+        "cw_nw_hac_t": 1.6853,
+        "cw_p_value": 0.045962,
+        "dm_nw_hac_t": 0.0395,
+        "dm_p_value": 0.484247,
+        "classification": "Killed"
+      },
+      {
+        "fred_target": "brent",
+        "cadence_origin": "source_derived_weekly",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 2,
+        "n_oos_weeks": 459,
+        "oos_skill": 0.00675,
+        "cw_nw_hac_t": 2.309,
+        "cw_p_value": 0.010472,
+        "dm_nw_hac_t": 0.5132,
+        "dm_p_value": 0.303905,
+        "classification": "Killed"
+      },
+      {
+        "fred_target": "brent",
+        "cadence_origin": "source_derived_weekly",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 4,
+        "n_oos_weeks": 457,
+        "oos_skill": 0.00045,
+        "cw_nw_hac_t": 1.1585,
+        "cw_p_value": 0.123325,
+        "dm_nw_hac_t": 0.0614,
+        "dm_p_value": 0.475531,
+        "classification": "Killed"
+      },
+      {
+        "fred_target": "hh_gas",
+        "cadence_origin": "source_derived_weekly",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 1,
+        "n_oos_weeks": 460,
+        "oos_skill": -0.00652,
+        "cw_nw_hac_t": 1.041,
+        "cw_p_value": 0.148942,
+        "dm_nw_hac_t": -0.7988,
+        "dm_p_value": 0.787795,
+        "classification": "Killed"
+      },
+      {
+        "fred_target": "hh_gas",
+        "cadence_origin": "source_derived_weekly",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 2,
+        "n_oos_weeks": 459,
+        "oos_skill": -0.00892,
+        "cw_nw_hac_t": -1.5997,
+        "cw_p_value": 0.945164,
+        "dm_nw_hac_t": -2.2297,
+        "dm_p_value": 0.987116,
+        "classification": "Killed"
+      },
+      {
+        "fred_target": "hh_gas",
+        "cadence_origin": "source_derived_weekly",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 4,
+        "n_oos_weeks": 457,
+        "oos_skill": -0.00178,
+        "cw_nw_hac_t": -0.8314,
+        "cw_p_value": 0.79713,
+        "dm_nw_hac_t": -1.2135,
+        "dm_p_value": 0.887532,
+        "classification": "Killed"
+      },
+      {
+        "fred_target": "breadth",
+        "cadence_origin": "native_weekly_engine_v11",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 1,
+        "n_oos_weeks": 460,
+        "oos_skill": -0.01091,
+        "cw_nw_hac_t": -0.7315,
+        "cw_p_value": 0.767754,
+        "dm_nw_hac_t": -1.4584,
+        "dm_p_value": 0.927631,
+        "classification": "Killed"
+      },
+      {
+        "fred_target": "breadth",
+        "cadence_origin": "native_weekly_engine_v11",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 2,
+        "n_oos_weeks": 459,
+        "oos_skill": -0.01227,
+        "cw_nw_hac_t": -2.6775,
+        "cw_p_value": 0.996291,
+        "dm_nw_hac_t": -2.7858,
+        "dm_p_value": 0.99733,
+        "classification": "Killed"
+      },
+      {
+        "fred_target": "breadth",
+        "cadence_origin": "native_weekly_engine_v11",
+        "fred_frequency": "wef (Weekly, Ending Friday)",
+        "fred_aggregation_method": "avg",
+        "lead_weeks": 4,
+        "n_oos_weeks": 457,
+        "oos_skill": -0.00192,
+        "cw_nw_hac_t": 0.5422,
+        "cw_p_value": 0.293851,
+        "dm_nw_hac_t": -0.1983,
+        "dm_p_value": 0.578578,
+        "classification": "Killed"
+      }
+    ],
+    "promotable_monthly_count": 0,
+    "verdict": "Killed (0/12 monthly / fails weekly FRED HAC)"
+  },
+  "wikimedia_pageviews_auxiliary": {
+    "Palm_oil": {
+      "status": "CONNECTED",
+      "raw_sha256": "9d4e880df2ce659f256cba382381a75b120e8e59511d702448506641dc2626ac",
+      "L3": {
+        "n_oos": 104,
+        "oos_skill": -0.23412,
+        "medae_skill": -0.26569,
+        "rmse_baseline": 0.19053,
+        "rmse_model": 0.21167,
+        "dir_acc": 0.5,
+        "baseline_acc": 0.5096,
+        "dir_lift": -0.0096,
+        "cw_nw_hac_t": -1.9214,
+        "cw_p_value": 0.972661,
+        "dm_nw_hac_t": -2.3428,
+        "dm_p_value": 0.990429,
+        "p10_tail_pct": -12.51,
+        "classification": "Killed"
+      }
+    },
+    "Urea": {
+      "status": "CONNECTED",
+      "raw_sha256": "bc633a601fd1a4aba1a672b9988bb8088bd74b46929906f0da5fd4d011f61f84",
+      "L3": {
+        "n_oos": 104,
+        "oos_skill": -0.54007,
+        "medae_skill": -0.10406,
+        "rmse_baseline": 0.29262,
+        "rmse_model": 0.36314,
+        "dir_acc": 0.4519,
+        "baseline_acc": 0.4904,
+        "dir_lift": -0.0385,
+        "cw_nw_hac_t": -1.5713,
+        "cw_p_value": 0.941948,
+        "dm_nw_hac_t": -1.5795,
+        "dm_p_value": 0.942891,
+        "p10_tail_pct": -20.15,
+        "classification": "Killed"
+      }
+    },
+    "Wheat": {
+      "status": "CONNECTED",
+      "raw_sha256": "382d7089ae5292863f6b9de3177f4a0f6d8fc03d82c1a518a585cf99fa465257",
+      "L3": {
+        "n_oos": 104,
+        "oos_skill": -0.05863,
+        "medae_skill": -0.04688,
+        "rmse_baseline": 0.13814,
+        "rmse_model": 0.14213,
+        "dir_acc": 0.5288,
+        "baseline_acc": 0.5192,
+        "dir_lift": 0.0096,
+        "cw_nw_hac_t": 1.0322,
+        "cw_p_value": 0.150994,
+        "dm_nw_hac_t": -0.3866,
+        "dm_p_value": 0.650468,
+        "p10_tail_pct": -9.13,
+        "classification": "Killed"
+      }
+    }
+  }
+}

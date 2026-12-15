@@ -1,0 +1,45 @@
+{
+  "canonical_output": {
+    "independent_cluster_count": 2,
+    "convergence": [
+      "cluster[root-chirps]: CHIRPS + cluster[root-noaa]: NOAA-CPC"
+    ],
+    "divergence": [],
+    "blind_spots": [],
+    "epistemic_absence_class": "PRESENT",
+    "abstain_reason": null
+  },
+  "reserve_observation": {
+    "reserve_id": "res-001",
+    "system_id": "SYS-TEST-01",
+    "measured_capacity": 2000,
+    "current_level": 1200,
+    "unit": "MT",
+    "measurement_method": "audited_stock",
+    "is_imputed": false,
+    "as_of_record": {
+      "record_id": "r-res-001",
+      "source_id": "AUDIT-STOCK",
+      "series_id": "buffer-stock",
+      "geo_id": "SYS-TEST-01",
+      "reference_period": "2026-09",
+      "value": 1200,
+      "unit": "MT",
+      "is_imputed": false,
+      "time": {
+        "event_time": "2026-09-01T00:00:00Z",
+        "reference_period": "2026-09",
+        "published_at": "2026-09-02T00:00:00Z",
+        "first_seen_at": "2026-09-02T01:00:00Z",
+        "ingested_at": "2026-09-02T02:00:00Z",
+        "revised_at": null,
+        "decision_time": "2026-09-10T00:00:00Z"
+      },
+      "vintage_id": "AUDIT-2026-09",
+      "source_uri": "https://example.org/audit/buffer-stock",
+      "raw_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "ingest_run_id": "run-2026-09-02-001",
+      "epistemic_status": "verified"
+    }
+  }
+}

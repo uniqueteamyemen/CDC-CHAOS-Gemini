@@ -1,0 +1,6 @@
+{
+  "name": "CDC-CHAOS",
+  "description": "Founding architectural governance, As-Of integrity charter, and council review workbench for CDC-CHAOS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

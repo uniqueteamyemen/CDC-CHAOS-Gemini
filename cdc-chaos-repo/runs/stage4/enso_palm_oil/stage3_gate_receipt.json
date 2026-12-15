@@ -1,0 +1,246 @@
+{
+  "adr_id": "ADR-0001",
+  "adr_document": "docs/decisions/ADR-0001-enso-palm-oil-bridge.md",
+  "run_id": "RUN-STAGE4-ENSO-PALM-OIL-20261211",
+  "bridge_id": "ENSO_NINO34_TO_WB_PALM_OIL",
+  "verified_at": "2026-12-13T18:42:18.145Z",
+  "overall_decision": "PASS",
+  "checks": {
+    "act_03a_as_of_7_timestamps_and_non_imputed": {
+      "noaa_nino34": {
+        "passed": true,
+        "status": "PASS",
+        "errors": []
+      },
+      "wb_palm_oil": {
+        "passed": true,
+        "status": "PASS",
+        "errors": []
+      },
+      "both_is_imputed_false": true
+    },
+    "act_03b_source_lineage_independence": {
+      "passed": true,
+      "status": "PASS",
+      "output": {
+        "independent_cluster_count": 2,
+        "convergence": [
+          "cluster[ROOT-NOAA-ERSSTV5-OCEAN-SST]: NOAA-CPC-NINO34",
+          "cluster[ROOT-WB-COMMODITY-SPOT-MARKETS]: WB-PINK-SHEET-PALM-OIL"
+        ],
+        "divergence": [],
+        "blind_spots": [],
+        "epistemic_absence_class": "PRESENT",
+        "abstain_reason": null
+      },
+      "errors": [],
+      "disjoint_roots": [
+        "ROOT-NOAA-ERSSTV5-OCEAN-SST",
+        "ROOT-WB-COMMODITY-SPOT-MARKETS"
+      ]
+    },
+    "act_03e_observed_state_readiness": {
+      "decision": "ABSTAIN_NO_INVENTORY_EVIDENCE",
+      "inventory_measured": false,
+      "engine_result": {
+        "passed": false,
+        "readiness": "ABSTAIN_NO_EVIDENCE",
+        "erosion_ratio": null,
+        "errors": [
+          "MISSING_RESERVE_OBSERVATION"
+        ]
+      },
+      "epistemic_note": "Abstaining on ACT-03E physical reserve measurement: VINTAGE-ENSO-PALM-2026-11 contains no non-imputed physical palm-oil stock/inventory telemetry. Commodity prices (USD/mt) are never substituted as ReserveObservation."
+    },
+    "act_03c_absorption_and_lag_gate": {
+      "instant_absorption_counterexample": {
+        "passed": false,
+        "decision": "EXCLUDED_INSTANT_ABSORPTION",
+        "activation_path": "NONE",
+        "errors": [
+          "INSTANT_ABSORPTION_SYSTEM_OUT_OF_SCOPE"
+        ]
+      },
+      "inventory_gated_coupling_check": {
+        "passed": false,
+        "decision": "ABSTAIN_UNMEASURED_RESERVE",
+        "activation_path": "NONE",
+        "errors": [
+          "MISSING_RESERVE_OBSERVATION"
+        ]
+      },
+      "direct_cross_domain_lag_coupling": {
+        "passed": true,
+        "mode": "DIRECT_CROSS_DOMAIN_PHYSICAL_LAG",
+        "absorption_class": "DELAYED_ABSORPTION",
+        "inventory_mediation_claimed": false,
+        "lag_months_verified": [
+          6,
+          9,
+          12
+        ],
+        "peak_lag_months": 9,
+        "oos_lag_verified_post_publication": true,
+        "note": "Bridge operates via verified direct cross-domain causal lag (NOAA Nino 3.4 at M+1 -> WB Palm_oil at M+1+L, L=6,9,12) without claiming unmeasured physical inventory mediation."
+      }
+    },
+    "act_03d_adr_separation_and_kill_gate": {
+      "adr_id": "ADR-0001",
+      "run_id": "RUN-STAGE4-ENSO-PALM-OIL-20261211",
+      "adr_separated_from_run": true,
+      "replay_hash": "e84bd7f37d7d4e89fd14ce1b7160df49d91fbb53d522ff0a144383fbd50ee333",
+      "actual_transitions": 297,
+      "kill_gate_result": {
+        "passed": true,
+        "decision": "PASS",
+        "mean_bss": 0.118837,
+        "errors": []
+      }
+    },
+    "stage4_empirical_verification": {
+      "bridge_passed": true,
+      "non_overlapping_9_of_9_passed": true,
+      "live_dual_forecast_present": true,
+      "L6_momentum_oos_skill": 0.09734763960599768,
+      "L6_momentum_medae_skill": 0.06892718092991534,
+      "L6_cw_nw_hac_tstat": 4.104953964030443,
+      "L9_seasonal_ar_oos_skill": 0.14932784510787733,
+      "L9_momentum_oos_skill": 0.14826648662454545,
+      "L9_momentum_medae_skill": 0.08217022777121485,
+      "L9_cw_nw_hac_tstat": 4.1303710668391584,
+      "L9_momentum_p_skill": 0.000999000999000999
+    }
+  },
+  "schema_contracts": {
+    "as_of_records": [
+      {
+        "record_id": "REC-NOAA-NINO34-2026-11",
+        "source_id": "NOAA-CPC-NINO34",
+        "series_id": "NINO34-TOTAL-SST-CAUSAL-ANOM",
+        "geo_id": "NINO34-5N-5S-170W-120W",
+        "reference_period": "2026-11",
+        "value": 2.3490909090909167,
+        "unit": "degC_anomaly",
+        "is_imputed": false,
+        "time": {
+          "event_time": "2026-11-01T00:00:00Z",
+          "reference_period": "2026-11",
+          "published_at": "2026-12-05T00:00:00Z",
+          "first_seen_at": "2026-12-05T06:00:00Z",
+          "ingested_at": "2026-12-11T12:00:00Z",
+          "revised_at": null,
+          "decision_time": "2026-12-11T12:25:00Z"
+        },
+        "vintage_id": "VINTAGE-ENSO-PALM-2026-11",
+        "source_uri": "https://www.cpc.ncep.noaa.gov/data/indices/detrend.nino34.ascii.txt",
+        "raw_sha256": "6d07d63d9d621906f4ec5e8fc72af354d80b4c331ae8cc6da7f0719e253c6da0",
+        "ingest_run_id": "RUN-STAGE4-ENSO-PALM-OIL-20261211",
+        "epistemic_status": "verified"
+      },
+      {
+        "record_id": "REC-WB-PALM-OIL-2026-11",
+        "source_id": "WB-PINK-SHEET-PALM-OIL",
+        "series_id": "PALM-OIL-MONTHLY-USD-MT",
+        "geo_id": "GLOBAL-SPOT-EXPORT",
+        "reference_period": "2026-11",
+        "value": 1086,
+        "unit": "USD_per_mt",
+        "is_imputed": false,
+        "time": {
+          "event_time": "2026-11-01T00:00:00Z",
+          "reference_period": "2026-11",
+          "published_at": "2026-12-02T00:00:00Z",
+          "first_seen_at": "2026-12-02T12:00:00Z",
+          "ingested_at": "2026-12-11T12:00:00Z",
+          "revised_at": null,
+          "decision_time": "2026-12-11T12:25:00Z"
+        },
+        "vintage_id": "VINTAGE-ENSO-PALM-2026-11",
+        "source_uri": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+        "ingest_run_id": "RUN-STAGE4-ENSO-PALM-OIL-20261211",
+        "epistemic_status": "verified"
+      }
+    ],
+    "evidence_dependency_graph": {
+      "sources": [
+        {
+          "source_id": "NOAA-CPC-NINO34",
+          "upstream_root_ids": [
+            "ROOT-NOAA-ERSSTV5-OCEAN-SST"
+          ]
+        },
+        {
+          "source_id": "WB-PINK-SHEET-PALM-OIL",
+          "upstream_root_ids": [
+            "ROOT-WB-COMMODITY-SPOT-MARKETS"
+          ]
+        }
+      ]
+    },
+    "canonical_output": {
+      "independent_cluster_count": 2,
+      "convergence": [
+        "cluster[ROOT-NOAA-ERSSTV5-OCEAN-SST]: NOAA-CPC-NINO34",
+        "cluster[ROOT-WB-COMMODITY-SPOT-MARKETS]: WB-PINK-SHEET-PALM-OIL"
+      ],
+      "divergence": [],
+      "blind_spots": [],
+      "epistemic_absence_class": "PRESENT",
+      "abstain_reason": null
+    },
+    "adr_and_run_record": {
+      "adr_id": "ADR-0001",
+      "adr_status": "accepted",
+      "run_id": "RUN-STAGE4-ENSO-PALM-OIL-20261211",
+      "replay_hash": "e84bd7f37d7d4e89fd14ce1b7160df49d91fbb53d522ff0a144383fbd50ee333",
+      "baseline_model": "Seasonal_AR_plus_1m_3m_6m_12m_Momentum",
+      "min_folds": 5,
+      "min_transitions": 5,
+      "actual_transitions": 297,
+      "kill_gate_min_bss": 0,
+      "rolling_origin_folds": [
+        {
+          "fold_id": "E1_1985_1993",
+          "train_end": "1984-12-01T00:00:00Z",
+          "eval_start": "1985-01-01T00:00:00Z",
+          "eval_end": "1993-12-28T00:00:00Z",
+          "bs_candidate": 0.07108777,
+          "bs_baseline": 0.09327209
+        },
+        {
+          "fold_id": "E2_1994_2002",
+          "train_end": "1993-12-01T00:00:00Z",
+          "eval_start": "1994-01-01T00:00:00Z",
+          "eval_end": "2002-12-28T00:00:00Z",
+          "bs_candidate": 0.06227909,
+          "bs_baseline": 0.07046236
+        },
+        {
+          "fold_id": "E3_2003_2011",
+          "train_end": "2002-12-01T00:00:00Z",
+          "eval_start": "2003-01-01T00:00:00Z",
+          "eval_end": "2011-12-28T00:00:00Z",
+          "bs_candidate": 0.06975991,
+          "bs_baseline": 0.08507379
+        },
+        {
+          "fold_id": "E4_2012_2020",
+          "train_end": "2011-12-01T00:00:00Z",
+          "eval_start": "2012-01-01T00:00:00Z",
+          "eval_end": "2020-12-28T00:00:00Z",
+          "bs_candidate": 0.03595273,
+          "bs_baseline": 0.03725971
+        },
+        {
+          "fold_id": "E5_2021_2026",
+          "train_end": "2020-12-01T00:00:00Z",
+          "eval_start": "2021-01-01T00:00:00Z",
+          "eval_end": "2026-02-28T00:00:00Z",
+          "bs_candidate": 0.06307716,
+          "bs_baseline": 0.06470246
+        }
+      ]
+    }
+  }
+}
