@@ -1,5 +1,5 @@
 # CDC-CHAOS Live Break-to-Forecast Pipeline
-Generated: 2026-12-16T15:31:22Z · As-Of: `2026-11` · Entry: `2026-12` (`is_imputed=false`)
+Generated: 2026-12-16T16:07:07Z · As-Of: `2026-11` · Entry: `2026-12` (`is_imputed=false`)
 - Stage 3 Live Gate: **PASS** (`passed=True`, `archive_fallback=False`, `stale=[]`, `sha=49c429e3dea6`)
 - Stage 1 Financial Breadth v1.1 (Operational Tail Gate): **QUIET** (`0/8`, `tail_gate_active=False`)
 - Stage 1 Financial Co-Fracture Telemetry (`UNBACKTESTED_LOCAL_TENSION` — non-gating): **localised stress** (`cf=0`, `tension=4`; during v1.1 QUIET: `35.12%` days / `16.99 ep/quiet-yr`)

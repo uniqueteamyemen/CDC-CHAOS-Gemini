@@ -480,7 +480,8 @@ def evaluate_distribution_modes(
         "mode_D_ablations": {
             "D1_remove_v11_tail_conditioning": {
                 **d1_all,
-                "classification": "Watchlist",
+                "classification": "Operational_Tail_Baseline (EXP1/EXP4 Pinball Winner)" if pb_skill_vs_d1 <= 0.0 else "Watchlist",
+                "beats_raw_mode_c_on_pinball": pb_skill_vs_d1 <= 0.0,
             },
             "D2_remove_physical_mean_shift": {
                 **d2_all,
@@ -651,8 +652,8 @@ def main():
         "executive_verdict": {
             "Mode_A_Physical_Standalone": "Approved (Palm_oil L6/L9 & Wheat_US_HRW L9) / Watchlist (Wheat_US_HRW L6 post-2001 common window & Maize L6/L9)",
             "Mode_B_Naive_Intersection": "Killed — severe signal loss (18.4%..19.5% retention) & missed crisis catches",
-            "Mode_C_Conditional_Risk": "Approved (Risk-Band Engine for Palm_oil L6/L9 & Wheat_US_HRW L9; Watchlist for Wheat_US_HRW L6 & Maize L6/L9) — preserves Layer-1 mean skill while conditioning P10/P90 risk dispersion on causal v1.1 stress",
-            "Mode_D1_No_v11_Tails": "Watchlist — unconditional residual quantiles lose regime stress expansion (+30.7% width on Palm L6)",
+            "Mode_C_Conditional_Risk": "Approved Bridge Tier (Palm_oil L6/L9 & Wheat_US_HRW L9; Watchlist for Wheat_US_HRW L6 & Maize L6/L9) — preserves Layer-1 mean skill; per EXP1/EXP4 diagnostics, D1 serves as the active operational tail while EXP1 C2 remains non-operational Watchlist",
+            "Mode_D1_No_v11_Tails": "Operational Tail Winner (EXP1/EXP4) — unconditional residual quantiles beat raw-bucket Mode C on Pinball loss across Palm L6/L9 & Wheat L6/L9, while losing stress-regime band expansion (+30.7% width on Palm L6)",
             "Mode_D2_No_Physical_Mean": "Killed — removing physical bridge mean raises Pinball loss (+6% to +10.1% worse on Palm L6/L9)",
             "Mode_D3_Hard_Crisis_Gate": "Killed — cuts C6 episodes 37.5% and drops GFC_2008 & EURO_DEBT_2011 (6/8 -> 4/8)",
         },

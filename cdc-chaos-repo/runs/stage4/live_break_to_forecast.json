@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-live-break-to-forecast-v3",
-  "generated_at": "2026-12-16T15:31:22Z",
+  "generated_at": "2026-12-16T16:07:07Z",
   "is_imputed": false,
   "live_sources_used": {
     "noaa_cpc": {
@@ -35,7 +35,7 @@
     "passed": true,
     "status": "PASS",
     "mode": "live",
-    "decision_time": "2026-12-16T15:31:22Z",
+    "decision_time": "2026-12-16T16:07:07Z",
     "archive_fallback_used": false,
     "archive_fallback_sources": [],
     "stale_platforms": [],
@@ -120,7 +120,7 @@
           "published_at": "2026-12-03T19:31:56Z",
           "first_seen_at": "2026-12-16T15:22:11Z",
           "ingested_at": "2026-12-16T15:22:11Z",
-          "decision_time": "2026-12-16T15:31:22Z",
+          "decision_time": "2026-12-16T16:07:07Z",
           "revised_at": null
         }
       },
@@ -144,7 +144,7 @@
           "published_at": "2026-12-02T20:08:47Z",
           "first_seen_at": "2026-12-16T15:22:10Z",
           "ingested_at": "2026-12-16T15:22:10Z",
-          "decision_time": "2026-12-16T15:31:22Z",
+          "decision_time": "2026-12-16T16:07:07Z",
           "revised_at": null
         }
       },
@@ -168,7 +168,7 @@
           "published_at": "2026-12-16T15:22:09Z",
           "first_seen_at": "2026-12-16T15:22:30Z",
           "ingested_at": "2026-12-16T15:22:30Z",
-          "decision_time": "2026-12-16T15:31:22Z",
+          "decision_time": "2026-12-16T16:07:07Z",
           "revised_at": null
         }
       }
@@ -276,7 +276,14 @@
         "governance_note": "L6 Watchlist on common post-2001 CLSD window (no promotion without L9 confirmation)",
         "baseline_pct": -2.72,
         "causal_linear_pct": -4.45,
-        "prob_up": 0.39
+        "prob_up": 0.39,
+        "conditional_tail_regime": "D1_BASELINE_QUIET",
+        "tail_basis": "EXP4_WHEAT_D1_UNCONDITIONAL_WINNER",
+        "conditional_p10_pct": -20.29,
+        "conditional_p90_pct": 37.76,
+        "c2_tail_status": "REJECTED_IN_EXP4_NON_OPERATIONAL",
+        "d1_baseline_p10_pct": -20.29,
+        "d1_baseline_p90_pct": 37.76
       },
       "L9": {
         "target_month": "2027-09",
@@ -284,7 +291,14 @@
         "baseline_pct": -2.12,
         "causal_linear_pct": -4.47,
         "prob_up": 0.41,
-        "analog_median_pct": 6.85
+        "analog_median_pct": 6.85,
+        "conditional_tail_regime": "D1_BASELINE_QUIET",
+        "tail_basis": "EXP4_WHEAT_D1_UNCONDITIONAL_WINNER",
+        "conditional_p10_pct": -24.12,
+        "conditional_p90_pct": 42.92,
+        "c2_tail_status": "REJECTED_IN_EXP4_NON_OPERATIONAL",
+        "d1_baseline_p10_pct": -24.12,
+        "d1_baseline_p90_pct": 42.92
       }
     }
   ],

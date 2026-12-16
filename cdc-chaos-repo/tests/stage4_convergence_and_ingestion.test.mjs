@@ -217,6 +217,24 @@ test('Pure-stdlib Break & Anomaly (Stage A) -> Conditional Forecast (Stage B) pi
   assert.equal(wheat.stage3_status, 'PASS');
   assert.equal(wheat.L9_status, 'Approved');
   assert.equal(wheat.L6_status, 'Watchlist');
+  assert.equal(wheat.L9.tail_basis, 'EXP4_WHEAT_D1_UNCONDITIONAL_WINNER');
+  assert.equal(wheat.L9.conditional_p10_pct, -24.12);
+  assert.equal(wheat.L9.conditional_p90_pct, 42.92);
+  assert.equal(wheat.L9.c2_tail_status, 'REJECTED_IN_EXP4_NON_OPERATIONAL');
+  assert.equal(wheat.L6.conditional_p10_pct, -20.29);
+  assert.equal(wheat.L6.conditional_p90_pct, 37.76);
+
+  const fwdPath = path.join(REPO_ROOT, 'runs/stage4/forward_predictions_log.jsonl');
+  assert.equal(fs.existsSync(fwdPath), true, 'forward_predictions_log.jsonl must exist');
+  const fwdLines = fs.readFileSync(fwdPath, 'utf8').trim().split(/\r?\n/).filter(Boolean);
+  assert.ok(fwdLines.length >= 1, 'forward_predictions_log.jsonl must hold at least 1 clean live record');
+  for (const line of fwdLines) {
+    const rec = JSON.parse(line);
+    assert.equal(rec.is_imputed, false);
+    assert.equal(rec.stage3_gate_passed, true);
+    assert.equal(rec.archive_fallback_used, false);
+    assert.ok(rec.decision_window && rec.input_vintages_sha256);
+  }
 
   // Cross-verify Stage 3 JS live gate engine against Python live_break_to_forecast validated_records
   const valRecords = btf.stage3_gate_audit?.validated_records || {};
@@ -292,6 +310,19 @@ res_blocked = rbf.run_pipeline(
     skip_stage_a_refresh=True,
 )
 
+# 4. STALE core platform (e.g. fred=STALE in registry) -> must NOT append forward prediction log
+stale_reg_path = tmp / "stale_registry.json"
+real_reg = json.loads((repo_root / "runs" / "live_vintages" / "platform_registry.json").read_text(encoding="utf-8"))
+real_reg["platforms"]["fred"]["status"] = "STALE"
+stale_reg_path.write_text(json.dumps(real_reg, indent=2), encoding="utf-8")
+log_stale = tmp / "forward_stale.jsonl"
+res_stale = rbf.run_pipeline(
+    registry_path=stale_reg_path,
+    out_dir=tmp / "out_stale",
+    log_path=log_stale,
+    skip_stage_a_refresh=True,
+)
+
 print(json.dumps({
     "res_watch": res_watch,
     "res_alarm": res_alarm,
@@ -301,6 +332,8 @@ print(json.dumps({
     "fallback_log_exists": log_fallback.exists(),
     "res_blocked": res_blocked,
     "blocked_log_exists": log_blocked.exists(),
+    "res_stale_log": res_stale["forward_prediction_log"],
+    "stale_log_exists": log_stale.exists(),
 }))
 `;
     const stdout = execFileSync('python3', ['-c', pyScript], {
@@ -351,6 +384,12 @@ print(json.dumps({
     assert.ok(report.res_blocked.stage3_gate_audit.per_source.fred.errors.includes('DISQUALIFIED_IMPUTED_OR_UNFLAGGED'));
     assert.ok(report.res_blocked.stage3_gate_audit.per_source.fred.errors.includes('LOOKAHEAD_VIOLATION_INGESTED_AFTER_DECISION'));
     assert.equal(report.blocked_log_exists, false);
+
+    // Check STALE core platform blocks forward_predictions_log.jsonl appending
+    assert.equal(report.res_stale_log.appended, false);
+    assert.equal(report.res_stale_log.reason, 'CORE_PLATFORM_STALE_DISQUALIFIED');
+    assert.deepEqual(report.res_stale_log.stale_core_platforms, ['fred']);
+    assert.equal(report.stale_log_exists, false);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

@@ -35,7 +35,7 @@ npm run dev
 Run inside `cdc-chaos-repo/` (using `working-directory: cdc-chaos-repo`, matching root `.github/workflows/*.yml`):
 
 ```bash
-# Step 1: Run all 27 deterministic unit, Stage 3 parity, WATCH/ALARM, & governance contract tests
+# Step 1: Run all deterministic unit, Stage 3 parity, WATCH/ALARM, & governance contract tests
 node --test tests/*.test.mjs
 
 # Step 2: Re-compute Stage A (Break/Anomaly + local v1.1) -> Stage B (Conditional Forecasts + Stage 3 gate)
@@ -59,9 +59,9 @@ node scripts/validate-activities.mjs
 ```
 
 Expected key invariants after Step 1–4:
-- `27/27` unit tests pass (`tests/*.test.mjs`).
+- All governance & Stage 3/Stage 4 tests pass (`node --test tests/*.test.mjs`).
 - `runs/stage4/live_break_to_forecast.json` emits `schema_version = "cdc-chaos-live-break-to-forecast-v3"`, `is_imputed = false`, `stage3_gate_audit.passed = true` (or explicit `DEGRADED_ARCHIVE_FALLBACK` / `BLOCKED_STAGE3_GATE` status downgrade on missing/failing live vintages), and `co_fracture_overrides_forecast_tails = false`.
-- `runs/stage4/forward_predictions_log.jsonl` appends clean immutable forward predictions idempotently (keyed on `(decision_window, input_vintages_sha256)`) ONLY when Stage 3 passes without `ARCHIVE_FALLBACK` or imputation.
+- `runs/stage4/forward_predictions_log.jsonl` appends clean immutable forward predictions idempotently (keyed on `(decision_window, input_vintages_sha256)`) ONLY when Stage 3 passes with `LAST_GOOD` core sources (`noaa_cpc`, `wb_pink_sheet`, `fred`) and without `ARCHIVE_FALLBACK`, `STALE` fallback, or imputation.
 - `runs/stage4/diagnostics/exp3_cofracture_oos_benchmark.json` proves `CF_LOCAL_TENSION` (`cf>=1 or tension>=2`), `CF_HARD_BREAK_GE1`, and `CF_MODERATE_GE2` return `REJECT_AS_TAIL_GATE`.
 - `runs/stage4/diagnostics/exp4_wheat_mode_c.json` proves `Urea -> Wheat_US_HRW` preserves `L6 Watchlist` / `L9 Approved` and keeps `D1` unconditional tails optimal over `C2`.
 - `stage3_gate_engine.mjs` defaults to `{ mode: 'live' }` (enforcing `ingested_at <= decision_time`) while explicitly supporting `{ mode: 'historical_replay' }` (`published_at <= decision_time`).

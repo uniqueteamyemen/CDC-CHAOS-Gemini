@@ -708,10 +708,14 @@ interface UnifiedObservatoryState {
       'L6' | 'L9',
       {
         span?: string;
+        eval_span?: string;
+        common_span?: string;
         n_eval?: number;
         n_common_full?: number;
         stress_months?: number;
+        stress_eval_months?: number;
         c1_avg_shrinkage_in_stress?: number;
+        c1_avg_shrinkage_when_active_stress?: number;
         c2_avg_kappa_in_stress?: number;
         models?: Record<
           string,
@@ -1597,10 +1601,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                     </span>
                   </div>
                   <div dir="ltr" className="font-mono text-slate-700 text-right">
-                    L9 Approved ({btfWheat?.L9?.target_month ?? '—'}): Causal {fmtSigned(btfWheat?.L9?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfWheat?.L9?.baseline_pct, 2, '%')} · Analog Median {fmtSigned(btfWheat?.L9?.analog_median_pct, 2, '%')}
+                    L9 Approved ({btfWheat?.L9?.target_month ?? '—'}): Causal {fmtSigned(btfWheat?.L9?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfWheat?.L9?.baseline_pct, 2, '%')} · Analog Median {fmtSigned(btfWheat?.L9?.analog_median_pct, 2, '%')} · {btfWheat?.L9?.conditional_tail_regime ?? '—'} (D1 P10 {fmtSigned(btfWheat?.L9?.conditional_p10_pct, 2, '%')} / P90 {fmtSigned(btfWheat?.L9?.conditional_p90_pct, 2, '%')})
                   </div>
                   <div dir="ltr" className="font-mono text-amber-700 text-right">
-                    L6 Watchlist ({btfWheat?.L6?.target_month ?? '—'}): Causal {fmtSigned(btfWheat?.L6?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfWheat?.L6?.baseline_pct, 2, '%')} (خاضع لحوكمة المراقبة)
+                    L6 Watchlist ({btfWheat?.L6?.target_month ?? '—'}): Causal {fmtSigned(btfWheat?.L6?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfWheat?.L6?.baseline_pct, 2, '%')} · D1 P10 {fmtSigned(btfWheat?.L6?.conditional_p10_pct, 2, '%')} (خاضع لحوكمة المراقبة)
                   </div>
                 </div>
               </div>
@@ -2586,7 +2590,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <span dir="ltr" className="font-mono font-semibold text-blue-900">CLSD-01</span>
                 <span aria-hidden="true">·</span>
-                <span>توزيع المخاطر الشرطي Mode C (متوسط فيزيائي × ذيول التوتر المالي v1.1)</span>
+                <span>توزيع المخاطر الشرطي Mode C (متوسط فيزيائي × ذيول D1 المعتمدة تشغيلياً بعد EXP1/EXP4)</span>
               </div>
               <h2 className="mt-1 text-lg font-bold text-slate-900">
                 5. مصفوفة الاقتران العابر للطبقات CLSD-01 (أوضاع A / B / C / D بما فيها Maize)
@@ -2712,10 +2716,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="font-bold text-slate-900">
-                    التجربة 1 — مقارنة إصلاح Mode C لـ <span dir="ltr" className="font-mono">Palm_oil</span> ({diagHorizon}: {hzData?.span ?? '—'}, n={hzData?.n_eval ?? 0}/{hzData?.n_common_full ?? 0}, stress={hzData?.stress_months ?? 0})
+                    التجربة 1 — مقارنة إصلاح Mode C لـ <span dir="ltr" className="font-mono">Palm_oil</span> ({diagHorizon}: {hzData?.eval_span ?? hzData?.span ?? '—'}, n={hzData?.n_eval ?? 0}/{hzData?.n_common_full ?? 0}, stress={hzData?.stress_eval_months ?? hzData?.stress_months ?? 0})
                   </div>
                   <div dir="ltr" className="font-mono text-slate-600 tabular-nums">
-                    C1 shrink={hzData?.c1_avg_shrinkage_in_stress?.toFixed(4) ?? '—'} · C2 kappa={hzData?.c2_avg_kappa_in_stress?.toFixed(4) ?? '—'}
+                    C1 shrink={(hzData?.c1_avg_shrinkage_when_active_stress ?? hzData?.c1_avg_shrinkage_in_stress)?.toFixed(4) ?? '—'} · C2 kappa={hzData?.c2_avg_kappa_in_stress?.toFixed(4) ?? '—'}
                   </div>
                 </div>
 

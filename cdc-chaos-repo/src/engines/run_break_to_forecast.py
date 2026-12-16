@@ -159,6 +159,25 @@ def build_tail_spec(exp1_horizons: dict, lag_key: str, v11_stress_active: bool) 
     }
 
 
+def build_wheat_tail_spec(exp4_horizons: dict, lag_key: str, v11_stress_active: bool) -> dict:
+    """
+    Expose EXP4's verified D1 unconditional quantiles on Urea -> Wheat_US_HRW
+    (EXP4 rejected C1/C2/C3 for grains because D1 beat all conditional variants on Pinball loss).
+    """
+    h = exp4_horizons.get(lag_key, {})
+    models = h.get("models", {})
+    d1 = models.get("D1", {})
+    return {
+        "conditional_tail_regime": "D1_OPERATIONAL_V11_STRESS_WATCH" if v11_stress_active else "D1_BASELINE_QUIET",
+        "tail_basis": "EXP4_WHEAT_D1_UNCONDITIONAL_WINNER",
+        "conditional_p10_pct": r2(d1.get("mean_p10_pct")),
+        "conditional_p90_pct": r2(d1.get("mean_p90_pct")),
+        "c2_tail_status": "REJECTED_IN_EXP4_NON_OPERATIONAL",
+        "d1_baseline_p10_pct": r2(d1.get("mean_p10_pct")),
+        "d1_baseline_p90_pct": r2(d1.get("mean_p90_pct")),
+    }
+
+
 def validate_as_of_live_record(record: object) -> dict:
     """Python parity implementation of stage3_gate_engine.mjs validateAsOfRecord(mode='live')."""
     errors: list[str] = []
@@ -508,6 +527,17 @@ def append_forward_prediction_log(
         return {"appended": False, "reason": "STAGE3_GATE_NOT_PASSED", "log_path": display_path}
     if audit.get("archive_fallback_used"):
         return {"appended": False, "reason": "ARCHIVE_FALLBACK_DISQUALIFIED", "log_path": display_path}
+    core_stale = sorted(
+        p for p in (audit.get("stale_platforms") or [])
+        if p in ("noaa_cpc", "wb_pink_sheet", "fred")
+    )
+    if core_stale:
+        return {
+            "appended": False,
+            "reason": "CORE_PLATFORM_STALE_DISQUALIFIED",
+            "stale_core_platforms": core_stale,
+            "log_path": display_path,
+        }
 
     decision_window = payload.get("decision_window")
     input_sha = audit.get("input_vintages_sha256")
@@ -577,7 +607,14 @@ def append_forward_prediction_log(
     }
 
     target.parent.mkdir(parents=True, exist_ok=True)
+    needs_leading_newline = False
+    if target.exists() and target.stat().st_size > 0:
+        with target.open("rb") as rfh:
+            rfh.seek(-1, 2)
+            needs_leading_newline = rfh.read(1) != b"\n"
     with target.open("a", encoding="utf-8") as fh:
+        if needs_leading_newline:
+            fh.write("\n")
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
     return {
@@ -667,8 +704,14 @@ def run_pipeline(
     exp1 = json.loads(exp1_path.read_text(encoding="utf-8")) if exp1_path.exists() else {}
     exp1_horizons = exp1.get("horizons", {})
 
+    exp4_path = OUT_DIR / "diagnostics" / "exp4_wheat_mode_c.json"
+    exp4 = json.loads(exp4_path.read_text(encoding="utf-8")) if exp4_path.exists() else {}
+    exp4_horizons = exp4.get("horizons", {})
+
     tail_l6 = build_tail_spec(exp1_horizons, "L6", v11_stress_active)
     tail_l9 = build_tail_spec(exp1_horizons, "L9", v11_stress_active)
+    wheat_tail_l6 = build_wheat_tail_spec(exp4_horizons, "L6", v11_stress_active)
+    wheat_tail_l9 = build_wheat_tail_spec(exp4_horizons, "L9", v11_stress_active)
 
     registry = None
     if active_registry_path.exists():
@@ -784,6 +827,7 @@ def run_pipeline(
                     "baseline_pct": r2(wheat_fc_l6.get("baseline_seasonal_ar_mom", {}).get("pct_change")),
                     "causal_linear_pct": r2(wheat_fc_l6.get("causal_linear_forecast", {}).get("pct_change")),
                     "prob_up": r2(wheat_fc_l6.get("causal_linear_forecast", {}).get("prob_up")),
+                    **wheat_tail_l6,
                 },
                 "L9": {
                     "target_month": wheat_fc_l9.get("target_month"),
@@ -792,6 +836,7 @@ def run_pipeline(
                     "causal_linear_pct": r2(wheat_fc_l9.get("causal_linear_forecast", {}).get("pct_change")),
                     "prob_up": r2(wheat_fc_l9.get("causal_linear_forecast", {}).get("prob_up")),
                     "analog_median_pct": r2(wheat_fc_l9.get("empirical_analog_band", {}).get("median_pct")),
+                    **wheat_tail_l9,
                 },
             },
         ],

@@ -1,0 +1,9 @@
+{
+  "name": "cdc-chaos-governance",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

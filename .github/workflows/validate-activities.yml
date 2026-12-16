@@ -22,13 +22,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
-      - name: Install Ajv 2020 JSON Schema validators
-        run: npm install --no-save ajv ajv-formats
+      - name: Install governance validator dependencies
+        run: npm ci --no-audit --no-fund
 
       - name: Validate activities matrix (D1 + D2 + D3 gate & Stage 3 tests)
         run: node scripts/validate-activities.mjs
