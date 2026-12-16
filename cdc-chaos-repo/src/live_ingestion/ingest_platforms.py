@@ -686,9 +686,10 @@ def ingest_federal_register(snap_date: str, reg_entry: dict | None) -> dict:
 
 def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
     started_at = utc_now_iso()
+    end_stamp = f"{snap_date.replace('-', '')}235959"
     queries = {
-        "fertwheat": "https://api.gdeltproject.org/api/v2/doc/doc?query=(fertilizer%20OR%20urea%20OR%20wheat)%20(shortage%20OR%20crisis%20OR%20export)&mode=timelinevolraw&STARTDATETIME=20261101000000&ENDDATETIME=20261213235959&format=json",
-        "palm_el_nino": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22palm%20oil%22%20OR%20drought)%20(Indonesia%20OR%20Malaysia)&mode=timelinevolraw&STARTDATETIME=20261101000000&ENDDATETIME=20261213235959&format=json",
+        "fertwheat": f"https://api.gdeltproject.org/api/v2/doc/doc?query=(fertilizer%20OR%20urea%20OR%20wheat)%20(shortage%20OR%20crisis%20OR%20export)&mode=timelinevolraw&STARTDATETIME=20261101000000&ENDDATETIME={end_stamp}&format=json",
+        "palm_el_nino": f"https://api.gdeltproject.org/api/v2/doc/doc?query=(%22palm%20oil%22%20OR%20drought)%20(Indonesia%20OR%20Malaysia)&mode=timelinevolraw&STARTDATETIME=20261101000000&ENDDATETIME={end_stamp}&format=json",
     }
     raw_files: dict[str, bytes] = {}
     results: dict[str, dict] = {}
@@ -699,11 +700,11 @@ def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
 
     for idx_q, (name, url) in enumerate(queries.items()):
         if idx_q > 0:
-            time.sleep(2.5)
+            time.sleep(6.0)
         cache_path = cache_dir / f"gdelt_{name}.json"
         fetched_live = False
         last_err: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 data, _, status = http_get(url, timeout=15)
                 payload = json.loads(data.decode("utf-8", "replace"))
@@ -724,8 +725,8 @@ def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
                 break
             except Exception as err:
                 last_err = err
-                if "429" in str(err) and attempt < 2:
-                    time.sleep(3.5 * (attempt + 1))
+                if "429" in str(err) and attempt < 3:
+                    time.sleep(6.0 * (attempt + 1))
                     continue
                 break
 
@@ -753,8 +754,11 @@ def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
                     "cache_used": False,
                 }
 
-    if success_count == 0 and not any(r.get("cache_used") for r in results.values()):
-        raise RuntimeError("; ".join(errors) or "All GDELT live queries failed")
+    if success_count == 0:
+        if reg_entry and reg_entry.get("last_good"):
+            raise RuntimeError("; ".join(errors) or "All GDELT live queries failed")
+        if not any(r.get("cache_used") for r in results.values()):
+            raise RuntimeError("; ".join(errors) or "All GDELT live queries failed")
 
     # Preserve historical 2017..2026 archive linkage if present
     hist_seed = Path("/tmp/multi_platform_convergence/raw/GDELT_FERTILIZER_WHEAT_SHOCK.json")

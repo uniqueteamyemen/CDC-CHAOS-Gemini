@@ -851,7 +851,7 @@ export function collectAnalystDossierFiles(
     ...walkDirectory(
       repoDir,
       '02_cdc_chaos_stage4',
-      new Set(['.git', '__pycache__', '.DS_Store']),
+      new Set(['.git', '__pycache__', '.DS_Store', 'node_modules']),
     ),
   );
 
