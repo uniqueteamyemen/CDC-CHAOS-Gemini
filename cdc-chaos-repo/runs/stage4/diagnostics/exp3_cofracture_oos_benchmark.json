@@ -1,0 +1,1185 @@
+{
+  "schema_version": "cdc-chaos-exp3-cofracture-oos-v1",
+  "generated_at": "2026-12-15T21:35:23Z",
+  "is_imputed": false,
+  "fred_snapshot_dir": "runs/live_vintages/fred/2026-12-15",
+  "co_fracture_as_of": "2026-12-15",
+  "causal_guarantee": "Co-Fracture rolling quantiles shift(1) min_periods=252 window=756; CLSD-01 tail expansion strictly obs_idx=t_D-1 with matured residuals t_D_j+L<=t_D-1.",
+  "part_A_crisis_anchor_benchmark_post_2005": [
+    {
+      "rule_id": "CF_LOCAL_TENSION",
+      "label": "Co-Fracture: cf >= 1 OR tension >= 2 (live 2026-12-15 trigger)",
+      "eval_span": "2005-01-03..2026-12-15",
+      "eval_years": 21.95,
+      "n_business_days": 5727,
+      "active_days": 2243,
+      "active_days_pct": 39.17,
+      "episodes_total": 21,
+      "episodes_per_year": 0.96,
+      "anchors_caught": "7/8",
+      "catches": 7,
+      "early_catches": 6,
+      "false_alarm_episodes": 15,
+      "false_alarms_per_year": 0.683,
+      "episode_precision_pct": 28.6,
+      "anchors": [
+        {
+          "anchor": "NBER_2007",
+          "anchor_date": "2007-12-01",
+          "caught": true,
+          "first_signal_date": "2007-11-01",
+          "lead_days": 30,
+          "early": true
+        },
+        {
+          "anchor": "GFC_2008",
+          "anchor_date": "2008-09-15",
+          "caught": true,
+          "first_signal_date": "2008-08-18",
+          "lead_days": 28,
+          "early": true
+        },
+        {
+          "anchor": "EURO_DEBT_2011",
+          "anchor_date": "2011-08-05",
+          "caught": true,
+          "first_signal_date": "2011-08-05",
+          "lead_days": 0,
+          "early": false
+        },
+        {
+          "anchor": "OIL_DECLINE_2014",
+          "anchor_date": "2014-06-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "HY_ENERGY_2015",
+          "anchor_date": "2015-12-11",
+          "caught": true,
+          "first_signal_date": "2015-11-13",
+          "lead_days": 28,
+          "early": true
+        },
+        {
+          "anchor": "COVID_2020",
+          "anchor_date": "2020-02-01",
+          "caught": true,
+          "first_signal_date": "2020-01-07",
+          "lead_days": 25,
+          "early": true
+        },
+        {
+          "anchor": "UKRAINE_2022",
+          "anchor_date": "2022-02-24",
+          "caught": true,
+          "first_signal_date": "2022-01-31",
+          "lead_days": 24,
+          "early": true
+        },
+        {
+          "anchor": "SVB_2023",
+          "anchor_date": "2023-03-10",
+          "caught": true,
+          "first_signal_date": "2023-03-07",
+          "lead_days": 3,
+          "early": true
+        }
+      ]
+    },
+    {
+      "rule_id": "CF_STRICT_TENSION",
+      "label": "Co-Fracture: cf >= 1 OR tension >= 3",
+      "eval_span": "2005-01-03..2026-12-15",
+      "eval_years": 21.95,
+      "n_business_days": 5727,
+      "active_days": 1161,
+      "active_days_pct": 20.27,
+      "episodes_total": 45,
+      "episodes_per_year": 2.05,
+      "anchors_caught": "7/8",
+      "catches": 7,
+      "early_catches": 5,
+      "false_alarm_episodes": 39,
+      "false_alarms_per_year": 1.777,
+      "episode_precision_pct": 13.3,
+      "anchors": [
+        {
+          "anchor": "NBER_2007",
+          "anchor_date": "2007-12-01",
+          "caught": true,
+          "first_signal_date": "2007-11-01",
+          "lead_days": 30,
+          "early": true
+        },
+        {
+          "anchor": "GFC_2008",
+          "anchor_date": "2008-09-15",
+          "caught": true,
+          "first_signal_date": "2008-08-21",
+          "lead_days": 25,
+          "early": true
+        },
+        {
+          "anchor": "EURO_DEBT_2011",
+          "anchor_date": "2011-08-05",
+          "caught": true,
+          "first_signal_date": "2011-08-08",
+          "lead_days": -3,
+          "early": false
+        },
+        {
+          "anchor": "OIL_DECLINE_2014",
+          "anchor_date": "2014-06-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "HY_ENERGY_2015",
+          "anchor_date": "2015-12-11",
+          "caught": true,
+          "first_signal_date": "2015-12-01",
+          "lead_days": 10,
+          "early": true
+        },
+        {
+          "anchor": "COVID_2020",
+          "anchor_date": "2020-02-01",
+          "caught": true,
+          "first_signal_date": "2020-01-14",
+          "lead_days": 18,
+          "early": true
+        },
+        {
+          "anchor": "UKRAINE_2022",
+          "anchor_date": "2022-02-24",
+          "caught": true,
+          "first_signal_date": "2022-02-10",
+          "lead_days": 14,
+          "early": true
+        },
+        {
+          "anchor": "SVB_2023",
+          "anchor_date": "2023-03-10",
+          "caught": true,
+          "first_signal_date": "2023-03-13",
+          "lead_days": -3,
+          "early": false
+        }
+      ]
+    },
+    {
+      "rule_id": "CF_HARD_BREAK_GE1",
+      "label": "Co-Fracture: cf >= 1 (hard break only)",
+      "eval_span": "2005-01-03..2026-12-15",
+      "eval_years": 21.95,
+      "n_business_days": 5727,
+      "active_days": 342,
+      "active_days_pct": 5.97,
+      "episodes_total": 41,
+      "episodes_per_year": 1.87,
+      "anchors_caught": "5/8",
+      "catches": 5,
+      "early_catches": 4,
+      "false_alarm_episodes": 36,
+      "false_alarms_per_year": 1.64,
+      "episode_precision_pct": 12.2,
+      "anchors": [
+        {
+          "anchor": "NBER_2007",
+          "anchor_date": "2007-12-01",
+          "caught": true,
+          "first_signal_date": "2007-11-23",
+          "lead_days": 8,
+          "early": true
+        },
+        {
+          "anchor": "GFC_2008",
+          "anchor_date": "2008-09-15",
+          "caught": true,
+          "first_signal_date": "2008-09-04",
+          "lead_days": 11,
+          "early": true
+        },
+        {
+          "anchor": "EURO_DEBT_2011",
+          "anchor_date": "2011-08-05",
+          "caught": true,
+          "first_signal_date": "2011-08-08",
+          "lead_days": -3,
+          "early": false
+        },
+        {
+          "anchor": "OIL_DECLINE_2014",
+          "anchor_date": "2014-06-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "HY_ENERGY_2015",
+          "anchor_date": "2015-12-11",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "COVID_2020",
+          "anchor_date": "2020-02-01",
+          "caught": true,
+          "first_signal_date": "2020-01-14",
+          "lead_days": 18,
+          "early": true
+        },
+        {
+          "anchor": "UKRAINE_2022",
+          "anchor_date": "2022-02-24",
+          "caught": true,
+          "first_signal_date": "2022-02-10",
+          "lead_days": 14,
+          "early": true
+        },
+        {
+          "anchor": "SVB_2023",
+          "anchor_date": "2023-03-10",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        }
+      ]
+    },
+    {
+      "rule_id": "CF_MODERATE_GE2",
+      "label": "Co-Fracture: cf >= 2 (moderate regime)",
+      "eval_span": "2005-01-03..2026-12-15",
+      "eval_years": 21.95,
+      "n_business_days": 5727,
+      "active_days": 78,
+      "active_days_pct": 1.36,
+      "episodes_total": 13,
+      "episodes_per_year": 0.59,
+      "anchors_caught": "0/8",
+      "catches": 0,
+      "early_catches": 0,
+      "false_alarm_episodes": 13,
+      "false_alarms_per_year": 0.592,
+      "episode_precision_pct": 0.0,
+      "anchors": [
+        {
+          "anchor": "NBER_2007",
+          "anchor_date": "2007-12-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "GFC_2008",
+          "anchor_date": "2008-09-15",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "EURO_DEBT_2011",
+          "anchor_date": "2011-08-05",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "OIL_DECLINE_2014",
+          "anchor_date": "2014-06-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "HY_ENERGY_2015",
+          "anchor_date": "2015-12-11",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "COVID_2020",
+          "anchor_date": "2020-02-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "UKRAINE_2022",
+          "anchor_date": "2022-02-24",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "SVB_2023",
+          "anchor_date": "2023-03-10",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        }
+      ]
+    },
+    {
+      "rule_id": "V11_WATCH_OR_ALARM",
+      "label": "Reverse-Miner v1.1: WATCH or ALARM (current tail gate)",
+      "eval_span": "2005-01-03..2026-12-15",
+      "eval_years": 21.95,
+      "n_business_days": 5727,
+      "active_days": 610,
+      "active_days_pct": 10.65,
+      "episodes_total": 31,
+      "episodes_per_year": 1.41,
+      "anchors_caught": "6/8",
+      "catches": 6,
+      "early_catches": 3,
+      "false_alarm_episodes": 25,
+      "false_alarms_per_year": 1.139,
+      "episode_precision_pct": 19.4,
+      "anchors": [
+        {
+          "anchor": "NBER_2007",
+          "anchor_date": "2007-12-01",
+          "caught": true,
+          "first_signal_date": "2007-11-01",
+          "lead_days": 30,
+          "early": true
+        },
+        {
+          "anchor": "GFC_2008",
+          "anchor_date": "2008-09-15",
+          "caught": true,
+          "first_signal_date": "2008-09-19",
+          "lead_days": -4,
+          "early": false
+        },
+        {
+          "anchor": "EURO_DEBT_2011",
+          "anchor_date": "2011-08-05",
+          "caught": true,
+          "first_signal_date": "2011-07-29",
+          "lead_days": 7,
+          "early": true
+        },
+        {
+          "anchor": "OIL_DECLINE_2014",
+          "anchor_date": "2014-06-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "HY_ENERGY_2015",
+          "anchor_date": "2015-12-11",
+          "caught": true,
+          "first_signal_date": "2015-12-11",
+          "lead_days": 0,
+          "early": false
+        },
+        {
+          "anchor": "COVID_2020",
+          "anchor_date": "2020-02-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "UKRAINE_2022",
+          "anchor_date": "2022-02-24",
+          "caught": true,
+          "first_signal_date": "2022-02-11",
+          "lead_days": 13,
+          "early": true
+        },
+        {
+          "anchor": "SVB_2023",
+          "anchor_date": "2023-03-10",
+          "caught": true,
+          "first_signal_date": "2023-03-10",
+          "lead_days": 0,
+          "early": false
+        }
+      ]
+    },
+    {
+      "rule_id": "V11_ALARM_ONLY",
+      "label": "Reverse-Miner v1.1: ALARM only (canonical crisis benchmark)",
+      "eval_span": "2005-01-03..2026-12-15",
+      "eval_years": 21.95,
+      "n_business_days": 5727,
+      "active_days": 280,
+      "active_days_pct": 4.89,
+      "episodes_total": 16,
+      "episodes_per_year": 0.73,
+      "anchors_caught": "6/8",
+      "catches": 6,
+      "early_catches": 3,
+      "false_alarm_episodes": 10,
+      "false_alarms_per_year": 0.456,
+      "episode_precision_pct": 37.5,
+      "anchors": [
+        {
+          "anchor": "NBER_2007",
+          "anchor_date": "2007-12-01",
+          "caught": true,
+          "first_signal_date": "2007-11-09",
+          "lead_days": 22,
+          "early": true
+        },
+        {
+          "anchor": "GFC_2008",
+          "anchor_date": "2008-09-15",
+          "caught": true,
+          "first_signal_date": "2008-09-19",
+          "lead_days": -4,
+          "early": false
+        },
+        {
+          "anchor": "EURO_DEBT_2011",
+          "anchor_date": "2011-08-05",
+          "caught": true,
+          "first_signal_date": "2011-07-29",
+          "lead_days": 7,
+          "early": true
+        },
+        {
+          "anchor": "OIL_DECLINE_2014",
+          "anchor_date": "2014-06-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "HY_ENERGY_2015",
+          "anchor_date": "2015-12-11",
+          "caught": true,
+          "first_signal_date": "2015-12-11",
+          "lead_days": 0,
+          "early": false
+        },
+        {
+          "anchor": "COVID_2020",
+          "anchor_date": "2020-02-01",
+          "caught": false,
+          "first_signal_date": null,
+          "lead_days": null,
+          "early": false
+        },
+        {
+          "anchor": "UKRAINE_2022",
+          "anchor_date": "2022-02-24",
+          "caught": true,
+          "first_signal_date": "2022-02-11",
+          "lead_days": 13,
+          "early": true
+        },
+        {
+          "anchor": "SVB_2023",
+          "anchor_date": "2023-03-10",
+          "caught": true,
+          "first_signal_date": "2023-03-10",
+          "lead_days": 0,
+          "early": false
+        }
+      ]
+    }
+  ],
+  "part_B_clsd01_tail_benchmark": {
+    "CF_LOCAL_TENSION": {
+      "label": "Co-Fracture: cf >= 1 OR tension >= 2 (live 2026-12-15 trigger)",
+      "palm_L6": {
+        "pair": "ENSO_Rel34_Gated_0.5C -> Palm_oil",
+        "lag_months": 6,
+        "eval_span": "2003-10..2026-05",
+        "n_eval": 272,
+        "trigger_active_months": 216,
+        "trigger_active_share_pct": 79.41,
+        "avg_kappa_when_active": 1.0717,
+        "v11_avg_kappa_in_stress": 1.2649,
+        "d1_baseline": {
+          "pinball_loss": 0.03855,
+          "interval_coverage_80": 0.7426,
+          "interval_coverage_80_when_trigger_active": 0.7037,
+          "mean_p10_pct": -15.77,
+          "p10_when_trigger_active_pct": -15.6
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.03856,
+          "interval_coverage_80": 0.7574,
+          "interval_coverage_80_when_trigger_active": 0.7222,
+          "mean_p10_pct": -16.56,
+          "p10_when_trigger_active_pct": -16.6,
+          "pinball_skill_vs_D1": -0.00024,
+          "pinball_dm_vs_D1_t": -0.031,
+          "pinball_dm_vs_D1_p": 0.512345,
+          "pinball_skill_vs_v11_C2": -0.01306,
+          "pinball_dm_vs_v11_C2_t": -0.9566,
+          "pinball_dm_vs_v11_C2_p": 0.83062
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.03806,
+          "interval_coverage_80": 0.7574,
+          "interval_coverage_80_when_trigger_active": 0.7222,
+          "mean_p10_pct": -16.46,
+          "p10_when_trigger_active_pct": -16.45,
+          "pinball_skill_vs_D1": 0.01265
+        }
+      },
+      "palm_L9": {
+        "pair": "ENSO_Rel34_Gated_0.5C -> Palm_oil",
+        "lag_months": 9,
+        "eval_span": "2004-01..2026-02",
+        "n_eval": 266,
+        "trigger_active_months": 210,
+        "trigger_active_share_pct": 78.95,
+        "avg_kappa_when_active": 1.0353,
+        "v11_avg_kappa_in_stress": 1.0554,
+        "d1_baseline": {
+          "pinball_loss": 0.04504,
+          "interval_coverage_80": 0.7406,
+          "interval_coverage_80_when_trigger_active": 0.7,
+          "mean_p10_pct": -20.01,
+          "p10_when_trigger_active_pct": -19.55
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.04521,
+          "interval_coverage_80": 0.7632,
+          "interval_coverage_80_when_trigger_active": 0.7286,
+          "mean_p10_pct": -20.46,
+          "p10_when_trigger_active_pct": -20.13,
+          "pinball_skill_vs_D1": -0.0037,
+          "pinball_dm_vs_D1_t": -0.8849,
+          "pinball_dm_vs_D1_p": 0.811881,
+          "pinball_skill_vs_v11_C2": -0.00792,
+          "pinball_dm_vs_v11_C2_t": -1.3925,
+          "pinball_dm_vs_v11_C2_p": 0.91812
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.04485,
+          "interval_coverage_80": 0.7481,
+          "interval_coverage_80_when_trigger_active": 0.7095,
+          "mean_p10_pct": -20.2,
+          "p10_when_trigger_active_pct": -19.79,
+          "pinball_skill_vs_D1": 0.00418
+        }
+      },
+      "wheat_L6": {
+        "pair": "Urea -> Wheat_US_HRW",
+        "lag_months": 6,
+        "eval_span": "2003-10..2026-05",
+        "n_eval": 272,
+        "trigger_active_months": 216,
+        "trigger_active_share_pct": 79.41,
+        "avg_kappa_when_active": 1.0004,
+        "v11_avg_kappa_in_stress": 1.0521,
+        "d1_baseline": {
+          "pinball_loss": 0.03651,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8565,
+          "mean_p10_pct": -20.29,
+          "p10_when_trigger_active_pct": -19.72
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.03652,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8565,
+          "mean_p10_pct": -20.3,
+          "p10_when_trigger_active_pct": -19.73,
+          "pinball_skill_vs_D1": -0.00025,
+          "pinball_dm_vs_D1_t": -1.5126,
+          "pinball_dm_vs_D1_p": 0.934812,
+          "pinball_skill_vs_v11_C2": 0.00624,
+          "pinball_dm_vs_v11_C2_t": 1.6885,
+          "pinball_dm_vs_v11_C2_p": 0.045656
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.03675,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8565,
+          "mean_p10_pct": -20.45,
+          "p10_when_trigger_active_pct": -19.91,
+          "pinball_skill_vs_D1": -0.00653
+        }
+      },
+      "wheat_L9": {
+        "pair": "Urea -> Wheat_US_HRW",
+        "lag_months": 9,
+        "eval_span": "2004-01..2026-02",
+        "n_eval": 266,
+        "trigger_active_months": 210,
+        "trigger_active_share_pct": 78.95,
+        "avg_kappa_when_active": 1.0107,
+        "v11_avg_kappa_in_stress": 1.0295,
+        "d1_baseline": {
+          "pinball_loss": 0.0469,
+          "interval_coverage_80": 0.812,
+          "interval_coverage_80_when_trigger_active": 0.8095,
+          "mean_p10_pct": -24.12,
+          "p10_when_trigger_active_pct": -23.42
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.047,
+          "interval_coverage_80": 0.812,
+          "interval_coverage_80_when_trigger_active": 0.8095,
+          "mean_p10_pct": -24.32,
+          "p10_when_trigger_active_pct": -23.68,
+          "pinball_skill_vs_D1": -0.00199,
+          "pinball_dm_vs_D1_t": -1.261,
+          "pinball_dm_vs_D1_p": 0.896353,
+          "pinball_skill_vs_v11_C2": -0.00069,
+          "pinball_dm_vs_v11_C2_t": -0.3579,
+          "pinball_dm_vs_v11_C2_p": 0.639788
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.04696,
+          "interval_coverage_80": 0.8158,
+          "interval_coverage_80_when_trigger_active": 0.8143,
+          "mean_p10_pct": -24.23,
+          "p10_when_trigger_active_pct": -23.57,
+          "pinball_skill_vs_D1": -0.00131
+        }
+      }
+    },
+    "CF_STRICT_TENSION": {
+      "label": "Co-Fracture: cf >= 1 OR tension >= 3",
+      "palm_L6": {
+        "pair": "ENSO_Rel34_Gated_0.5C -> Palm_oil",
+        "lag_months": 6,
+        "eval_span": "2003-10..2026-05",
+        "n_eval": 272,
+        "trigger_active_months": 154,
+        "trigger_active_share_pct": 56.62,
+        "avg_kappa_when_active": 1.1312,
+        "v11_avg_kappa_in_stress": 1.2649,
+        "d1_baseline": {
+          "pinball_loss": 0.03855,
+          "interval_coverage_80": 0.7426,
+          "interval_coverage_80_when_trigger_active": 0.6623,
+          "mean_p10_pct": -15.77,
+          "p10_when_trigger_active_pct": -15.68
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.03836,
+          "interval_coverage_80": 0.761,
+          "interval_coverage_80_when_trigger_active": 0.6948,
+          "mean_p10_pct": -16.79,
+          "p10_when_trigger_active_pct": -17.47,
+          "pinball_skill_vs_D1": 0.00488,
+          "pinball_dm_vs_D1_t": 0.3715,
+          "pinball_dm_vs_D1_p": 0.35515,
+          "pinball_skill_vs_v11_C2": -0.00787,
+          "pinball_dm_vs_v11_C2_t": -0.5659,
+          "pinball_dm_vs_v11_C2_p": 0.714259
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.03806,
+          "interval_coverage_80": 0.7574,
+          "interval_coverage_80_when_trigger_active": 0.6818,
+          "mean_p10_pct": -16.46,
+          "p10_when_trigger_active_pct": -16.76,
+          "pinball_skill_vs_D1": 0.01265
+        }
+      },
+      "palm_L9": {
+        "pair": "ENSO_Rel34_Gated_0.5C -> Palm_oil",
+        "lag_months": 9,
+        "eval_span": "2004-01..2026-02",
+        "n_eval": 266,
+        "trigger_active_months": 151,
+        "trigger_active_share_pct": 56.77,
+        "avg_kappa_when_active": 1.0858,
+        "v11_avg_kappa_in_stress": 1.0554,
+        "d1_baseline": {
+          "pinball_loss": 0.04504,
+          "interval_coverage_80": 0.7406,
+          "interval_coverage_80_when_trigger_active": 0.6623,
+          "mean_p10_pct": -20.01,
+          "p10_when_trigger_active_pct": -19.23
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.04469,
+          "interval_coverage_80": 0.7669,
+          "interval_coverage_80_when_trigger_active": 0.7086,
+          "mean_p10_pct": -20.77,
+          "p10_when_trigger_active_pct": -20.57,
+          "pinball_skill_vs_D1": 0.00786,
+          "pinball_dm_vs_D1_t": 0.6328,
+          "pinball_dm_vs_D1_p": 0.263423,
+          "pinball_skill_vs_v11_C2": 0.0037,
+          "pinball_dm_vs_v11_C2_t": 0.3098,
+          "pinball_dm_vs_v11_C2_p": 0.378354
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.04485,
+          "interval_coverage_80": 0.7481,
+          "interval_coverage_80_when_trigger_active": 0.6689,
+          "mean_p10_pct": -20.2,
+          "p10_when_trigger_active_pct": -19.52,
+          "pinball_skill_vs_D1": 0.00418
+        }
+      },
+      "wheat_L6": {
+        "pair": "Urea -> Wheat_US_HRW",
+        "lag_months": 6,
+        "eval_span": "2003-10..2026-05",
+        "n_eval": 272,
+        "trigger_active_months": 154,
+        "trigger_active_share_pct": 56.62,
+        "avg_kappa_when_active": 1.0075,
+        "v11_avg_kappa_in_stress": 1.0521,
+        "d1_baseline": {
+          "pinball_loss": 0.03651,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8571,
+          "mean_p10_pct": -20.29,
+          "p10_when_trigger_active_pct": -19.33
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.03656,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8571,
+          "mean_p10_pct": -20.37,
+          "p10_when_trigger_active_pct": -19.49,
+          "pinball_skill_vs_D1": -0.00138,
+          "pinball_dm_vs_D1_t": -1.0661,
+          "pinball_dm_vs_D1_p": 0.856811,
+          "pinball_skill_vs_v11_C2": 0.00512,
+          "pinball_dm_vs_v11_C2_t": 1.3915,
+          "pinball_dm_vs_v11_C2_p": 0.082041
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.03675,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8571,
+          "mean_p10_pct": -20.45,
+          "p10_when_trigger_active_pct": -19.58,
+          "pinball_skill_vs_D1": -0.00653
+        }
+      },
+      "wheat_L9": {
+        "pair": "Urea -> Wheat_US_HRW",
+        "lag_months": 9,
+        "eval_span": "2004-01..2026-02",
+        "n_eval": 266,
+        "trigger_active_months": 151,
+        "trigger_active_share_pct": 56.77,
+        "avg_kappa_when_active": 1.0471,
+        "v11_avg_kappa_in_stress": 1.0295,
+        "d1_baseline": {
+          "pinball_loss": 0.0469,
+          "interval_coverage_80": 0.812,
+          "interval_coverage_80_when_trigger_active": 0.8013,
+          "mean_p10_pct": -24.12,
+          "p10_when_trigger_active_pct": -22.99
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.04713,
+          "interval_coverage_80": 0.8271,
+          "interval_coverage_80_when_trigger_active": 0.8278,
+          "mean_p10_pct": -24.74,
+          "p10_when_trigger_active_pct": -24.1,
+          "pinball_skill_vs_D1": -0.00476,
+          "pinball_dm_vs_D1_t": -0.9696,
+          "pinball_dm_vs_D1_p": 0.833867,
+          "pinball_skill_vs_v11_C2": -0.00344,
+          "pinball_dm_vs_v11_C2_t": -0.7097,
+          "pinball_dm_vs_v11_C2_p": 0.761043
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.04696,
+          "interval_coverage_80": 0.8158,
+          "interval_coverage_80_when_trigger_active": 0.8079,
+          "mean_p10_pct": -24.23,
+          "p10_when_trigger_active_pct": -23.16,
+          "pinball_skill_vs_D1": -0.00131
+        }
+      }
+    },
+    "CF_HARD_BREAK_GE1": {
+      "label": "Co-Fracture: cf >= 1 (hard break only)",
+      "palm_L6": {
+        "pair": "ENSO_Rel34_Gated_0.5C -> Palm_oil",
+        "lag_months": 6,
+        "eval_span": "2003-10..2026-05",
+        "n_eval": 272,
+        "trigger_active_months": 83,
+        "trigger_active_share_pct": 30.51,
+        "avg_kappa_when_active": 1.3135,
+        "v11_avg_kappa_in_stress": 1.2649,
+        "d1_baseline": {
+          "pinball_loss": 0.03855,
+          "interval_coverage_80": 0.7426,
+          "interval_coverage_80_when_trigger_active": 0.6265,
+          "mean_p10_pct": -15.77,
+          "p10_when_trigger_active_pct": -16.61
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.03886,
+          "interval_coverage_80": 0.7647,
+          "interval_coverage_80_when_trigger_active": 0.6988,
+          "mean_p10_pct": -17.09,
+          "p10_when_trigger_active_pct": -20.8,
+          "pinball_skill_vs_D1": -0.0082,
+          "pinball_dm_vs_D1_t": -0.5146,
+          "pinball_dm_vs_D1_p": 0.696567,
+          "pinball_skill_vs_v11_C2": -0.02112,
+          "pinball_dm_vs_v11_C2_t": -1.8792,
+          "pinball_dm_vs_v11_C2_p": 0.969893
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.03806,
+          "interval_coverage_80": 0.7574,
+          "interval_coverage_80_when_trigger_active": 0.6386,
+          "mean_p10_pct": -16.46,
+          "p10_when_trigger_active_pct": -17.95,
+          "pinball_skill_vs_D1": 0.01265
+        }
+      },
+      "palm_L9": {
+        "pair": "ENSO_Rel34_Gated_0.5C -> Palm_oil",
+        "lag_months": 9,
+        "eval_span": "2004-01..2026-02",
+        "n_eval": 266,
+        "trigger_active_months": 80,
+        "trigger_active_share_pct": 30.08,
+        "avg_kappa_when_active": 1.1586,
+        "v11_avg_kappa_in_stress": 1.0554,
+        "d1_baseline": {
+          "pinball_loss": 0.04504,
+          "interval_coverage_80": 0.7406,
+          "interval_coverage_80_when_trigger_active": 0.6375,
+          "mean_p10_pct": -20.01,
+          "p10_when_trigger_active_pct": -20.15
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.04589,
+          "interval_coverage_80": 0.7519,
+          "interval_coverage_80_when_trigger_active": 0.675,
+          "mean_p10_pct": -20.86,
+          "p10_when_trigger_active_pct": -22.92,
+          "pinball_skill_vs_D1": -0.01891,
+          "pinball_dm_vs_D1_t": -1.9887,
+          "pinball_dm_vs_D1_p": 0.976635,
+          "pinball_skill_vs_v11_C2": -0.02319,
+          "pinball_dm_vs_v11_C2_t": -2.9481,
+          "pinball_dm_vs_v11_C2_p": 0.998401
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.04485,
+          "interval_coverage_80": 0.7481,
+          "interval_coverage_80_when_trigger_active": 0.65,
+          "mean_p10_pct": -20.2,
+          "p10_when_trigger_active_pct": -20.47,
+          "pinball_skill_vs_D1": 0.00418
+        }
+      },
+      "wheat_L6": {
+        "pair": "Urea -> Wheat_US_HRW",
+        "lag_months": 6,
+        "eval_span": "2003-10..2026-05",
+        "n_eval": 272,
+        "trigger_active_months": 83,
+        "trigger_active_share_pct": 30.51,
+        "avg_kappa_when_active": 1.0599,
+        "v11_avg_kappa_in_stress": 1.0521,
+        "d1_baseline": {
+          "pinball_loss": 0.03651,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8072,
+          "mean_p10_pct": -20.29,
+          "p10_when_trigger_active_pct": -18.43
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.0369,
+          "interval_coverage_80": 0.8566,
+          "interval_coverage_80_when_trigger_active": 0.8313,
+          "mean_p10_pct": -20.66,
+          "p10_when_trigger_active_pct": -19.66,
+          "pinball_skill_vs_D1": -0.01063,
+          "pinball_dm_vs_D1_t": -3.9072,
+          "pinball_dm_vs_D1_p": 0.999953,
+          "pinball_skill_vs_v11_C2": -0.00408,
+          "pinball_dm_vs_v11_C2_t": -0.9142,
+          "pinball_dm_vs_v11_C2_p": 0.819703
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.03675,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8072,
+          "mean_p10_pct": -20.45,
+          "p10_when_trigger_active_pct": -18.78,
+          "pinball_skill_vs_D1": -0.00653
+        }
+      },
+      "wheat_L9": {
+        "pair": "Urea -> Wheat_US_HRW",
+        "lag_months": 9,
+        "eval_span": "2004-01..2026-02",
+        "n_eval": 266,
+        "trigger_active_months": 80,
+        "trigger_active_share_pct": 30.08,
+        "avg_kappa_when_active": 1.0737,
+        "v11_avg_kappa_in_stress": 1.0295,
+        "d1_baseline": {
+          "pinball_loss": 0.0469,
+          "interval_coverage_80": 0.812,
+          "interval_coverage_80_when_trigger_active": 0.75,
+          "mean_p10_pct": -24.12,
+          "p10_when_trigger_active_pct": -21.8
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.04699,
+          "interval_coverage_80": 0.8233,
+          "interval_coverage_80_when_trigger_active": 0.7875,
+          "mean_p10_pct": -24.63,
+          "p10_when_trigger_active_pct": -23.53,
+          "pinball_skill_vs_D1": -0.0018,
+          "pinball_dm_vs_D1_t": -0.3219,
+          "pinball_dm_vs_D1_p": 0.626244,
+          "pinball_skill_vs_v11_C2": -0.0005,
+          "pinball_dm_vs_v11_C2_t": -0.0913,
+          "pinball_dm_vs_v11_C2_p": 0.536375
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.04696,
+          "interval_coverage_80": 0.8158,
+          "interval_coverage_80_when_trigger_active": 0.75,
+          "mean_p10_pct": -24.23,
+          "p10_when_trigger_active_pct": -22.03,
+          "pinball_skill_vs_D1": -0.00131
+        }
+      }
+    },
+    "CF_MODERATE_GE2": {
+      "label": "Co-Fracture: cf >= 2 (moderate regime)",
+      "palm_L6": {
+        "pair": "ENSO_Rel34_Gated_0.5C -> Palm_oil",
+        "lag_months": 6,
+        "eval_span": "2003-10..2026-05",
+        "n_eval": 272,
+        "trigger_active_months": 19,
+        "trigger_active_share_pct": 6.99,
+        "avg_kappa_when_active": 1.2238,
+        "v11_avg_kappa_in_stress": 1.2649,
+        "d1_baseline": {
+          "pinball_loss": 0.03855,
+          "interval_coverage_80": 0.7426,
+          "interval_coverage_80_when_trigger_active": 0.6316,
+          "mean_p10_pct": -15.77,
+          "p10_when_trigger_active_pct": -17.32
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.03844,
+          "interval_coverage_80": 0.7426,
+          "interval_coverage_80_when_trigger_active": 0.6316,
+          "mean_p10_pct": -16.0,
+          "p10_when_trigger_active_pct": -20.4,
+          "pinball_skill_vs_D1": 0.00272,
+          "pinball_dm_vs_D1_t": 0.2785,
+          "pinball_dm_vs_D1_p": 0.390322,
+          "pinball_skill_vs_v11_C2": -0.01006,
+          "pinball_dm_vs_v11_C2_t": -0.7727,
+          "pinball_dm_vs_v11_C2_p": 0.780143
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.03806,
+          "interval_coverage_80": 0.7574,
+          "interval_coverage_80_when_trigger_active": 0.6316,
+          "mean_p10_pct": -16.46,
+          "p10_when_trigger_active_pct": -20.06,
+          "pinball_skill_vs_D1": 0.01265
+        }
+      },
+      "palm_L9": {
+        "pair": "ENSO_Rel34_Gated_0.5C -> Palm_oil",
+        "lag_months": 9,
+        "eval_span": "2004-01..2026-02",
+        "n_eval": 266,
+        "trigger_active_months": 17,
+        "trigger_active_share_pct": 6.39,
+        "avg_kappa_when_active": 1.0752,
+        "v11_avg_kappa_in_stress": 1.0554,
+        "d1_baseline": {
+          "pinball_loss": 0.04504,
+          "interval_coverage_80": 0.7406,
+          "interval_coverage_80_when_trigger_active": 0.5882,
+          "mean_p10_pct": -20.01,
+          "p10_when_trigger_active_pct": -21.25
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.04491,
+          "interval_coverage_80": 0.7406,
+          "interval_coverage_80_when_trigger_active": 0.5882,
+          "mean_p10_pct": -20.1,
+          "p10_when_trigger_active_pct": -22.57,
+          "pinball_skill_vs_D1": 0.00295,
+          "pinball_dm_vs_D1_t": 0.5902,
+          "pinball_dm_vs_D1_p": 0.277538,
+          "pinball_skill_vs_v11_C2": -0.00124,
+          "pinball_dm_vs_v11_C2_t": -0.4031,
+          "pinball_dm_vs_v11_C2_p": 0.656562
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.04485,
+          "interval_coverage_80": 0.7481,
+          "interval_coverage_80_when_trigger_active": 0.5882,
+          "mean_p10_pct": -20.2,
+          "p10_when_trigger_active_pct": -21.79,
+          "pinball_skill_vs_D1": 0.00418
+        }
+      },
+      "wheat_L6": {
+        "pair": "Urea -> Wheat_US_HRW",
+        "lag_months": 6,
+        "eval_span": "2003-10..2026-05",
+        "n_eval": 272,
+        "trigger_active_months": 19,
+        "trigger_active_share_pct": 6.99,
+        "avg_kappa_when_active": 1.0008,
+        "v11_avg_kappa_in_stress": 1.0521,
+        "d1_baseline": {
+          "pinball_loss": 0.03651,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8947,
+          "mean_p10_pct": -20.29,
+          "p10_when_trigger_active_pct": -18.23
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.03651,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8947,
+          "mean_p10_pct": -20.29,
+          "p10_when_trigger_active_pct": -18.24,
+          "pinball_skill_vs_D1": -4e-05,
+          "pinball_dm_vs_D1_t": -1.0548,
+          "pinball_dm_vs_D1_p": 0.854236,
+          "pinball_skill_vs_v11_C2": 0.00645,
+          "pinball_dm_vs_v11_C2_t": 1.7481,
+          "pinball_dm_vs_v11_C2_p": 0.040225
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.03675,
+          "interval_coverage_80": 0.8493,
+          "interval_coverage_80_when_trigger_active": 0.8947,
+          "mean_p10_pct": -20.45,
+          "p10_when_trigger_active_pct": -19.03,
+          "pinball_skill_vs_D1": -0.00653
+        }
+      },
+      "wheat_L9": {
+        "pair": "Urea -> Wheat_US_HRW",
+        "lag_months": 9,
+        "eval_span": "2004-01..2026-02",
+        "n_eval": 266,
+        "trigger_active_months": 17,
+        "trigger_active_share_pct": 6.39,
+        "avg_kappa_when_active": 1.0,
+        "v11_avg_kappa_in_stress": 1.0295,
+        "d1_baseline": {
+          "pinball_loss": 0.0469,
+          "interval_coverage_80": 0.812,
+          "interval_coverage_80_when_trigger_active": 0.7647,
+          "mean_p10_pct": -24.12,
+          "p10_when_trigger_active_pct": -22.86
+        },
+        "candidate_c2": {
+          "pinball_loss": 0.0469,
+          "interval_coverage_80": 0.812,
+          "interval_coverage_80_when_trigger_active": 0.7647,
+          "mean_p10_pct": -24.12,
+          "p10_when_trigger_active_pct": -22.86,
+          "pinball_skill_vs_D1": 0.0,
+          "pinball_dm_vs_D1_t": 0.0,
+          "pinball_dm_vs_D1_p": 0.5,
+          "pinball_skill_vs_v11_C2": 0.0013,
+          "pinball_dm_vs_v11_C2_t": 1.0795,
+          "pinball_dm_vs_v11_C2_p": 0.140178
+        },
+        "v11_c2_reference": {
+          "pinball_loss": 0.04696,
+          "interval_coverage_80": 0.8158,
+          "interval_coverage_80_when_trigger_active": 0.7647,
+          "mean_p10_pct": -24.23,
+          "p10_when_trigger_active_pct": -23.14,
+          "pinball_skill_vs_D1": -0.00131
+        }
+      }
+    }
+  },
+  "governance_verdicts": {
+    "CF_LOCAL_TENSION": {
+      "verdict": "REJECT_AS_TAIL_GATE",
+      "crisis_catches": "7/8",
+      "early_catches": 6,
+      "false_alarms_per_year": 0.683,
+      "episode_precision_pct": 28.6,
+      "palm_L6_pinball_vs_D1": -0.00024,
+      "palm_L6_dm_p": 0.512345,
+      "palm_L9_pinball_vs_D1": -0.0037,
+      "palm_L9_dm_p": 0.811881,
+      "wheat_L6_pinball_vs_D1": -0.00025,
+      "wheat_L9_pinball_vs_D1": -0.00199
+    },
+    "CF_STRICT_TENSION": {
+      "verdict": "WATCHLIST",
+      "crisis_catches": "7/8",
+      "early_catches": 5,
+      "false_alarms_per_year": 1.777,
+      "episode_precision_pct": 13.3,
+      "palm_L6_pinball_vs_D1": 0.00488,
+      "palm_L6_dm_p": 0.35515,
+      "palm_L9_pinball_vs_D1": 0.00786,
+      "palm_L9_dm_p": 0.263423,
+      "wheat_L6_pinball_vs_D1": -0.00138,
+      "wheat_L9_pinball_vs_D1": -0.00476
+    },
+    "CF_HARD_BREAK_GE1": {
+      "verdict": "REJECT_AS_TAIL_GATE",
+      "crisis_catches": "5/8",
+      "early_catches": 4,
+      "false_alarms_per_year": 1.64,
+      "episode_precision_pct": 12.2,
+      "palm_L6_pinball_vs_D1": -0.0082,
+      "palm_L6_dm_p": 0.696567,
+      "palm_L9_pinball_vs_D1": -0.01891,
+      "palm_L9_dm_p": 0.976635,
+      "wheat_L6_pinball_vs_D1": -0.01063,
+      "wheat_L9_pinball_vs_D1": -0.0018
+    },
+    "CF_MODERATE_GE2": {
+      "verdict": "REJECT_AS_TAIL_GATE",
+      "crisis_catches": "0/8",
+      "early_catches": 0,
+      "false_alarms_per_year": 0.592,
+      "episode_precision_pct": 0.0,
+      "palm_L6_pinball_vs_D1": 0.00272,
+      "palm_L6_dm_p": 0.390322,
+      "palm_L9_pinball_vs_D1": 0.00295,
+      "palm_L9_dm_p": 0.277538,
+      "wheat_L6_pinball_vs_D1": -4e-05,
+      "wheat_L9_pinball_vs_D1": 0.0
+    }
+  },
+  "policy_conclusion": "KEEP_QUARANTINED_AS_TELEMETRY: Co-Fracture local stress (cf>=1 or tension>=2) stays strictly non-gating (UNBACKTESTED_LOCAL_TENSION / REJECT_AS_TAIL_GATE). Operational CLSD-01 tail activation remains exclusively on Reverse-Miner v1.1 (WATCH/ALARM)."
+}

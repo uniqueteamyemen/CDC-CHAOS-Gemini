@@ -491,12 +491,37 @@ interface LiveBreakToForecast {
     climate_break_gate_active?: boolean;
     trigger_mode?: string;
   };
+  stage3_gate_audit?: {
+    passed?: boolean;
+    status?: string;
+    archive_fallback_used?: boolean;
+    stale_platforms?: string[];
+    failed_platforms?: string[];
+    input_vintages_sha256?: string;
+    per_source?: Record<
+      string,
+      {
+        passed?: boolean;
+        status?: string;
+        vintage_id?: string;
+        raw_sha256?: string;
+        errors?: string[];
+      }
+    >;
+  };
+  forward_prediction_log?: {
+    appended?: boolean;
+    reason?: string;
+    log_path?: string;
+    entry_count?: number;
+  };
   stage2_conditional_forecasts?: Array<{
     bridge_id?: string;
     target?: string;
     driver_spot_usd_mt?: number;
     spot_usd_mt?: number;
     status?: string;
+    stage3_status?: string;
     gate_trigger?: string;
     L9_status?: string;
     L6_status?: string;
@@ -514,6 +539,8 @@ interface LiveBreakToForecast {
       conditional_p10_pct?: number;
       conditional_p90_pct?: number;
       watchlist_c2_stress_p10_pct?: number;
+      watchlist_c2_stress_p90_pct?: number;
+      watchlist_c2_status?: string;
     };
     L9?: {
       target_month?: string;
@@ -529,6 +556,8 @@ interface LiveBreakToForecast {
       conditional_p10_pct?: number;
       conditional_p90_pct?: number;
       watchlist_c2_stress_p10_pct?: number;
+      watchlist_c2_stress_p90_pct?: number;
+      watchlist_c2_status?: string;
     };
   }>;
 }
@@ -548,6 +577,7 @@ interface UnifiedObservatoryState {
   livePlatforms?: LivePlatformsRegistry | null;
   breakAnomalyLive?: BreakAnomalyLive | null;
   liveBreakToForecast?: LiveBreakToForecast | null;
+  forwardPredictionsLog?: Array<Record<string, unknown>>;
   layer1PhysicalBridges: {
     liveDashboard: {
       dashboard_version?: string;
@@ -778,10 +808,102 @@ interface UnifiedObservatoryState {
       }>;
     };
   } | null;
+  exp3CoFractureBenchmark?: {
+    generated_at?: string;
+    co_fracture_as_of?: string;
+    policy_conclusion?: string;
+    part_A_crisis_anchor_benchmark_post_2005?: Array<{
+      rule_id: string;
+      label: string;
+      eval_span: string;
+      n_business_days: number;
+      active_days: number;
+      active_days_pct: number;
+      episodes_total: number;
+      episodes_per_year: number;
+      anchors_caught: string;
+      early_catches: number;
+      false_alarm_episodes: number;
+      false_alarms_per_year: number;
+      episode_precision_pct: number;
+    }>;
+    governance_verdicts?: Record<
+      string,
+      {
+        verdict?: string;
+        crisis_catches?: string;
+        early_catches?: number;
+        false_alarms_per_year?: number;
+        episode_precision_pct?: number;
+        palm_L6_pinball_vs_D1?: number;
+        palm_L6_dm_p?: number;
+        palm_L9_pinball_vs_D1?: number;
+        palm_L9_dm_p?: number;
+        wheat_L6_pinball_vs_D1?: number;
+        wheat_L9_pinball_vs_D1?: number;
+      }
+    >;
+  } | null;
+  exp4WheatDiagnostic?: {
+    generated_at?: string;
+    target?: string;
+    tail_policy_note?: string;
+    preserved_governance?: Record<string, string>;
+    horizons?: Record<
+      'L6' | 'L9',
+      {
+        common_window_tier?: string;
+        pool_g_1990_2026_tier?: string;
+        eval_span?: string;
+        n_eval?: number;
+        n_common_full?: number;
+        stress_eval_months?: number;
+        c1_avg_shrinkage_when_stress?: number;
+        c2_avg_kappa_in_stress?: number;
+        models?: Record<
+          string,
+          {
+            model?: string;
+            oos_skill_eval_sample?: number;
+            medae_skill?: number;
+            rmse?: number;
+            mean_p10_pct?: number;
+            pinball_loss?: number;
+            pinball_skill_vs_D1?: number;
+            pinball_skill_vs_D2?: number;
+            pinball_dm_vs_D1_p?: number;
+            interval_coverage_80?: number;
+            interval_coverage_80_stress?: number;
+            cw_p_value?: number;
+            dm_p_value?: number;
+          }
+        >;
+      }
+    >;
+    recommendations?: Record<
+      string,
+      {
+        component?: string;
+        recommendation?: string;
+        l6_delta_oos?: number;
+        l9_delta_oos?: number;
+        l6_pinball_vs_D1?: number;
+        l6_pinball_dm_vs_D1_p?: number;
+        l9_pinball_vs_D1?: number;
+        l9_pinball_dm_vs_D1_p?: number;
+        l6_stress_cov80?: number;
+        l9_stress_cov80?: number;
+      }
+    >;
+  } | null;
   refreshJob?: {
     status?: string;
     jobId?: string | null;
     error?: string | null;
+    stalePlatforms?: string[];
+    failedPlatforms?: string[];
+    stage3GatePassed?: boolean | null;
+    refreshMeta?: {succeeded?: number; totalSources?: number} | null;
   } | null;
   killedRegistry: KilledRegistryItem[];
 }
@@ -794,6 +916,16 @@ function fmtSigned(val: number | undefined, digits = 2, suffix = ''): string {
   if (val === undefined || val === null || Number.isNaN(val)) return '—';
   const sign = val > 0 ? '+' : '';
   return `${sign}${val.toFixed(digits)}${suffix}`;
+}
+
+function fmtNum(val: number | undefined, digits = 2, prefix = '', suffix = ''): string {
+  if (val === undefined || val === null || Number.isNaN(val)) return '—';
+  return `${prefix}${val.toFixed(digits)}${suffix}`;
+}
+
+function fmtInt(val: number | undefined, prefix = '', suffix = ''): string {
+  if (val === undefined || val === null || Number.isNaN(val)) return '—';
+  return `${prefix}${val.toLocaleString('en-US')}${suffix}`;
 }
 
 function fmtPct(val: number | undefined, digits = 1): string {
@@ -905,6 +1037,8 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
         onNotify('بدأ التحديث المعزول للمنصات الحية في الخلفية...');
         let finishedStatus = 'running';
         let jobError: string | null = null;
+        let stalePlatforms: string[] = [];
+        let failedPlatforms: string[] = [];
         for (let attempt = 0; attempt < 55 && isMountedRef.current; attempt++) {
           await new Promise((r) => setTimeout(r, 1500));
           if (!isMountedRef.current) return;
@@ -914,6 +1048,9 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             job?: {
               status?: string;
               error?: string | null;
+              stalePlatforms?: string[];
+              failedPlatforms?: string[];
+              stage3GatePassed?: boolean | null;
               refreshMeta?: {succeeded?: number; totalSources?: number} | null;
             };
           };
@@ -921,6 +1058,8 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
           if (st !== 'running') {
             finishedStatus = st;
             jobError = stJson.job?.error ?? null;
+            stalePlatforms = stJson.job?.stalePlatforms ?? [];
+            failedPlatforms = stJson.job?.failedPlatforms ?? [];
             break;
           }
         }
@@ -932,8 +1071,14 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
         }
         if (finishedStatus === 'succeeded') {
           onNotify('اكتمل التحديث الحي المعزول لكل المنصات مع حفظ لقطات الـ vintage.');
+        } else if (finishedStatus === 'partial_success') {
+          const affected = [...stalePlatforms, ...failedPlatforms].join(', ');
+          onNotify(
+            jobError ||
+              `تحديث جزئي: تعذر تحديث (${affected || 'بعض المنصات'})؛ تم الإبقاء على آخر قراءة سليمة LAST_GOOD ومُنع التسجيل الحي إذا فشل التحقق.`,
+          );
         } else if (finishedStatus === 'failed') {
-          onNotify(jobError || 'انتهى التحديث مع فشل في أحد المصادر (تم الإبقاء على آخر قراءة سليمة LAST_GOOD).');
+          onNotify(jobError || 'فشل التحديث الحي في أحد المصادر أو البوابة.');
         } else {
           onNotify('لا يزال التحديث قيد التنفيذ في الخلفية.');
         }
@@ -1012,6 +1157,8 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
   const pnr = data.policyAndNewsReport;
   const exp1 = data.exp1RepairDiagnostic;
   const exp2 = data.exp2ShockDiagnostic;
+  const exp3 = data.exp3CoFractureBenchmark;
+  const exp4 = data.exp4WheatDiagnostic;
   const breakLive = data.breakAnomalyLive;
   const breakForecast = data.liveBreakToForecast;
   const breakCf = breakLive?.financial_co_fracture;
@@ -1027,8 +1174,38 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
 
   const platformOrder = ['noaa_cpc', 'wb_pink_sheet', 'fred', 'federal_register', 'gdelt', 'nasa_power'] as const;
 
+  const stage3Audit = breakForecast?.stage3_gate_audit;
+  const fwdLogMeta = breakForecast?.forward_prediction_log;
+  const fwdEntriesCount = data.forwardPredictionsLog?.length ?? fwdLogMeta?.entry_count ?? 0;
+
   return (
     <div className="space-y-8">
+      {(data.refreshJob?.status === 'partial_success' || data.refreshJob?.status === 'failed') && (
+        <div
+          className={`rounded-xl border px-5 py-3.5 text-xs ${
+            data.refreshJob.status === 'failed'
+              ? 'border-red-300 bg-red-50/70 text-red-900'
+              : 'border-amber-300 bg-amber-50/70 text-amber-900'
+          }`}
+        >
+          <div className="font-bold">
+            {data.refreshJob.status === 'failed'
+              ? 'تنبيه تشغيل حي: فشل آخر تحديث في الخلفية'
+              : 'تنبيه تحديث جزئي: بعض المصادر في حالة STALE أو غير محدثة بالكامل'}
+          </div>
+          <div className="mt-1 font-mono" dir="ltr">
+            status={data.refreshJob.status}
+            {data.refreshJob.stalePlatforms && data.refreshJob.stalePlatforms.length > 0
+              ? ` · stale=[${data.refreshJob.stalePlatforms.join(', ')}]`
+              : ''}
+            {data.refreshJob.failedPlatforms && data.refreshJob.failedPlatforms.length > 0
+              ? ` · failed=[${data.refreshJob.failedPlatforms.join(', ')}]`
+              : ''}
+            {data.refreshJob.error ? ` · ${data.refreshJob.error}` : ''}
+          </div>
+        </div>
+      )}
+
       {/* Unified Header & Primary Controls */}
       <section className="rounded-xl border border-slate-200 bg-white p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
@@ -1037,11 +1214,11 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <span>الشاشة الموحدة للرصد الحي والتدقيق الإحصائي</span>
               <span aria-hidden="true">·</span>
               <span dir="ltr" className="font-mono tabular-nums text-slate-700">
-                As-Of: {dash?.as_of_reference_period ?? '2026-11'}
+                As-Of: {dash?.as_of_reference_period ?? breakForecast?.as_of_reference_period ?? '—'}
               </span>
               <span aria-hidden="true">·</span>
               <span dir="ltr" className="font-mono tabular-nums text-slate-700">
-                Entry: {dash?.decision_window ?? '2026-12'}
+                Entry: {dash?.decision_window ?? breakForecast?.decision_window ?? '—'}
               </span>
               <span aria-hidden="true">·</span>
               <span>قيم مرصودة بلا استكمال (is_imputed=false)</span>
@@ -1121,9 +1298,11 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <span className="text-xs font-semibold text-amber-700">مراقبة</span>
               <span aria-hidden="true" className="text-slate-300">/</span>
               <span className="font-mono text-lg font-bold text-red-700 tabular-nums">
-                518
+                {poolWNull?.bridges_count !== undefined ? poolWNull.bridges_count : '—'}
               </span>
-              <span className="text-xs font-semibold text-red-700">WFP (0 ناجح)</span>
+              <span className="text-xs font-semibold text-red-700">
+                WFP ({poolWNull?.passed_pool_structural_count ?? '—'} ناجح)
+              </span>
             </div>
             <div className="mt-1 text-xs text-slate-500">صفر توقعات تشغيلية للمعلق والمرفوض</div>
           </div>
@@ -1132,15 +1311,16 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             <div className="text-xs text-slate-500">الطبقة 2 — الرادار المالي السريع</div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
-                v1.1 {breadth?.live?.state ?? 'WATCH'} ({breadth?.live?.breadth ?? 1}/{breadth?.live?.layers_total ?? 8})
+                v1.1 {breadth?.live?.state ?? '—'} ({breadth?.live?.breadth ?? '—'}/{breadth?.live?.layers_total ?? '—'})
               </span>
               <span aria-hidden="true" className="text-slate-300">·</span>
               <span className="font-mono text-sm font-bold text-slate-800 tabular-nums">
-                C6 {radar?.live?.state ?? 'QUIET'}
+                C6 {radar?.live?.state ?? '—'}
               </span>
             </div>
             <div className="mt-1 text-xs text-slate-500">
-              {breadth?.evaluation?.catches ?? 6}/{breadth?.evaluation?.anchors_total ?? 8} التقاط ({breadth?.evaluation?.false_alarms_per_year ?? 0.419} FA/yr)
+              {breadth?.evaluation?.catches ?? '—'}/{breadth?.evaluation?.anchors_total ?? '—'} التقاط (
+              {breadth?.evaluation?.false_alarms_per_year ?? '—'} FA/yr)
             </div>
           </div>
 
@@ -1148,12 +1328,13 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             <div className="text-xs text-slate-500">الطبقة 3 — الخطاب والتخلّي المؤسسي</div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
-                {obamaV3?.corpus_rows?.toLocaleString('en-US') ?? '7,771'}
+                {fmtInt(obamaV3?.corpus_rows)}
               </span>
               <span className="text-xs font-semibold text-emerald-700">سجل DCPD (معزول عن السلع)</span>
             </div>
             <div className="mt-1 text-xs text-slate-500">
-              v2: {obamaV2?.cold_test_detected ?? 5}/{obamaV2?.cold_test_anchor_count ?? 6} اختبار بارد ({((obamaV2?.cold_test_hit_rate ?? 0.8333) * 100).toFixed(1)}%)
+              v2: {obamaV2?.cold_test_detected ?? '—'}/{obamaV2?.cold_test_anchor_count ?? '—'} اختبار بارد (
+              {fmtPct(obamaV2?.cold_test_hit_rate, 1)})
             </div>
           </div>
         </div>
@@ -1177,29 +1358,99 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 مسار التنفيذ الحي: استكشاف الكسر البنيوي والشذوذ ← محرك التنبؤ المشروط
               </h2>
             </div>
-            <div className="text-xs text-slate-700">
-              نمط التشغيل المفعّل:{' '}
-              <span dir="ltr" className="font-mono font-bold text-blue-900">
-                {btfStage1?.trigger_mode ?? breakLive?.unified_trigger_summary?.recommended_mode ?? '—'}
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-700">
+              {stage3Audit && (
+                <span
+                  dir="ltr"
+                  className={`rounded-md border px-2.5 py-1 font-mono font-bold ${
+                    stage3Audit.status === 'PASS'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                      : stage3Audit.status === 'DEGRADED_ARCHIVE_FALLBACK'
+                        ? 'border-amber-200 bg-amber-50 text-amber-800'
+                        : 'border-red-200 bg-red-50 text-red-800'
+                  }`}
+                >
+                  Stage 3 Gate: {stage3Audit.status ?? (stage3Audit.passed ? 'PASS' : 'BLOCKED')}
+                </span>
+              )}
+              <span>
+                نمط التشغيل المفعّل:{' '}
+                <span dir="ltr" className="font-mono font-bold text-blue-900">
+                  {btfStage1?.trigger_mode ?? breakLive?.unified_trigger_summary?.recommended_mode ?? '—'}
+                </span>
               </span>
             </div>
           </div>
 
+          {stage3Audit && (
+            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold text-slate-900">
+                  تدقيق بوابة المرحلة 3 الحية وسجل التوقعات المستقبلي (As-Of + Provenance)
+                </div>
+                <div dir="ltr" className="font-mono text-[11px] text-slate-700">
+                  forward_log entries={fwdEntriesCount} · appended={String(fwdLogMeta?.appended ?? false)} (
+                  {fwdLogMeta?.reason ?? '—'})
+                </div>
+              </div>
+              <div dir="ltr" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-slate-700">
+                <span>passed={String(stage3Audit.passed ?? false)}</span>
+                <span>archive_fallback={String(stage3Audit.archive_fallback_used ?? false)}</span>
+                <span>
+                  stale=[{(stage3Audit.stale_platforms ?? []).join(', ') || 'none'}]
+                </span>
+                <span>
+                  failed=[{(stage3Audit.failed_platforms ?? []).join(', ') || 'none'}]
+                </span>
+                <span>
+                  input_sha={stage3Audit.input_vintages_sha256 ? stage3Audit.input_vintages_sha256.slice(0, 12) : '—'}
+                </span>
+              </div>
+              {stage3Audit.per_source && (
+                <div dir="ltr" className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-3 font-mono text-[11px]">
+                  {(['noaa_cpc', 'wb_pink_sheet', 'fred'] as const).map((srcKey) => {
+                    const srcAudit = stage3Audit.per_source?.[srcKey];
+                    if (!srcAudit) return null;
+                    return (
+                      <div key={srcKey} className="rounded border border-slate-200 bg-white px-2.5 py-1.5">
+                        <div className="flex items-center justify-between font-semibold">
+                          <span className="text-slate-900">{srcKey}</span>
+                          <span className={srcAudit.passed ? 'text-emerald-700' : 'text-red-700'}>
+                            {srcAudit.status ?? (srcAudit.passed ? 'PASS' : 'FAIL')}
+                          </span>
+                        </div>
+                        <div className="mt-0.5 text-slate-500 truncate">
+                          vintage={srcAudit.vintage_id ?? '—'}
+                        </div>
+                        {srcAudit.errors && srcAudit.errors.length > 0 && (
+                          <div className="mt-0.5 text-red-700">{srcAudit.errors.join('; ')}</div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="grid grid-cols-1 divide-y divide-slate-200 border border-slate-200 rounded-lg sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-x-reverse">
             <div className="p-4">
               <div className="text-xs text-slate-500">
-                رصد Co-Fracture المبكر ({btfStage1?.co_fracture_telemetry_status ?? 'UNBACKTESTED_LOCAL_TENSION'})
+                رصد Co-Fracture المبكر ({btfStage1?.co_fracture_telemetry_status ?? '—'})
               </div>
               <div className="mt-1 flex items-baseline gap-2">
                 <span
                   className={`font-mono text-base font-bold ${
-                    (breakCf?.co_fracture_now ?? 0) > 0 ? 'text-amber-700' : 'text-emerald-700'
+                    (breakCf?.co_fracture_now ?? btfStage1?.co_fracture_now ?? 0) > 0
+                      ? 'text-amber-700'
+                      : 'text-emerald-700'
                   }`}
                 >
                   {breakCf?.regime ?? btfStage1?.co_fracture_regime ?? '—'}
                 </span>
                 <span dir="ltr" className="font-mono text-xs text-slate-600 tabular-nums">
-                  cf={breakCf?.co_fracture_now ?? btfStage1?.co_fracture_now ?? 0} · tension={breakCf?.tension_now ?? btfStage1?.tension_now ?? 0}
+                  cf={breakCf?.co_fracture_now ?? btfStage1?.co_fracture_now ?? '—'} · tension=
+                  {breakCf?.tension_now ?? btfStage1?.tension_now ?? '—'}
                 </span>
               </div>
               <div className="mt-1 text-xs text-slate-500 font-mono" dir="ltr">
@@ -1212,7 +1463,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <div className="mt-1 font-mono text-sm font-bold text-slate-900" dir="ltr">
                 v1.1 ({btfStage1?.v11_as_of ?? breakLive?.financial_v11_breadth?.as_of ?? '—'}):{' '}
                 {btfStage1?.v11_state ?? breakLive?.financial_v11_breadth?.state ?? '—'}{' '}
-                ({btfStage1?.v11_breadth ?? breakLive?.financial_v11_breadth?.breadth ?? 0}/8)
+                ({btfStage1?.v11_breadth ?? breakLive?.financial_v11_breadth?.breadth ?? '—'}/8)
               </div>
               <div className="mt-1 text-xs text-slate-500 font-mono" dir="ltr">
                 QUIET fire rate:{' '}
@@ -1229,7 +1480,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                   : '—'}
               </div>
               <div className="mt-1 text-xs text-slate-500 font-mono" dir="ltr">
-                gate={String(btfStage1?.climate_break_gate_active ?? false)} · total {btfStage1?.climate_nino34_total_C ?? '—'}°C
+                gate={btfStage1?.climate_break_gate_active !== undefined ? String(btfStage1.climate_break_gate_active) : '—'} · total {btfStage1?.climate_nino34_total_C ?? '—'}°C
               </div>
             </div>
 
@@ -1262,7 +1513,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                   {breakSeriesKeys.map((colKey) => {
                     const row = breakCf.snapshot?.[colKey];
                     if (!row) return null;
-                    const st = row.state ?? 'NORMAL';
+                    const st = row.state ?? '—';
                     const stateClass =
                       st.includes('BREAK') && st !== 'PRE_BREAK_TENSION'
                         ? 'text-red-700 font-bold'
@@ -1282,16 +1533,16 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                           {st}
                         </td>
                         <td dir="ltr" className="py-2 px-3 font-mono tabular-nums text-slate-700 text-right">
-                          {row.level !== undefined ? row.level.toLocaleString('en-US') : '—'}
+                          {fmtInt(row.level)}
                         </td>
                         <td dir="ltr" className="py-2 px-3 font-mono tabular-nums text-slate-600 text-right">
-                          ↑{row.up_pressure_ratio?.toFixed(3) ?? '0.000'} / ↓{row.down_pressure_ratio?.toFixed(3) ?? '0.000'}
+                          ↑{fmtNum(row.up_pressure_ratio, 3)} / ↓{fmtNum(row.down_pressure_ratio, 3)}
                         </td>
                         <td dir="ltr" className="py-2 px-3 font-mono tabular-nums text-slate-600 text-right">
-                          {row.drawdown_norm?.toFixed(2) ?? '—'}
+                          {fmtNum(row.drawdown_norm, 2)}
                         </td>
                         <td dir="ltr" className="py-2 pr-3 font-mono tabular-nums text-slate-700 text-right">
-                          {row.trend_slope_z?.toFixed(2) ?? '—'}
+                          {fmtNum(row.trend_slope_z, 2)}
                         </td>
                       </tr>
                     );
@@ -1301,43 +1552,60 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             </div>
           )}
 
-          {breakForecast && (
-            <div className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-4 lg:grid-cols-2 text-xs">
-              <div className="rounded-lg border border-slate-200 p-4 space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-slate-900">
-                    1. تنبؤ زيت النخيل الحي (Palm oil ${btfPalm?.spot_usd_mt ?? '—'}/mt)
-                  </span>
-                  <span dir="ltr" className="font-mono font-semibold text-emerald-700">
-                    {btfPalm?.status ?? '—'}
-                  </span>
+          {breakForecast && (() => {
+            const palmStatus = btfPalm?.status ?? '—';
+            const palmTone =
+              palmStatus === 'APPROVED_ACTIVE'
+                ? 'text-emerald-700'
+                : palmStatus === 'DEGRADED_ARCHIVE_FALLBACK'
+                  ? 'text-amber-700'
+                  : 'text-red-700';
+            const wheatStage3 = btfWheat?.stage3_status ?? '—';
+            const wheatStage3Tone =
+              wheatStage3 === 'APPROVED_ACTIVE'
+                ? 'text-emerald-700'
+                : wheatStage3 === 'DEGRADED_ARCHIVE_FALLBACK'
+                  ? 'text-amber-700'
+                  : 'text-red-700';
+            return (
+              <div className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-4 lg:grid-cols-2 text-xs">
+                <div className="rounded-lg border border-slate-200 p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-slate-900">
+                      1. تنبؤ زيت النخيل الحي (Palm oil ${btfPalm?.spot_usd_mt ?? '—'}/mt)
+                    </span>
+                    <span dir="ltr" className={`font-mono font-semibold ${palmTone}`}>
+                      {palmStatus}
+                    </span>
+                  </div>
+                  <div dir="ltr" className="font-mono text-slate-600 text-right">
+                    L6 ({btfPalm?.L6?.target_month ?? '—'}): Causal {fmtSigned(btfPalm?.L6?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfPalm?.L6?.baseline_pct, 2, '%')} · IQR [{fmtSigned(btfPalm?.L6?.analog_iqr_p25_pct, 1, '%')}..{fmtSigned(btfPalm?.L6?.analog_iqr_p75_pct, 1, '%')}] · {btfPalm?.L6?.conditional_tail_regime ?? '—'} (D1 P10 {fmtSigned(btfPalm?.L6?.conditional_p10_pct, 2, '%')} · C2 shadow {fmtSigned(btfPalm?.L6?.watchlist_c2_stress_p10_pct, 2, '%')})
+                  </div>
+                  <div dir="ltr" className="font-mono text-slate-600 text-right">
+                    L9 ({btfPalm?.L9?.target_month ?? '—'}): Causal {fmtSigned(btfPalm?.L9?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfPalm?.L9?.baseline_pct, 2, '%')} · IQR [{fmtSigned(btfPalm?.L9?.analog_iqr_p25_pct, 1, '%')}..{fmtSigned(btfPalm?.L9?.analog_iqr_p75_pct, 1, '%')}] · {btfPalm?.L9?.conditional_tail_regime ?? '—'} (D1 P10 {fmtSigned(btfPalm?.L9?.conditional_p10_pct, 2, '%')} · C2 shadow {fmtSigned(btfPalm?.L9?.watchlist_c2_stress_p10_pct, 2, '%')})
+                  </div>
                 </div>
-                <div dir="ltr" className="font-mono text-slate-600 text-right">
-                  L6 ({btfPalm?.L6?.target_month ?? '—'}): Causal {fmtSigned(btfPalm?.L6?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfPalm?.L6?.baseline_pct, 2, '%')} · IQR [{fmtSigned(btfPalm?.L6?.analog_iqr_p25_pct, 1, '%')}..{fmtSigned(btfPalm?.L6?.analog_iqr_p75_pct, 1, '%')}] · {btfPalm?.L6?.conditional_tail_regime} (hist mean P10 {fmtSigned(btfPalm?.L6?.conditional_p10_pct, 2, '%')} · C2 shadow {fmtSigned(btfPalm?.L6?.watchlist_c2_stress_p10_pct, 2, '%')})
-                </div>
-                <div dir="ltr" className="font-mono text-slate-600 text-right">
-                  L9 ({btfPalm?.L9?.target_month ?? '—'}): Causal {fmtSigned(btfPalm?.L9?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfPalm?.L9?.baseline_pct, 2, '%')} · IQR [{fmtSigned(btfPalm?.L9?.analog_iqr_p25_pct, 1, '%')}..{fmtSigned(btfPalm?.L9?.analog_iqr_p75_pct, 1, '%')}] · {btfPalm?.L9?.conditional_tail_regime} (hist mean P10 {fmtSigned(btfPalm?.L9?.conditional_p10_pct, 2, '%')} · C2 shadow {fmtSigned(btfPalm?.L9?.watchlist_c2_stress_p10_pct, 2, '%')})
-                </div>
-              </div>
 
-              <div className="rounded-lg border border-slate-200 p-4 space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-slate-900">
-                    2. تنبؤ القمح الأمريكي الحي (Wheat ${btfWheat?.spot_usd_mt ?? '—'}/mt · Urea ${btfWheat?.driver_spot_usd_mt ?? '—'}/mt)
-                  </span>
-                  <span dir="ltr" className="font-mono font-semibold text-slate-700">
-                    L9 {btfWheat?.L9_status ?? 'Approved'} · L6 {btfWheat?.L6_status ?? 'Watchlist'}
-                  </span>
-                </div>
-                <div dir="ltr" className="font-mono text-slate-700 text-right">
-                  L9 Approved ({btfWheat?.L9?.target_month ?? '—'}): Causal {fmtSigned(btfWheat?.L9?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfWheat?.L9?.baseline_pct, 2, '%')} · Analog Median {fmtSigned(btfWheat?.L9?.analog_median_pct, 2, '%')}
-                </div>
-                <div dir="ltr" className="font-mono text-amber-700 text-right">
-                  L6 Watchlist ({btfWheat?.L6?.target_month ?? '—'}): Causal {fmtSigned(btfWheat?.L6?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfWheat?.L6?.baseline_pct, 2, '%')} (خاضع لحوكمة المراقبة)
+                <div className="rounded-lg border border-slate-200 p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-slate-900">
+                      2. تنبؤ القمح الأمريكي الحي (Wheat ${btfWheat?.spot_usd_mt ?? '—'}/mt · Urea ${btfWheat?.driver_spot_usd_mt ?? '—'}/mt)
+                    </span>
+                    <span dir="ltr" className="font-mono font-semibold text-slate-700">
+                      L9 {btfWheat?.L9_status ?? '—'} · L6 {btfWheat?.L6_status ?? '—'} ·{' '}
+                      <span className={wheatStage3Tone}>{wheatStage3}</span>
+                    </span>
+                  </div>
+                  <div dir="ltr" className="font-mono text-slate-700 text-right">
+                    L9 Approved ({btfWheat?.L9?.target_month ?? '—'}): Causal {fmtSigned(btfWheat?.L9?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfWheat?.L9?.baseline_pct, 2, '%')} · Analog Median {fmtSigned(btfWheat?.L9?.analog_median_pct, 2, '%')}
+                  </div>
+                  <div dir="ltr" className="font-mono text-amber-700 text-right">
+                    L6 Watchlist ({btfWheat?.L6?.target_month ?? '—'}): Causal {fmtSigned(btfWheat?.L6?.causal_linear_pct, 2, '%')} vs Base {fmtSigned(btfWheat?.L6?.baseline_pct, 2, '%')} (خاضع لحوكمة المراقبة)
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </section>
       )}
 
@@ -1352,7 +1620,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <span dir="ltr" className="font-mono">is_imputed=false</span>
                 <span aria-hidden="true">·</span>
                 <span dir="ltr" className="font-mono">
-                  updated {liveReg.updated_at ?? '2026-12-14'}
+                  updated {liveReg.updated_at ?? '—'}
                 </span>
               </div>
               <h2 className="mt-1 text-lg font-bold text-slate-900">
@@ -1362,7 +1630,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             <div className="text-xs text-slate-600">
               مصدر محجوب إدارياً:{' '}
               <span dir="ltr" className="font-mono font-semibold text-red-700">
-                ReliefWeb = {liveReg.excluded_sources?.reliefweb?.status ?? 'EXCLUDED'} ({liveReg.excluded_sources?.reliefweb?.http_status ?? '410/403'})
+                ReliefWeb = {liveReg.excluded_sources?.reliefweb?.status ?? 'EXCLUDED'} ({liveReg.excluded_sources?.reliefweb?.http_status ?? '—'})
               </span>
             </div>
           </div>
@@ -1391,23 +1659,23 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                         : 'text-red-700';
                   let summary = '—';
                   if (pid === 'noaa_cpc') {
-                    summary = `${String(p.reading?.latest_nino34_ym ?? '2026-11')} · ${String(p.reading?.latest_roni ?? 'SON 2026 = 2.15')}`;
+                    summary = `${String(p.reading?.latest_nino34_ym ?? '—')} · ${String(p.reading?.latest_roni ?? '—')}`;
                   } else if (pid === 'wb_pink_sheet') {
                     const pr = (p.reading?.prices_usd_mt as Record<string, number> | undefined) ?? {};
-                    summary = `${String(p.reading?.latest_reference_period ?? '2026M11')} (-0050012026) · Palm $${pr['Palm oil'] ?? 1086} · Wheat $${pr['Wheat, US HRW'] ?? 281} · Maize $${pr['Maize'] ?? 211.8} · Urea $${pr['Urea'] ?? 414.4}`;
+                    summary = `${String(p.reading?.latest_reference_period ?? '—')} · Palm $${pr['Palm oil'] ?? '—'} · Wheat $${pr['Wheat, US HRW'] ?? '—'} · Maize $${pr['Maize'] ?? '—'} · Urea $${pr['Urea'] ?? '—'}`;
                   } else if (pid === 'fred') {
                     const rm = (p.reading?.reverse_miner_v11_latest as Record<string, unknown> | undefined) ?? {};
-                    summary = `v1.1 ${String(rm.date ?? '2026-12-11')}: ${String(rm.state ?? 'QUIET')} (${String(rm.breadth ?? 1)}/8) · BAA10Y != BAMLH0A0HYM2`;
+                    summary = `v1.1 ${String(rm.date ?? '—')}: ${String(rm.state ?? '—')} (${String(rm.breadth ?? '—')}/8) · BAA10Y != BAMLH0A0HYM2`;
                   } else if (pid === 'federal_register') {
                     const counts = (p.reading?.counts as Record<string, unknown> | undefined) ?? {};
                     summary = `Bio PRORULE=${String(counts.biofuel_prorule_total ?? '—')} / Trade RULE=${String(counts.trade_rule_total ?? '—')} · API fields only`;
                   } else if (pid === 'gdelt') {
                     const fw = (p.reading?.fertwheat_latest as Record<string, unknown> | undefined) ?? {};
                     const pe = (p.reading?.palm_el_nino_latest as Record<string, unknown> | undefined) ?? {};
-                    summary = `fertwheat=${String(fw.latest_value ?? '—')} (${String(fw.latest_date ?? '')}) · palm_enso=${String(pe.latest_value ?? '—')} · 429 cache-safe`;
+                    summary = `fertwheat=${String(fw.latest_value ?? '—')} (${String(fw.latest_date ?? '—')}) · palm_enso=${String(pe.latest_value ?? '—')} · 429 cache-safe`;
                   } else if (pid === 'nasa_power') {
                     const mb = (p.reading?.monthly_clean_belt_latest as Record<string, unknown> | undefined) ?? {};
-                    summary = `PHYSICAL_WITNESS_ONLY (in_ols=false) · ${String(mb.reference_period ?? '2026-10')} precip=${String(mb.precip_mm_day ?? '—')} mm/d · Johor excluded`;
+                    summary = `PHYSICAL_WITNESS_ONLY (in_ols=false) · ${String(mb.reference_period ?? '—')} precip=${String(mb.precip_mm_day ?? '—')} mm/d · Johor excluded`;
                   }
                   return (
                     <tr key={pid} className="align-top hover:bg-slate-50/60">
@@ -1485,7 +1753,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 </span>
                 <span aria-hidden="true">·</span>
                 <span dir="ltr" className="font-mono">
-                  Regime Gate |anom| ≥ {ensoPalm.validation_summary?.regime_gate_threshold_C ?? 0.5}°C
+                  Regime Gate |anom| ≥ {ensoPalm.validation_summary?.regime_gate_threshold_C ?? '—'}°C
                 </span>
               </div>
               <h2 className="mt-1 text-lg font-bold text-slate-900">
@@ -1495,9 +1763,9 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
 
             <div className="text-xs text-slate-600 tabular-nums">
               نطاق التحقق: <span dir="ltr" className="font-mono text-slate-900">1985–2026</span> · العينة:{' '}
-              <span dir="ltr" className="font-mono text-slate-900">n={ensoPalm.validation_summary?.n_oos ?? 494}</span> · الطيّات المستقلة (L=9):{' '}
+              <span dir="ltr" className="font-mono text-slate-900">n={ensoPalm.validation_summary?.n_oos ?? '—'}</span> · الطيّات المستقلة (L=9):{' '}
               <span dir="ltr" className="font-mono font-semibold text-emerald-700">
-                {ensoPalm.validation_summary?.non_overlap_L9 ?? '9/9'}
+                {ensoPalm.validation_summary?.non_overlap_L9 ?? '—'}
               </span>
             </div>
           </div>
@@ -1506,13 +1774,13 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
           <div className="mt-4 grid grid-cols-1 gap-4 border-b border-slate-100 pb-4 lg:grid-cols-2">
             <div className="space-y-1.5">
               <div className="text-xs font-semibold text-slate-700">
-                حالة النينيو بعد نزع تضخم الاحترار المداري سببياً ({dash?.as_of_reference_period ?? '2026-11'}):
+                حالة النينيو بعد نزع تضخم الاحترار المداري سببياً ({dash?.as_of_reference_period ?? '—'}):
               </div>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs">
                 <span>
                   TOTAL الخام:{' '}
                   <strong dir="ltr" className="font-mono tabular-nums text-slate-900">
-                    {ensoPalm.enso_state?.nino34_raw_total_C?.toFixed(2) ?? '29.53'}°C
+                    {fmtNum(ensoPalm.enso_state?.nino34_raw_total_C, 2, '', '°C')}
                   </strong>
                 </span>
                 <span>
@@ -1524,7 +1792,9 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <span>
                   نزع الخلفية (ONI−RONI):{' '}
                   <strong dir="ltr" className="font-mono tabular-nums text-amber-700">
-                    −{ensoPalm.enso_state?.tropical_background_offset_C?.toFixed(3) ?? '0.580'}°C
+                    {ensoPalm.enso_state?.tropical_background_offset_C !== undefined
+                      ? `−${ensoPalm.enso_state.tropical_background_offset_C.toFixed(3)}°C`
+                      : '—'}
                   </strong>
                 </span>
                 <span>
@@ -1537,32 +1807,32 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <div className="text-xs text-slate-500">
                 NOAA RONI SON: <span dir="ltr" className="font-mono tabular-nums text-slate-800">{fmtSigned(ensoPalm.enso_state?.roni_latest_SON_2026, 2, '°C')}</span> · تصنيف البوابة:{' '}
                 <span className="font-semibold text-emerald-700">
-                  {ensoPalm.enso_state?.regime_gate_active ? 'نشطة (CLIMATE_ACTIVE)' : 'محايدة (خط الأساس فقط)'} · {ensoPalm.enso_state?.regime_classification ?? 'EXTREME_EL_NINO'}
+                  {ensoPalm.enso_state?.regime_gate_active ? 'نشطة (CLIMATE_ACTIVE)' : 'محايدة (خط الأساس فقط)'} · {ensoPalm.enso_state?.regime_classification ?? '—'}
                 </span>
               </div>
             </div>
 
             <div className="space-y-1.5">
               <div className="text-xs font-semibold text-slate-700">
-                حالة سوق زيت النخيل العالمي (World Bank Pink Sheet — 2026-11):
+                حالة سوق زيت النخيل العالمي (World Bank Pink Sheet — {ensoPalm.target_state?.reference_period ?? dash?.as_of_reference_period ?? '—'}):
               </div>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs">
                 <span>
                   السعر الفعلي:{' '}
                   <strong dir="ltr" className="font-mono text-sm font-bold tabular-nums text-slate-900">
-                    ${ensoPalm.target_state?.price_usd_mt?.toLocaleString('en-US') ?? '1,086'}/mt
+                    {fmtInt(ensoPalm.target_state?.price_usd_mt, '$', '/mt')}
                   </strong>
                 </span>
                 <span>
                   الشهر السابق:{' '}
                   <span dir="ltr" className="font-mono tabular-nums text-slate-600">
-                    ${ensoPalm.target_state?.prev_month_price_usd_mt?.toLocaleString('en-US') ?? '1,125'}
+                    {fmtInt(ensoPalm.target_state?.prev_month_price_usd_mt, '$')}
                   </span>
                 </span>
                 <span>
                   الذروة التاريخية:{' '}
                   <span dir="ltr" className="font-mono tabular-nums text-slate-600">
-                    ${ensoPalm.target_state?.historical_peak_usd_mt?.toLocaleString('en-US') ?? '1,777'}
+                    {fmtInt(ensoPalm.target_state?.historical_peak_usd_mt, '$')}
                   </span>
                 </span>
               </div>
@@ -1587,7 +1857,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                   <th className="py-2.5 px-3 font-semibold">DM NW HAC</th>
                   <th className="py-2.5 px-3 font-semibold">توقع خط الأساس (AR+Mom)</th>
                   <th className="py-2.5 px-3 font-semibold">التوقع الخطي السببي</th>
-                  <th className="py-2.5 pr-3 font-semibold">نطاق النظائر التاريخية (n=50, ≥+1.5°C)</th>
+                  <th className="py-2.5 pr-3 font-semibold">نطاق النظائر التاريخية (n={palmForecastL6?.empirical_analog_band?.n_analogs ?? '—'}, ≥+1.5°C)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -1595,7 +1865,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                   <td className="py-3 pl-3 font-semibold text-slate-900">
                     <div>6 أشهر (L=6)</div>
                     <div dir="ltr" className="font-mono text-[11px] font-normal text-slate-500">
-                      {palmForecastL6?.entry_month ?? '2026-12'} → {palmForecastL6?.target_month ?? '2027-06'} (n=497)
+                      {palmForecastL6?.entry_month ?? '—'} → {palmForecastL6?.target_month ?? '—'} (n={palmForecastL6?.n_train ?? '—'})
                     </div>
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono font-semibold text-emerald-700 tabular-nums text-right">
@@ -1605,10 +1875,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                     {fmtSigned(ensoPalm.validation_summary?.medae_skill_L6, 4)}
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-900 text-right">
-                    +{ensoPalm.validation_summary?.cw_t_L6?.toFixed(3) ?? '4.105'}
+                    {fmtSigned(ensoPalm.validation_summary?.cw_t_L6, 3)}
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-900 text-right">
-                    +{ensoPalm.validation_summary?.dm_t_L6?.toFixed(3) ?? '1.828'}
+                    {fmtSigned(ensoPalm.validation_summary?.dm_t_L6, 3)}
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-600 text-right">
                     {fmtSigned(palmForecastL6?.baseline_seasonal_ar_mom?.pct_change, 2, '%')} (P↑{' '}
@@ -1629,7 +1899,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                   <td className="py-3 pl-3 font-semibold text-slate-900">
                     <div>9 أشهر (L=9)</div>
                     <div dir="ltr" className="font-mono text-[11px] font-normal text-slate-500">
-                      {palmForecastL9?.entry_month ?? '2026-12'} → {palmForecastL9?.target_month ?? '2027-09'} (n=494)
+                      {palmForecastL9?.entry_month ?? '—'} → {palmForecastL9?.target_month ?? '—'} (n={palmForecastL9?.n_train ?? '—'})
                     </div>
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono font-semibold text-emerald-700 tabular-nums text-right">
@@ -1639,10 +1909,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                     {fmtSigned(ensoPalm.validation_summary?.medae_skill_L9, 4)}
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-900 text-right">
-                    +{ensoPalm.validation_summary?.cw_t_L9?.toFixed(3) ?? '4.130'} (p=0.001)
+                    {fmtSigned(ensoPalm.validation_summary?.cw_t_L9, 3)} (p={ensoPalm.validation_summary?.p_pool_cw_L9 ?? ensoPalm.validation_summary?.p_pool_A_L9 ?? '—'})
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-900 text-right">
-                    +{ensoPalm.validation_summary?.dm_t_L9?.toFixed(3) ?? '1.871'}
+                    {fmtSigned(ensoPalm.validation_summary?.dm_t_L9, 3)}
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-600 text-right">
                     {fmtSigned(palmForecastL9?.baseline_seasonal_ar_mom?.pct_change, 2, '%')} (P↑{' '}
@@ -1668,8 +1938,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             <DecadeStrip label="أداء العقود الـ 4 (L=9)" decades={ensoPalm.validation_summary?.decades_L9} />
             <p className="text-xs leading-relaxed text-amber-800">
               تنبيه التواضع الإحصائي: تظل العقود الأربعة موجبة بعد مواءمة الاحترار وبوابة النظام (4/4)، لكن الكفاءة
-              تضاءلت بوضوح في العقد الأخير (2015–2026: +0.0101 عند L=6 و+0.0045 عند L=9) مقارنة بالعقود الثلاثة الأولى؛
-              يُستخدم النطاق التاريخي التجريبي (IQR) كضمان من التمدد الخطي المفرط في ذيل التوزيع (+2.35°C).
+              تضاءلت بوضوح في العقد الأخير (2015–2026:{' '}
+              {fmtSigned(ensoPalm.validation_summary?.decades_L6?.['2015_2026'], 4)} عند L=6 و
+              {fmtSigned(ensoPalm.validation_summary?.decades_L9?.['2015_2026'], 4)} عند L=9) مقارنة بالعقود الثلاثة الأولى؛
+              يُستخدم النطاق التاريخي التجريبي (IQR) كضمان من التمدد الخطي المفرط في ذيل التوزيع.
             </p>
           </div>
         </section>
@@ -1690,7 +1962,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 </span>
                 <span aria-hidden="true">·</span>
                 <span dir="ltr" className="font-mono">
-                  Pool G Null95: CW={poolGNull?.null_p95_cw_t?.toFixed(3) ?? '2.681'}, DM={poolGNull?.null_p95_dm_t?.toFixed(3) ?? '1.740'}
+                  Pool G Null95: CW={fmtNum(poolGNull?.null_p95_cw_t, 3)}, DM={fmtNum(poolGNull?.null_p95_dm_t, 3)}
                 </span>
               </div>
               <h2 className="mt-1 text-lg font-bold text-slate-900">
@@ -1699,19 +1971,26 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             </div>
 
             <div className="text-xs text-slate-600 tabular-nums">
-              العينة: <span dir="ltr" className="font-mono text-slate-900">n=497 (L6) / 494 (L9)</span> · الطيّات المستقلة:{' '}
+              العينة:{' '}
+              <span dir="ltr" className="font-mono text-slate-900">
+                n={ureaForecastL6?.n_train ?? '—'} (L6) / {ureaForecastL9?.n_train ?? '—'} (L9)
+              </span>{' '}
+              · الطيّات المستقلة:{' '}
               <span dir="ltr" className="font-mono font-semibold text-emerald-700">
-                L6: {ureaWheat.validation_summary?.non_overlap_L6 ?? '5/6'} · L9: {ureaWheat.validation_summary?.non_overlap_L9 ?? '7/9'}
+                L6: {ureaWheat.validation_summary?.non_overlap_L6 ?? '—'} · L9:{' '}
+                {ureaWheat.validation_summary?.non_overlap_L9 ?? '—'}
               </span>
             </div>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 border-b border-slate-100 pb-4 lg:grid-cols-2">
             <div className="space-y-1">
-              <div className="text-xs font-semibold text-slate-700">المحرك الدافع — اليوريا العالمية (2026-11):</div>
+              <div className="text-xs font-semibold text-slate-700">
+                المحرك الدافع — اليوريا العالمية ({ureaWheat.driver_state?.reference_period ?? dash?.as_of_reference_period ?? '—'}):
+              </div>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs">
                 <strong dir="ltr" className="font-mono text-sm font-bold tabular-nums text-slate-900">
-                  ${ureaWheat.driver_state?.price_usd_mt?.toFixed(1) ?? '414.4'}/mt
+                  {fmtNum(ureaWheat.driver_state?.price_usd_mt, 1, '$', '/mt')}
                 </strong>
                 <span dir="ltr" className="font-mono tabular-nums text-slate-600">
                   1m: {fmtSigned(ureaWheat.driver_state?.momentum_1m_pct, 2, '%')} · 3m:{' '}
@@ -1723,10 +2002,12 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             </div>
 
             <div className="space-y-1">
-              <div className="text-xs font-semibold text-slate-700">السلعة الهدف — القمح الأمريكي الصلب Wheat US HRW (2026-11):</div>
+              <div className="text-xs font-semibold text-slate-700">
+                السلعة الهدف — القمح الأمريكي الصلب Wheat US HRW ({ureaWheat.target_state?.reference_period ?? dash?.as_of_reference_period ?? '—'}):
+              </div>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs">
                 <strong dir="ltr" className="font-mono text-sm font-bold tabular-nums text-slate-900">
-                  ${ureaWheat.target_state?.price_usd_mt?.toFixed(1) ?? '281.0'}/mt
+                  {fmtNum(ureaWheat.target_state?.price_usd_mt, 1, '$', '/mt')}
                 </strong>
                 <span dir="ltr" className="font-mono tabular-nums text-slate-600">
                   1m: {fmtSigned(ureaWheat.target_state?.momentum_1m_pct, 2, '%')} · 3m:{' '}
@@ -1757,7 +2038,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                   <td className="py-3 pl-3 font-semibold text-slate-900">
                     <div>6 أشهر (L=6)</div>
                     <div dir="ltr" className="font-mono text-[11px] font-normal text-slate-500">
-                      {ureaForecastL6?.entry_month ?? '2026-12'} → {ureaForecastL6?.target_month ?? '2027-06'} (n=497)
+                      {ureaForecastL6?.entry_month ?? '—'} → {ureaForecastL6?.target_month ?? '—'} (n={ureaForecastL6?.n_train ?? '—'})
                     </div>
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono font-semibold text-emerald-700 tabular-nums text-right">
@@ -1767,10 +2048,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                     {fmtSigned(ureaWheat.validation_summary?.medae_skill_L6, 4)}
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-900 text-right">
-                    +{ureaWheat.validation_summary?.cw_t_L6?.toFixed(3) ?? '3.841'} (p={ureaWheat.validation_summary?.p_pool_cw_L6 ?? 0.001})
+                    {fmtSigned(ureaWheat.validation_summary?.cw_t_L6, 3)} (p={ureaWheat.validation_summary?.p_pool_cw_L6 ?? '—'})
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-900 text-right">
-                    +{ureaWheat.validation_summary?.dm_t_L6?.toFixed(3) ?? '2.349'} (p={ureaWheat.validation_summary?.p_pool_dm_L6 ?? 0.023})
+                    {fmtSigned(ureaWheat.validation_summary?.dm_t_L6, 3)} (p={ureaWheat.validation_summary?.p_pool_dm_L6 ?? '—'})
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-600 text-right">
                     {fmtSigned(ureaForecastL6?.baseline_seasonal_ar_mom?.pct_change, 2, '%')} (P↑{' '}
@@ -1790,7 +2071,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                   <td className="py-3 pl-3 font-semibold text-slate-900">
                     <div>9 أشهر (L=9)</div>
                     <div dir="ltr" className="font-mono text-[11px] font-normal text-slate-500">
-                      {ureaForecastL9?.entry_month ?? '2026-12'} → {ureaForecastL9?.target_month ?? '2027-09'} (n=494)
+                      {ureaForecastL9?.entry_month ?? '—'} → {ureaForecastL9?.target_month ?? '—'} (n={ureaForecastL9?.n_train ?? '—'})
                     </div>
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono font-semibold text-emerald-700 tabular-nums text-right">
@@ -1800,10 +2081,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                     {fmtSigned(ureaWheat.validation_summary?.medae_skill_L9, 4)}
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-900 text-right">
-                    +{ureaWheat.validation_summary?.cw_t_L9?.toFixed(3) ?? '4.016'} (p={ureaWheat.validation_summary?.p_pool_cw_L9 ?? 0.001})
+                    {fmtSigned(ureaWheat.validation_summary?.cw_t_L9, 3)} (p={ureaWheat.validation_summary?.p_pool_cw_L9 ?? '—'})
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-900 text-right">
-                    +{ureaWheat.validation_summary?.dm_t_L9?.toFixed(3) ?? '2.250'} (p={ureaWheat.validation_summary?.p_pool_dm_L9 ?? 0.023})
+                    {fmtSigned(ureaWheat.validation_summary?.dm_t_L9, 3)} (p={ureaWheat.validation_summary?.p_pool_dm_L9 ?? '—'})
                   </td>
                   <td dir="ltr" className="py-3 px-3 font-mono tabular-nums text-slate-600 text-right">
                     {fmtSigned(ureaForecastL9?.baseline_seasonal_ar_mom?.pct_change, 2, '%')} (P↑{' '}
@@ -1837,7 +2118,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
             <span className="font-semibold text-amber-700">قائمة المراقبة والحجب التشغيلي</span>
             <span aria-hidden="true">·</span>
             <span dir="ltr" className="font-mono">
-              Pool W (518 bridges / 1,132 cells): Null95 CW={poolWNull?.all_null_p95_cw_t ?? 4.333} · Passed={poolWNull?.passed_pool_structural_count ?? 0}/518
+              Pool W ({poolWNull?.bridges_count ?? '—'} bridges / {fmtInt(poolWNull?.cells_count)} cells): Null95 CW={poolWNull?.all_null_p95_cw_t ?? '—'} · Passed={poolWNull?.passed_pool_structural_count ?? '—'}/{poolWNull?.bridges_count ?? '—'}
             </span>
           </div>
           <h2 className="mt-1 text-lg font-bold text-slate-900">
@@ -1935,11 +2216,11 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <span>CHAOS-Reverse-Miner</span>
                 <span aria-hidden="true">·</span>
                 <span dir="ltr" className="font-mono">
-                  v1.1 as_of {breadth?.live?.as_of ?? '2026-11-27'}
+                  v1.1 as_of {breadth?.live?.as_of ?? '—'}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span dir="ltr" className="font-mono">
-                  C6 as_of {radar?.live?.as_of ?? '2026-09-11'}
+                  C6 as_of {radar?.live?.as_of ?? '—'}
                 </span>
               </div>
               <h2 className="mt-1 text-lg font-bold text-slate-900">
@@ -1952,13 +2233,13 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-slate-900">محرك الاتساع الحي v1.1 (FRED + Yahoo)</span>
                   <span className="font-mono font-bold text-blue-900 tabular-nums">
-                    {rmLive?.latest?.date ?? '2026-12-11'}: {rmLive?.latest?.state ?? 'QUIET'} ({rmLive?.latest?.breadth ?? 1}/8) · Anchor {breadth?.live?.as_of ?? '2026-11-27'}: {breadth?.live?.state ?? 'WATCH'}
+                    {rmLive?.latest?.date ?? '—'}: {rmLive?.latest?.state ?? '—'} ({rmLive?.latest?.breadth ?? '—'}/8) · Anchor {breadth?.live?.as_of ?? '—'}: {breadth?.live?.state ?? '—'}
                   </span>
                 </div>
                 <p className="text-slate-600">
-                  عتبة الإنذار: {breadth?.live?.breadth_required_for_alarm ?? 4}/8 طبقات · النشط الآن ({rmLive?.latest?.date ?? '2026-12-11'}):{' '}
+                  عتبة الإنذار: {breadth?.live?.breadth_required_for_alarm ?? '—'}/8 طبقات · النشط الآن ({rmLive?.latest?.date ?? '—'}):{' '}
                   <span dir="ltr" className="font-mono font-semibold text-slate-900">
-                    {(rmLive?.latest?.stressed_layers ?? ['S_03']).join(', ')}
+                    {(rmLive?.latest?.stressed_layers ?? []).join(', ') || 'none'}
                   </span>{' '}
                   · العزل القياسي:{' '}
                   <span dir="ltr" className="font-mono text-slate-700">
@@ -1967,10 +2248,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 </p>
                 {/* 8-week breadth trajectory strip */}
                 <div className="pt-1">
-                  <div className="mb-1.5 text-[11px] text-slate-500">تسلسل آخر 8 أسابيع (حد الإنذار = 4):</div>
+                  <div className="mb-1.5 text-[11px] text-slate-500">تسلسل آخر 8 أسابيع (حد الإنذار = {breadth?.live?.breadth_required_for_alarm ?? '—'}):</div>
                   <div className="grid grid-cols-8 gap-1.5 text-center font-mono tabular-nums">
-                    {(breadth?.live?.last_8_weeks_breadth ?? [0, 1, 0, 1, 3, 0, 3, 1]).map(
-                      (val, idx) => (
+                    {(breadth?.live?.last_8_weeks_breadth ?? []).length > 0 ? (
+                      (breadth?.live?.last_8_weeks_breadth ?? []).map((val, idx) => (
                         <div
                           key={idx}
                           className={`rounded border py-1.5 ${
@@ -1983,20 +2264,24 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                         >
                           {val}
                         </div>
-                      ),
+                      ))
+                    ) : (
+                      <div className="col-span-8 rounded border border-slate-100 py-1.5 text-slate-400">
+                        بيانات آخر 8 أسابيع غير متوفرة حالياً
+                      </div>
                     )}
                   </div>
                 </div>
                 <div className="pt-1 text-slate-600 tabular-nums">
-                  التحقق التاريخي ({breadth?.evaluation?.years ?? 26.24} سنة):{' '}
+                  التحقق التاريخي ({breadth?.evaluation?.years ?? '—'} سنة):{' '}
                   <strong className="font-mono text-emerald-700">
-                    {breadth?.evaluation?.catches ?? 6}/{breadth?.evaluation?.anchors_total ?? 8}
+                    {breadth?.evaluation?.catches ?? '—'}/{breadth?.evaluation?.anchors_total ?? '—'}
                   </strong>{' '}
-                  ({breadth?.evaluation?.early_catches ?? 3} مبكرة) · إنذارات كاذبة:{' '}
+                  ({breadth?.evaluation?.early_catches ?? '—'} مبكرة) · إنذارات كاذبة:{' '}
                   <strong className="font-mono text-slate-900">
-                    {breadth?.evaluation?.false_alarms ?? 11} ({breadth?.evaluation?.false_alarms_per_year ?? 0.419}/سنة)
+                    {breadth?.evaluation?.false_alarms ?? '—'} ({breadth?.evaluation?.false_alarms_per_year ?? '—'}/سنة)
                   </strong>{' '}
-                  · الحكم: <strong className="text-emerald-700">{breadth?.evaluation?.verdict ?? 'PASS'}</strong>
+                  · الحكم: <strong className="text-emerald-700">{breadth?.evaluation?.verdict ?? '—'}</strong>
                 </div>
               </div>
 
@@ -2004,20 +2289,26 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-slate-900">الرادار الهرمي C6 (Hierarchical Radar)</span>
                   <span className="font-mono font-bold text-slate-800">
-                    {radar?.live?.state ?? 'QUIET'}
+                    {radar?.live?.state ?? '—'}
                   </span>
                 </div>
                 <div className="text-slate-600 tabular-nums">
-                  FAST_SHOCK: <span className="font-mono">{String(radar?.live?.fast_shock ?? false)}</span> · MACRO_CRISIS:{' '}
-                  <span className="font-mono">{String(radar?.live?.macro_crisis ?? false)}</span>
+                  FAST_SHOCK:{' '}
+                  <span className="font-mono">
+                    {radar?.live?.fast_shock !== undefined ? String(radar.live.fast_shock) : '—'}
+                  </span>{' '}
+                  · MACRO_CRISIS:{' '}
+                  <span className="font-mono">
+                    {radar?.live?.macro_crisis !== undefined ? String(radar.live.macro_crisis) : '—'}
+                  </span>
                 </div>
                 <div className="text-slate-600 tabular-nums">
                   الالتقاط المجمّع (1998–2026):{' '}
                   <strong className="font-mono text-slate-900">
-                    {radar?.combined?.evaluation?.catch_count ?? 9}/9
+                    {radar?.combined?.evaluation?.catch_count ?? '—'}/9
                   </strong>{' '}
-                  · متوسط السبق: <strong className="font-mono text-slate-900">{radar?.combined?.evaluation?.mean_lead_days ?? 13.9} يوماً</strong> · النوبات:{' '}
-                  <span className="font-mono">{radar?.combined?.evaluation?.episodes ?? 276} ({radar?.combined?.evaluation?.episodes_per_year ?? 9.619}/سنة)</span>
+                  · متوسط السبق: <strong className="font-mono text-slate-900">{radar?.combined?.evaluation?.mean_lead_days ?? '—'} يوماً</strong> · النوبات:{' '}
+                  <span className="font-mono">{radar?.combined?.evaluation?.episodes ?? '—'} ({radar?.combined?.evaluation?.episodes_per_year ?? '—'}/سنة)</span>
                 </div>
               </div>
 
@@ -2025,12 +2316,12 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-slate-900">الموجّه المركّب v3.0 (Composite Router)</span>
                   <span className="font-mono text-slate-700 tabular-nums">
-                    Combined: {router?.combined?.hits ?? 5}/{router?.combined?.events_total ?? 6} ({router?.combined?.false_alarms ?? 35} FA)
+                    Combined: {router?.combined?.hits ?? '—'}/{router?.combined?.events_total ?? '—'} ({router?.combined?.false_alarms ?? '—'} FA)
                   </span>
                 </div>
                 <div className="text-slate-600 tabular-nums">
-                  المتخصص الشهري: {router?.monthly_specialist?.routed_catches ?? 3} التقاط /{' '}
-                  {router?.monthly_specialist?.routed_false_alarms ?? 7} FA · طبقة ترحيل C4:{' '}
+                  المتخصص الشهري: {router?.monthly_specialist?.routed_catches ?? '—'} التقاط /{' '}
+                  {router?.monthly_specialist?.routed_false_alarms ?? '—'} FA · طبقة ترحيل C4:{' '}
                   <span dir="ltr" className="font-mono">ICSA:+1 (1/1) · WCOILBRENTEU:+1 (1/1)</span>
                 </div>
               </div>
@@ -2046,11 +2337,11 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <span>Obama-juncture</span>
                 <span aria-hidden="true">·</span>
                 <span dir="ltr" className="font-mono font-semibold text-emerald-700">
-                  {data.layer3Institutional.independenceAudit?.status ?? 'INDEPENDENT_INSTITUTIONAL_ARCHIVE'}
+                  {data.layer3Institutional.independenceAudit?.status ?? '—'}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span dir="ltr" className="font-mono">
-                  forced_commodity_coupling={String(data.layer3Institutional.independenceAudit?.forced_commodity_coupling ?? false)}
+                  forced_commodity_coupling={data.layer3Institutional.independenceAudit?.forced_commodity_coupling !== undefined ? String(data.layer3Institutional.independenceAudit.forced_commodity_coupling) : '—'}
                 </span>
               </div>
               <h2 className="mt-1 text-lg font-bold text-slate-900">
@@ -2063,25 +2354,25 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <div>
                   <div className="text-slate-500">وثائق v2 الكلية</div>
                   <div className="mt-0.5 font-mono text-sm font-bold text-slate-900 tabular-nums">
-                    {obamaV2?.presidential_documents?.toLocaleString('en-US') ?? '8,582'}
+                    {fmtInt(obamaV2?.presidential_documents)}
                   </div>
                 </div>
                 <div>
                   <div className="text-slate-500">كشف الاختبار البارد v2</div>
                   <div className="mt-0.5 font-mono text-sm font-bold text-emerald-700 tabular-nums">
-                    {obamaV2?.cold_test_detected ?? 5}/{obamaV2?.cold_test_anchor_count ?? 6} ({((obamaV2?.cold_test_hit_rate ?? 0.8333) * 100).toFixed(1)}%)
+                    {obamaV2?.cold_test_detected ?? '—'}/{obamaV2?.cold_test_anchor_count ?? '—'} ({fmtPct(obamaV2?.cold_test_hit_rate, 1)})
                   </div>
                 </div>
                 <div>
                   <div className="text-slate-500">مدونة DCPD v3</div>
                   <div className="mt-0.5 font-mono text-sm font-bold text-slate-900 tabular-nums">
-                    {obamaV3?.corpus_rows?.toLocaleString('en-US') ?? '7,771'} صفاً
+                    {fmtInt(obamaV3?.corpus_rows, '', ' صفاً')}
                   </div>
                 </div>
                 <div>
                   <div className="text-slate-500">إنذارات بعد الإغلاق</div>
                   <div className="mt-0.5 font-mono text-sm font-bold text-emerald-700 tabular-nums">
-                    0 (ISS-02/05/06)
+                    {obamaV2?.zero_event_quiet_false_alerts ?? '—'} (ISS-02/05/06)
                   </div>
                 </div>
               </div>
@@ -2089,7 +2380,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <div className="text-slate-600 tabular-nums">
                 معاملات v3 المجمّدة:{' '}
                 <span dir="ltr" className="font-mono text-slate-900">
-                  S_min={obamaV3?.frozen_parameters?.s_min ?? 0.005} · theta_drop={obamaV3?.frozen_parameters?.theta_drop ?? 0.25} · theta_rebound={obamaV3?.frozen_parameters?.theta_rebound ?? 0.5}
+                  S_min={obamaV3?.frozen_parameters?.s_min ?? '—'} · theta_drop={obamaV3?.frozen_parameters?.theta_drop ?? '—'} · theta_rebound={obamaV3?.frozen_parameters?.theta_rebound ?? '—'}
                 </span>
               </div>
 
@@ -2162,7 +2453,7 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 <span dir="ltr" className="font-mono text-amber-800">{nasaWitness.station_excluded_artifact}</span>
               </div>
               <div className="text-slate-700 font-mono tabular-nums" dir="ltr">
-                Monthly ({nasaWitness.monthly_clean_belt_latest?.reference_period ?? '2026-10'}): precip={nasaWitness.monthly_clean_belt_latest?.precip_mm_day} mm/d · tmax={nasaWitness.monthly_clean_belt_latest?.tmax_C}°C · temp_z={fmtSigned(nasaWitness.monthly_clean_belt_latest?.temp_z, 3)} | Daily ({nasaWitness.daily_recent_10d?.window}): precip={nasaWitness.daily_recent_10d?.mean_precip_mm_day} mm/d
+                Monthly ({nasaWitness.monthly_clean_belt_latest?.reference_period ?? '—'}): precip={nasaWitness.monthly_clean_belt_latest?.precip_mm_day ?? '—'} mm/d · tmax={nasaWitness.monthly_clean_belt_latest?.tmax_C ?? '—'}°C · temp_z={fmtSigned(nasaWitness.monthly_clean_belt_latest?.temp_z, 3)} | Daily ({nasaWitness.daily_recent_10d?.window ?? '—'}): precip={nasaWitness.daily_recent_10d?.mean_precip_mm_day ?? '—'} mm/d
               </div>
             </div>
           )}
@@ -2172,15 +2463,15 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <div className="space-y-3 text-xs">
                 <div className="border-b border-slate-100 pb-2">
                   <div className="font-bold text-slate-900">
-                    Federal Register (1994–2026) — {pnr.federal_register?.verdict ?? 'Killed (0/24)'}
+                    Federal Register (1994–2026) — {pnr.federal_register?.verdict ?? '—'}
                   </div>
                   <div className="mt-1 text-slate-600 tabular-nums">
-                    PRORULE=<span className="font-mono font-semibold">{pnr.federal_register?.metadata?.counts?.Telegraphed_Proposed_PRORULE ?? 361}</span> · Immediate=<span className="font-mono font-semibold">{pnr.federal_register?.metadata?.counts?.Immediate_Action_Total ?? 1724}</span> · Residual RULE=<span className="font-mono font-semibold">{pnr.federal_register?.metadata?.counts?.Unmatched_Final_Residual_RULE ?? 551}</span>
+                    PRORULE=<span className="font-mono font-semibold">{pnr.federal_register?.metadata?.counts?.Telegraphed_Proposed_PRORULE ?? '—'}</span> · Immediate=<span className="font-mono font-semibold">{pnr.federal_register?.metadata?.counts?.Immediate_Action_Total ?? '—'}</span> · Residual RULE=<span className="font-mono font-semibold">{pnr.federal_register?.metadata?.counts?.Unmatched_Final_Residual_RULE ?? '—'}</span>
                   </div>
                   <div className="mt-1 text-amber-800 tabular-nums">
                     توثيق <span dir="ltr" className="font-mono">effective_on = null / unknown</span> دون استنتاج:{' '}
                     <strong className="font-mono">
-                      {pnr.federal_register?.metadata?.counts?.effective_on_null_total ?? 2016} / {pnr.federal_register?.metadata?.counts?.inspected_docs_total ?? 3274}
+                      {pnr.federal_register?.metadata?.counts?.effective_on_null_total ?? '—'} / {pnr.federal_register?.metadata?.counts?.inspected_docs_total ?? '—'}
                     </strong>{' '}
                     وثيقة (عدم تصنيف PRESDOCU كمفاجأة بالنوع فقط)
                   </div>
@@ -2220,14 +2511,14 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               <div className="space-y-3 text-xs">
                 <div className="border-b border-slate-100 pb-2">
                   <div className="font-bold text-slate-900">
-                    GDELT DOC 2.0 — {pnr.gdelt?.verdict ?? 'Killed (0/12 monthly)'}
+                    GDELT DOC 2.0 — {pnr.gdelt?.verdict ?? '—'}
                   </div>
                   <div className="mt-1 text-slate-600 tabular-nums">
                     شهري سببي (Palm_oil, Wheat_US_HRW, Urea, Maize · صفر تفتيت شهري لأسعار أسبوعية) · أسبوعي FRED موسوم{' '}
                     <span dir="ltr" className="font-mono font-semibold text-blue-900">
-                      {pnr.gdelt?.weekly_fred_metadata?.cadence_origin ?? 'source_derived_weekly'} (wef+avg)
+                      {pnr.gdelt?.weekly_fred_metadata?.cadence_origin ?? '—'} (wef+avg)
                     </span>{' '}
-                    · المفقود غير المستكمل: <span className="font-mono">{pnr.gdelt?.missing_gdelt_weeks_logged_non_imputed ?? 1}/{pnr.gdelt?.total_target_fridays_2017_2026 ?? 519}</span>
+                    · المفقود غير المستكمل: <span className="font-mono">{pnr.gdelt?.missing_gdelt_weeks_logged_non_imputed ?? '—'}/{pnr.gdelt?.total_target_fridays_2017_2026 ?? '—'}</span>
                   </div>
                 </div>
                 <div className="overflow-x-auto">
@@ -2254,10 +2545,10 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                               {fmtSigned(m.exhaustion_reversal?.oos_skill, 4)}
                             </td>
                             <td dir="ltr" className="py-1.5 px-2 font-mono tabular-nums text-right">
-                              {m.exhaustion_reversal?.cw_p_value?.toFixed(3)} / {m.exhaustion_reversal?.dm_p_value?.toFixed(3)}
+                              {m.exhaustion_reversal?.cw_p_value?.toFixed(3) ?? '—'} / {m.exhaustion_reversal?.dm_p_value?.toFixed(3) ?? '—'}
                             </td>
                             <td className="py-1.5 pr-2 font-semibold text-red-700">
-                              {m.exhaustion_reversal?.classification ?? 'Killed'}
+                              {m.exhaustion_reversal?.classification ?? '—'}
                             </td>
                           </tr>
                         ))}
@@ -2302,8 +2593,8 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               </h2>
             </div>
             <div dir="ltr" className="font-mono text-xs text-red-700 font-semibold">
-              D3 Gate C6/v1.1: {clsd.ablation_D3_c6_and_v11_layer1_intersection?.v11_crisis_anchors_caught_standalone ?? '6/8'} →{' '}
-              {clsd.ablation_D3_c6_and_v11_layer1_intersection?.v11_crisis_anchors_caught_if_intersected ?? '4/8'} (Killed)
+              D3 Gate C6/v1.1: {clsd.ablation_D3_c6_and_v11_layer1_intersection?.v11_crisis_anchors_caught_standalone ?? '—'} →{' '}
+              {clsd.ablation_D3_c6_and_v11_layer1_intersection?.v11_crisis_anchors_caught_if_intersected ?? '—'} (Killed)
             </div>
           </div>
 
@@ -2374,14 +2665,14 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
         </section>
       )}
 
-      {/* SECTION 6: TARGETED DIAGNOSTIC EXPERIMENTS (EXP1 & EXP2) */}
-      {(exp1 || exp2) && (
+      {/* SECTION 6: TARGETED DIAGNOSTIC EXPERIMENTS (EXP1..EXP4) */}
+      {(exp1 || exp2 || exp3 || exp4) && (
         <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-6">
           <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <span dir="ltr" className="font-mono font-semibold text-blue-900">
-                  EXP1 &amp; EXP2 DIAGNOSTICS
+                  EXP1..EXP4 DIAGNOSTICS
                 </span>
                 <span aria-hidden="true">·</span>
                 <span dir="ltr" className="font-mono">
@@ -2389,11 +2680,11 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                 </span>
               </div>
               <h2 className="mt-1 text-lg font-bold text-slate-900">
-                6. التجارب التشخيصية المستهدفة (إصلاح Mode C + صدمات السياسة والأخبار)
+                6. التجارب التشخيصية المستهدفة (Mode C النخيل والقمح + صدمات السياسة + معيار Co-Fracture)
               </h2>
             </div>
 
-            {exp1 && (
+            {(exp1 || exp4) && (
               <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 text-xs shrink-0">
                 {(['L6', 'L9'] as const).map((hz) => (
                   <button
@@ -2642,6 +2933,180 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
               </div>
             </div>
           )}
+
+          {exp3 && (
+            <div className="space-y-4 border-t border-slate-200 pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="font-bold text-slate-900">
+                  التجربة 3 — الاختبار السببي خارج العينة لكاشف <span dir="ltr" className="font-mono">Co-Fracture</span> مقابل{' '}
+                  <span dir="ltr" className="font-mono">v1.1</span> وذيول <span dir="ltr" className="font-mono">CLSD-01</span> (2005–2026)
+                </div>
+                <div dir="ltr" className="font-mono font-semibold text-red-700">
+                  QUARANTINED TELEMETRY · 0/4 Rules Promoted as Tail Gate
+                </div>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[840px] border-collapse text-right text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-slate-500">
+                      <th className="py-2 pl-3 font-semibold">القاعدة</th>
+                      <th className="py-2 px-2 font-semibold">الأيام النشطة</th>
+                      <th className="py-2 px-2 font-semibold">النوبات / السنة</th>
+                      <th className="py-2 px-2 font-semibold">التقاط الأزمات</th>
+                      <th className="py-2 px-2 font-semibold">إنذار كاذب/سنة</th>
+                      <th className="py-2 px-2 font-semibold">الدقة</th>
+                      <th className="py-2 pr-2 font-semibold">حكم بوابة الذيل (Palm L6/L9 · Wheat)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {(exp3.part_A_crisis_anchor_benchmark_post_2005 ?? []).map((row) => {
+                      const gv = exp3.governance_verdicts?.[row.rule_id];
+                      const isV11 = row.rule_id.startsWith('V11_');
+                      const verdict = isV11
+                        ? row.rule_id === 'V11_WATCH_OR_ALARM'
+                          ? 'OPERATIONAL_TAIL_GATE'
+                          : 'CANONICAL_BENCHMARK'
+                        : gv?.verdict ?? '—';
+                      const tone = isV11
+                        ? 'text-emerald-700 font-semibold'
+                        : verdict === 'WATCHLIST'
+                          ? 'text-amber-700 font-semibold'
+                          : 'text-red-700 font-semibold';
+                      return (
+                        <tr key={row.rule_id} className={row.rule_id === 'CF_LOCAL_TENSION' ? 'bg-red-50/30' : 'hover:bg-slate-50/50'}>
+                          <td dir="ltr" className="py-2 pl-3 font-mono text-right">
+                            <div className="font-semibold text-slate-900">{row.rule_id}</div>
+                            <div className="text-[11px] text-slate-500">{row.label}</div>
+                          </td>
+                          <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                            {row.active_days_pct.toFixed(2)}% ({row.active_days}/{row.n_business_days})
+                          </td>
+                          <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                            {row.episodes_total} ({row.episodes_per_year.toFixed(2)}/yr)
+                          </td>
+                          <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                            {row.anchors_caught} ({row.early_catches} early)
+                          </td>
+                          <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                            {row.false_alarms_per_year.toFixed(3)} ({row.false_alarm_episodes})
+                          </td>
+                          <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                            {row.episode_precision_pct.toFixed(1)}%
+                          </td>
+                          <td dir="ltr" className={`py-2 pr-2 font-mono text-right ${tone}`}>
+                            <div>{verdict}</div>
+                            {gv && (
+                              <div className="text-[11px] font-normal text-slate-600 tabular-nums">
+                                Palm L6 {fmtSigned(gv.palm_L6_pinball_vs_D1, 5)} / L9 {fmtSigned(gv.palm_L9_pinball_vs_D1, 5)} · Wheat L6{' '}
+                                {fmtSigned(gv.wheat_L6_pinball_vs_D1, 5)}
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              {exp3.policy_conclusion && (
+                <p dir="ltr" className="font-mono text-[11px] text-slate-600">
+                  {exp3.policy_conclusion}
+                </p>
+              )}
+            </div>
+          )}
+
+          {exp4 && (() => {
+            const hzWheat = exp4.horizons?.[diagHorizon];
+            const modelOrder = ['Mode_A', 'D1', 'D2', 'C1', 'C2', 'C3'] as const;
+            const recs = exp4.recommendations ?? {};
+            return (
+              <div className="space-y-4 border-t border-slate-200 pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="font-bold text-slate-900">
+                    التجربة 4 — اختبار إصلاح Mode C لجسر <span dir="ltr" className="font-mono">Urea → Wheat_US_HRW</span> ({diagHorizon}:{' '}
+                    {hzWheat?.eval_span ?? '—'}, n={hzWheat?.n_eval ?? 0}/{hzWheat?.n_common_full ?? 0},{' '}
+                    <span className={hzWheat?.common_window_tier === 'Approved' ? 'text-emerald-700' : 'text-amber-700'}>
+                      {hzWheat?.common_window_tier ?? '—'}
+                    </span>
+                    )
+                  </div>
+                  <div dir="ltr" className="font-mono text-slate-600 tabular-nums">
+                    C1 shrink={hzWheat?.c1_avg_shrinkage_when_stress?.toFixed(4) ?? '—'} · C2 kappa={hzWheat?.c2_avg_kappa_in_stress?.toFixed(4) ?? '—'}
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[840px] border-collapse text-right text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-200 text-slate-500">
+                        <th className="py-2 pl-3 font-semibold">النموذج</th>
+                        <th className="py-2 px-2 font-semibold">OOS Skill</th>
+                        <th className="py-2 px-2 font-semibold">MedAE</th>
+                        <th className="py-2 px-2 font-semibold">P10 (%)</th>
+                        <th className="py-2 px-2 font-semibold">Pinball (vs D1 / D2)</th>
+                        <th className="py-2 px-2 font-semibold">التغطية 80% (Stress)</th>
+                        <th className="py-2 pr-2 font-semibold">Pinball DM vs D1 p</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {modelOrder.map((mKey) => {
+                        const m = hzWheat?.models?.[mKey];
+                        if (!m) return null;
+                        const highlight = mKey === 'D1' ? 'bg-emerald-50/40' : '';
+                        return (
+                          <tr key={`exp4-${mKey}`} className={`hover:bg-slate-50/60 ${highlight}`}>
+                            <td dir="ltr" className="py-2 pl-3 font-mono font-semibold text-slate-900 text-right">
+                              {mKey}
+                            </td>
+                            <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                              {fmtSigned(m.oos_skill_eval_sample, 5)}
+                            </td>
+                            <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                              {fmtSigned(m.medae_skill, 5)}
+                            </td>
+                            <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                              {m.mean_p10_pct !== undefined ? `${m.mean_p10_pct.toFixed(2)}%` : '—'}
+                            </td>
+                            <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                              {m.pinball_loss?.toFixed(5)} ({fmtSigned(m.pinball_skill_vs_D1, 5)} / {fmtSigned(m.pinball_skill_vs_D2, 5)})
+                            </td>
+                            <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right">
+                              {m.interval_coverage_80?.toFixed(3)} ({m.interval_coverage_80_stress?.toFixed(3)})
+                            </td>
+                            <td dir="ltr" className="py-2 pr-2 font-mono tabular-nums text-right text-slate-600">
+                              {m.pinball_dm_vs_D1_p?.toFixed(4) ?? '—'}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-3 text-xs">
+                  {(['C1', 'C2', 'C3'] as const).map((k) => {
+                    const rec = recs[k];
+                    const verdict = rec?.recommendation ?? 'REJECT';
+                    return (
+                      <div key={`exp4-rec-${k}`} className="rounded-lg border border-red-200 bg-red-50/30 p-3 text-red-700">
+                        <div className="flex items-center justify-between font-mono font-bold">
+                          <span>{rec?.component ?? k}</span>
+                          <span>{verdict}</span>
+                        </div>
+                        <div dir="ltr" className="mt-1 font-mono text-[11px] text-slate-700">
+                          {k === 'C1'
+                            ? `ΔOOS L6=${fmtSigned(rec?.l6_delta_oos, 5)} · L9=${fmtSigned(rec?.l9_delta_oos, 5)}`
+                            : `Pinball vs D1: L6=${fmtSigned(rec?.l6_pinball_vs_D1, 5)} (p=${rec?.l6_pinball_dm_vs_D1_p?.toFixed(3) ?? '—'}) · L9=${fmtSigned(rec?.l9_pinball_vs_D1, 5)}`}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
         </section>
       )}
 

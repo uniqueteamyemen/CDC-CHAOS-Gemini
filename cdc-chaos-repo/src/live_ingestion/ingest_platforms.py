@@ -24,11 +24,13 @@ import copy
 import csv
 import datetime
 import hashlib
+import io
 import json
 import math
 import re
 import shutil
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -41,7 +43,7 @@ import run_bridge as rb  # noqa: E402
 
 VINTAGE_ROOT = REPO_ROOT / "runs" / "live_vintages"
 REGISTRY_PATH = VINTAGE_ROOT / "platform_registry.json"
-USER_AGENT = "CDC-CHAOS-Live-Ingestor/1.0 (+https://github.com/uniqueteamyemen/CDC-CHAOS)"
+USER_AGENT = "CDC-CHAOS-Live-Ingestor/1.0 (+https://github.com/uniqueteamyemen/CDC-CHAOS-Gemini)"
 
 PLATFORMS = [
     "noaa_cpc",
@@ -119,6 +121,12 @@ def parse_last_modified_iso(headers: dict[str, str], fallback: str | None = None
     return fallback or utc_now_iso()
 
 
+def finalize_ingest_timestamps(published_at: str) -> tuple[str, str, str]:
+    completed_at = utc_now_iso()
+    effective_ingested = max(completed_at, published_at)
+    return published_at, effective_ingested, effective_ingested
+
+
 def load_registry() -> dict:
     if REGISTRY_PATH.exists():
         try:
@@ -181,12 +189,32 @@ def save_registry(reg: dict) -> None:
 
 
 def write_snapshot(platform: str, snap_date: str, manifest: dict, raw_files: dict[str, bytes] | None = None) -> Path:
-    snap_dir = VINTAGE_ROOT / platform / snap_date
+    raw_sha = str(manifest.get("raw_sha256") or "")
+    folder_name = f"{snap_date}__{raw_sha[:8]}" if raw_sha else snap_date
+    snap_dir = VINTAGE_ROOT / platform / folder_name
+    snap_meta_path = snap_dir / "snapshot.json"
+    if snap_dir.exists() and snap_meta_path.exists():
+        try:
+            existing = json.loads(snap_meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing = {}
+        existing_sha = str(existing.get("raw_sha256") or "")
+        if raw_sha and existing_sha == raw_sha:
+            # Immutable vintage already stored with identical SHA-256: do not overwrite raw payloads
+            return snap_dir
+        if raw_sha and existing_sha and existing_sha != raw_sha:
+            snap_dir = VINTAGE_ROOT / platform / f"{snap_date}__{raw_sha[:12]}"
+            snap_meta_path = snap_dir / "snapshot.json"
+
     snap_dir.mkdir(parents=True, exist_ok=True)
     if raw_files:
         for fname, content in raw_files.items():
-            (snap_dir / fname).write_bytes(content)
-    (snap_dir / "snapshot.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            target = snap_dir / fname
+            if target.exists():
+                continue
+            target.write_bytes(content)
+    if not snap_meta_path.exists():
+        snap_meta_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return snap_dir
 
 
@@ -358,7 +386,7 @@ def compute_reverse_miner_v11_live(
 
 
 def ingest_noaa_cpc(snap_date: str, reg_entry: dict | None) -> dict:
-    ingested_at = utc_now_iso()
+    started_at = utc_now_iso()
     urls = {
         "detrend.nino34.ascii.txt": rb.SOURCES["detrend.nino34.ascii.txt"],
         "oni.ascii.txt": rb.SOURCES["oni.ascii.txt"],
@@ -371,7 +399,7 @@ def ingest_noaa_cpc(snap_date: str, reg_entry: dict | None) -> dict:
         data, headers, _ = http_get(url, timeout=20)
         raw_files[fname] = data
         file_hashes[fname] = sha256_bytes(data)
-        last_mod_candidates.append(parse_last_modified_iso(headers))
+        last_mod_candidates.append(parse_last_modified_iso(headers, fallback=started_at))
 
     nino_lines = raw_files["detrend.nino34.ascii.txt"].decode("utf-8", "replace").strip().splitlines()
     roni_lines = raw_files["RONI.ascii.txt"].decode("utf-8", "replace").strip().splitlines()
@@ -383,7 +411,7 @@ def ingest_noaa_cpc(snap_date: str, reg_entry: dict | None) -> dict:
     combined_sha = sha256_bytes(
         json.dumps(file_hashes, sort_keys=True).encode("utf-8")
     )
-    published_at = max(last_mod_candidates)
+    published_at, fetched_at, ingested_at = finalize_ingest_timestamps(max(last_mod_candidates))
     manifest = {
         "platform": "noaa_cpc",
         "status": "LAST_GOOD",
@@ -391,7 +419,7 @@ def ingest_noaa_cpc(snap_date: str, reg_entry: dict | None) -> dict:
         "raw_sha256": combined_sha,
         "file_sha256": file_hashes,
         "published_at": published_at,
-        "fetched_at": ingested_at,
+        "fetched_at": fetched_at,
         "ingested_at": ingested_at,
         "reconstructed_at": None,
         "is_imputed": False,
@@ -410,18 +438,19 @@ def ingest_noaa_cpc(snap_date: str, reg_entry: dict | None) -> dict:
 
 
 def ingest_wb_pink_sheet(snap_date: str, reg_entry: dict | None) -> dict:
-    ingested_at = utc_now_iso()
+    started_at = utc_now_iso()
     resolved_url = rb.resolve_latest_pink_sheet_url()
     data, headers, _ = http_get(resolved_url, timeout=30)
     raw_sha = sha256_bytes(data)
-    published_at = parse_last_modified_iso(headers)
+    published_at, fetched_at, ingested_at = finalize_ingest_timestamps(
+        parse_last_modified_iso(headers, fallback=started_at)
+    )
 
-    snap_dir = VINTAGE_ROOT / "wb_pink_sheet" / snap_date
-    snap_dir.mkdir(parents=True, exist_ok=True)
-    xlsx_path = snap_dir / "CMO-Historical-Data-Monthly.xlsx"
-    xlsx_path.write_bytes(data)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_xlsx = Path(tmp) / "CMO-Historical-Data-Monthly.xlsx"
+        tmp_xlsx.write_bytes(data)
+        rows = rb.read_xlsx_sheet(tmp_xlsx, 1)
 
-    rows = rb.read_xlsx_sheet(xlsx_path, 1)
     hdr = [h.strip() for h in rows[4]]
     want = ["Palm oil", "Wheat, US HRW", "Maize", "Urea", "DAP"]
     col_idx = {name: hdr.index(name) for name in want if name in hdr}
@@ -447,7 +476,7 @@ def ingest_wb_pink_sheet(snap_date: str, reg_entry: dict | None) -> dict:
         "vintage_id": f"VINTAGE-WB-PINK-{latest_ym or snap_date}-{raw_sha[:10]}",
         "raw_sha256": raw_sha,
         "published_at": published_at,
-        "fetched_at": ingested_at,
+        "fetched_at": fetched_at,
         "ingested_at": ingested_at,
         "reconstructed_at": None,
         "is_imputed": False,
@@ -457,14 +486,26 @@ def ingest_wb_pink_sheet(snap_date: str, reg_entry: dict | None) -> dict:
             "latest_reference_period": latest_ym,
             "prices_usd_mt": latest_prices,
         },
-        "snapshot_dir": str(snap_dir.relative_to(REPO_ROOT)),
     }
-    (snap_dir / "snapshot.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    snap_dir = write_snapshot(
+        "wb_pink_sheet",
+        snap_date,
+        manifest,
+        {"CMO-Historical-Data-Monthly.xlsx": data},
+    )
+    rel_dir = str(snap_dir.relative_to(REPO_ROOT))
+    manifest["snapshot_dir"] = rel_dir
+    snap_meta_path = snap_dir / "snapshot.json"
+    if snap_meta_path.exists():
+        stored = json.loads(snap_meta_path.read_text(encoding="utf-8"))
+        if "snapshot_dir" not in stored:
+            stored["snapshot_dir"] = rel_dir
+            snap_meta_path.write_text(json.dumps(stored, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
 def ingest_fred(snap_date: str, reg_entry: dict | None) -> dict:
-    ingested_at = utc_now_iso()
+    started_at = utc_now_iso()
     fred_series = [
         ("DCOILBRENTEU", 0, "Brent crude spot ($/bbl); Reverse-Miner S_08"),
         ("VIXCLS", 0, "CBOE Volatility Index; Reverse-Miner S_03"),
@@ -493,13 +534,13 @@ def ingest_fred(snap_date: str, reg_entry: dict | None) -> dict:
         data, headers, _ = http_get(url, timeout=18)
         text = data.decode("utf-8", "replace")
         mp, latest_obs, latest_val = parse_fred_csv(text, shift_days)
-        return ("fred", sid, role, data, mp, latest_obs, latest_val, parse_last_modified_iso(headers))
+        return ("fred", sid, role, data, mp, latest_obs, latest_val, parse_last_modified_iso(headers, fallback=started_at))
 
     def _fetch_yahoo(item: tuple[str, str]):
         yid, url = item
         data, headers, _ = http_get(url, timeout=18)
         mp, latest_obs, latest_val = parse_yahoo_chart_json(data.decode("utf-8", "replace"))
-        return ("yahoo", yid, "", data, mp, latest_obs, latest_val, parse_last_modified_iso(headers))
+        return ("yahoo", yid, "", data, mp, latest_obs, latest_val, parse_last_modified_iso(headers, fallback=started_at))
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futs = [pool.submit(_fetch_fred, it) for it in fred_series] + [pool.submit(_fetch_yahoo, it) for it in yahoo_series]
@@ -551,13 +592,16 @@ def ingest_fred(snap_date: str, reg_entry: dict | None) -> dict:
     combined_sha = sha256_bytes(
         json.dumps({k: v["raw_sha256"] for k, v in series_summary.items()}, sort_keys=True).encode("utf-8")
     )
+    published_at, fetched_at, ingested_at = finalize_ingest_timestamps(
+        max([x for x in last_mod_candidates if x] + [started_at])
+    )
     manifest = {
         "platform": "fred",
         "status": "LAST_GOOD",
         "vintage_id": f"VINTAGE-FRED-RMV11-{rm_live['latest']['date']}-{combined_sha[:10]}",
         "raw_sha256": combined_sha,
-        "published_at": max([x for x in last_mod_candidates if x] + [ingested_at]),
-        "fetched_at": ingested_at,
+        "published_at": published_at,
+        "fetched_at": fetched_at,
         "ingested_at": ingested_at,
         "reconstructed_at": None,
         "is_imputed": False,
@@ -581,7 +625,7 @@ def ingest_fred(snap_date: str, reg_entry: dict | None) -> dict:
 
 
 def ingest_federal_register(snap_date: str, reg_entry: dict | None) -> dict:
-    ingested_at = utc_now_iso()
+    started_at = utc_now_iso()
     queries = {
         "biofuel_all": "https://www.federalregister.gov/api/v1/documents/facets/monthly.json?conditions%5Bterm%5D=biofuel",
         "biofuel_prorule": "https://www.federalregister.gov/api/v1/documents/facets/monthly.json?conditions%5Bterm%5D=biofuel&conditions%5Btype%5D%5B%5D=PRORULE",
@@ -606,14 +650,15 @@ def ingest_federal_register(snap_date: str, reg_entry: dict | None) -> dict:
     docs = parsed["latest_relevant_docs"].get("results", [])
     latest_pub = max((d.get("publication_date") for d in docs if d.get("publication_date")), default=snap_date)
     combined_sha = sha256_bytes(json.dumps(hashes, sort_keys=True).encode("utf-8"))
+    published_at, fetched_at, ingested_at = finalize_ingest_timestamps(f"{latest_pub}T00:00:00Z")
     manifest = {
         "platform": "federal_register",
         "status": "LAST_GOOD",
         "vintage_id": f"VINTAGE-FEDREG-{latest_pub}-{combined_sha[:10]}",
         "raw_sha256": combined_sha,
         "file_sha256": hashes,
-        "published_at": f"{latest_pub}T00:00:00Z",
-        "fetched_at": ingested_at,
+        "published_at": published_at,
+        "fetched_at": fetched_at,
         "ingested_at": ingested_at,
         "reconstructed_at": None,
         "is_imputed": False,
@@ -640,7 +685,7 @@ def ingest_federal_register(snap_date: str, reg_entry: dict | None) -> dict:
 
 
 def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
-    ingested_at = utc_now_iso()
+    started_at = utc_now_iso()
     queries = {
         "fertwheat": "https://api.gdeltproject.org/api/v2/doc/doc?query=(fertilizer%20OR%20urea%20OR%20wheat)%20(shortage%20OR%20crisis%20OR%20export)&mode=timelinevolraw&STARTDATETIME=20261101000000&ENDDATETIME=20261213235959&format=json",
         "palm_el_nino": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22palm%20oil%22%20OR%20drought)%20(Indonesia%20OR%20Malaysia)&mode=timelinevolraw&STARTDATETIME=20261101000000&ENDDATETIME=20261213235959&format=json",
@@ -714,6 +759,7 @@ def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
     # Preserve historical 2017..2026 archive linkage if present
     hist_seed = Path("/tmp/multi_platform_convergence/raw/GDELT_FERTILIZER_WHEAT_SHOCK.json")
     hist_prev = VINTAGE_ROOT / "gdelt" / "2026-12-13" / "GDELT_FERTILIZER_WHEAT_SHOCK_2017_2026.json"
+    published_at, fetched_at, ingested_at = finalize_ingest_timestamps(started_at)
     reconstructed_at = None
     if hist_seed.exists():
         raw_files["GDELT_FERTILIZER_WHEAT_SHOCK_2017_2026.json"] = hist_seed.read_bytes()
@@ -731,8 +777,8 @@ def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
         "status": status_label,
         "vintage_id": f"VINTAGE-GDELT-{snap_date}-{combined_sha[:10]}",
         "raw_sha256": combined_sha,
-        "published_at": ingested_at,
-        "fetched_at": ingested_at,
+        "published_at": published_at,
+        "fetched_at": fetched_at,
         "ingested_at": ingested_at,
         "reconstructed_at": reconstructed_at,
         "is_imputed": False,
@@ -751,7 +797,7 @@ def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
 
 
 def ingest_nasa_power(snap_date: str, reg_entry: dict | None) -> dict:
-    ingested_at = utc_now_iso()
+    started_at = utc_now_iso()
     end_dt = datetime.date.fromisoformat(snap_date)
     start_dt = end_dt - datetime.timedelta(days=45)
     start_yr = 1981
@@ -871,6 +917,9 @@ def ingest_nasa_power(snap_date: str, reg_entry: dict | None) -> dict:
             "mean_tmax_C": round(sum(x["tmax_C"] for x in recent_10d) / len(recent_10d), 2),
         }
 
+    published_at, fetched_at, ingested_at = finalize_ingest_timestamps(
+        f"{daily_summary['latest_day']}T00:00:00Z" if daily_summary else started_at
+    )
     witness_payload = {
         "role": "PHYSICAL_WITNESS_ONLY",
         "in_ols_equation": False,
@@ -895,8 +944,8 @@ def ingest_nasa_power(snap_date: str, reg_entry: dict | None) -> dict:
         "status": "LAST_GOOD",
         "vintage_id": f"VINTAGE-NASA-POWER-{latest_ym or snap_date}-{combined_sha[:10]}",
         "raw_sha256": combined_sha,
-        "published_at": f"{daily_summary['latest_day']}T00:00:00Z" if daily_summary else ingested_at,
-        "fetched_at": ingested_at,
+        "published_at": published_at,
+        "fetched_at": fetched_at,
         "ingested_at": ingested_at,
         "reconstructed_at": None,
         "is_imputed": False,
@@ -921,9 +970,10 @@ def run_platform_isolated(platform: str, snap_date: str, registry: dict) -> dict
     prev = registry.get("platforms", {}).get(platform)
     try:
         manifest = HANDLERS[platform](snap_date, prev)
-        registry.setdefault("platforms", {})[platform] = {
-            **manifest,
-            "last_good": {
+        is_clean = manifest["status"] == "LAST_GOOD"
+        prev_last_good = prev.get("last_good") if isinstance(prev, dict) else None
+        new_last_good = (
+            {
                 "vintage_id": manifest["vintage_id"],
                 "raw_sha256": manifest["raw_sha256"],
                 "published_at": manifest["published_at"],
@@ -932,11 +982,25 @@ def run_platform_isolated(platform: str, snap_date: str, registry: dict) -> dict
                 "reconstructed_at": manifest.get("reconstructed_at"),
                 "snapshot_dir": manifest["snapshot_dir"],
                 "reading": manifest["reading"],
-            },
+            }
+            if (is_clean or not prev_last_good)
+            else prev_last_good
+        )
+        errs = manifest.get("errors") or []
+        err_summary = "; ".join(str(e) for e in errs) if errs else None
+        registry.setdefault("platforms", {})[platform] = {
+            **manifest,
+            "last_good": new_last_good,
             "last_attempt_at": utc_now_iso(),
-            "last_error": None,
+            "last_error": err_summary if not is_clean else None,
         }
-        return {"platform": platform, "ok": True, "status": manifest["status"], "vintage_id": manifest["vintage_id"]}
+        return {
+            "platform": platform,
+            "ok": is_clean,
+            "status": manifest["status"],
+            "vintage_id": manifest["vintage_id"],
+            "error": err_summary,
+        }
     except Exception as err:
         err_str = f"{type(err).__name__}: {err}"
         has_last_good = bool(prev and prev.get("last_good"))
@@ -990,11 +1054,24 @@ def main():
             outcomes.append(run_platform_isolated(plat, args.snapshot_date, registry))
     save_registry(registry)
 
+    stale_platforms = [o["platform"] for o in outcomes if o.get("status") == "STALE"]
+    failed_platforms = [o["platform"] for o in outcomes if o.get("status") == "FAILED"]
+    overall_status = (
+        "FAILED"
+        if failed_platforms
+        else "PARTIAL_STALE"
+        if stale_platforms
+        else "ALL_LAST_GOOD"
+    )
+
     print(
         json.dumps(
             {
                 "snapshot_date": args.snapshot_date,
                 "registry_path": str(REGISTRY_PATH.relative_to(REPO_ROOT)),
+                "overall_status": overall_status,
+                "stale_platforms": stale_platforms,
+                "failed_platforms": failed_platforms,
                 "outcomes": outcomes,
             },
             indent=2,

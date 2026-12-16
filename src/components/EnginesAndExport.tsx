@@ -340,8 +340,8 @@ export function EnginesAndExport({
       setLastCommitUrl(data.commitUrl ?? null);
       onNotify(
         data.workflowFilesPendingScope
-          ? `تم رفع ${data.filesCount ?? 13} ملفاً (ملفات .github/workflows تتطلب صلاحية workflow على GitHub أو رفعها عبر الحزمة).`
-          : `تم رفع ${data.filesCount ?? 15} ملفاً (بما فيها GitHub Actions Workflows) إلى CDC-CHAOS بنجاح (${data.commitSha?.slice(0, 7) ?? ''}).`,
+          ? `تم رفع ${data.filesCount ?? 0} ملفاً (ملفات .github/workflows تتطلب صلاحية workflow على GitHub أو رفعها عبر الحزمة).`
+          : `تم رفع ${data.filesCount ?? 0} ملفاً (بما فيها ملفات واجهة الويب وسير العمل) إلى CDC-CHAOS-Gemini بنجاح (${data.commitSha?.slice(0, 7) ?? ''}).`,
       );
     } catch {
       onNotify('تعذر الاتصال بخادم المزامنة.');
@@ -494,12 +494,12 @@ export function EnginesAndExport({
         <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h3 className="text-base font-bold text-slate-900">
-              مُصدّر حزمة مستودع CDC-CHAOS
+              مُصدّر ومزامنة مستودع CDC-CHAOS-Gemini
             </h3>
             <p className="mt-1 text-xs text-slate-600">
-              توليد فوري لوثائق الحوكمة والأدبيات وعقود As-Of انطلاقاً من الحالة الراهنة للمنصة لدفعها إلى{' '}
+              معاينة وثائق الحوكمة وعقود As-Of ودفع ملفات المستودع الفعلي من القرص إلى{' '}
               <span dir="ltr" className="font-mono text-slate-800">
-                uniqueteamyemen/CDC-CHAOS
+                uniqueteamyemen/CDC-CHAOS-Gemini
               </span>
               {githubStatus?.connected ? (
                 <span className="mr-2 font-medium text-emerald-700">
@@ -587,7 +587,7 @@ export function EnginesAndExport({
               title={
                 !githubStatus?.connected
                   ? 'اربط حساب GitHub أولاً لتفعيل الرفع المباشر'
-                  : 'رفع مباشر إلى الفرع main في uniqueteamyemen/CDC-CHAOS'
+                  : 'رفع مباشر إلى الفرع main في uniqueteamyemen/CDC-CHAOS-Gemini'
               }
               className="inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
             >

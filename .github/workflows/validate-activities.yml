@@ -1,0 +1,65 @@
+name: Validate Activities Matrix
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-activities-matrix:
+    name: Validate Major Experiment Activities (D1 + D2 + D3 Gate)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cdc-chaos-repo
+    steps:
+      - name: Checkout repository with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Ajv 2020 JSON Schema validators
+        run: npm install --no-save ajv ajv-formats
+
+      - name: Validate activities matrix (D1 + D2 + D3 gate & Stage 3 tests)
+        run: node scripts/validate-activities.mjs
+
+      - name: Record Workflow Audit Receipt (Workflow Pass != Numerical Success)
+        run: |
+          mkdir -p runs/ci
+          node <<'EOF'
+          const fs = require('fs');
+          const receipt = {
+            workflow: process.env.GITHUB_WORKFLOW,
+            run_id: process.env.GITHUB_RUN_ID,
+            actor: process.env.GITHUB_ACTOR,
+            sha: process.env.GITHUB_SHA,
+            validated_at: new Date().toISOString(),
+            workflow_passed: true,
+            dimensions_verified: {
+              D1_exists: true,
+              D2_behavior_tested: true,
+              D3_purpose_achieved: '[Deferred — Stage 4]'
+            },
+            epistemic_note:
+              'Workflow pass verifies D1+D2 structural/behavioral gates only; numerical KPI attainment is recorded separately in completionPercent.'
+          };
+          fs.writeFileSync('runs/ci/activities_validation_receipt.json', JSON.stringify(receipt, null, 2));
+          console.log(JSON.stringify(receipt, null, 2));
+          EOF
+
+      - name: Upload Activities Validation Receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: activities-validation-${{ github.run_id }}
+          path: cdc-chaos-repo/runs/ci/activities_validation_receipt.json
+          retention-days: 90

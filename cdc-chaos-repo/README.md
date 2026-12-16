@@ -39,13 +39,17 @@
 See **`docs/PORTABLE_EXECUTION_GUIDE.md`** for step-by-step instructions for human operators, CI runners, and AI models:
 
 ```bash
-# 1. Run all 25 deterministic unit & contract tests (Node.js >= 20, zero npm deps required)
+# 1. Run all 26 deterministic unit & contract tests (Node.js >= 20, zero npm deps required)
 node --test tests/*.test.mjs
 
 # 2. Re-run Stage A -> Stage B live pipeline on stored snapshot (Python 3 stdlib only, offline-safe)
 python3 src/engines/run_break_to_forecast.py
 
-# 3. Validate formal activity governance matrix (requires Node.js; optionally install ajv & ajv-formats)
+# 3. Run real empirical OOS experiments (EXP-03 Co-Fracture vs v1.1 & EXP-04 Wheat Mode C)
+python3 src/engines/run_exp3_cofracture_benchmark.py
+python3 src/bridges/clsd_01/run_exp4_wheat_mode_c.py
+
+# 4. Validate formal activity governance matrix (requires Node.js; optionally install ajv & ajv-formats)
 node scripts/validate-activities.mjs
 ```
 

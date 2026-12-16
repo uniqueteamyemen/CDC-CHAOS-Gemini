@@ -109,7 +109,11 @@ function ensureWorkspaceFile(): WorkspaceState {
   try {
     const raw = fs.readFileSync(WORKSPACE_FILE, 'utf8');
     const parsed = JSON.parse(raw) as WorkspaceState;
-    if (!parsed || !parsed.project || parsed.project.name !== 'CDC-CHAOS') {
+    if (
+      !parsed ||
+      !parsed.project ||
+      (parsed.project.name !== 'CDC-CHAOS' && parsed.project.name !== 'CDC-CHAOS-Gemini')
+    ) {
       fs.writeFileSync(WORKSPACE_FILE, JSON.stringify(INITIAL_WORKSPACE, null, 2), 'utf8');
       return INITIAL_WORKSPACE;
     }
@@ -127,7 +131,12 @@ function ensureWorkspaceFile(): WorkspaceState {
 function validateWorkspacePayload(body: unknown): body is WorkspaceState {
   if (!body || typeof body !== 'object') return false;
   const candidate = body as Partial<WorkspaceState>;
-  if (!candidate.project || candidate.project.name !== 'CDC-CHAOS') return false;
+  if (
+    !candidate.project ||
+    (candidate.project.name !== 'CDC-CHAOS' && candidate.project.name !== 'CDC-CHAOS-Gemini')
+  ) {
+    return false;
+  }
   if (
     !Array.isArray(candidate.seats) ||
     !Array.isArray(candidate.questions) ||
@@ -146,7 +155,7 @@ async function createServer() {
   app.use(express.json({limit: '2mb'}));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ok: true, project: 'CDC-CHAOS'});
+    res.json({ok: true, project: 'CDC-CHAOS-Gemini'});
   });
 
   app.get('/api/workspace', (_req, res) => {
@@ -210,6 +219,37 @@ async function createServer() {
     return out;
   }
 
+  function collectFullGeminiRepoDiskFiles(): Array<{path: string; content: Buffer}> {
+    const ignoreNames = new Set([
+      '.git',
+      'node_modules',
+      'dist',
+      '__pycache__',
+      '.DS_Store',
+      '.env',
+      '.env.local',
+      '.env.production',
+    ]);
+    const out: Array<{path: string; content: Buffer}> = [];
+    const walk = (dir: string, relBase: string) => {
+      const entries = fs.readdirSync(dir, {withFileTypes: true});
+      entries.sort((a, b) => a.name.localeCompare(b.name));
+      for (const ent of entries) {
+        if (ignoreNames.has(ent.name)) continue;
+        const abs = path.join(dir, ent.name);
+        const rel = relBase ? `${relBase}/${ent.name}` : ent.name;
+        if (rel === 'data/cdc_chaos_workspace.json') continue;
+        if (ent.isDirectory()) {
+          walk(abs, rel);
+        } else if (ent.isFile()) {
+          out.push({path: rel, content: fs.readFileSync(abs)});
+        }
+      }
+    };
+    walk(__dirname, '');
+    return out;
+  }
+
   app.get('/api/export', (_req, res) => {
     const state = ensureWorkspaceFile();
     const files = buildRepoExportFiles(state);
@@ -236,13 +276,16 @@ async function createServer() {
   });
 
   interface LiveRefreshJobState {
-    status: 'idle' | 'running' | 'succeeded' | 'failed';
+    status: 'idle' | 'running' | 'succeeded' | 'partial_success' | 'failed';
     jobId: string | null;
     startedAt: string | null;
     finishedAt: string | null;
     error: string | null;
     refreshMeta: Record<string, unknown> | null;
     pythonIngestionExitCode: number | null;
+    stalePlatforms: string[];
+    failedPlatforms: string[];
+    stage3GatePassed: boolean | null;
   }
 
   const liveRefreshJob: LiveRefreshJobState = {
@@ -253,6 +296,9 @@ async function createServer() {
     error: null,
     refreshMeta: null,
     pythonIngestionExitCode: null,
+    stalePlatforms: [],
+    failedPlatforms: [],
+    stage3GatePassed: null,
   };
 
   function runPythonStep(
@@ -305,6 +351,52 @@ async function createServer() {
     return runPythonStep(['src/engines/run_break_to_forecast.py'], 60_000);
   }
 
+  function inspectLivePlatformHealth(): {
+    stalePlatforms: string[];
+    failedPlatforms: string[];
+    stage3GatePassed: boolean | null;
+  } {
+    const regPath = path.join(
+      __dirname,
+      'cdc-chaos-repo/runs/live_vintages/platform_registry.json',
+    );
+    const btfPath = path.join(
+      __dirname,
+      'cdc-chaos-repo/runs/stage4/live_break_to_forecast.json',
+    );
+    const stalePlatforms: string[] = [];
+    const failedPlatforms: string[] = [];
+    let stage3GatePassed: boolean | null = null;
+    try {
+      if (fs.existsSync(regPath)) {
+        const reg = JSON.parse(fs.readFileSync(regPath, 'utf8')) as {
+          platforms?: Record<string, {status?: string}>;
+        };
+        for (const [plat, entry] of Object.entries(reg.platforms ?? {})) {
+          if (entry?.status === 'STALE') stalePlatforms.push(plat);
+          if (entry?.status === 'FAILED') failedPlatforms.push(plat);
+        }
+      }
+    } catch {
+      // Ignore parse failures here; exitCode / downstream state covers them
+    }
+    try {
+      if (fs.existsSync(btfPath)) {
+        const btf = JSON.parse(fs.readFileSync(btfPath, 'utf8')) as {
+          stage3_gate_audit?: {passed?: boolean};
+        };
+        if (typeof btf.stage3_gate_audit?.passed === 'boolean') {
+          stage3GatePassed = btf.stage3_gate_audit.passed;
+        }
+      }
+    } catch {
+      // Ignore parse failures
+    }
+    stalePlatforms.sort();
+    failedPlatforms.sort();
+    return {stalePlatforms, failedPlatforms, stage3GatePassed};
+  }
+
   async function executeLiveRefreshInBackground(jobId: string) {
     try {
       const [refreshed, pyOutcome] = await Promise.all([
@@ -315,9 +407,38 @@ async function createServer() {
       liveRefreshJob.refreshMeta = refreshed.refreshMeta as unknown as Record<string, unknown>;
       liveRefreshJob.pythonIngestionExitCode = pyOutcome.exitCode;
       liveRefreshJob.finishedAt = new Date().toISOString();
-      if (pyOutcome.exitCode !== 0) {
+
+      const health = inspectLivePlatformHealth();
+      liveRefreshJob.stalePlatforms = health.stalePlatforms;
+      liveRefreshJob.failedPlatforms = health.failedPlatforms;
+      liveRefreshJob.stage3GatePassed = health.stage3GatePassed;
+
+      const extTotal = Number(refreshed.refreshMeta.totalSources ?? 0);
+      const extOk = Number(refreshed.refreshMeta.succeeded ?? 0);
+      const externalPartial = extTotal > 0 && extOk < extTotal;
+
+      if (pyOutcome.exitCode !== 0 || health.failedPlatforms.length > 0) {
         liveRefreshJob.status = 'failed';
-        liveRefreshJob.error = pyOutcome.error || 'Platform ingestion reported an error';
+        liveRefreshJob.error =
+          pyOutcome.error ||
+          `فشلت المنصات التالية: ${health.failedPlatforms.join(', ')}`;
+      } else if (
+        health.stalePlatforms.length > 0 ||
+        health.stage3GatePassed === false ||
+        externalPartial
+      ) {
+        const parts: string[] = [];
+        if (health.stalePlatforms.length > 0) {
+          parts.push(`منصات STALE (حُفظ LAST_GOOD): ${health.stalePlatforms.join(', ')}`);
+        }
+        if (externalPartial) {
+          parts.push(`مزامنة المراجع الخارجية: ${extOk}/${extTotal}`);
+        }
+        if (health.stage3GatePassed === false) {
+          parts.push('بوابة Stage 3 الحية لم تمر (تم خفض حالة التنبؤ)');
+        }
+        liveRefreshJob.status = 'partial_success';
+        liveRefreshJob.error = parts.join(' · ');
       } else {
         liveRefreshJob.status = 'succeeded';
         liveRefreshJob.error = null;
@@ -371,6 +492,9 @@ async function createServer() {
     liveRefreshJob.finishedAt = null;
     liveRefreshJob.error = null;
     liveRefreshJob.pythonIngestionExitCode = null;
+    liveRefreshJob.stalePlatforms = [];
+    liveRefreshJob.failedPlatforms = [];
+    liveRefreshJob.stage3GatePassed = null;
 
     void executeLiveRefreshInBackground(jobId);
 
@@ -408,7 +532,7 @@ async function createServer() {
   const GITHUB_CLIENT_ID =
     process.env.GITHUB_CLIENT_ID?.trim() || 'Ov23liKMHEcrSUrWSCCX';
   const GITHUB_REPO_OWNER = 'uniqueteamyemen';
-  const GITHUB_REPO_NAME = 'CDC-CHAOS';
+  const GITHUB_REPO_NAME = 'CDC-CHAOS-Gemini';
   const OAUTH_STATE_TTL_MS = 15 * 60 * 1000;
   const GITHUB_SESSION_TTL_MS = 8 * 60 * 60 * 1000;
 
@@ -461,7 +585,7 @@ async function createServer() {
   function resolveAuthorizedGithubToken(req: express.Request): {
     token: string | null;
     userLogin: string | null;
-    via: 'session' | 'env' | null;
+    via: 'session' | null;
   } {
     cleanupOAuthStores();
     const sessionId = getBearerSessionId(req);
@@ -474,10 +598,6 @@ async function createServer() {
           via: 'session',
         };
       }
-    }
-    const envToken = process.env.GITHUB_TOKEN?.trim();
-    if (envToken) {
-      return {token: envToken, userLogin: null, via: 'env'};
     }
     return {token: null, userLogin: null, via: null};
   }
@@ -783,13 +903,12 @@ async function createServer() {
 
   app.get('/api/github/status', (req, res) => {
     const auth = resolveAuthorizedGithubToken(req);
-    const tokenReady = Boolean(process.env.GITHUB_TOKEN?.trim());
     const popupOAuthReady = Boolean(process.env.GITHUB_CLIENT_SECRET?.trim());
     const deviceFlowReady = Boolean(GITHUB_CLIENT_ID);
 
     res.json({
       configured: Boolean(auth.token) || popupOAuthReady || deviceFlowReady,
-      tokenReady,
+      tokenReady: false,
       popupOAuthReady,
       deviceFlowReady,
       connected: Boolean(auth.token),
@@ -884,7 +1003,7 @@ async function createServer() {
     const token = auth.token;
     if (!token) {
       res.status(401).json({
-        error: 'يرجى ربط حساب GitHub أولاً قبل تنفيذ المزامنة المباشرة.',
+        error: 'يرجى ربط حساب GitHub عبر OAuth أولاً قبل تنفيذ المزامنة المباشرة.',
       });
       return;
     }
@@ -895,13 +1014,12 @@ async function createServer() {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${token}`,
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'CDC-CHAOS-Workbench',
+      'User-Agent': 'CDC-CHAOS-Gemini-Workbench',
       'Content-Type': 'application/json',
     };
 
     try {
-      const state = ensureWorkspaceFile();
-      const allFiles = buildRepoExportFiles(state);
+      const allFiles = collectFullGeminiRepoDiskFiles();
 
       // 1. Get main branch ref
       const refRes = await fetch(
@@ -928,7 +1046,53 @@ async function createServer() {
       }
       const commitData = (await commitRes.json()) as {tree: {sha: string}};
 
+      const isBinaryBuffer = (filePath: string, buf: Buffer): boolean => {
+        if (/\.(xlsx|xls|zip|png|jpg|jpeg|webp|ico|pdf|pyc|bin|woff2?)$/i.test(filePath)) {
+          return true;
+        }
+        return buf.includes(0);
+      };
+
       const pushFiles = async (targetFiles: typeof allFiles) => {
+        const treeEntries: Array<
+          | {path: string; mode: '100644'; type: 'blob'; content: string}
+          | {path: string; mode: '100644'; type: 'blob'; sha: string}
+        > = [];
+
+        for (const f of targetFiles) {
+          if (isBinaryBuffer(f.path, f.content)) {
+            const blobRes = await fetch(
+              `https://api.github.com/repos/${owner}/${repo}/git/blobs`,
+              {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                  content: f.content.toString('base64'),
+                  encoding: 'base64',
+                }),
+              },
+            );
+            if (!blobRes.ok) {
+              const detail = await blobRes.text();
+              return {ok: false as const, status: blobRes.status, detail};
+            }
+            const blobData = (await blobRes.json()) as {sha: string};
+            treeEntries.push({
+              path: f.path,
+              mode: '100644',
+              type: 'blob',
+              sha: blobData.sha,
+            });
+          } else {
+            treeEntries.push({
+              path: f.path,
+              mode: '100644',
+              type: 'blob',
+              content: f.content.toString('utf8'),
+            });
+          }
+        }
+
         const treeRes = await fetch(
           `https://api.github.com/repos/${owner}/${repo}/git/trees`,
           {
@@ -936,12 +1100,7 @@ async function createServer() {
             headers,
             body: JSON.stringify({
               base_tree: commitData.tree.sha,
-              tree: targetFiles.map((f) => ({
-                path: f.path,
-                mode: '100644',
-                type: 'blob',
-                content: f.content,
-              })),
+              tree: treeEntries,
             }),
           },
         );
@@ -958,7 +1117,7 @@ async function createServer() {
             headers,
             body: JSON.stringify({
               message:
-                'CDC-CHAOS Stage 1-3 charter, interactive KPI matrix & GitHub Actions CI',
+                'CDC-CHAOS-Gemini full repository sync (web UI, Express API, CI workflows & Stage 3-4 engines)',
               tree: treeData.sha,
               parents: [baseCommitSha],
             }),
@@ -999,7 +1158,7 @@ async function createServer() {
 
       if (!result.ok && result.detail.toLowerCase().includes('workflow')) {
         const nonWorkflowFiles = allFiles.filter(
-          (f) => !f.path.startsWith('.github/workflows/'),
+          (f) => !f.path.startsWith('.github/workflows/') && !f.path.includes('/.github/workflows/'),
         );
         result = await pushFiles(nonWorkflowFiles);
         workflowFilesPendingScope = true;

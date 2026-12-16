@@ -61,7 +61,12 @@ def find_latest_fred_snapshot_dir() -> Path:
     if not fred_root.exists():
         raise FileNotFoundError("Missing runs/live_vintages/fred directory")
     dirs = sorted(
-        [d for d in fred_root.iterdir() if d.is_dir() and re.match(r"^\d{4}-\d{2}-\d{2}$", d.name)],
+        [
+            d
+            for d in fred_root.iterdir()
+            if d.is_dir() and re.match(r"^\d{4}-\d{2}-\d{2}(?:__[a-fA-F0-9]+)?$", d.name)
+        ],
+        key=lambda d: (d.name[:10], d.stat().st_mtime),
         reverse=True,
     )
     for d in dirs:

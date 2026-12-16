@@ -1,0 +1,71 @@
+name: CDC-CHAOS Live Platform Ingestion (Isolated Cron)
+
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Platform to refresh (all or single isolated platform)'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - noaa_cpc
+          - wb_pink_sheet
+          - fred
+          - federal_register
+          - gdelt
+          - nasa_power
+
+permissions:
+  contents: read
+
+jobs:
+  ingest-isolated:
+    name: Ingest ${{ matrix.platform }} (Isolated)
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'schedule' || inputs.platform == 'all' || inputs.platform == matrix.platform }}
+    defaults:
+      run:
+        working-directory: cdc-chaos-repo
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - noaa_cpc
+          - wb_pink_sheet
+          - fred
+          - federal_register
+          - gdelt
+          - nasa_power
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12 (stdlib only; zero external pip packages)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js 22 (for Stage 3 As-Of live gate enforcement)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run isolated platform ingestion (non-destructive on 429/outage)
+        run: python3 src/live_ingestion/ingest_platforms.py --platform ${{ matrix.platform }}
+
+      - name: Verify LAST_GOOD status, non-imputation & Stage 3 As-Of (mode=live)
+        run: node scripts/verify_live_ingestion_platform.mjs --platform ${{ matrix.platform }}
+
+      - name: Upload dated platform vintage artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-vintage-${{ matrix.platform }}-${{ github.run_id }}
+          path: |
+            cdc-chaos-repo/runs/live_vintages/${{ matrix.platform }}/
+            cdc-chaos-repo/runs/live_vintages/platform_registry.json
+          retention-days: 30

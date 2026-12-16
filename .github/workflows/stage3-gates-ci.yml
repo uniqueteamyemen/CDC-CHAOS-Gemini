@@ -1,0 +1,110 @@
+name: CDC-CHAOS-Gemini CI & Stage 3 Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  root-web-app-build:
+    name: Verify Root Web App TypeScript & Vite Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout CDC-CHAOS-Gemini repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Vite production build
+        run: npm run build
+
+  stage3-deterministic-gates:
+    name: Verify Schemas, CSV Matrix, and Stage 3 Gate Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cdc-chaos-repo
+    steps:
+      - name: Checkout CDC-CHAOS-Gemini repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python 3.12 (stdlib only for bridge tests)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify JSON Schemas and non-imputation constraints
+        run: |
+          node -e "
+            const fs = require('fs');
+            const asOf = JSON.parse(fs.readFileSync('data/registry/as_of_record.schema.json', 'utf8'));
+            const contracts = JSON.parse(fs.readFileSync('data/registry/stage3_contracts.schema.json', 'utf8'));
+            if (asOf.properties?.is_imputed?.const !== false) {
+              throw new Error('ART-01 violation: is_imputed const must be false');
+            }
+            if (!Array.isArray(asOf['x-temporal-invariants']) || !asOf['x-temporal-invariants'].includes('published_at <= decision_time')) {
+              throw new Error('ART-02 violation: missing published_at <= decision_time invariant');
+            }
+            console.log('Schemas OK:', Object.keys(contracts.\$defs || {}));
+          "
+
+      - name: Verify UTF-8 BOM Excel Matrix CSV
+        run: |
+          node -e "
+            const fs = require('fs');
+            const csv = fs.readFileSync('docs/ACTIVITIES_INDICATORS_SOP.csv', 'utf8');
+            if (!csv.startsWith('\uFEFF')) throw new Error('Missing UTF-8 BOM in ACTIVITIES_INDICATORS_SOP.csv');
+            const lines = csv.trim().split(/\r?\n/);
+            if (lines.length < 10) throw new Error('Expected at least 10 CSV rows, found ' + lines.length);
+            console.log('CSV Matrix OK, rows:', lines.length);
+          "
+
+      - name: Run full deterministic test suite (Stage 3 gates, bridges, pool, agents, Stage A/B)
+        run: node --test tests/*.test.mjs
+
+      - name: Verify standalone Stage A -> Stage B execution (pure stdlib Python 3)
+        run: python3 src/engines/run_break_to_forecast.py
+
+      - name: Record CI execution provenance summary
+        run: |
+          mkdir -p runs/ci
+          node -e "
+            const fs = require('fs');
+            const summary = {
+              workflow: process.env.GITHUB_WORKFLOW,
+              run_id: process.env.GITHUB_RUN_ID,
+              actor: process.env.GITHUB_ACTOR,
+              sha: process.env.GITHUB_SHA,
+              executed_at: new Date().toISOString(),
+              stage3_gates_passed: true
+            };
+            fs.writeFileSync('runs/ci/stage3_ci_receipt.json', JSON.stringify(summary, null, 2));
+            console.log(JSON.stringify(summary, null, 2));
+          "
+
+      - name: Upload Stage 3 CI verification artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage3-gates-verification-${{ github.run_id }}
+          path: cdc-chaos-repo/runs/ci/stage3_ci_receipt.json
+          retention-days: 90

@@ -376,12 +376,33 @@ export function getUnifiedLiveState(appRoot: string) {
   const exp2ShockDiagnostic = safeReadJson<Record<string, unknown>>(
     path.join(stage4Dir, 'diagnostics/exp2_policy_news_shock_magnitude.json'),
   );
+  const exp3CoFractureBenchmark = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'diagnostics/exp3_cofracture_oos_benchmark.json'),
+  );
+  const exp4WheatDiagnostic = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'diagnostics/exp4_wheat_mode_c.json'),
+  );
   const breakAnomalyLive = safeReadJson<Record<string, unknown>>(
     path.join(stage4Dir, 'break_anomaly_live.json'),
   );
   const liveBreakToForecast = safeReadJson<Record<string, unknown>>(
     path.join(stage4Dir, 'live_break_to_forecast.json'),
   );
+  const forwardLogRaw = safeReadText(
+    path.join(stage4Dir, 'forward_predictions_log.jsonl'),
+  );
+  const forwardPredictionsLog = (forwardLogRaw ?? '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      try {
+        return JSON.parse(line) as Record<string, unknown>;
+      } catch {
+        return null;
+      }
+    })
+    .filter((item): item is Record<string, unknown> => item !== null);
 
   return {
     generatedAt: new Date().toISOString(),
@@ -389,6 +410,7 @@ export function getUnifiedLiveState(appRoot: string) {
     livePlatforms: platformRegistry,
     breakAnomalyLive,
     liveBreakToForecast,
+    forwardPredictionsLog,
     layer1PhysicalBridges: {
       liveDashboard,
       ensoMaxstat,
@@ -414,6 +436,8 @@ export function getUnifiedLiveState(appRoot: string) {
     policyAndNewsReport,
     exp1RepairDiagnostic,
     exp2ShockDiagnostic,
+    exp3CoFractureBenchmark,
+    exp4WheatDiagnostic,
     auditContext: {
       chaosEconSummary,
       batchSummary,
@@ -665,7 +689,12 @@ function buildAnalystMasterBriefMarkdown(appRoot: string): string {
   const exp1Recs = (exp1?.recommendations as Record<string, Record<string, unknown>> | undefined) ?? {};
   const exp2 = state.exp2ShockDiagnostic as Record<string, unknown> | null;
   const exp2Recs = (exp2?.summary_recommendations as Record<string, Record<string, unknown>> | undefined) ?? {};
+  const exp3 = state.exp3CoFractureBenchmark as Record<string, unknown> | null;
+  const exp3Verdicts = (exp3?.governance_verdicts as Record<string, Record<string, unknown>> | undefined) ?? {};
+  const exp4 = state.exp4WheatDiagnostic as Record<string, unknown> | null;
+  const exp4Recs = (exp4?.recommendations as Record<string, Record<string, unknown>> | undefined) ?? {};
   const liveBtF = state.liveBreakToForecast as Record<string, unknown> | null;
+  const stage3Audit = (liveBtF?.stage3_gate_audit as Record<string, unknown> | undefined) ?? {};
   const btfStage1 = (liveBtF?.stage1_break_and_anomaly_discovery as Record<string, unknown> | undefined) ?? {};
   const btfQuietTel = (btfStage1.co_fracture_telemetry_vs_v11_quiet as Record<string, unknown> | undefined) ?? {};
   const btfStage2 = (liveBtF?.stage2_conditional_forecasts as Array<Record<string, unknown>> | undefined) ?? [];
@@ -673,25 +702,38 @@ function buildAnalystMasterBriefMarkdown(appRoot: string): string {
   const btfWheat = btfStage2[1] ?? {};
   const btfPalmL6 = (btfPalm.L6 as Record<string, unknown> | undefined) ?? {};
   const btfPalmL9 = (btfPalm.L9 as Record<string, unknown> | undefined) ?? {};
+  const fwdEntries = (state.forwardPredictionsLog as Array<Record<string, unknown>> | undefined) ?? [];
+  const latestFwd = fwdEntries[fwdEntries.length - 1];
 
-  return `# CDC-CHAOS Full Analyst Dossier v2 (Independent Audit Pack)
+  const fmtN = (v: unknown, digits: number, signed = false) => {
+    const n = typeof v === 'number' ? v : Number(v);
+    if (v === undefined || v === null || Number.isNaN(n)) return '—';
+    return `${signed && n > 0 ? '+' : ''}${n.toFixed(digits)}`;
+  };
+  const palmReg = (state.livePlatforms?.platforms as Record<string, Record<string, unknown>> | undefined)?.wb_pink_sheet;
+  const palmVintageSha = typeof palmReg?.raw_sha256 === 'string' ? palmReg.raw_sha256.slice(0, 8) : '—';
+  const palmPrice = (palmFc.L6 as Record<string, unknown> | undefined) ? String(btfPalm.spot_usd_mt ?? '—') : '—';
+
+  return `# CDC-CHAOS-Gemini Full Analyst Dossier v2 (Independent Audit Pack)
 Generated: ${state.generatedAt}
-Reference Period (As-Of): ${String(dash?.as_of_reference_period ?? '2026-11')} (Decision Window: ${String(dash?.decision_window ?? '2026-12')})
+Reference Period (As-Of): ${String(dash?.as_of_reference_period ?? '—')} (Decision Window: ${String(dash?.decision_window ?? '—')})
 
 ## Live Break-to-Forecast Pipeline (Pure Stdlib Stage A -> Stage B)
+- **Stage 3 Live As-Of Gate**: Status = **${String(stage3Audit.status ?? '—')}** (\`passed=${String(stage3Audit.passed ?? false)}\`, \`archive_fallback_used=${String(stage3Audit.archive_fallback_used ?? false)}\`, \`stale=${JSON.stringify(stage3Audit.stale_platforms ?? [])}\`, \`failed=${JSON.stringify(stage3Audit.failed_platforms ?? [])}\`, \`input_vintages_sha256=${String(stage3Audit.input_vintages_sha256 ?? '—')}\`).
+- **Append-Only Forward Predictions Log (\`runs/stage4/forward_predictions_log.jsonl\`)**: Entries = **${fwdEntries.length}**${latestFwd ? ` (latest window \`${String(latestFwd.decision_window ?? '—')}\`, logged \`${String(latestFwd.logged_at ?? '—')}\`)` : ''}.
 - **Stage A Operational Tail Gate (\`v1.1\`)**: State = **${String(btfStage1.v11_state ?? '—')}** (\`${String(btfStage1.v11_breadth ?? '—')}/8\`, \`tail_gate_active=${String(btfStage1.tail_gate_active ?? false)}\`).
-- **Stage A Co-Fracture Early Telemetry (\`${String(btfStage1.financial_co_fracture_as_of ?? '—')}\`)**: Status = \`${String(btfStage1.co_fracture_telemetry_status ?? 'UNBACKTESTED_LOCAL_TENSION')}\` (**non-gating**; \`co_fracture_overrides_forecast_tails=${String(btfStage1.co_fracture_overrides_forecast_tails ?? false)}\`), Regime = **${String(btfStage1.co_fracture_regime ?? '—')}** (\`cf=${String(btfStage1.co_fracture_now ?? '—')}\`, \`tension=${String(btfStage1.tension_now ?? '—')}\`, breaks=${JSON.stringify(btfStage1.active_break_columns ?? [])}, tension=${JSON.stringify(btfStage1.tension_columns ?? [])}). Historical during \`v1.1 == QUIET\` (\`${String(btfQuietTel.evaluation_span ?? '2005..2026')}\`): \`${String(btfQuietTel.co_fracture_or_tension_pct_of_quiet_days ?? '—')}%\` quiet days (\`${String(btfQuietTel.co_fracture_or_tension_episodes_per_quiet_year ?? '—')} ep/quiet-yr\`).
+- **Stage A Co-Fracture Early Telemetry (\`${String(btfStage1.financial_co_fracture_as_of ?? '—')}\`)**: Status = \`${String(btfStage1.co_fracture_telemetry_status ?? '—')}\` (**non-gating**; \`co_fracture_overrides_forecast_tails=${String(btfStage1.co_fracture_overrides_forecast_tails ?? false)}\`), Regime = **${String(btfStage1.co_fracture_regime ?? '—')}** (\`cf=${String(btfStage1.co_fracture_now ?? '—')}\`, \`tension=${String(btfStage1.tension_now ?? '—')}\`, breaks=${JSON.stringify(btfStage1.active_break_columns ?? [])}, tension=${JSON.stringify(btfStage1.tension_columns ?? [])}). Historical during \`v1.1 == QUIET\` (\`${String(btfQuietTel.evaluation_span ?? '—')}\`): \`${String(btfQuietTel.co_fracture_or_tension_pct_of_quiet_days ?? '—')}%\` quiet days (\`${String(btfQuietTel.co_fracture_or_tension_episodes_per_quiet_year ?? '—')} ep/quiet-yr\`).
 - **Stage A Climate Break Gate**: Causal Relative Niño 3.4 = \`${String(btfStage1.climate_rel_nino34_C ?? '—')}°C\` (\`gate=${String(btfStage1.climate_break_gate_active ?? '—')}\`) · Trigger Mode = **\`${String(btfStage1.trigger_mode ?? '—')}\`**.
 - **Stage B Conditional Forecasts**:
-  - \`Palm_oil\` (spot \`$${String(btfPalm.spot_usd_mt ?? '—')}/mt\`): L6 \`${String(btfPalmL6.causal_linear_pct ?? '—')}%\` (\`${String(btfPalmL6.conditional_tail_regime ?? '—')}\` hist-mean P10 \`${String(btfPalmL6.conditional_p10_pct ?? '—')}%\`, C2 Watchlist shadow \`${String(btfPalmL6.watchlist_c2_stress_p10_pct ?? '—')}%\`), L9 \`${String(btfPalmL9.causal_linear_pct ?? '—')}%\` (\`${String(btfPalmL9.conditional_tail_regime ?? '—')}\` hist-mean P10 \`${String(btfPalmL9.conditional_p10_pct ?? '—')}%\`, C2 Watchlist shadow \`${String(btfPalmL9.watchlist_c2_stress_p10_pct ?? '—')}%\`).
-  - \`Wheat, US HRW\` (spot \`$${String(btfWheat.spot_usd_mt ?? '—')}/mt\`, Urea \`$${String(btfWheat.driver_spot_usd_mt ?? '—')}/mt\`): L9 \`${String(btfWheat.L9_status ?? 'Approved')}\` \`${String((btfWheat.L9 as Record<string, unknown> | undefined)?.causal_linear_pct ?? '—')}%\` | L6 \`${String(btfWheat.L6_status ?? 'Watchlist')}\` \`${String((btfWheat.L6 as Record<string, unknown> | undefined)?.causal_linear_pct ?? '—')}%\`.
+  - \`Palm_oil\` (spot \`$${String(btfPalm.spot_usd_mt ?? '—')}/mt\`, status \`${String(btfPalm.status ?? '—')}\`): L6 \`${String(btfPalmL6.causal_linear_pct ?? '—')}%\` (\`${String(btfPalmL6.conditional_tail_regime ?? '—')}\` D1 P10 \`${String(btfPalmL6.conditional_p10_pct ?? '—')}%\`, C2 Watchlist shadow \`${String(btfPalmL6.watchlist_c2_stress_p10_pct ?? '—')}%\`), L9 \`${String(btfPalmL9.causal_linear_pct ?? '—')}%\` (\`${String(btfPalmL9.conditional_tail_regime ?? '—')}\` D1 P10 \`${String(btfPalmL9.conditional_p10_pct ?? '—')}%\`, C2 Watchlist shadow \`${String(btfPalmL9.watchlist_c2_stress_p10_pct ?? '—')}%\`).
+  - \`Wheat, US HRW\` (spot \`$${String(btfWheat.spot_usd_mt ?? '—')}/mt\`, Urea \`$${String(btfWheat.driver_spot_usd_mt ?? '—')}/mt\`, stage3 \`${String(btfWheat.stage3_status ?? '—')}\`): L9 \`${String(btfWheat.L9_status ?? '—')}\` \`${String((btfWheat.L9 as Record<string, unknown> | undefined)?.causal_linear_pct ?? '—')}%\` | L6 \`${String(btfWheat.L6_status ?? '—')}\` \`${String((btfWheat.L6 as Record<string, unknown> | undefined)?.causal_linear_pct ?? '—')}%\`.
 
 
 ## 0. Archive Structure
-1. \`00_ANALYST_MASTER_BRIEF.md\` — Neutral quantitative summary across all 3 layers, CLSD-01 Mode C, Policy & News, Targeted Diagnostics (\`EXP1\` & \`EXP2\`), Live Platform Vintages, & all killed/excluded paths.
+1. \`00_ANALYST_MASTER_BRIEF.md\` — Neutral quantitative summary across all 3 layers, CLSD-01 Mode C, Policy & News, Targeted Diagnostics (\`EXP1\`..\`EXP4\`), Live Platform Vintages, & all killed/excluded paths.
 2. \`01_deleted_and_killed_registry.csv\` — Complete ledger of the ${KILLED_AND_EXCLUDED_REGISTRY.length} killed, excluded, watchlist-blocked, and replaced candidates.
-3. \`02_cdc_chaos_stage4/\` — Complete \`CDC-CHAOS\` repository snapshot: Stage 3 gate engine, Stage 4 causal bridge code, \`CLSD-01\`, \`Policy & News\`, \`runs/stage4/diagnostics/\` (\`EXP1\` & \`EXP2\`), \`src/live_ingestion/\`, \`.github/workflows/live-ingestion-cron.yml\`, ADRs (\`ADR-0000..0003\`), live vintages, and raw NOAA/WB/FAO vintage files.
-4. \`03_batch_sweep_31460_cells/\` — Full regenerated **49,680-data-row** multi-domain causal \`master_scoreboard.csv\` (SHA-256 \`0ebb33bbafb8a874c907a373ea6548cee7f3f7683c5cda0ce7e5106c6c997e81\`), preserved \`pool_w_master_scoreboard_1132.csv\`, WFP \`lag_pub\` audit CSV, and Pool G + Pool W Pivotal \`CW/DM NW HAC\` MaxStat outputs.
+3. \`02_cdc_chaos_stage4/\` — Complete \`CDC-CHAOS\` repository snapshot: Stage 3 gate engine, Stage 4 causal bridge code, \`CLSD-01\`, \`Policy & News\`, \`runs/stage4/diagnostics/\` (\`EXP1\`..\`EXP4\`), \`src/live_ingestion/\`, \`.github/workflows/live-ingestion-cron.yml\`, ADRs (\`ADR-0000..0003\`), live vintages, and raw NOAA/WB/FAO vintage files.
+4. \`03_batch_sweep_31460_cells/\` — Full regenerated **49,680-data-row** multi-domain causal \`master_scoreboard.csv\`, preserved \`pool_w_master_scoreboard_1132.csv\`, WFP \`lag_pub\` audit CSV, and Pool G + Pool W Pivotal \`CW/DM NW HAC\` MaxStat outputs.
 5. \`04_chaos_main_phase2_closure/\` — Phase 2 Economic/Conflict coverage readiness audit (\`0/20\` gate failure, \`RUN_SUMMARY_econ.json\`, \`REPORT_AR_econ.md\`).
 6. \`05_reverse_miner_and_obama/\` — Fetched JSON/Markdown states for \`CHAOS-Reverse-Miner\` (v1.1 breadth, c6 hierarchical radar, composite router) and \`Obama-juncture\` (v2 benchmark + v3 abandonment register).
 7. \`06_tests_and_verification/\` — Full terminal verification log (\`test_verification_output.txt\`).
@@ -702,50 +744,58 @@ Reference Period (As-Of): ${String(dash?.as_of_reference_period ?? '2026-11')} (
 ## 1. Layer 1 — Physical Medium-Horizon Bridges (6–9 Months)
 
 ### Promoted Bridge 1 (ADR-0001): Causal Relative Niño 3.4 -> World Bank Palm Oil
-- **Live Pink Sheet Source**: \`...-0050012026/CMO-Historical-Data-Monthly.xlsx\` (\`2026M11\`, SHA-256 \`d7a05495...\`).
-- **Warming Trend Removal**: Raw expanding 1950..t anomaly (\`${Number(palmEnso.nino34_raw_expanding_1950_anom_C ?? 2.9291).toFixed(4)}°C\`) minus causal tropical background offset \`(ONI - RONI)\` (\`+${Number(palmEnso.tropical_background_offset_C ?? 0.58).toFixed(3)}°C\`) = **Causal Relative Niño 3.4 = \`+${Number(palmEnso.nino34_causal_rel_anom_C ?? 2.3491).toFixed(4)}°C\`** (NOAA RONI SON=\`+${Number(palmEnso.roni_latest_SON_2026 ?? 2.15).toFixed(2)}°C\`, Regime Gate: \`${String(palmEnso.regime_classification ?? 'EXTREME_EL_NINO')}\`).
+- **Live Pink Sheet Source**: \`${String(palmReg?.vintage_id ?? '—')}\` (SHA-256 \`${palmVintageSha}...\`).
+- **Warming Trend Removal**: Raw expanding 1950..t anomaly (\`${fmtN(palmEnso.nino34_raw_expanding_1950_anom_C, 4)}°C\`) minus causal tropical background offset \`(ONI - RONI)\` (\`${fmtN(palmEnso.tropical_background_offset_C, 3, true)}°C\`) = **Causal Relative Niño 3.4 = \`${fmtN(palmEnso.nino34_causal_rel_anom_C, 4, true)}°C\`** (NOAA RONI SON=\`${fmtN(palmEnso.roni_latest_SON_2026, 2, true)}°C\`, Regime Gate: \`${String(palmEnso.regime_classification ?? '—')}\`).
 - **Regime-Gated OOS Performance (\`|anom| >= 0.5°C\`, vs Seasonal AR + 1/3/6/12m Price Momentum)**:
-  - **L=6** (n=497): \`oos_skill = ${Number(palmVal.oos_skill_L6 ?? 0.0973).toFixed(4)}\`, \`MedAE_skill = ${Number(palmVal.medae_skill_L6 ?? 0.0689).toFixed(4)}\`, \`CW_NW_HAC = ${Number(palmVal.cw_t_L6 ?? 4.105).toFixed(3)}\`, \`DM_NW_HAC = ${Number(palmVal.dm_t_L6 ?? 1.828).toFixed(3)}\`, **4/4 decades positive**.
-  - **L=9** (n=494): \`oos_skill = ${Number(palmVal.oos_skill_L9 ?? 0.1483).toFixed(4)}\`, \`MedAE_skill = ${Number(palmVal.medae_skill_L9 ?? 0.0822).toFixed(4)}\`, \`CW_NW_HAC = ${Number(palmVal.cw_t_L9 ?? 4.13).toFixed(3)} (p=0.001)\`, \`DM_NW_HAC = ${Number(palmVal.dm_t_L9 ?? 1.871).toFixed(3)}\`, \`9/9\` non-overlapping folds positive, **4/4 decades positive**.
-  - **Live 2026-12 Entry Forecasts (Palm_oil spot $1,086/mt)**:
-    - L=6 (\`2027-06\`): Causal linear \`+${Number(((palmFc.L6?.causal_linear_forecast as Record<string, unknown> | undefined)?.pct_change) ?? 17.58).toFixed(2)}%\` vs Baseline \`${Number(((palmFc.L6?.baseline_seasonal_ar_mom as Record<string, unknown> | undefined)?.pct_change) ?? -0.36).toFixed(2)}%\`.
-    - L=9 (\`2027-09\`): Causal linear \`+${Number(((palmFc.L9?.causal_linear_forecast as Record<string, unknown> | undefined)?.pct_change) ?? 25.20).toFixed(2)}%\` vs Baseline \`${Number(((palmFc.L9?.baseline_seasonal_ar_mom as Record<string, unknown> | undefined)?.pct_change) ?? -4.18).toFixed(2)}%\`.
-- **NASA POWER Physical Witness (Strictly Outside OLS)**: Clean 3-station belt (\`RIAU, NORTH, PAHANG\`; excluding Johor artifact), \`2026-10\` precip=\`${String((nasaWitness.monthly_clean_belt_latest as Record<string, unknown> | undefined)?.precip_mm_day ?? '11.843')} mm/d\`, \`temp_z=${String((nasaWitness.monthly_clean_belt_latest as Record<string, unknown> | undefined)?.temp_z ?? '+1.4204')}\`, daily \`2026-12-01..10\` precip=\`${String((nasaWitness.daily_recent_10d as Record<string, unknown> | undefined)?.mean_precip_mm_day ?? '9.962')} mm/d\`.
+  - **L=6** (n=${String(palmVal.n_oos ?? '—')}): \`oos_skill = ${fmtN(palmVal.oos_skill_L6, 4)}\`, \`MedAE_skill = ${fmtN(palmVal.medae_skill_L6, 4)}\`, \`CW_NW_HAC = ${fmtN(palmVal.cw_t_L6, 3)}\`, \`DM_NW_HAC = ${fmtN(palmVal.dm_t_L6, 3)}\`, **4/4 decades positive**.
+  - **L=9** (n=${String(palmVal.n_oos ?? '—')}): \`oos_skill = ${fmtN(palmVal.oos_skill_L9, 4)}\`, \`MedAE_skill = ${fmtN(palmVal.medae_skill_L9, 4)}\`, \`CW_NW_HAC = ${fmtN(palmVal.cw_t_L9, 3)} (p=${String(palmVal.p_pool_A_L9 ?? '—')})\`, \`DM_NW_HAC = ${fmtN(palmVal.dm_t_L9, 3)}\`, \`${String(palmVal.non_overlap_L9 ?? '—')}\` non-overlapping folds positive, **4/4 decades positive**.
+  - **Live ${String(dash?.decision_window ?? '—')} Entry Forecasts (Palm_oil spot $${palmPrice}/mt)**:
+    - L=6 (\`${String((palmFc.L6 as Record<string, unknown> | undefined)?.target_month ?? '—')}\`): Causal linear \`${fmtN((palmFc.L6?.causal_linear_forecast as Record<string, unknown> | undefined)?.pct_change, 2, true)}%\` vs Baseline \`${fmtN((palmFc.L6?.baseline_seasonal_ar_mom as Record<string, unknown> | undefined)?.pct_change, 2)}%\`.
+    - L=9 (\`${String((palmFc.L9 as Record<string, unknown> | undefined)?.target_month ?? '—')}\`): Causal linear \`${fmtN((palmFc.L9?.causal_linear_forecast as Record<string, unknown> | undefined)?.pct_change, 2, true)}%\` vs Baseline \`${fmtN((palmFc.L9?.baseline_seasonal_ar_mom as Record<string, unknown> | undefined)?.pct_change, 2)}%\`.
+- **NASA POWER Physical Witness (Strictly Outside OLS)**: Clean 3-station belt (\`RIAU, NORTH, PAHANG\`; excluding Johor artifact), \`${String((nasaWitness.monthly_clean_belt_latest as Record<string, unknown> | undefined)?.reference_period ?? '—')}\` precip=\`${String((nasaWitness.monthly_clean_belt_latest as Record<string, unknown> | undefined)?.precip_mm_day ?? '—')} mm/d\`, \`temp_z=${String((nasaWitness.monthly_clean_belt_latest as Record<string, unknown> | undefined)?.temp_z ?? '—')}\`, daily \`${String((nasaWitness.daily_recent_10d as Record<string, unknown> | undefined)?.window ?? '—')}\` precip=\`${String((nasaWitness.daily_recent_10d as Record<string, unknown> | undefined)?.mean_precip_mm_day ?? '—')} mm/d\`.
 
 ### Promoted Bridge 2 (ADR-0003): WB Urea -> Wheat, US HRW
-- **L=6** (n=497): \`oos_skill=${Number(ureaVal.oos_skill_L6 ?? 0.0806).toFixed(4)}\`, \`MedAE_skill=+${Number(ureaVal.medae_skill_L6 ?? 0.144).toFixed(4)}\`, \`CW_t=${Number(ureaVal.cw_t_L6 ?? 3.8407).toFixed(3)} (p=0.001)\`, \`DM_t=${Number(ureaVal.dm_t_L6 ?? 2.3488).toFixed(3)} (p=0.023)\`, **4/4 decades positive**.
-- **L=9** (n=494): \`oos_skill=${Number(ureaVal.oos_skill_L9 ?? 0.083).toFixed(4)}\`, \`MedAE_skill=+${Number(ureaVal.medae_skill_L9 ?? 0.1484).toFixed(4)}\`, \`CW_t=${Number(ureaVal.cw_t_L9 ?? 4.0157).toFixed(3)} (p=0.001)\`, \`DM_t=${Number(ureaVal.dm_t_L9 ?? 2.2503).toFixed(3)} (p=0.023)\`, **4/4 decades positive**.
+- **L=6**: \`oos_skill=${fmtN(ureaVal.oos_skill_L6, 4)}\`, \`MedAE_skill=${fmtN(ureaVal.medae_skill_L6, 4, true)}\`, \`CW_t=${fmtN(ureaVal.cw_t_L6, 3)} (p=${String(ureaVal.p_pool_cw_L6 ?? '—')})\`, \`DM_t=${fmtN(ureaVal.dm_t_L6, 3)} (p=${String(ureaVal.p_pool_dm_L6 ?? '—')})\`, **4/4 decades positive**.
+- **L=9**: \`oos_skill=${fmtN(ureaVal.oos_skill_L9, 4)}\`, \`MedAE_skill=${fmtN(ureaVal.medae_skill_L9, 4, true)}\`, \`CW_t=${fmtN(ureaVal.cw_t_L9, 3)} (p=${String(ureaVal.p_pool_cw_L9 ?? '—')})\`, \`DM_t=${fmtN(ureaVal.dm_t_L9, 3)} (p=${String(ureaVal.p_pool_dm_L9 ?? '—')})\`, **4/4 decades positive**.
 
 ---
 
 ## 2. Layer 2 — High-Frequency Systemic Financial Radar (CHAOS-Reverse-Miner)
-- **Live FRED + Yahoo v1.1** (\`${String(rmLiveLatest.date ?? '2026-12-11')}\`, \`BAA10Y\` separate from \`BAMLH0A0HYM2\`): State = **${String(rmLiveLatest.state ?? 'QUIET')}**, Breadth = **${String(rmLiveLatest.breadth ?? 1)}/8**, Stressed: ${JSON.stringify(rmLiveLatest.stressed_layers ?? ['S_03'])}. Repo parity anchor \`2026-11-27\`: \`WATCH 1/8\` (S_02 z=+1.611). Historical backtest: ${String(breadthEval.catches ?? 6)}/${String(breadthEval.anchors_total ?? 8)} catches, ${String(breadthEval.false_alarms_per_year ?? 0.419)} FA/yr (\`${String(breadthEval.verdict ?? 'PASS')}\`).
-- **C6 Hierarchical Radar** (\`as_of: ${String(radarLive.as_of ?? '2026-09-11')}\`): State = **${String(radarLive.state ?? 'QUIET')}**, combined catches = **${String(radarComb.catch_count ?? 9)}/9**, episodes = ${String(radarComb.episodes ?? 276)} (${String(radarComb.episodes_per_year ?? 9.619)}/yr).
+- **Live FRED + Yahoo v1.1** (\`${String(rmLiveLatest.date ?? '—')}\`, \`BAA10Y\` separate from \`BAMLH0A0HYM2\`): State = **${String(rmLiveLatest.state ?? '—')}**, Breadth = **${String(rmLiveLatest.breadth ?? '—')}/8**, Stressed: ${JSON.stringify(rmLiveLatest.stressed_layers ?? [])}. Historical backtest: ${String(breadthEval.catches ?? '—')}/${String(breadthEval.anchors_total ?? '—')} catches, ${String(breadthEval.false_alarms_per_year ?? '—')} FA/yr (\`${String(breadthEval.verdict ?? '—')}\`).
+- **C6 Hierarchical Radar** (\`as_of: ${String(radarLive.as_of ?? '—')}\`): State = **${String(radarLive.state ?? '—')}**, combined catches = **${String(radarComb.catch_count ?? '—')}/9**, episodes = ${String(radarComb.episodes ?? '—')} (${String(radarComb.episodes_per_year ?? '—')}/yr).
 
 ---
 
 ## 3. CLSD-01 Conditional Risk Distribution (Mode C vs A/B/D) & Policy/News Audit
 - **Mode B Rejected**: Naive intersection drops physical signal retention to \`18.4%..19.5%\` and cuts crisis catches \`6/8 -> 4/8\` (missing \`GFC_2008\`, \`EURO_DEBT_2011\`).
-- **Mode C Conditional Risk (${clsdEvals.length} evaluations incl. Maize Watchlist)**: Combines Layer-1 physical mean with causal \`v1.1\` stress tail dispersion (\`Palm L=6\` stress/calm 80% interval width = \`${String(((clsdEvals[0]?.mode_C_conditional_distribution as Record<string, unknown> | undefined)?.stress_vs_calm_width_ratio) ?? '1.307')}x\`, Stress P10=\`${String((((clsdEvals[0]?.mode_C_conditional_distribution as Record<string, unknown> | undefined)?.during_v11_stress as Record<string, unknown> | undefined)?.mean_p10_pct) ?? '-17.4')}%\` vs Calm P10=\`${String((((clsdEvals[0]?.mode_C_conditional_distribution as Record<string, unknown> | undefined)?.during_v11_calm as Record<string, unknown> | undefined)?.mean_p10_pct) ?? '-14.94')}%\`; Mode C is \`Approved\` on \`Palm_oil L=6/9\` and \`Wheat_US_HRW L=9\`, while \`Wheat_US_HRW L=6\` on the post-2001 common window (\`oos=-0.0037, CW p=0.340\`) and \`Urea -> Maize\` (\`L=6/9\`) remain \`Watchlist\`).
-- **Policy & News**: Federal Register (\`Telegraphed_Proposed=${String(fedMeta?.Telegraphed_Proposed_PRORULE ?? 361)}\`, \`Immediate_Action=${String(fedMeta?.Immediate_Action_Total ?? 1724)}\`, \`Unmatched_Final=${String(fedMeta?.Unmatched_Final_Residual_RULE ?? 551)}\`, explicit \`effective_on=null/unknown=${String(fedMeta?.effective_on_null_total ?? 2016)}/${String(fedMeta?.inspected_docs_total ?? 3274)}\`) yields **0/24** HAC promotions; GDELT monthly causal peak (\`Palm_oil\`, \`Wheat_US_HRW\`, \`Urea\`, \`Maize\`) yields **0/12** promotions and weekly FRED (\`source_derived_weekly\`, \`wef+avg\`, \`1/519\` missing week non-imputed) yields **0/9** promotions.
+- **Mode C Conditional Risk (${clsdEvals.length} evaluations incl. Maize Watchlist)**: Combines Layer-1 physical mean with causal \`v1.1\` stress tail dispersion (\`Palm L=6\` stress/calm 80% interval width = \`${String(((clsdEvals[0]?.mode_C_conditional_distribution as Record<string, unknown> | undefined)?.stress_vs_calm_width_ratio) ?? '—')}x\`, Stress P10=\`${String((((clsdEvals[0]?.mode_C_conditional_distribution as Record<string, unknown> | undefined)?.during_v11_stress as Record<string, unknown> | undefined)?.mean_p10_pct) ?? '—')}%\` vs Calm P10=\`${String((((clsdEvals[0]?.mode_C_conditional_distribution as Record<string, unknown> | undefined)?.during_v11_calm as Record<string, unknown> | undefined)?.mean_p10_pct) ?? '—')}%\`; Mode C is \`Approved\` on \`Palm_oil L=6/9\` and \`Wheat_US_HRW L=9\`, while \`Wheat_US_HRW L=6\` on the post-2001 common window and \`Urea -> Maize\` (\`L=6/9\`) remain \`Watchlist\`).
+- **Policy & News**: Federal Register (\`Telegraphed_Proposed=${String(fedMeta?.Telegraphed_Proposed_PRORULE ?? '—')}\`, \`Immediate_Action=${String(fedMeta?.Immediate_Action_Total ?? '—')}\`, \`Unmatched_Final=${String(fedMeta?.Unmatched_Final_Residual_RULE ?? '—')}\`, explicit \`effective_on=null/unknown=${String(fedMeta?.effective_on_null_total ?? '—')}/${String(fedMeta?.inspected_docs_total ?? '—')}\`) yields **0/24** HAC promotions; GDELT monthly causal peak yields **0/12** promotions and weekly FRED (\`source_derived_weekly\`, \`wef+avg\`) yields **0/9** promotions.
 
 ---
 
 ## 4. Layer 3 — Obama-juncture v2/v3 (Strict Independence Audit)
-- **v2/v3 Corpus**: \`${String(obama2?.presidential_documents ?? 8582)}\` docs (\`${String(obama3?.corpus_rows ?? 7771)}\` DCPD rows, \`2009-Q1..2017-Q1\`), 0 post-closure alerts on \`ISS-02/05/06\`.
+- **v2/v3 Corpus**: \`${String(obama2?.presidential_documents ?? '—')}\` docs (\`${String(obama3?.corpus_rows ?? '—')}\` DCPD rows), 0 post-closure alerts on \`ISS-02/05/06\`.
 - **Independence Audit**: Status = \`INDEPENDENT_INSTITUTIONAL_ARCHIVE\`, \`forced_commodity_coupling = false\` (zero forced coupling into daily/monthly commodity rules).
 
 ---
 
-## 5. Targeted Diagnostic Experiments (EXP1 & EXP2)
+## 5. Targeted Diagnostic Experiments (EXP1..EXP4)
 - **EXP1 — CLSD-01 Mode C Repair (\`ENSO_Rel34_Gated_0.5C -> Palm_oil\`)**:
-  - \`C1\` (ENSO × v1.1 Stress Interaction): **${String(exp1Recs.C1?.recommendation ?? 'REJECT')}** (L6 ΔOOS=\`${String(exp1Recs.C1?.l6_delta_oos ?? -0.00444)}\`, L9 ΔOOS=\`${String(exp1Recs.C1?.l9_delta_oos ?? -0.00878)}\`).
-  - \`C2\` (Regime-Conditional Tail Overlay): **${String(exp1Recs.C2?.recommendation ?? 'WATCHLIST')}** (Pinball vs D1 L6=\`+${Number(exp1Recs.C2?.l6_pinball_vs_D1 ?? 0.01265).toFixed(5)}\`, L9=\`+${Number(exp1Recs.C2?.l9_pinball_vs_D1 ?? 0.00418).toFixed(5)}\`; Stress 80% Cov \`0.596->0.673\` L6 & \`0.608->0.647\` L9; DM p=0.20–0.22).
-  - \`C3\` (Combined C1 + C2): **${String(exp1Recs.C3?.recommendation ?? 'REJECT')}** (strictly dominated by \`C2\`).
+  - \`C1\` (ENSO × v1.1 Stress Interaction): **${String(exp1Recs.C1?.recommendation ?? '—')}** (L6 ΔOOS=\`${String(exp1Recs.C1?.l6_delta_oos ?? '—')}\`, L9 ΔOOS=\`${String(exp1Recs.C1?.l9_delta_oos ?? '—')}\`).
+  - \`C2\` (Regime-Conditional Tail Overlay): **${String(exp1Recs.C2?.recommendation ?? '—')}** (Pinball vs D1 L6=\`${fmtN(exp1Recs.C2?.l6_pinball_vs_D1, 5, true)}\`, L9=\`${fmtN(exp1Recs.C2?.l9_pinball_vs_D1, 5, true)}\`).
+  - \`C3\` (Combined C1 + C2): **${String(exp1Recs.C3?.recommendation ?? '—')}** (strictly dominated by \`C2\`).
 - **EXP2 — Policy & News Shock Magnitude / Forward Realized Volatility (\`0 PROMOTE\`)**:
-  - \`Federal Register Telegraphed_Proposed\`: **${String(exp2Recs.fr_telegraphed_proposed_vol?.recommendation ?? 'WATCHLIST')}** (1/16 narrow post-2015 biofuel RV only; \`Immediate_Action\` & \`Unmatched_Final\` **0/32 REJECT**).
-  - \`GDELT Monthly Exhaustion\`: **${String(exp2Recs.gdelt_monthly_exhaustion_vol?.recommendation ?? 'WATCHLIST')}** (1/24 Maize L6 small sample \`8\` events; Raw Attention **0/24 REJECT**).
-  - \`GDELT Weekly vs FRED (source_derived_weekly)\`: **${String(exp2Recs.gdelt_weekly_fred_vol?.recommendation ?? 'WATCHLIST')}** (1/36 Brent 2w abs-return only; HH Gas & Breadth **0/24 REJECT**).
+  - \`Federal Register Telegraphed_Proposed\`: **${String(exp2Recs.fr_telegraphed_proposed_vol?.recommendation ?? '—')}** (1/16 narrow post-2015 biofuel RV only; \`Immediate_Action\` & \`Unmatched_Final\` **0/32 REJECT**).
+  - \`GDELT Monthly Exhaustion\`: **${String(exp2Recs.gdelt_monthly_exhaustion_vol?.recommendation ?? '—')}** (1/24 Maize L6 small sample \`8\` events; Raw Attention **0/24 REJECT**).
+  - \`GDELT Weekly vs FRED (source_derived_weekly)\`: **${String(exp2Recs.gdelt_weekly_fred_vol?.recommendation ?? '—')}** (1/36 Brent 2w abs-return only; HH Gas & Breadth **0/24 REJECT**).
+- **EXP3 — Co-Fracture OOS Benchmark vs \`v1.1\` & \`CLSD-01\` Tails (\`2005–2026\`)**:
+  - \`CF_LOCAL_TENSION\` (\`cf>=1 or tension>=2\`): **${String(exp3Verdicts.CF_LOCAL_TENSION?.verdict ?? '—')}** (fires \`39.17%\` of business days & \`79.41%\` of months; degrades Pinball vs D1 on all 4 bridges).
+  - \`CF_HARD_BREAK_GE1\` (\`cf>=1\`): **${String(exp3Verdicts.CF_HARD_BREAK_GE1?.verdict ?? '—')}** (\`5/8\` catches, \`1.64 FA/yr\`).
+  - \`CF_MODERATE_GE2\` (\`cf>=2\`): **${String(exp3Verdicts.CF_MODERATE_GE2?.verdict ?? '—')}** (\`0/8\` crisis catches, \`0.0%\` precision).
+  - \`CF_STRICT_TENSION\` (\`cf>=1 or tension>=3\`): **${String(exp3Verdicts.CF_STRICT_TENSION?.verdict ?? '—')}** (non-gating telemetry only: \`7/8\` catches, \`1.777 FA/yr\`).
+- **EXP4 — \`Urea -> Wheat_US_HRW\` Mode C Tail & Interaction Diagnostic (\`L=6 Watchlist\` / \`L=9 Approved\`)**:
+  - \`C1\`: **${String(exp4Recs.C1?.recommendation ?? '—')}** | \`C2\`: **${String(exp4Recs.C2?.recommendation ?? '—')}** | \`C3\`: **${String(exp4Recs.C3?.recommendation ?? '—')}**.
+  - Finding: \`D1\` unconditional tails already reach \`84.9%\` (L6) and \`81.2%\` (L9) 80% coverage on Wheat; regime expansion degrades Wheat calibration cleanly confirming \`D1\` tails for grains.
 `;
 }
 
@@ -873,7 +923,12 @@ python3 src/bridges/structural_pool/verify_and_build_dashboard.py
 python3 src/bridges/policy_and_news/run_policy_news_eval.py
 python3 src/bridges/clsd_01/run_clsd_01.py
 
-# 5. Re-run Stage 3 Gate Receipt Audit
+# 5. Re-run Live Break-to-Forecast & Diagnostics (EXP1..EXP4)
+python3 src/engines/run_break_to_forecast.py
+python3 src/engines/run_exp3_cofracture_benchmark.py
+python3 src/bridges/clsd_01/run_exp4_wheat_mode_c.py
+
+# 6. Re-run Stage 3 Gate Receipt Audit
 node src/bridges/enso_palm_oil/verify_stage3_gates.mjs
 \`\`\`
 `;

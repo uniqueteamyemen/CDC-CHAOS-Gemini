@@ -1,6 +1,6 @@
 # AGENTS.md — CDC-CHAOS
 
-Repository: https://github.com/uniqueteamyemen/CDC-CHAOS
+Repository: https://github.com/uniqueteamyemen/CDC-CHAOS-Gemini
 
 ## Operational Rules (Non-Negotiable)
 1. **Strict Lifecycle Sequence**: Never jump to Stage 4 (engine implementation or dataset probing) before Stage 1 (Integrated Idea), Stage 2 (Literature & Charter), and Stage 3 (Unambiguous Activities & Gates) are formally closed.

@@ -46,28 +46,19 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Setup Node.js 22 (for Stage 3 As-Of live gate enforcement)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Run isolated platform ingestion (non-destructive on 429/outage)
-        continue-on-error: true
         run: python3 src/live_ingestion/ingest_platforms.py --platform ${{ matrix.platform }}
 
-      - name: Verify non-imputation & series separation provenance
-        run: |
-          python3 -c "
-          import json
-          from pathlib import Path
-          reg = json.loads(Path('runs/live_vintages/platform_registry.json').read_text())
-          entry = reg['platforms'].get('${{ matrix.platform }}', {})
-          assert entry.get('is_imputed', False) is False, 'Imputed live record rejected'
-          print(json.dumps({
-            'platform': '${{ matrix.platform }}',
-            'status': entry.get('status'),
-            'vintage_id': entry.get('vintage_id'),
-            'published_at': entry.get('published_at'),
-            'ingested_at': entry.get('ingested_at')
-          }, indent=2))
-          "
+      - name: Verify LAST_GOOD status, non-imputation & Stage 3 As-Of (mode=live)
+        run: node scripts/verify_live_ingestion_platform.mjs --platform ${{ matrix.platform }}
 
       - name: Upload dated platform vintage artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: live-vintage-${{ matrix.platform }}-${{ github.run_id }}

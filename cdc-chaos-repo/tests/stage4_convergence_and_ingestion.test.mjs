@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { validateAsOfRecord } from '../src/stage3/stage3_gate_engine.mjs';
+import { verifyLivePlatformEntry } from '../scripts/verify_live_ingestion_platform.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -171,14 +175,16 @@ test('Pure-stdlib Break & Anomaly (Stage A) -> Conditional Forecast (Stage B) pi
     );
   }
   assert.ok(
-    ['quiet', 'pre-break tension', 'localised stress', 'systemic fracture'].includes(
+    ['calm', 'quiet', 'pre-break tension', 'localised stress', 'moderate co-fracture regime', 'elevated co-fracture regime', 'systemic fracture'].includes(
       ba.financial_co_fracture.regime,
     ),
   );
 
   const btf = readJson('runs/stage4/live_break_to_forecast.json');
-  assert.equal(btf.schema_version, 'cdc-chaos-live-break-to-forecast-v2');
+  assert.equal(btf.schema_version, 'cdc-chaos-live-break-to-forecast-v3');
   assert.equal(btf.is_imputed, false);
+  assert.equal(btf.stage3_gate_audit?.passed, true);
+  assert.equal(btf.stage3_gate_audit?.archive_fallback_used, false);
   const st1 = btf.stage1_break_and_anomaly_discovery;
   assert.equal(st1?.co_fracture_overrides_forecast_tails, false);
   if (st1?.v11_state === 'QUIET') {
@@ -198,11 +204,222 @@ test('Pure-stdlib Break & Anomaly (Stage A) -> Conditional Forecast (Stage B) pi
   if (st1?.v11_state === 'QUIET') {
     assert.equal(palm.L6.conditional_tail_regime, 'D1_BASELINE_QUIET');
     assert.equal(palm.L6.conditional_p10_pct, -15.77);
+    assert.equal(palm.L6.conditional_p90_pct, 31.77);
+    assert.equal(palm.L6.watchlist_c2_stress_p10_pct, -21.36);
+    assert.equal(palm.L6.watchlist_c2_status, 'WATCHLIST_NON_OPERATIONAL');
     assert.equal(palm.L9.conditional_tail_regime, 'D1_BASELINE_QUIET');
     assert.equal(palm.L9.conditional_p10_pct, -20.01);
+    assert.equal(palm.L9.conditional_p90_pct, 44.62);
+    assert.equal(palm.L9.watchlist_c2_stress_p10_pct, -23.85);
   }
 
   assert.ok(wheat?.L6 && wheat?.L9, 'Urea -> Wheat L6 & L9 forecasts must be present');
+  assert.equal(wheat.stage3_status, 'PASS');
   assert.equal(wheat.L9_status, 'Approved');
   assert.equal(wheat.L6_status, 'Watchlist');
+
+  // Cross-verify Stage 3 JS live gate engine against Python live_break_to_forecast validated_records
+  const valRecords = btf.stage3_gate_audit?.validated_records || {};
+  for (const key of ['noaa_cpc', 'wb_pink_sheet', 'fred']) {
+    assert.ok(valRecords[key], `Missing validated Stage 3 record for ${key}`);
+    const jsGate = validateAsOfRecord(valRecords[key], { mode: 'live' });
+    assert.equal(jsGate.passed, true, `JS Stage 3 live gate failed for ${key}: ${jsGate.errors.join(', ')}`);
+  }
+});
+
+test('WATCH/ALARM tail discipline keeps verified D1 operational, keeps C2 in shadow watchlist, enforces ARCHIVE_FALLBACK/Stage3 downgrade, and appends forward_predictions_log idempotently', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdc-chaos-stageb-'));
+  try {
+    const pyScript = `
+import json, shutil, sys
+from pathlib import Path
+repo_root = Path(${JSON.stringify(REPO_ROOT)})
+sys.path.insert(0, str(repo_root / "src" / "engines"))
+import run_break_to_forecast as rbf
+
+tmp = Path(${JSON.stringify(tmpDir)})
+
+# 1. Clean PASS + WATCH & ALARM states (D1 operational, C2 shadow only, idempotent log)
+log_clean = tmp / "forward_watch.jsonl"
+res_watch = rbf.run_pipeline(
+    v11_state_override="WATCH",
+    out_dir=tmp / "out_watch",
+    log_path=log_clean,
+    skip_stage_a_refresh=True,
+)
+res_alarm = rbf.run_pipeline(
+    v11_state_override="ALARM",
+    out_dir=tmp / "out_alarm",
+    log_path=log_clean,
+    skip_stage_a_refresh=True,
+)
+res_watch_dup = rbf.run_pipeline(
+    v11_state_override="WATCH",
+    out_dir=tmp / "out_watch_dup",
+    log_path=log_clean,
+    skip_stage_a_refresh=True,
+)
+
+# 2. ARCHIVE_FALLBACK (empty vintage root) -> must downgrade status and NOT append log
+empty_vintages = tmp / "empty_vintages"
+empty_vintages.mkdir(parents=True, exist_ok=True)
+log_fallback = tmp / "forward_fallback.jsonl"
+res_fallback = rbf.run_pipeline(
+    vintage_root=empty_vintages,
+    out_dir=tmp / "out_fallback",
+    log_path=log_fallback,
+    skip_stage_a_refresh=True,
+)
+
+# 3. Corrupted Stage 3 live gate (is_imputed=True + future ingested_at) -> BLOCKED_STAGE3_GATE & NO log
+bad_vintages = tmp / "bad_vintages"
+for plat in ("noaa_cpc", "wb_pink_sheet", "fred"):
+    src_dir = rbf.find_latest_live_dir(plat, ["snapshot.json"])
+    dst_dir = bad_vintages / plat / src_dir.name
+    shutil.copytree(src_dir, dst_dir)
+    if plat == "fred":
+        snap_p = dst_dir / "snapshot.json"
+        snap = json.loads(snap_p.read_text(encoding="utf-8"))
+        snap["is_imputed"] = True
+        snap["ingested_at"] = "2099-01-01T00:00:00Z"
+        snap_p.write_text(json.dumps(snap, indent=2), encoding="utf-8")
+
+log_blocked = tmp / "forward_blocked.jsonl"
+res_blocked = rbf.run_pipeline(
+    vintage_root=bad_vintages,
+    out_dir=tmp / "out_blocked",
+    log_path=log_blocked,
+    skip_stage_a_refresh=True,
+)
+
+print(json.dumps({
+    "res_watch": res_watch,
+    "res_alarm": res_alarm,
+    "res_watch_dup_log": res_watch_dup["forward_prediction_log"],
+    "log_clean_lines": len(log_clean.read_text(encoding="utf-8").splitlines()) if log_clean.exists() else 0,
+    "res_fallback": res_fallback,
+    "fallback_log_exists": log_fallback.exists(),
+    "res_blocked": res_blocked,
+    "blocked_log_exists": log_blocked.exists(),
+}))
+`;
+    const stdout = execFileSync('python3', ['-c', pyScript], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    });
+    // Grab the JSON line (skipping stdout prints from run_pipeline)
+    const lines = stdout.trim().split(/\r?\n/);
+    const report = JSON.parse(lines[lines.length - 1]);
+
+    // Check WATCH & ALARM keep verified D1 as operational conditional_p10_pct / p90 and C2 as shadow
+    for (const key of ['res_watch', 'res_alarm']) {
+      const payload = report[key];
+      assert.equal(payload.stage1_break_and_anomaly_discovery.tail_gate_active, true);
+      const palm = payload.stage2_conditional_forecasts[0];
+      assert.equal(palm.status, 'APPROVED_ACTIVE');
+      assert.equal(palm.L6.conditional_tail_regime, 'D1_OPERATIONAL_V11_STRESS_WATCH');
+      assert.equal(palm.L6.conditional_p10_pct, -15.77);
+      assert.equal(palm.L6.conditional_p90_pct, 31.77);
+      assert.equal(palm.L6.watchlist_c2_stress_p10_pct, -21.36);
+      assert.equal(palm.L6.watchlist_c2_stress_p90_pct, 33.75);
+      assert.equal(palm.L6.watchlist_c2_status, 'WATCHLIST_NON_OPERATIONAL');
+      assert.equal(palm.L9.conditional_tail_regime, 'D1_OPERATIONAL_V11_STRESS_WATCH');
+      assert.equal(palm.L9.conditional_p10_pct, -20.01);
+      assert.equal(palm.L9.conditional_p90_pct, 44.62);
+      assert.equal(palm.L9.watchlist_c2_stress_p10_pct, -23.85);
+      assert.equal(palm.L9.watchlist_c2_stress_p90_pct, 45.23);
+    }
+
+    // Check idempotent forward prediction log (1 entry for the same decision_window + vintages hash)
+    assert.equal(report.log_clean_lines, 1);
+    assert.equal(report.res_watch_dup_log.appended, false);
+    assert.equal(report.res_watch_dup_log.reason, 'DUPLICATE_ENTRY');
+
+    // Check ARCHIVE_FALLBACK downgrades forecast statuses and blocks forward prediction logging
+    assert.equal(report.res_fallback.stage3_gate_audit.passed, false);
+    assert.equal(report.res_fallback.stage3_gate_audit.archive_fallback_used, true);
+    assert.equal(report.res_fallback.stage2_conditional_forecasts[0].status, 'DEGRADED_ARCHIVE_FALLBACK');
+    assert.equal(report.res_fallback.stage2_conditional_forecasts[1].status, 'DEGRADED_ARCHIVE_FALLBACK');
+    assert.equal(report.res_fallback.stage2_conditional_forecasts[1].stage3_status, 'DEGRADED_ARCHIVE_FALLBACK');
+    assert.equal(report.fallback_log_exists, false);
+
+    // Check failed Stage 3 live gate downgrades forecast statuses to BLOCKED_STAGE3_GATE and blocks log
+    assert.equal(report.res_blocked.stage3_gate_audit.passed, false);
+    assert.equal(report.res_blocked.stage3_gate_audit.archive_fallback_used, false);
+    assert.equal(report.res_blocked.stage2_conditional_forecasts[0].status, 'BLOCKED_STAGE3_GATE');
+    assert.equal(report.res_blocked.stage2_conditional_forecasts[1].status, 'BLOCKED_STAGE3_GATE');
+    assert.ok(report.res_blocked.stage3_gate_audit.per_source.fred.errors.includes('DISQUALIFIED_IMPUTED_OR_UNFLAGGED'));
+    assert.ok(report.res_blocked.stage3_gate_audit.per_source.fred.errors.includes('LOOKAHEAD_VIOLATION_INGESTED_AFTER_DECISION'));
+    assert.equal(report.blocked_log_exists, false);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Diagnostic Experiments 3 & 4 enforce Co-Fracture tail quarantine and preserve Wheat D1 unconditional tails', () => {
+  const exp3 = readJson('runs/stage4/diagnostics/exp3_cofracture_oos_benchmark.json');
+  assert.equal(exp3.schema_version, 'cdc-chaos-exp3-cofracture-oos-v1');
+  assert.equal(exp3.is_imputed, false);
+  assert.equal(exp3.governance_verdicts.CF_LOCAL_TENSION.verdict, 'REJECT_AS_TAIL_GATE');
+  assert.equal(exp3.governance_verdicts.CF_HARD_BREAK_GE1.verdict, 'REJECT_AS_TAIL_GATE');
+  assert.equal(exp3.governance_verdicts.CF_MODERATE_GE2.verdict, 'REJECT_AS_TAIL_GATE');
+  assert.ok(exp3.part_A_crisis_anchor_benchmark_post_2005.some((r) => r.rule_id === 'CF_LOCAL_TENSION' && r.active_days_pct > 30));
+  assert.ok(exp3.part_B_clsd01_tail_benchmark.CF_LOCAL_TENSION.palm_L6.candidate_c2.pinball_skill_vs_D1 < 0);
+  assert.ok(exp3.part_B_clsd01_tail_benchmark.CF_LOCAL_TENSION.palm_L9.candidate_c2.pinball_skill_vs_D1 < 0);
+
+  const exp4 = readJson('runs/stage4/diagnostics/exp4_wheat_mode_c.json');
+  assert.equal(exp4.schema_version, 'cdc-chaos-exp4-wheat-mode-c-v1');
+  assert.equal(exp4.is_imputed, false);
+  assert.equal(exp4.preserved_governance['Urea -> Wheat_US_HRW L=6 (post-2001 common window)'], 'Watchlist');
+  assert.equal(exp4.preserved_governance['Urea -> Wheat_US_HRW L=9'], 'Approved');
+  assert.equal(exp4.recommendations.C1.recommendation, 'REJECT');
+  assert.equal(exp4.recommendations.C2.recommendation, 'REJECT');
+  assert.equal(exp4.recommendations.C3.recommendation, 'REJECT');
+  assert.ok(exp4.horizons.L6.models.D1.pinball_loss < exp4.horizons.L6.models.C2.pinball_loss);
+  assert.ok(exp4.horizons.L9.models.D1.pinball_loss < exp4.horizons.L9.models.C2.pinball_loss);
+});
+
+test('Live ingestion CI verifier rejects empty/missing, STALE/FAILED, and ingested_at > decision_time (mode=live) while passing valid LAST_GOOD platforms', () => {
+  const reg = readJson('runs/live_vintages/platform_registry.json');
+  for (const pid of ['noaa_cpc', 'wb_pink_sheet', 'fred', 'federal_register', 'gdelt', 'nasa_power']) {
+    const res = verifyLivePlatformEntry({
+      platform: pid,
+      registry: reg,
+      repoDir: REPO_ROOT,
+      decisionTime: '2026-12-31T23:59:59Z',
+    });
+    assert.equal(res.passed, true, `${pid} failed verification: ${res.errors.join(', ')}`);
+  }
+
+  // 1. Missing or empty `{}` entry must FAIL (would previously pass `{}.get('is_imputed', False) is False`)
+  const missingRes = verifyLivePlatformEntry({
+    platform: 'fred',
+    registry: { platforms: {} },
+    repoDir: REPO_ROOT,
+    decisionTime: '2026-12-31T23:59:59Z',
+  });
+  assert.equal(missingRes.passed, false);
+  assert.ok(missingRes.errors.includes('MISSING_OR_EMPTY_PLATFORM_ENTRY'));
+
+  // 2. STALE / FAILED entry must FAIL even when is_imputed === false
+  const staleReg = structuredClone(reg);
+  staleReg.platforms.fred.status = 'STALE';
+  const staleRes = verifyLivePlatformEntry({
+    platform: 'fred',
+    registry: staleReg,
+    repoDir: REPO_ROOT,
+    decisionTime: '2026-12-31T23:59:59Z',
+  });
+  assert.equal(staleRes.passed, false);
+  assert.ok(staleRes.errors.includes('PLATFORM_STATUS_NOT_LAST_GOOD:STALE'));
+
+  // 3. Stage 3 mode='live' must reject ingested_at > decision_time
+  const lookaheadRes = verifyLivePlatformEntry({
+    platform: 'noaa_cpc',
+    registry: reg,
+    repoDir: REPO_ROOT,
+    decisionTime: '2026-12-10T00:00:00Z',
+  });
+  assert.equal(lookaheadRes.passed, false);
+  assert.ok(lookaheadRes.errors.includes('LOOKAHEAD_VIOLATION_INGESTED_AFTER_DECISION'));
 });

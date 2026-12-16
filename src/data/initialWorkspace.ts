@@ -3,8 +3,8 @@ import {DEFAULT_GOALS} from '../utils/architectureDesignDoc';
 
 export const INITIAL_WORKSPACE: WorkspaceState = {
   project: {
-    name: 'CDC-CHAOS',
-    repoUrl: 'https://github.com/uniqueteamyemen/CDC-CHAOS',
+    name: 'CDC-CHAOS-Gemini',
+    repoUrl: 'https://github.com/uniqueteamyemen/CDC-CHAOS-Gemini',
     activeStage: 3,
     bridgeStatus: 'candidate_shortlist',
     bridgeRationaleAr:

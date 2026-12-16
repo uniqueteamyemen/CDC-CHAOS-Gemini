@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-16-3d6b162e77",
+  "raw_sha256": "3d6b162e77b244d17cd4fc464b3d6a8febee5b07f4c7020f01e7a6117d658700",
+  "file_sha256": {
+    "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
+    "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
+    "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+    "tariff_sanction_all": "02fe07f0e36910ffe2e204ca18867017813f8da62c55116dcfb1f85ea0814477",
+    "latest_relevant_docs": "014b8074e63f6339d22ad018009ec9fdf6a04a186313bc418627a5a3c2e0f65e"
+  },
+  "published_at": "2026-12-16T00:00:00Z",
+  "fetched_at": "2026-12-16T15:22:11Z",
+  "ingested_at": "2026-12-16T15:22:11Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-16",
+    "recent_docs_count": 20,
+    "biofuel_months": 396,
+    "tariff_sanction_months": 396,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-25624",
+        "type": "Notice",
+        "publication_date": "2026-12-16",
+        "effective_on": null,
+        "title": "Strontium Chromate From Austria: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+      },
+      {
+        "document_number": "2026-25623",
+        "type": "Notice",
+        "publication_date": "2026-12-16",
+        "effective_on": null,
+        "title": "Certain Softwood Lumber Products From Canada: Notice of Panel Decision Not in Harmony With Final Affirmative Antidumping Duty Determination Decision; Notice of Amended Final Determination; Notice of Amended Order"
+      },
+      {
+        "document_number": "2026-25622",
+        "type": "Notice",
+        "publication_date": "2026-12-16",
+        "effective_on": null,
+        "title": "Passenger Vehicle and Light Truck Tires From the Socialist Republic of Vietnam: Final Results of the Countervailing Duty Administrative Review; 2024"
+      },
+      {
+        "document_number": "2026-25621",
+        "type": "Notice",
+        "publication_date": "2026-12-16",
+        "effective_on": null,
+        "title": "Certain Aluminum Foil From the Sultanate of Oman: Preliminary Results of Countervailing Duty Administrative Review; 2024"
+      },
+      {
+        "document_number": "2026-25605",
+        "type": "Notice",
+        "publication_date": "2026-12-16",
+        "effective_on": null,
+        "title": "Sunshine Act Meetings; Open Commission Meeting Thursday, December 17, 2026"
+      }
+    ]
+  }
+}
