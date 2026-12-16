@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-live-registry-v1",
-  "updated_at": "2026-12-16T16:22:07Z",
+  "updated_at": "2026-12-16T16:54:56Z",
   "platforms": {
     "noaa_cpc": {
       "platform": "noaa_cpc",
@@ -13,8 +13,8 @@
         "RONI.ascii.txt": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c"
       },
       "published_at": "2026-12-03T19:31:56Z",
-      "fetched_at": "2026-12-16T16:16:56Z",
-      "ingested_at": "2026-12-16T16:16:56Z",
+      "fetched_at": "2026-12-16T16:54:33Z",
+      "ingested_at": "2026-12-16T16:54:33Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "source_urls": {
@@ -34,8 +34,8 @@
         "vintage_id": "VINTAGE-NOAA-2026-12-16-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
         "published_at": "2026-12-03T19:31:56Z",
-        "fetched_at": "2026-12-16T16:16:56Z",
-        "ingested_at": "2026-12-16T16:16:56Z",
+        "fetched_at": "2026-12-16T16:54:33Z",
+        "ingested_at": "2026-12-16T16:54:33Z",
         "reconstructed_at": null,
         "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-16__392084ce",
         "reading": {
@@ -46,7 +46,7 @@
           "nino34_rows": 924
         }
       },
-      "last_attempt_at": "2026-12-16T16:16:56Z",
+      "last_attempt_at": "2026-12-16T16:54:33Z",
       "last_error": null
     },
     "wb_pink_sheet": {
@@ -55,8 +55,8 @@
       "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
       "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
       "published_at": "2026-12-02T20:08:47Z",
-      "fetched_at": "2026-12-16T16:16:54Z",
-      "ingested_at": "2026-12-16T16:16:54Z",
+      "fetched_at": "2026-12-16T16:54:34Z",
+      "ingested_at": "2026-12-16T16:54:34Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "resolved_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
@@ -76,8 +76,8 @@
         "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
         "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
         "published_at": "2026-12-02T20:08:47Z",
-        "fetched_at": "2026-12-16T16:16:54Z",
-        "ingested_at": "2026-12-16T16:16:54Z",
+        "fetched_at": "2026-12-16T16:54:34Z",
+        "ingested_at": "2026-12-16T16:54:34Z",
         "reconstructed_at": null,
         "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-16__d7a05495",
         "reading": {
@@ -91,17 +91,17 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-16T16:16:55Z",
+      "last_attempt_at": "2026-12-16T16:54:34Z",
       "last_error": null
     },
     "fred": {
       "platform": "fred",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-c25f24ea70",
-      "raw_sha256": "c25f24ea70773b1923b41bb828c680361cd426b25b11e8caa2c6ef0e969bd4a7",
-      "published_at": "2026-12-16T16:16:53Z",
-      "fetched_at": "2026-12-16T16:17:12Z",
-      "ingested_at": "2026-12-16T16:17:12Z",
+      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
+      "raw_sha256": "5c9750cc2344184f32186e61b7d9e7ec35e9f94843c5401ca376784e882f6a13",
+      "published_at": "2026-12-16T16:54:34Z",
+      "fetched_at": "2026-12-16T16:54:53Z",
+      "ingested_at": "2026-12-16T16:54:53Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "series": {
@@ -189,15 +189,15 @@
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
           "n_valid": 6780,
           "latest_obs_date": "2026-12-16",
-          "latest_value": 6897.47021484375,
-          "raw_sha256": "7f5d45ed5475ea9984e5904240168160339a65be69ffad9260328a1645e1c25b"
+          "latest_value": 6930.56982421875,
+          "raw_sha256": "7697f02cc2020f176af81cf75c4ec980e1e3030fd856440c8f9df942569bc9f0"
         },
         "YAHOO_GOLD": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
           "n_valid": 6600,
           "latest_obs_date": "2026-12-16",
-          "latest_value": 3644.300048828125,
-          "raw_sha256": "66018f8984f7c8b1dea94f5e202c53ed750b5345f4fdfb50b945d4d7454dca94"
+          "latest_value": 3638.699951171875,
+          "raw_sha256": "6985be5208d7df9e70e35cb300e13ec9985c1d3009ea71889363e77c49742c20"
         }
       },
       "reading": {
@@ -370,15 +370,15 @@
         "baa10y_latest": 1.62,
         "bamlh0a0hym2_latest": 3.91
       },
-      "snapshot_dir": "runs/live_vintages/fred/2026-12-16__c25f24ea",
+      "snapshot_dir": "runs/live_vintages/fred/2026-12-16__5c9750cc",
       "last_good": {
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-c25f24ea70",
-        "raw_sha256": "c25f24ea70773b1923b41bb828c680361cd426b25b11e8caa2c6ef0e969bd4a7",
-        "published_at": "2026-12-16T16:16:53Z",
-        "fetched_at": "2026-12-16T16:17:12Z",
-        "ingested_at": "2026-12-16T16:17:12Z",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
+        "raw_sha256": "5c9750cc2344184f32186e61b7d9e7ec35e9f94843c5401ca376784e882f6a13",
+        "published_at": "2026-12-16T16:54:34Z",
+        "fetched_at": "2026-12-16T16:54:53Z",
+        "ingested_at": "2026-12-16T16:54:53Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/fred/2026-12-16__c25f24ea",
+        "snapshot_dir": "runs/live_vintages/fred/2026-12-16__5c9750cc",
         "reading": {
           "reverse_miner_v11_latest": {
             "date": "2026-12-11",
@@ -550,7 +550,7 @@
           "bamlh0a0hym2_latest": 3.91
         }
       },
-      "last_attempt_at": "2026-12-16T16:17:12Z",
+      "last_attempt_at": "2026-12-16T16:54:53Z",
       "last_error": null
     },
     "federal_register": {
@@ -566,8 +566,8 @@
         "latest_relevant_docs": "014b8074e63f6339d22ad018009ec9fdf6a04a186313bc418627a5a3c2e0f65e"
       },
       "published_at": "2026-12-16T00:00:00Z",
-      "fetched_at": "2026-12-16T16:16:56Z",
-      "ingested_at": "2026-12-16T16:16:56Z",
+      "fetched_at": "2026-12-16T16:54:54Z",
+      "ingested_at": "2026-12-16T16:54:54Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -618,8 +618,8 @@
         "vintage_id": "VINTAGE-FEDREG-2026-12-16-3d6b162e77",
         "raw_sha256": "3d6b162e77b244d17cd4fc464b3d6a8febee5b07f4c7020f01e7a6117d658700",
         "published_at": "2026-12-16T00:00:00Z",
-        "fetched_at": "2026-12-16T16:16:56Z",
-        "ingested_at": "2026-12-16T16:16:56Z",
+        "fetched_at": "2026-12-16T16:54:54Z",
+        "ingested_at": "2026-12-16T16:54:54Z",
         "reconstructed_at": null,
         "snapshot_dir": "runs/live_vintages/federal_register/2026-12-16__3d6b162e",
         "reading": {
@@ -666,7 +666,7 @@
           ]
         }
       },
-      "last_attempt_at": "2026-12-16T16:16:56Z",
+      "last_attempt_at": "2026-12-16T16:54:54Z",
       "last_error": null
     },
     "gdelt": {
@@ -756,11 +756,11 @@
       "role": "PHYSICAL_WITNESS_ONLY",
       "in_ols_equation": false,
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NASA-POWER-2026-11-79c1aa3176",
-      "raw_sha256": "79c1aa3176c897886a854ed0606685da5a5286ea611a5a342d3a675ad05ec127",
+      "vintage_id": "VINTAGE-NASA-POWER-2026-11-810230cab8",
+      "raw_sha256": "810230cab80ba813c23156800bf770cbecd52c3e3267c0125767711d9ac90892",
       "published_at": "2026-12-13T00:00:00Z",
-      "fetched_at": "2026-12-16T16:16:56Z",
-      "ingested_at": "2026-12-16T16:16:56Z",
+      "fetched_at": "2026-12-16T16:54:56Z",
+      "ingested_at": "2026-12-16T16:54:56Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -773,7 +773,7 @@
         ],
         "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
         "is_imputed": false,
-        "ingested_at": "2026-12-16T16:16:56Z",
+        "ingested_at": "2026-12-16T16:54:56Z",
         "monthly_clean_belt_latest": {
           "reference_period": "2026-11",
           "precip_mm_day": 15.863,
@@ -790,15 +790,15 @@
           "mean_tmax_C": 29.89
         }
       },
-      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-16__79c1aa31",
+      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-16__810230ca",
       "last_good": {
-        "vintage_id": "VINTAGE-NASA-POWER-2026-11-79c1aa3176",
-        "raw_sha256": "79c1aa3176c897886a854ed0606685da5a5286ea611a5a342d3a675ad05ec127",
+        "vintage_id": "VINTAGE-NASA-POWER-2026-11-810230cab8",
+        "raw_sha256": "810230cab80ba813c23156800bf770cbecd52c3e3267c0125767711d9ac90892",
         "published_at": "2026-12-13T00:00:00Z",
-        "fetched_at": "2026-12-16T16:16:56Z",
-        "ingested_at": "2026-12-16T16:16:56Z",
+        "fetched_at": "2026-12-16T16:54:56Z",
+        "ingested_at": "2026-12-16T16:54:56Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-16__79c1aa31",
+        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-16__810230ca",
         "reading": {
           "role": "PHYSICAL_WITNESS_ONLY",
           "in_ols_equation": false,
@@ -809,7 +809,7 @@
           ],
           "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
           "is_imputed": false,
-          "ingested_at": "2026-12-16T16:16:56Z",
+          "ingested_at": "2026-12-16T16:54:56Z",
           "monthly_clean_belt_latest": {
             "reference_period": "2026-11",
             "precip_mm_day": 15.863,
@@ -827,7 +827,7 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-16T16:16:56Z",
+      "last_attempt_at": "2026-12-16T16:54:56Z",
       "last_error": null
     }
   },

@@ -31,10 +31,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Verify Stage 3 founder lock confirmation & ADR ID format
         run: |
@@ -50,6 +50,16 @@ jobs:
       - name: Re-verify Stage 3 deterministic gate suite
         run: node --test tests/stage3_gates.test.mjs
 
+      - name: Publish Stage 4 gate summary (pass or fail)
+        if: always()
+        env:
+          STAGE4_PHASE: gate
+          JOB_STATUS: ${{ job.status }}
+          INPUT_ADR_ID: ${{ inputs.adr_id }}
+          INPUT_STAGE3_LOCKED: ${{ inputs.stage3_locked_confirmed }}
+          INPUT_EXPERIMENT_TARGET: ${{ inputs.experiment_target }}
+        run: node scripts/write_workflow_summary.mjs --kind stage4 --phase gate
+
   heavy-experiment-runner:
     name: Execute Large-Scale Historical Replay & Kill Gate on GitHub Runner
     needs: stage3-governance-gate
@@ -61,10 +71,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Python 3.12 (stdlib only; zero external pip packages)
         uses: actions/setup-python@v5
@@ -94,6 +104,16 @@ jobs:
             fs.writeFileSync('runs/stage4/run_manifest.json', JSON.stringify(manifest, null, 2));
             console.log(JSON.stringify(manifest, null, 2));
           "
+
+      - name: Publish Stage 4 runner summary (pass or fail)
+        if: always()
+        env:
+          STAGE4_PHASE: runner
+          JOB_STATUS: ${{ job.status }}
+          INPUT_ADR_ID: ${{ inputs.adr_id }}
+          INPUT_STAGE3_LOCKED: ${{ inputs.stage3_locked_confirmed }}
+          INPUT_EXPERIMENT_TARGET: ${{ inputs.experiment_target }}
+        run: node scripts/write_workflow_summary.mjs --kind stage4 --phase runner
 
       - name: Upload heavy experiment manifest & logs
         uses: actions/upload-artifact@v4

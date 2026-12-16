@@ -28,10 +28,14 @@ jobs:
           node-version: '22'
 
       - name: Install governance validator dependencies
+        id: install
         run: npm ci --no-audit --no-fund
 
       - name: Validate activities matrix (D1 + D2 + D3 gate & Stage 3 tests)
-        run: node scripts/validate-activities.mjs
+        id: validate
+        run: |
+          set -o pipefail
+          node scripts/validate-activities.mjs 2>&1 | tee /tmp/validate_activities.log
 
       - name: Record Workflow Audit Receipt (Workflow Pass != Numerical Success)
         run: |
@@ -56,6 +60,14 @@ jobs:
           fs.writeFileSync('runs/ci/activities_validation_receipt.json', JSON.stringify(receipt, null, 2));
           console.log(JSON.stringify(receipt, null, 2));
           EOF
+
+      - name: Publish activities governance summary (pass or fail)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          STEP_INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          STEP_VALIDATE_OUTCOME: ${{ steps.validate.outcome }}
+        run: node scripts/write_workflow_summary.mjs --kind activities --validate-log /tmp/validate_activities.log
 
       - name: Upload Activities Validation Receipt
         uses: actions/upload-artifact@v4

@@ -7,6 +7,12 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateAsOfRecord } from '../src/stage3/stage3_gate_engine.mjs';
 import { verifyLivePlatformEntry } from '../scripts/verify_live_ingestion_platform.mjs';
+import {
+  buildWebAppSummary,
+  buildStage3GatesSummary,
+  buildActivitiesSummary,
+  buildLiveIngestAggregateSummary,
+} from '../scripts/write_workflow_summary.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -461,4 +467,79 @@ test('Live ingestion CI verifier rejects empty/missing, STALE/FAILED, and ingest
   });
   assert.equal(lookaheadRes.passed, false);
   assert.ok(lookaheadRes.errors.includes('LOOKAHEAD_VIOLATION_INGESTED_AFTER_DECISION'));
+});
+
+test('Automatic workflow summary generator renders both PASS and FAIL diagnostics cleanly', () => {
+  const webFail = buildWebAppSummary({
+    jobStatus: 'failure',
+    installOutcome: 'success',
+    typecheckOutcome: 'failure',
+    buildOutcome: 'skipped',
+    sha: 'abcdef1234567890',
+  });
+  assert.ok(webFail.includes('Web App Build Summary (FAIL)'));
+  assert.ok(webFail.includes('| TypeScript typecheck (`tsc --noEmit`) | `failure` | FAIL |'));
+
+  const s3Pass = buildStage3GatesSummary({
+    jobStatus: 'success',
+    schemaOutcome: 'success',
+    csvOutcome: 'success',
+    testsOutcome: 'success',
+    btfOutcome: 'success',
+    repoDir: REPO_ROOT,
+  });
+  assert.ok(s3Pass.includes('Stage 3 Deterministic Gates & Stage A->B Summary (PASS)'));
+  assert.ok(s3Pass.includes('Live Break-to-Forecast Telemetry'));
+
+  const actFail = buildActivitiesSummary({
+    jobStatus: 'failure',
+    installOutcome: 'success',
+    validateOutcome: 'failure',
+    repoDir: REPO_ROOT,
+  });
+  assert.ok(actFail.includes('Validate Activities Matrix Summary (FAIL)'));
+
+  const tmpReports = fs.mkdtempSync(path.join(os.tmpdir(), 'cdc-chaos-wf-sum-'));
+  try {
+    fs.mkdirSync(path.join(tmpReports, 'verify-noaa_cpc'));
+    fs.writeFileSync(
+      path.join(tmpReports, 'verify-noaa_cpc', 'verify_noaa_cpc.json'),
+      JSON.stringify({
+        results: [
+          {
+            platform: 'noaa_cpc',
+            status: 'LAST_GOOD',
+            vintage_id: 'VINTAGE-NOAA-2026-12-16',
+            ingested_at: '2026-12-16T16:00:00Z',
+            passed: true,
+            errors: [],
+          },
+        ],
+      }),
+    );
+    fs.mkdirSync(path.join(tmpReports, 'verify-gdelt'));
+    fs.writeFileSync(
+      path.join(tmpReports, 'verify-gdelt', 'verify_gdelt.json'),
+      JSON.stringify({
+        results: [
+          {
+            platform: 'gdelt',
+            status: 'STALE',
+            vintage_id: 'VINTAGE-GDELT-STALE',
+            ingested_at: '2026-12-16T16:00:00Z',
+            passed: false,
+            errors: ['PLATFORM_STATUS_NOT_LAST_GOOD:STALE'],
+          },
+        ],
+      }),
+    );
+    const agg = buildLiveIngestAggregateSummary({ reportsDir: tmpReports });
+    assert.ok(agg.includes('Live Ingestion Aggregate Summary (FAIL)'));
+    assert.ok(agg.includes('**Passed**: 1 | **Failed**: 1 | **Not Run**: 4'));
+    assert.ok(agg.includes('`noaa_cpc` | PASS'));
+    assert.ok(agg.includes('`gdelt` | FAIL'));
+    assert.ok(agg.includes('PLATFORM_STATUS_NOT_LAST_GOOD:STALE'));
+  } finally {
+    fs.rmSync(tmpReports, { recursive: true, force: true });
+  }
 });

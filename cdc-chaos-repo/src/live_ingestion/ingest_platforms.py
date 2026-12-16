@@ -538,9 +538,20 @@ def ingest_fred(snap_date: str, reg_entry: dict | None) -> dict:
 
     def _fetch_yahoo(item: tuple[str, str]):
         yid, url = item
-        data, headers, _ = http_get(url, timeout=18)
-        mp, latest_obs, latest_val = parse_yahoo_chart_json(data.decode("utf-8", "replace"))
-        return ("yahoo", yid, "", data, mp, latest_obs, latest_val, parse_last_modified_iso(headers, fallback=started_at))
+        alt_url = url.replace("https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com")
+        urls = [url, alt_url, url]
+        last_err: Exception | None = None
+        for attempt, candidate_url in enumerate(urls):
+            try:
+                data, headers, _ = http_get(candidate_url, timeout=18)
+                mp, latest_obs, latest_val = parse_yahoo_chart_json(data.decode("utf-8", "replace"))
+                return ("yahoo", yid, "", data, mp, latest_obs, latest_val, parse_last_modified_iso(headers, fallback=started_at))
+            except Exception as err:
+                last_err = err
+                if attempt < len(urls) - 1:
+                    time.sleep(2.0 * (attempt + 1))
+        assert last_err is not None
+        raise last_err
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futs = [pool.submit(_fetch_fred, it) for it in fred_series] + [pool.submit(_fetch_yahoo, it) for it in yahoo_series]
@@ -648,7 +659,12 @@ def ingest_federal_register(snap_date: str, reg_entry: dict | None) -> dict:
             parsed[k] = obj
 
     docs = parsed["latest_relevant_docs"].get("results", [])
-    latest_pub = max((d.get("publication_date") for d in docs if d.get("publication_date")), default=snap_date)
+    valid_pub_dates = [
+        d.get("publication_date")
+        for d in docs
+        if isinstance(d.get("publication_date"), str) and d.get("publication_date") <= snap_date
+    ]
+    latest_pub = max(valid_pub_dates, default=snap_date)
     combined_sha = sha256_bytes(json.dumps(hashes, sort_keys=True).encode("utf-8"))
     published_at, fetched_at, ingested_at = finalize_ingest_timestamps(f"{latest_pub}T00:00:00Z")
     manifest = {

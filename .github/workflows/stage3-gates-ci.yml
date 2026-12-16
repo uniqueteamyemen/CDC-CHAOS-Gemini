@@ -24,6 +24,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
+        id: install
         run: |
           if [ -f package-lock.json ]; then
             npm ci --no-audit --no-fund
@@ -32,10 +33,21 @@ jobs:
           fi
 
       - name: TypeScript typecheck
+        id: typecheck
         run: npx tsc --noEmit
 
       - name: Vite production build
+        id: vite_build
         run: npm run build
+
+      - name: Publish Web App build summary (pass or fail)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          STEP_INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          STEP_TYPECHECK_OUTCOME: ${{ steps.typecheck.outcome }}
+          STEP_BUILD_OUTCOME: ${{ steps.vite_build.outcome }}
+        run: node cdc-chaos-repo/scripts/write_workflow_summary.mjs --kind webapp
 
   stage3-deterministic-gates:
     name: Verify Schemas, CSV Matrix, and Stage 3 Gate Tests
@@ -58,6 +70,7 @@ jobs:
           python-version: '3.12'
 
       - name: Verify JSON Schemas and non-imputation constraints
+        id: schemas
         run: |
           node -e "
             const fs = require('fs');
@@ -73,6 +86,7 @@ jobs:
           "
 
       - name: Verify UTF-8 BOM Excel Matrix CSV
+        id: csv
         run: |
           node -e "
             const fs = require('fs');
@@ -84,9 +98,13 @@ jobs:
           "
 
       - name: Run full deterministic test suite (Stage 3 gates, bridges, pool, agents, Stage A/B)
-        run: node --test tests/*.test.mjs
+        id: tests
+        run: |
+          set -o pipefail
+          node --test tests/*.test.mjs | tee /tmp/stage3_tests.log
 
       - name: Verify standalone Stage A -> Stage B execution (pure stdlib Python 3)
+        id: btf
         run: python3 src/engines/run_break_to_forecast.py
 
       - name: Record CI execution provenance summary
@@ -105,6 +123,16 @@ jobs:
             fs.writeFileSync('runs/ci/stage3_ci_receipt.json', JSON.stringify(summary, null, 2));
             console.log(JSON.stringify(summary, null, 2));
           "
+
+      - name: Publish Stage 3 deterministic gates summary (pass or fail)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          STEP_SCHEMAS_OUTCOME: ${{ steps.schemas.outcome }}
+          STEP_CSV_OUTCOME: ${{ steps.csv.outcome }}
+          STEP_TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          STEP_BTF_OUTCOME: ${{ steps.btf.outcome }}
+        run: node scripts/write_workflow_summary.mjs --kind stage3 --test-log /tmp/stage3_tests.log
 
       - name: Upload Stage 3 CI verification artifact
         uses: actions/upload-artifact@v4

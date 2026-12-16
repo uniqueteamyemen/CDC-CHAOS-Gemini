@@ -55,13 +55,44 @@ jobs:
           node-version: '22'
 
       - name: Run isolated platform ingestion (non-destructive on 429/outage)
-        run: python3 src/live_ingestion/ingest_platforms.py --platform ${{ matrix.platform }}
+        id: ingest
+        continue-on-error: ${{ matrix.platform == 'gdelt' }}
+        run: |
+          set -o pipefail
+          python3 src/live_ingestion/ingest_platforms.py --platform ${{ matrix.platform }} | tee /tmp/ingest_${{ matrix.platform }}.json
 
       - name: Verify LAST_GOOD status, non-imputation & Stage 3 As-Of (mode=live)
-        run: node scripts/verify_live_ingestion_platform.mjs --platform ${{ matrix.platform }}
+        id: verify
+        continue-on-error: ${{ matrix.platform == 'gdelt' }}
+        run: |
+          set +e
+          node scripts/verify_live_ingestion_platform.mjs --platform ${{ matrix.platform }} > /tmp/verify_${{ matrix.platform }}.json
+          rc=$?
+          cat /tmp/verify_${{ matrix.platform }}.json
+          exit $rc
+
+      - name: Publish per-platform workflow summary (pass or fail)
+        if: always()
+        env:
+          MATRIX_PLATFORM: ${{ matrix.platform }}
+          JOB_STATUS: ${{ steps.verify.outcome }}
+          STEP_INGEST_OUTCOME: ${{ steps.ingest.outcome }}
+          STEP_VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: node scripts/write_workflow_summary.mjs --kind live-ingest --platform ${{ matrix.platform }}
+
+      - name: Upload per-platform verification report (pass or fail)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-${{ matrix.platform }}
+          path: |
+            /tmp/ingest_${{ matrix.platform }}.json
+            /tmp/verify_${{ matrix.platform }}.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload dated platform vintage artifact
-        if: success()
+        if: ${{ steps.verify.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: live-vintage-${{ matrix.platform }}-${{ github.run_id }}
@@ -69,3 +100,27 @@ jobs:
             cdc-chaos-repo/runs/live_vintages/${{ matrix.platform }}/
             cdc-chaos-repo/runs/live_vintages/platform_registry.json
           retention-days: 30
+
+  live-ingestion-summary:
+    name: Publish Aggregate Live Ingestion Summary
+    needs: ingest-isolated
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download per-platform verification reports
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: verify-*
+          path: /tmp/live-ingest-reports
+
+      - name: Write aggregate live ingestion summary
+        run: node cdc-chaos-repo/scripts/write_workflow_summary.mjs --kind live-ingest-aggregate --reports-dir /tmp/live-ingest-reports

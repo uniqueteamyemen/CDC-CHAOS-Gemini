@@ -18,10 +18,10 @@ jobs:
       - name: Checkout CDC-CHAOS repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Python 3.12 (stdlib only for bridge tests)
         uses: actions/setup-python@v5
@@ -29,6 +29,7 @@ jobs:
           python-version: '3.12'
 
       - name: Verify JSON Schemas and non-imputation constraints
+        id: schemas
         run: |
           node -e "
             const fs = require('fs');
@@ -44,6 +45,7 @@ jobs:
           "
 
       - name: Verify UTF-8 BOM Excel Matrix CSV
+        id: csv
         run: |
           node -e "
             const fs = require('fs');
@@ -55,9 +57,13 @@ jobs:
           "
 
       - name: Run full deterministic test suite (Stage 3 gates, bridges, pool, agents, Stage A/B)
-        run: node --test tests/*.test.mjs
+        id: tests
+        run: |
+          set -o pipefail
+          node --test tests/*.test.mjs | tee /tmp/stage3_tests.log
 
       - name: Verify standalone Stage A -> Stage B execution (pure stdlib Python 3)
+        id: btf
         run: python3 src/engines/run_break_to_forecast.py
 
       - name: Record CI execution provenance summary
@@ -76,6 +82,16 @@ jobs:
             fs.writeFileSync('runs/ci/stage3_ci_receipt.json', JSON.stringify(summary, null, 2));
             console.log(JSON.stringify(summary, null, 2));
           "
+
+      - name: Publish Stage 3 deterministic gates summary (pass or fail)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          STEP_SCHEMAS_OUTCOME: ${{ steps.schemas.outcome }}
+          STEP_CSV_OUTCOME: ${{ steps.csv.outcome }}
+          STEP_TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          STEP_BTF_OUTCOME: ${{ steps.btf.outcome }}
+        run: node scripts/write_workflow_summary.mjs --kind stage3 --test-log /tmp/stage3_tests.log
 
       - name: Upload Stage 3 CI verification artifact
         uses: actions/upload-artifact@v4
