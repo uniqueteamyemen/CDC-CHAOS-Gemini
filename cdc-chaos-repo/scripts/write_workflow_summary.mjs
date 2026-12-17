@@ -98,11 +98,14 @@ export function buildStage3GatesSummary(opts = {}) {
     '',
   ];
 
+  const d3Score = readJsonSafe(path.join(repoDir, 'runs/stage4/d3_forward_scorecard.json'));
+
   if (btf) {
     const audit = btf.stage3_gate_audit || {};
     const s1 = btf.stage1_break_and_anomaly_discovery || {};
     const palm = btf.stage2_conditional_forecasts?.[0] || {};
     const wheat = btf.stage2_conditional_forecasts?.[1] || {};
+    const d3App = d3Score?.summary?.approved_horizons;
     lines.push(
       '### Live Break-to-Forecast Telemetry',
       `- **As-Of / Window**: \`${btf.as_of_reference_period ?? '—'}\` -> \`${btf.decision_window ?? '—'}\` | **Trigger**: \`${s1.trigger_mode ?? '—'}\` | **v1.1**: \`${s1.v11_state ?? '—'}\` (\`${s1.v11_breadth ?? '—'}/8\`)`,
@@ -110,6 +113,11 @@ export function buildStage3GatesSummary(opts = {}) {
       `- **Palm oil**: \`${palm.status ?? '—'}\` (L6 \`${palm.L6?.causal_linear_pct ?? '—'}%\` / L9 \`${palm.L9?.causal_linear_pct ?? '—'}%\`, D1 P10 \`${palm.L6?.conditional_p10_pct ?? '—'}%\` / \`${palm.L9?.conditional_p10_pct ?? '—'}%\`)`,
       `- **Wheat, US HRW**: \`${wheat.status ?? '—'}\` (L9 Approved \`${wheat.L9?.causal_linear_pct ?? '—'}%\`, D1 P10 \`${wheat.L9?.conditional_p10_pct ?? '—'}%\`)`,
       `- **Forward Predictions Log**: \`${fwdCount}\` immutable entry/entries`,
+      ...(d3Score
+        ? [
+            `- **D3 Forward Scorecard**: \`${d3Score.d3_status ?? '—'}\` (Approved matured: \`${d3App?.matured_count ?? 0}/${d3App?.total_evaluations ?? 0}\`, next maturation: \`${d3App?.next_maturation_month ?? '—'}\`)`,
+          ]
+        : []),
       '',
     );
   }
@@ -211,7 +219,7 @@ export function buildLiveIngestAggregateSummary(opts = {}) {
   }
 
   const overall = failed > 0 ? 'FAIL' : passed > 0 ? 'PASS' : 'SKIPPED';
-  return [
+  const lines = [
     `## Live Ingestion Aggregate Summary (${overall})`,
     '',
     `- **Passed**: ${passed} | **Failed**: ${failed} | **Not Run**: ${skipped} | **Run ID**: \`${process.env.GITHUB_RUN_ID || 'local'}\``,
@@ -220,7 +228,31 @@ export function buildLiveIngestAggregateSummary(opts = {}) {
     '|---|---|---|---|---|---|',
     ...rows,
     '',
-  ].join('\n');
+  ];
+
+  const repoDir = opts.repoDir || process.env.REPO_DIR || '';
+  if (repoDir) {
+    const btf = readJsonSafe(path.join(repoDir, 'runs/stage4/live_break_to_forecast.json'));
+    const d3Score = readJsonSafe(path.join(repoDir, 'runs/stage4/d3_forward_scorecard.json'));
+    if (btf || d3Score) {
+      const app = d3Score?.summary?.approved_horizons;
+      lines.push(
+        '### Live Stage A->B & D3 Maturation Update',
+        ...(btf
+          ? [
+              `- **Break-to-Forecast Window**: \`${btf.as_of_reference_period ?? '—'}\` -> \`${btf.decision_window ?? '—'}\` | **Stage 3 Audit**: \`${btf.stage3_gate_audit?.status ?? '—'}\` | **Forward Log**: \`${btf.forward_prediction_log?.reason ?? '—'}\``,
+            ]
+          : []),
+        ...(d3Score
+          ? [
+              `- **D3 Scorecard**: \`${d3Score.d3_status ?? '—'}\` (Approved matured: \`${app?.matured_count ?? 0}/${app?.total_evaluations ?? 0}\`, next maturation: \`${app?.next_maturation_month ?? '—'}\`, latest actual: \`${d3Score.observed_actuals_source?.latest_observed_ym ?? '—'}\`)`,
+            ]
+          : []),
+        '',
+      );
+    }
+  }
+  return lines.join('\n');
 }
 
 export function buildStage4Summary(opts = {}) {
@@ -267,6 +299,14 @@ export function buildStage4Summary(opts = {}) {
         `- **Cells Verified**: \`${pool.pool_g_cells_verified ?? '—'}\` | **Urea->Wheat L9 CW_t / DM_t**: \`${pool.urea_wheat_L9_cw_t ?? '—'}\` / \`${pool.urea_wheat_L9_dm_t ?? '—'}\``,
       );
     }
+    const d3 = manifest.metrics?.d3_forward_scorecard;
+    if (d3) {
+      lines.push(
+        '',
+        `### Empirical D3 Forward Prediction Scorecard`,
+        `- **Status**: \`${d3.d3_status ?? '—'}\` | **Clean Logged Entries**: \`${d3.clean_log_records_count ?? '—'}\` | **Approved Matured**: \`${d3.approved_matured ?? 0}/${d3.approved_total ?? 0}\` | **Next Maturation**: \`${d3.next_maturation_month ?? '—'}\``,
+      );
+    }
   }
   lines.push('');
   return lines.join('\n');
@@ -280,6 +320,7 @@ function main() {
   let reportsDir = '';
   let testLogPath = '';
   let validateLogPath = '';
+  let repoDir = '';
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--kind' && args[i + 1]) kind = args[++i];
     else if (args[i] === '--platform' && args[i + 1]) platform = args[++i];
@@ -287,6 +328,7 @@ function main() {
     else if (args[i] === '--reports-dir' && args[i + 1]) reportsDir = args[++i];
     else if (args[i] === '--test-log' && args[i + 1]) testLogPath = args[++i];
     else if (args[i] === '--validate-log' && args[i + 1]) validateLogPath = args[++i];
+    else if (args[i] === '--repo-dir' && args[i + 1]) repoDir = args[++i];
   }
 
   let md = '';
@@ -294,7 +336,7 @@ function main() {
   else if (kind === 'stage3') md = buildStage3GatesSummary({testLogPath});
   else if (kind === 'activities') md = buildActivitiesSummary({validateLogPath});
   else if (kind === 'live-ingest') md = buildLiveIngestPlatformSummary({platform});
-  else if (kind === 'live-ingest-aggregate') md = buildLiveIngestAggregateSummary({reportsDir});
+  else if (kind === 'live-ingest-aggregate') md = buildLiveIngestAggregateSummary({reportsDir, repoDir});
   else if (kind === 'stage4') md = buildStage4Summary({phase});
   else {
     console.error(`Unknown --kind: ${kind}`);

@@ -881,8 +881,14 @@ def run_pipeline(
 def main() -> int:
     parser = argparse.ArgumentParser(description="CDC-CHAOS Unified Stage B Live Forecast Pipeline")
     parser.add_argument("--v11-state", default=None, choices=["QUIET", "WATCH", "ALARM"], help="Optional v1.1 state override for testing.")
+    parser.add_argument("--out-dir", default=None, help="Optional output directory (defaults to runs/stage4).")
+    parser.add_argument("--log-path", default=None, help="Optional forward_predictions_log.jsonl path.")
     args = parser.parse_args()
-    run_pipeline(v11_state_override=args.v11_state)
+    run_pipeline(
+        v11_state_override=args.v11_state,
+        out_dir=Path(args.out_dir) if args.out_dir else None,
+        log_path=Path(args.log_path) if args.log_path else None,
+    )
     return 0
 
 

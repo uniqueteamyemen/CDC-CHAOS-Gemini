@@ -62,9 +62,11 @@ jobs:
           set -o pipefail
           node --test tests/*.test.mjs | tee /tmp/stage3_tests.log
 
-      - name: Verify standalone Stage A -> Stage B execution (pure stdlib Python 3)
+      - name: Verify standalone Stage A -> Stage B execution & D3 Scorecard (pure stdlib Python 3)
         id: btf
-        run: python3 src/engines/run_break_to_forecast.py
+        run: |
+          python3 src/engines/run_break_to_forecast.py
+          python3 src/engines/score_forward_predictions.py
 
       - name: Record CI execution provenance summary
         run: |

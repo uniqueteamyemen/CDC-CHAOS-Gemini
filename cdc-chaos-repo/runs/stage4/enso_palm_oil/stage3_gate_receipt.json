@@ -3,7 +3,7 @@
   "adr_document": "docs/decisions/ADR-0001-enso-palm-oil-bridge.md",
   "run_id": "RUN-STAGE4-ENSO-PALM-OIL-20261211",
   "bridge_id": "ENSO_NINO34_TO_WB_PALM_OIL",
-  "verified_at": "2026-12-17T16:24:43.511Z",
+  "verified_at": "2026-12-17T17:05:58.592Z",
   "overall_decision": "PASS",
   "checks": {
     "act_03a_as_of_7_timestamps_and_non_imputed": {

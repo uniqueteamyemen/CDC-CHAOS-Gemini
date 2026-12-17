@@ -126,18 +126,23 @@ test('CLSD-01 verifies Modes A/B/C/D across Approved and Maize Watchlist tiers, 
   assert.equal(clsd.obama_juncture_independence_audit.forced_commodity_coupling, false);
 });
 
-test('ADR governance collisions are resolved and ACT-04A..04D carry synthetic_contract_verified tag', () => {
+test('ADR governance collisions are resolved, ADR-0004 supersedes SOM-BAY out of scope, and ACT-04A..04D carry synthetic_contract_verified tag', () => {
   const adrDir = path.join(REPO_ROOT, 'docs/decisions');
   assert.equal(fs.existsSync(path.join(adrDir, 'ADR-0001.md')), false, 'Duplicate ADR-0001.md must be deleted');
   assert.equal(fs.existsSync(path.join(adrDir, 'ADR-0000-som-bay-draft.md')), true);
   assert.equal(fs.existsSync(path.join(adrDir, 'ADR-0001-enso-palm-oil-bridge.md')), true);
+  assert.equal(fs.existsSync(path.join(adrDir, 'ADR-0004-som-bay-superseded-and-live-forward-d3.md')), true);
+  const adr0 = fs.readFileSync(path.join(adrDir, 'ADR-0000-som-bay-draft.md'), 'utf8');
+  assert.match(adr0, /superseded_out_of_scope/);
   const adr2 = fs.readFileSync(path.join(adrDir, 'ADR-0002-structural-pool-screening-and-watchlist.md'), 'utf8');
   assert.match(adr2, /SUPERSEDED_BY_ADR_0003/);
 
   const reg = readJson('data/registry/activities_matrix.json');
   const byId = new Map(reg.activities.map((a) => [a.id, a]));
   for (const code of ['ACT-04A', 'ACT-04B', 'ACT-04C', 'ACT-04D']) {
-    assert.equal(byId.get(code)?.status, 'synthetic_contract_verified', `${code} must be synthetic_contract_verified`);
+    const act = byId.get(code);
+    assert.equal(act?.status, 'synthetic_contract_verified', `${code} must be synthetic_contract_verified`);
+    assert.equal(act?.completion_evidence?.empirical_execution, 'SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004');
   }
 });
 
@@ -633,7 +638,7 @@ print(json.dumps({"ok": True, "calls": calls["n"], "sleeps": sleeps}))
   assert.equal(parsed.calls, 3);
 });
 
-test('stage4-heavy-experiments.yml sets required: false on boolean dispatch input, passes inputs via env, and executes real Stage 4 engines', () => {
+test('stage4-heavy-experiments.yml delegates cleanly to run_stage4_experiment.py and live-ingestion-cron.yml persists [skip ci] safely with least privilege', () => {
   const s4Paths = [
     path.resolve(REPO_ROOT, '../.github/workflows/stage4-heavy-experiments.yml'),
     path.join(REPO_ROOT, '.github/workflows/stage4-heavy-experiments.yml'),
@@ -647,8 +652,207 @@ test('stage4-heavy-experiments.yml sets required: false on boolean dispatch inpu
     assert.match(text, /ENSO_PALM_OIL_MAXSTAT_1000/);
     assert.match(text, /STRUCTURAL_POOL_PIVOTAL_HAC/);
     assert.match(text, /CLSD_01_AND_DIAGNOSTICS/);
+    assert.match(text, /FORWARD_D3_MATURATION/);
     assert.match(text, /ALL_STAGE4_HEAVY_REPLAY/);
-    assert.match(text, /src\/bridges\/enso_palm_oil\/run_bridge\.py/);
-    assert.match(text, /src\/bridges\/structural_pool\/verify_and_build_dashboard\.py/);
+    assert.match(text, /src\/engines\/run_stage4_experiment\.py/);
+  }
+
+  const runnerSrc = fs.readFileSync(path.join(REPO_ROOT, 'src/engines/run_stage4_experiment.py'), 'utf8');
+  assert.match(runnerSrc, /src\/bridges\/enso_palm_oil\/run_bridge\.py/);
+  assert.match(runnerSrc, /src\/bridges\/structural_pool\/verify_and_build_dashboard\.py/);
+  assert.match(runnerSrc, /src\/engines\/score_forward_predictions\.py/);
+
+  const cronPaths = [
+    path.resolve(REPO_ROOT, '../.github/workflows/live-ingestion-cron.yml'),
+    path.join(REPO_ROOT, '.github/workflows/live-ingestion-cron.yml'),
+  ];
+  for (const wfPath of cronPaths) {
+    const text = fs.readFileSync(wfPath, 'utf8');
+    assert.match(text, /^permissions:\s*\n\s+contents:\s*read/m);
+    assert.match(text, /live-ingestion-summary:[\s\S]*permissions:\s*\n\s+contents:\s*write/);
+    assert.match(text, /merge_registry_artifacts\.py/);
+    assert.match(text, /score_forward_predictions\.py/);
+    assert.match(text, /\[skip ci\]/);
+  }
+});
+
+test('Empirical D3 forward prediction maturation scorer leaves future windows unmatured, scores historical non-imputed actuals accurately, and quarantines disqualified rows', () => {
+  const scorecard = readJson('runs/stage4/d3_forward_scorecard.json');
+  assert.equal(scorecard.schema_version, 'cdc-chaos-d3-forward-scorecard-v1');
+  assert.equal(scorecard.governance_adr, 'ADR-0004');
+  assert.equal(scorecard.is_imputed, false);
+  assert.equal(scorecard.d3_status, 'AWAITING_FORWARD_MATURATION');
+  assert.equal(scorecard.summary.approved_horizons.matured_count, 0);
+  assert.ok(scorecard.summary.approved_horizons.pending_count >= 9);
+  assert.equal(scorecard.summary.approved_horizons.next_maturation_month, '2027-06');
+  for (const ev of scorecard.evaluations) {
+    assert.equal(ev.maturation_status, 'AWAITING_MATURATION');
+    assert.equal(ev.actual_price_usd_mt, null);
+  }
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdc-chaos-d3-score-'));
+  try {
+    const pyScript = `
+import json, sys
+from pathlib import Path
+repo_root = Path(${JSON.stringify(REPO_ROOT)})
+sys.path.insert(0, str(repo_root / "src" / "engines"))
+import score_forward_predictions as sfp
+
+tmp = Path(${JSON.stringify(tmpDir)})
+xlsx_path, _ = sfp.resolve_wb_xlsx_source()
+obs, latest_ym = sfp.load_observed_pink_prices(xlsx_path)
+
+# Use real non-imputed 2025-12 -> 2026-06 / 2026-09 WB Pink Sheet actuals
+palm_spot = obs["Palm oil"]["2025-12"]
+wheat_spot = obs["Wheat, US HRW"]["2025-12"]
+log_path = tmp / "hist_log.jsonl"
+clean_entry = {
+    "schema_version": "cdc-chaos-forward-prediction-log-v1",
+    "decision_window": "2025-12",
+    "as_of_reference_period": "2025-11",
+    "input_vintages_sha256": "a" * 64,
+    "is_imputed": False,
+    "stage3_gate_passed": True,
+    "archive_fallback_used": False,
+    "palm_oil": {
+        "status": "APPROVED_ACTIVE",
+        "spot_usd_mt": palm_spot,
+        "L6": {
+            "target_month": "2026-06",
+            "baseline_pct": -10.0,
+            "causal_linear_pct": 1.0,
+            "prob_up": 0.65,
+            "conditional_p10_pct": -15.0,
+            "conditional_p90_pct": 30.0,
+        },
+        "L9": {
+            "target_month": "2026-09",
+            "baseline_pct": -12.0,
+            "causal_linear_pct": 2.0,
+            "prob_up": 0.70,
+            "conditional_p10_pct": -20.0,
+            "conditional_p90_pct": 40.0,
+        },
+    },
+    "wheat_us_hrw": {
+        "status": "APPROVED_ACTIVE",
+        "spot_usd_mt": wheat_spot,
+        "L6_status": "Watchlist",
+        "L9_status": "Approved",
+        "L6": {
+            "target_month": "2026-06",
+            "baseline_pct": 5.0,
+            "causal_linear_pct": 4.0,
+            "prob_up": 0.55,
+            "conditional_p10_pct": -20.0,
+            "conditional_p90_pct": 35.0,
+        },
+        "L9": {
+            "target_month": "2026-09",
+            "baseline_pct": -15.0,
+            "causal_linear_pct": -1.0,
+            "prob_up": 0.45,
+            "conditional_p10_pct": -25.0,
+            "conditional_p90_pct": 40.0,
+        },
+    },
+}
+bad_entry = {
+    "decision_window": "2025-11",
+    "is_imputed": True,
+    "stage3_gate_passed": False,
+    "archive_fallback_used": True,
+}
+log_path.write_text(json.dumps(clean_entry) + "\\n" + json.dumps(bad_entry) + "\\n", encoding="utf-8")
+
+res = sfp.score_forward_log(log_path=log_path, xlsx_path=xlsx_path, out_dir=tmp / "out")
+print(json.dumps(res))
+`;
+    const stdout = execFileSync('python3', ['-c', pyScript], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    });
+    const lines = stdout.trim().split(/\r?\n/);
+    const sc = JSON.parse(lines[lines.length - 1]);
+    assert.equal(sc.clean_log_records_count, 1);
+    assert.equal(sc.quarantined_records_count, 1);
+    assert.equal(sc.quarantined_records[0].reason, 'ART01_ART02_GATE_DISQUALIFIED');
+    assert.equal(sc.summary.approved_horizons.matured_count, 3);
+    assert.equal(sc.summary.approved_horizons.pending_count, 0);
+    assert.equal(sc.summary.watchlist_horizons.matured_count, 1);
+    assert.equal(sc.d3_status, 'MATURED_PASS');
+    assert.ok(sc.summary.approved_horizons.mae_skill_vs_baseline_pct > 0);
+    assert.equal(typeof sc.summary.approved_horizons.d1_p10_p90_coverage_pct, 'number');
+    assert.ok(sc.summary.approved_horizons.d1_p10_p90_coverage_pct >= 0 && sc.summary.approved_horizons.d1_p10_p90_coverage_pct <= 100);
+    for (const ev of sc.evaluations) {
+      assert.equal(ev.maturation_status, 'MATURED');
+      assert.equal(
+        ev.in_d1_p10_p90,
+        ev.actual_pct >= ev.conditional_p10_pct && ev.actual_pct <= ev.conditional_p90_pct,
+      );
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('merge_registry_artifacts.py updates only verified LAST_GOOD artifact platforms while preserving all other registry entries and immutable snapshots', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdc-chaos-merge-'));
+  try {
+    const pyScript = `
+import json, shutil, sys
+from pathlib import Path
+repo_root = Path(${JSON.stringify(REPO_ROOT)})
+sys.path.insert(0, str(repo_root / "src" / "live_ingestion"))
+import merge_registry_artifacts as mra
+
+tmp = Path(${JSON.stringify(tmpDir)})
+fake_repo = tmp / "repo"
+(fake_repo / "runs" / "live_vintages").mkdir(parents=True, exist_ok=True)
+orig_reg = json.loads((repo_root / "runs" / "live_vintages" / "platform_registry.json").read_text(encoding="utf-8"))
+orig_wb_ingested = orig_reg["platforms"]["wb_pink_sheet"]["ingested_at"]
+(fake_repo / "runs" / "live_vintages" / "platform_registry.json").write_text(json.dumps(orig_reg, indent=2), encoding="utf-8")
+
+art_root = tmp / "artifacts" / "live-vintage-noaa_cpc-777"
+snap_src = next((repo_root / "runs" / "live_vintages" / "noaa_cpc").iterdir())
+snap_dst = art_root / "noaa_cpc" / "2026-12-17__deadbeef"
+shutil.copytree(snap_src, snap_dst)
+snap_meta = json.loads((snap_dst / "snapshot.json").read_text(encoding="utf-8"))
+snap_meta["raw_sha256"] = "d" * 64
+snap_meta["vintage_id"] = "VINTAGE-NOAA-2026-12-17-dddddddd"
+snap_meta["ingested_at"] = "2026-12-17T10:00:00Z"
+(snap_dst / "snapshot.json").write_text(json.dumps(snap_meta, indent=2), encoding="utf-8")
+
+art_reg = json.loads(json.dumps(orig_reg))
+art_reg["platforms"]["noaa_cpc"]["vintage_id"] = "VINTAGE-NOAA-2026-12-17-dddddddd"
+art_reg["platforms"]["noaa_cpc"]["ingested_at"] = "2026-12-17T10:00:00Z"
+art_reg["platforms"]["noaa_cpc"]["status"] = "LAST_GOOD"
+# Simulate stale local value on unrelated platform inside single-job artifact (must be ignored because dir not uploaded)
+art_reg["platforms"]["wb_pink_sheet"]["ingested_at"] = "2020-01-01T00:00:00Z"
+(art_root / "platform_registry.json").write_text(json.dumps(art_reg, indent=2), encoding="utf-8")
+
+res = mra.merge_artifacts(artifacts_dir=tmp / "artifacts", repo_root=fake_repo)
+merged = json.loads((fake_repo / "runs" / "live_vintages" / "platform_registry.json").read_text(encoding="utf-8"))
+print(json.dumps({
+    "res": res,
+    "noaa_vintage": merged["platforms"]["noaa_cpc"]["vintage_id"],
+    "wb_ingested": merged["platforms"]["wb_pink_sheet"]["ingested_at"],
+    "orig_wb_ingested": orig_wb_ingested,
+    "copied_snap_exists": (fake_repo / "runs" / "live_vintages" / "noaa_cpc" / "2026-12-17__deadbeef" / "snapshot.json").exists(),
+}))
+`;
+    const stdout = execFileSync('python3', ['-c', pyScript], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    });
+    const lines = stdout.trim().split(/\r?\n/);
+    const out = JSON.parse(lines[lines.length - 1]);
+    assert.deepEqual(out.res.merged_platforms, ['noaa_cpc']);
+    assert.equal(out.noaa_vintage, 'VINTAGE-NOAA-2026-12-17-dddddddd');
+    assert.equal(out.wb_ingested, out.orig_wb_ingested);
+    assert.equal(out.copied_snap_exists, true);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });

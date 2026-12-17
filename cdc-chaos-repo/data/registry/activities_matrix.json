@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-11T20:32:00Z",
+  "updated_at": "2026-12-17T17:05:00Z",
   "goals": [
     {
       "id": "GOAL-001",
@@ -39,9 +39,9 @@
     },
     {
       "id": "GOAL-004",
-      "title": "إثبات الجدوى التجريبية خارج العينة (V0: SOM-BAY + أول جسر عابر للمجالات ENSO -> Palm_oil) أمام خط الأساس",
+      "title": "إثبات الجدوى التجريبية خارج العينة ومراقبة النضج المستقبلي الحي (ADR-0001, ADR-0003, ADR-0004)",
       "charter_ref": "ART-04",
-      "success_criteria": "تجميد ADR-0001-enso-palm-oil-bridge، اجتياز 9-fold non-overlapping وMaxStat 1000-rep وSeasonal AR + Momentum (mean_bss > 0)، مع إبقاء SOM-BAY مؤجلاً لحين تشغيله.",
+      "success_criteria": "اعتماد جسري ENSO -> Palm_oil (ADR-0001) وWB_UREA -> Wheat L9 (ADR-0003)، تشغيل Stage A/B مع forward_predictions_log.jsonl وتقييم النضج المستقبلي D3؛ وطي SOM-BAY كـ superseded_out_of_scope بموجب ADR-0004.",
       "linked_activities": [
         "ACT-04",
         "ACT-04A",
@@ -382,12 +382,12 @@
         "D1_exists": true,
         "D2_behavior_tested": true,
         "D3_purpose_achieved": "[Deferred — Stage 4]",
-        "empirical_execution": "NOT_YET_RUN_SYNTHETIC_CONTRACT_ONLY"
+        "empirical_execution": "SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004"
       },
-      "executed_by": "ROLE-01 Contract Suite (tests/agents_v0_contract.test.mjs) — التنفيذ التجريبي الفعلي لـ SOM-BAY لم يُشغّل بعد",
-      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; empirical SOM-BAY pending)",
-      "kpi": "سلامة سجلات As-Of (0 تسرب و0 تقدير): 100% اجتياز validateAsOfRecord (اختبار عقد اصطناعي)؛ تغطية النوافذ التاريخية لـ SOM-BAY (D3 التجريبي): مؤجّل لحين سحب الأرشيف الفعلي",
-      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد"
+      "executed_by": "ROLE-01 Contract Suite (tests/agents_v0_contract.test.mjs) — أُرشف خارج النطاق بموجب ADR-0004",
+      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; superseded by ADR-0004)",
+      "kpi": "سلامة سجلات As-Of (0 تسرب و0 تقدير): 100% اجتياز validateAsOfRecord (اختبار عقد اصطناعي)؛ طُوي مسار SOM-BAY خارج النطاق بموجب ADR-0004",
+      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — أُرشف خارج النطاق بموجب ADR-0004"
     },
     {
       "id": "ACT-04B",
@@ -411,12 +411,12 @@
         "D1_exists": true,
         "D2_behavior_tested": true,
         "D3_purpose_achieved": "[Deferred — Stage 4]",
-        "empirical_execution": "NOT_YET_RUN_SYNTHETIC_CONTRACT_ONLY"
+        "empirical_execution": "SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004"
       },
-      "executed_by": "ROLE-01 + ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — التنفيذ التجريبي الفعلي لـ SOM-BAY لم يُشغّل بعد",
-      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; empirical SOM-BAY pending)",
-      "kpi": "كشف ودمج Shared Data Trap بين CHIRPS وFEWS NET: 100% دمج في عنقود واحد (اختبار عقد اصطناعي)؛ التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد",
-      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد"
+      "executed_by": "ROLE-01 + ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — أُرشف خارج النطاق بموجب ADR-0004",
+      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; superseded by ADR-0004)",
+      "kpi": "كشف ودمج Shared Data Trap بين CHIRPS وFEWS NET: 100% دمج في عنقود واحد (اختبار عقد اصطناعي)؛ طُوي مسار SOM-BAY خارج النطاق بموجب ADR-0004",
+      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — أُرشف خارج النطاق بموجب ADR-0004"
     },
     {
       "id": "ACT-04C",
@@ -439,12 +439,12 @@
         "D1_exists": true,
         "D2_behavior_tested": true,
         "D3_purpose_achieved": "[Deferred — Stage 4]",
-        "empirical_execution": "NOT_YET_RUN_SYNTHETIC_CONTRACT_ONLY"
+        "empirical_execution": "SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004"
       },
-      "executed_by": "ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — التنفيذ التجريبي الفعلي لـ SOM-BAY لم يُشغّل بعد",
-      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; empirical SOM-BAY pending)",
-      "kpi": "التزام المخرج الثلاثي (CanonicalOutput) وحد Q_max: 100% مطابق في الاختبار الاصطناعي؛ التنفيذ التجريبي على أرشيف SOM-BAY لم يُشغّل بعد",
-      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد"
+      "executed_by": "ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — أُرشف خارج النطاق بموجب ADR-0004",
+      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; superseded by ADR-0004)",
+      "kpi": "التزام المخرج الثلاثي (CanonicalOutput) وحد Q_max: 100% مطابق في الاختبار الاصطناعي؛ طُوي مسار SOM-BAY خارج النطاق بموجب ADR-0004",
+      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — أُرشف خارج النطاق بموجب ADR-0004"
     },
     {
       "id": "ACT-04D",
@@ -467,12 +467,12 @@
         "D1_exists": true,
         "D2_behavior_tested": true,
         "D3_purpose_achieved": "[Deferred — Stage 4]",
-        "empirical_execution": "NOT_YET_RUN_SYNTHETIC_CONTRACT_ONLY"
+        "empirical_execution": "SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004"
       },
-      "executed_by": "ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — التنفيذ التجريبي الفعلي لـ SOM-BAY لم يُشغّل بعد",
-      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; empirical SOM-BAY pending)",
-      "kpi": "التكذيب التاريخي Kill Gate (BSS <= 0 => KILL_PERMANENTLY): 100% تحقق على بيانات عقدية اصطناعية؛ التشغيل التجريبي الفعلي على SOM-BAY لم يُشغّل بعد",
-      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — التنفيذ الميداني لـ SOM-BAY لم يُشغّل بعد"
+      "executed_by": "ROLE-02 Contract Suite (tests/agents_v0_contract.test.mjs) — أُرشف خارج النطاق بموجب ADR-0004",
+      "executed_at": "2026-12-11T20:32:00Z (synthetic_contract_verified; superseded by ADR-0004)",
+      "kpi": "التكذيب التاريخي Kill Gate (BSS <= 0 => KILL_PERMANENTLY): 100% تحقق على بيانات عقدية اصطناعية؛ طُوي مسار SOM-BAY خارج النطاق بموجب ADR-0004",
+      "scope": "synthetic_contract_verified (tests/agents_v0_contract.test.mjs 4/4 PASS) — أُرشف خارج النطاق بموجب ADR-0004"
     }
   ],
   "gates": {

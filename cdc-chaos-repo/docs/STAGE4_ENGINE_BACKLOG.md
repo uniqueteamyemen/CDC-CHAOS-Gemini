@@ -1,27 +1,27 @@
 # CDC-CHAOS — Stage 4: Engine Backlog & Transition Note
 
-> **Governance Context:** In the upstream `CDC-CHAOS` founding lifecycle (`activities_matrix.json`), `stage4_open` remains locked until formal GitHub Actions heavy-workflow sign-off (`ACT-04`). In **`CDC-CHAOS-Gemini`**, audited Stage 4 empirical bridges (`src/bridges/enso_palm_oil/`, `src/bridges/structural_pool/`, `src/bridges/clsd_01/`, `src/bridges/policy_and_news/`) and the live Stage A/B engine (`src/engines/`) are implemented as pure Python 3 stdlib modules and covered by `tests/stage4_convergence_and_ingestion.test.mjs`. See `README.md` and `docs/PORTABLE_EXECUTION_GUIDE.md`.
+> **Governance Context:** In the upstream `CDC-CHAOS` founding lifecycle (`activities_matrix.json`), `stage4_open` is open following `ACT-04` (`ADR-0001`). In **`CDC-CHAOS-Gemini`**, audited Stage 4 empirical bridges (`src/bridges/enso_palm_oil/`, `src/bridges/structural_pool/`, `src/bridges/clsd_01/`, `src/bridges/policy_and_news/`) and the live Stage A/B engine (`src/engines/`, orchestrated via `src/engines/run_stage4_experiment.py` and scored at maturation via `src/engines/score_forward_predictions.py`) are implemented as pure Python 3 stdlib modules and covered by `tests/stage4_convergence_and_ingestion.test.mjs`. Under **`ADR-0004`**, the legacy `V0: SOM-BAY` archive pull (`ACT-04A..ACT-04D`) is formally superseded out of active scope while synthetic `ROLE-01/02` boundary tests remain intact. See `README.md`, `docs/decisions/ADR-0004-som-bay-superseded-and-live-forward-d3.md`, and `docs/PORTABLE_EXECUTION_GUIDE.md`.
 
-## 1. Proposed Implementation Skeleton (Deferred to Stage 4)
+## 1. Proposed Implementation Skeleton (Deferred / Historical Reference)
 5-directory V0 layout proposed by Systems Seat:
 - `docs/decisions/`, `data/{archives,ledger,registry}/`, `src/{adapters,constraints,linking,baseline}/`, `tests/`, `runs/`
 
 ## 2. Candidate Engines & Bridges Parked from Council Deliberations
-### [مؤجّل للمرحلة 4] CHIRPS 10-day → FEWS NET (SOM-BAY)
+### [مؤرشف خارج النطاق — ADR-0004] CHIRPS 10-day → FEWS NET (SOM-BAY)
 - **Provider**: مقترح المجلس في الجولة الثانية (Bay, Somalia)
 - **Domain**: هطول الأمطار ← تصعيد الأمن الغذائي Phase 2 → 3+ خلال 3 أشهر
 - **Cadence**: كل 10 أيام / دوري
 - **Revision Behavior**: نسخة أولية ثم نهائية لـ CHIRPS؛ تصنيف حالي مقابل توقعات ML1 لـ FEWS NET.
 - **As-Of / Shared Data Constraint**: فخ التداخل: تستخدم FEWS NET بيانات CHIRPS؛ يلزم إثبات قيمة إضافية فوق الاستمرارية وML1.
-- **Backlog Status**: مجمّد في رف المرحلة 4 — لا يُفتح قبل إغلاق المرحلة 3.
+- **Backlog Status**: مُؤرشف خارج النطاق بموجب `ADR-0004` (تم الاكتفاء باختبارات العقد الاصطناعية `ACT-04A..04D` بعد اعتماد `ENSO -> Palm_oil` و`Urea -> Wheat` ورفض الأسواق المحلية `Pool W` 0/518).
 
-### [مؤجّل للمرحلة 4] FAO Cereals → World Bank RTFP (Somalia)
+### [مؤرشف — عُزل في Pool W 0/518] FAO Cereals → World Bank RTFP (Somalia)
 - **Provider**: مقترح المجلس في الجولة الثانية (45 سوقاً)
 - **Domain**: أسعار الحبوب العالمية ← أسعار الغذاء المحلية (1–3 أشهر)
 - **Cadence**: شهري
 - **Revision Behavior**: يحتوي RTFP على استكمالات تقديرية للبيانات المفقودة (Imputations) ويجمع WFP وFAO.
 - **As-Of / Shared Data Constraint**: مقيّد بقاعدة ART-01: مرفوض للاستخدام المباشر ما لم تُعزل القيم المرصودة الخام.
-- **Backlog Status**: مجمّد في رف المرحلة 4 — لا يُفتح قبل إغلاق المرحلة 3.
+- **Backlog Status**: فُحص تجريبياً في `ADR-0003` (`Pool W` على بيانات WFP المرصودة غير المستكملة، 0/518 مؤهل — مرفوض للترقية).
 
 ### [مؤجّل للمرحلة 4] NOAA CPC ENSO (ONI / RONI)
 - **Provider**: NOAA Climate Prediction Center

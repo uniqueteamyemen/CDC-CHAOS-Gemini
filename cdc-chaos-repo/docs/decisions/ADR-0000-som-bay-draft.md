@@ -3,8 +3,8 @@
 > **Governance Renumbering Notice:** This V0 SOM-BAY draft was previously saved under `ADR-0001.md` prior to the econometric promotion of the first empirical Stage 4 bridge (`ENSO -> Palm_oil`). It is archived here as `ADR-0000-som-bay-draft.md` so **`ADR-0001` uniquely refers to `docs/decisions/ADR-0001-enso-palm-oil-bridge.md` (`ENSO -> Palm_oil`)**. Empirical execution of SOM-BAY (`ACT-04A..ACT-04D`) remains **not yet executed** (synthetic contract checks only: `synthetic_contract_verified`).
 
 - **Original Draft ID:** `ADR-0000` (formerly `ADR-0001.md` draft slot)
-- **Status:** `proposed_draft` (Awaiting live SOM-BAY data execution via `.github/workflows/stage4-heavy-experiments.yml`)
-- **Date:** `2026-12-01`
+- **Status:** `superseded_out_of_scope` (Formally superseded by `ADR-0004-som-bay-superseded-and-live-forward-d3.md`; synthetic contracts retained for `ROLE-01/02` regression tests only)
+- **Date:** `2026-12-01` (superseded `2026-12-17`)
 - **Linked Goal:** `GOAL-004`
 - **Linked Activities:** `ACT-04A`, `ACT-04B`, `ACT-04C`, `ACT-04D` (`synthetic_contract_verified`)
 - **Governing Rules:** `AGENTS.md` (Rules 1–9), `IDEA-01..04`, `ART-01..04`

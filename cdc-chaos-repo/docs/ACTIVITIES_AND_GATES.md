@@ -133,12 +133,12 @@
 ---
 
 ## ACT-04 (Stage 4) — بوابة فتح المرحلة الرابعة: اعتماد أول جسر عابر للمجالات (`ENSO -> Palm_oil`) وإثباته خارج العينة
-- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (V0: SOM-BAY + أول جسر عابر للمجالات ENSO -> Palm_oil) أمام خط الأساس
+- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (الجسور العابرة للمجالات + نضج التوقعات الحية `D3` بموجب `ADR-0004`) أمام خط الأساس
 - **Execution Status**: `مكتمل (completed)` | **Workflow Status**: `نجح (success)` | **D1+D2 Readiness (%)**: `100%` | **D3 Attainment (%)**: `100%` | **Completion (%)**: `100%` | **Gate Status**: `locked` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Executor**: CDC-CHAOS Engineer | **Executed At**: `2026-12-11T20:32:00Z`
 - **Charter Reference**: `ART-04` — المرحلة 2 — حوكمة القرار والنتائج وبوابات الإغلاق (ADRs & Kill Gates)
 - **Inputs**: إغلاق ACT-03A حتى ACT-03F + نجاح tests/stage3_gates.test.mjs + أرشيف NOAA/WB/FAO الخام (is_imputed=false).
-- **Outputs**: docs/decisions/ADR-0001-enso-palm-oil-bridge.md + src/bridges/enso_palm_oil/ + runs/stage4/enso_palm_oil/{grid_results.csv,non_overlapping_folds.csv,maxstat_summary.json,live_signal.json,stage3_gate_receipt.json} + tests/enso_palm_oil_bridge.test.mjs.
+- **Outputs**: docs/decisions/ADR-0001-enso-palm-oil-bridge.md + docs/decisions/ADR-0004-som-bay-superseded-and-live-forward-d3.md + src/bridges/enso_palm_oil/ + runs/stage4/enso_palm_oil/{grid_results.csv,non_overlapping_folds.csv,maxstat_summary.json,live_signal.json,stage3_gate_receipt.json} + tests/enso_palm_oil_bridge.test.mjs.
 - **Acceptance Gate (Pass/Fail)**: نجاح validate-activities.mjs وstage3_gates.test.mjs وenso_palm_oil_bridge.test.mjs واجتياز stage3_gate_receipt.json (Kill Gate PASS).
 - **KPIs & Measurement Scopes**:
   - نجاح بوابات المرحلة 3 (7/7 PASS) + قفل أنشطة المرحلة 3: `6/6 أنشطة مقفولة (locked)`
@@ -148,66 +148,67 @@
 
 ---
 
-## ACT-04A (Stage 4) — تنفيذ V0 — تجميد أرشيف SOM-BAY (CHIRPS + FEWS NET) وبناء محوّل As-Of (SYS-L1)
-- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (V0: SOM-BAY) أمام خط الأساس في GitHub Actions
-- **Execution Status**: `synthetic_contract_verified (التشغيل التجريبي الفعلي لـ SOM-BAY لم يُنفذ بعد)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **D1+D2 Readiness (%)**: `100% (اختبار عقد اصطناعي)` | **D3 Attainment (%)**: `[Deferred — Stage 4]` | **Completion (%)**: `غير معبأ (بانتظار التشغيل التجريبي لـ SOM-BAY)` | **Gate Status**: `unstarted` | **Realization**: `contract_verified (empirical 0%)` | **Epistemic**: `deferred`
-- **Executor**: ROLE-01 Contract Suite (`tests/agents_v0_contract.test.mjs`) | **Executed At**: `2026-12-11T20:32:00Z (synthetic_contract_verified)`
+## ACT-04A (Stage 4) — تنفيذ V0 — تجميد أرشيف SOM-BAY (CHIRPS + FEWS NET) وبناء محوّل As-Of (SYS-L1) [مُؤرشف خارج النطاق بموجب ADR-0004]
+- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (طُوي مسار SOM-BAY بموجب ADR-0004 لصالح الجسور العالمية + نضج التوقعات الحية D3)
+- **Execution Status**: `synthetic_contract_verified (مُؤرشف خارج النطاق بموجب ADR-0004؛ عقود ROLE-01 مختبرة فقط)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **D1+D2 Readiness (%)**: `100% (اختبار عقد اصطناعي)` | **D3 Attainment (%)**: `[Deferred — Stage 4]` | **Completion (%)**: `غير معبأ (مُؤرشف خارج النطاق بموجب ADR-0004)` | **Gate Status**: `unstarted` | **Realization**: `contract_verified (superseded_out_of_scope)` | **Epistemic**: `deferred`
+- **Executor**: ROLE-01 Contract Suite (`tests/agents_v0_contract.test.mjs`) — أُرشف بموجب ADR-0004 | **Executed At**: `2026-12-11T20:32:00Z (synthetic_contract_verified; superseded by ADR-0004)`
 - **Charter Reference**: `ART-02` — المرحلة 2 — الانضباط الزمني الصارم بالطوابع السبعة (As-Of Discipline)
-- **Inputs**: مسودة `ADR-0000-som-bay-draft` + أرشيف CHIRPS 10-day وFEWS NET IPC الخام + بوابة ACT-03A.
-- **Outputs**: لقطة data/archives/<vintage_id>/ ببصمة SHA-256 + محوّل إدخال يمر عبر validateAsOfRecord.
-- **Acceptance Gate (Pass/Fail)**: 0 سجلات بـ is_imputed=true، 0 خروقات published_at <= decision_time، وتغطية >= 80% من النوافذ الزمنية القابلة للقياس لـ SOM-BAY.
+- **Inputs**: مسودة `ADR-0000-som-bay-draft` (الملغاة بموجب `ADR-0004`) + عقود ROLE-01 + بوابة ACT-03A.
+- **Outputs**: عقود `src/agents/role01_data_intake.mjs` و`tests/agents_v0_contract.test.mjs` + قرار الطيّ `docs/decisions/ADR-0004-som-bay-superseded-and-live-forward-d3.md`.
+- **Acceptance Gate (Pass/Fail)**: الحفاظ على نجاح اختبارات العقد `ROLE-01` (4/4 PASS) وعدم اختلاق سحب تجريبي لمسار SOM-BAY بعد اعتماد ADR-0004.
 - **KPIs & Measurement Scopes**:
   - سلامة سجلات As-Of (0 تسرب و0 تقدير): `100% اجتياز validateAsOfRecord (عقد اصطناعي)`
-  - تغطية النوافذ التاريخية لـ SOM-BAY (D3 التجريبي): `مؤجّل — لم يُنفذ السحب الفعلي بعد`
-- **Execution & Measurement**: 1) سحب الأرشيف الخام وحساب raw_sha256. 2) فصل النسخ الأولية والنهائية وتثبيت decision_time. 3) تمرير 100% من السجلات عبر SYS-L1.
-- **Verification Evidence**: docs/EXECUTION_AND_STAFFING_PLAN.md + tests/agents_v0_contract.test.mjs
+  - مسار SOM-BAY التجريبي: `مُؤرشف خارج النطاق (SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004)`
+- **Execution & Measurement**: 1) الإبقاء على تغطية العقد الاصطناعي لـ SYS-L1. 2) إغلاق نطاق SOM-BAY عبر ADR-0004 ونقل التحقق الميداني إلى Forward D3 (`score_forward_predictions.py`).
+- **Verification Evidence**: docs/decisions/ADR-0004-som-bay-superseded-and-live-forward-d3.md + tests/agents_v0_contract.test.mjs
 
 ---
 
-## ACT-04B (Stage 4) — تنفيذ V0 — قياس الاحتياطيات ومخطط استقلال الأدلة وكشف Shared Data Trap (SYS-L2/L3)
-- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (V0: SOM-BAY) أمام خط الأساس في GitHub Actions
-- **Execution Status**: `synthetic_contract_verified (التشغيل التجريبي الفعلي لـ SOM-BAY لم يُنفذ بعد)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **D1+D2 Readiness (%)**: `100% (اختبار عقد اصطناعي)` | **D3 Attainment (%)**: `[Deferred — Stage 4]` | **Completion (%)**: `غير معبأ (بانتظار التشغيل التجريبي لـ SOM-BAY)` | **Gate Status**: `unstarted` | **Realization**: `contract_verified (empirical 0%)` | **Epistemic**: `deferred`
-- **Executor**: ROLE-01 + ROLE-02 Contract Suite (`tests/agents_v0_contract.test.mjs`) | **Executed At**: `2026-12-11T20:32:00Z (synthetic_contract_verified)`
+## ACT-04B (Stage 4) — تنفيذ V0 — قياس الاحتياطيات ومخطط استقلال الأدلة وكشف Shared Data Trap (SYS-L2/L3) [مُؤرشف خارج النطاق بموجب ADR-0004]
+- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (طُوي مسار SOM-BAY بموجب ADR-0004 لصالح الجسور العالمية + نضج التوقعات الحية D3)
+- **Execution Status**: `synthetic_contract_verified (مُؤرشف خارج النطاق بموجب ADR-0004؛ عقود ROLE-01/02 مختبرة فقط)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **D1+D2 Readiness (%)**: `100% (اختبار عقد اصطناعي)` | **D3 Attainment (%)**: `[Deferred — Stage 4]` | **Completion (%)**: `غير معبأ (مُؤرشف خارج النطاق بموجب ADR-0004)` | **Gate Status**: `unstarted` | **Realization**: `contract_verified (superseded_out_of_scope)` | **Epistemic**: `deferred`
+- **Executor**: ROLE-01 + ROLE-02 Contract Suite (`tests/agents_v0_contract.test.mjs`) — أُرشف بموجب ADR-0004 | **Executed At**: `2026-12-11T20:32:00Z (synthetic_contract_verified; superseded by ADR-0004)`
 - **Charter Reference**: `ART-03` — المرحلة 2 — فلسفة الحتمية البنيوية الثلاثية واستقلال الأدلة
 - **Inputs**: مخرجات ACT-04A + عقود ReserveObservation (ACT-03E) وEvidenceDependencyGraph (ACT-03B).
-- **Outputs**: تصنيف FRAGILE/STABLE/ABSTAIN + دمج تقاطع CHIRPS∈FEWS NET في عنقود واحد + حصر نقاط العمى.
-- **Acceptance Gate (Pass/Fail)**: 0 دمج مزيف للمصادر المشتركة، توثيق صريح لحالات ABSTAIN_NO_EVIDENCE، وعدم استخدام أي حد فيزيائي مخمّن.
+- **Outputs**: عقود دمج التقاطع واستقلال الأدلة في `tests/agents_v0_contract.test.mjs` + توثيق Shared Data Trap في `ADR-0004`.
+- **Acceptance Gate (Pass/Fail)**: 0 دمج مزيف للمصادر المشتركة، توثيق صريح لحالات ABSTAIN_NO_EVIDENCE، وبقاء عقد Shared Data Trap مصوناً في الاختبارات.
 - **KPIs & Measurement Scopes**:
   - كشف ودمج Shared Data Trap بين CHIRPS وFEWS NET: `100% دمج في عنقود واحد (عقد اصطناعي)`
-  - التنفيذ التجريبي على أرشيف SOM-BAY: `مؤجّل — لم يُشغّل بعد`
-- **Execution & Measurement**: 1) قياس الاحتياطيات المتاحة عبر SYS-L2 قبل الاقتران. 2) تسجيل نسب المصادر في SYS-L3. 3) عزل حالات غياب الدليل عن إثبات العدم.
-- **Verification Evidence**: docs/EXECUTION_AND_STAFFING_PLAN.md + tests/agents_v0_contract.test.mjs
+  - التنفيذ التجريبي على أرشيف SOM-BAY: `مُؤرشف خارج النطاق (SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004)`
+- **Execution & Measurement**: 1) صون اختبارات العقد لـ SYS-L2/L3. 2) عزل CHIRPS+FEWS NET خارج سجل المنصات الحية الست بموجب ADR-0004.
+- **Verification Evidence**: docs/decisions/ADR-0004-som-bay-superseded-and-live-forward-d3.md + tests/agents_v0_contract.test.mjs
 
 ---
 
-## ACT-04C (Stage 4) — تنفيذ V0 — فجوة الاستيعاب، مساري الاقتران، والخريطة المعرفية الثلاثية (SYS-L4/L5)
-- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (V0: SOM-BAY) أمام خط الأساس في GitHub Actions
-- **Execution Status**: `synthetic_contract_verified (التشغيل التجريبي الفعلي لـ SOM-BAY لم يُنفذ بعد)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **D1+D2 Readiness (%)**: `100% (اختبار عقد اصطناعي)` | **D3 Attainment (%)**: `[Deferred — Stage 4]` | **Completion (%)**: `غير معبأ (بانتظار التشغيل التجريبي لـ SOM-BAY)` | **Gate Status**: `unstarted` | **Realization**: `contract_verified (empirical 0%)` | **Epistemic**: `deferred`
-- **Executor**: ROLE-02 Contract Suite (`tests/agents_v0_contract.test.mjs`) | **Executed At**: `2026-12-11T20:32:00Z (synthetic_contract_verified)`
+## ACT-04C (Stage 4) — تنفيذ V0 — فجوة الاستيعاب، مساري الاقتران، والخريطة المعرفية الثلاثية (SYS-L4/L5) [مُؤرشف خارج النطاق بموجب ADR-0004]
+- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (طُوي مسار SOM-BAY بموجب ADR-0004 لصالح الجسور العالمية + نضج التوقعات الحية D3)
+- **Execution Status**: `synthetic_contract_verified (مُؤرشف خارج النطاق بموجب ADR-0004؛ عقود ROLE-02 مختبرة فقط)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **D1+D2 Readiness (%)**: `100% (اختبار عقد اصطناعي)` | **D3 Attainment (%)**: `[Deferred — Stage 4]` | **Completion (%)**: `غير معبأ (مُؤرشف خارج النطاق بموجب ADR-0004)` | **Gate Status**: `unstarted` | **Realization**: `contract_verified (superseded_out_of_scope)` | **Epistemic**: `deferred`
+- **Executor**: ROLE-02 Contract Suite (`tests/agents_v0_contract.test.mjs`) — أُرشف بموجب ADR-0004 | **Executed At**: `2026-12-11T20:32:00Z (synthetic_contract_verified; superseded by ADR-0004)`
 - **Charter Reference**: `IDEA-04` — المرحلة 1 — المخرج المعرفي وحدود النظام (ما لا يدعيه المشروع)
 - **Inputs**: مخرجات ACT-04B + بوابة ACT-03C + خريطة CanonicalOutput (ACT-03B).
-- **Outputs**: تقييم الاقتران عبر نافذة 3 أشهر (Phase 2 -> 3+) + سجل Convergence / Divergence / Blind Spots.
-- **Acceptance Gate (Pass/Fail)**: إسقاط الضجيج تحت العتبة، إثبات Consequential Assimilation Lag، وتقليص الإنذارات الخاطئة نسبياً مقارنة بالتقاطع الساذج.
+- **Outputs**: عقد الخريطة الثلاثية `Convergence / Divergence / Blind Spots` في `tests/agents_v0_contract.test.mjs` وتطبيقها في `convergence_diagnostics`.
+- **Acceptance Gate (Pass/Fail)**: التزام المخرج الثلاثي وحد Q_max في عقود `ROLE-02` مع طيّ هدف SOM-BAY خارج النطاق الفعلي.
 - **KPIs & Measurement Scopes**:
   - التزام المخرج الثلاثي (CanonicalOutput) وحد Q_max: `100% مطابق في الاختبار الاصطناعي`
-  - التشغيل التجريبي على أرشيف SOM-BAY: `مؤجّل — لم يُشغّل بعد`
-- **Execution & Measurement**: 1) فلترة الصدمات فوق noise_floor. 2) التحقق من تآكل التشغيل بعد published_at. 3) توليد الخريطة الثلاثية عند كل نقطة زمنية.
-- **Verification Evidence**: docs/EXECUTION_AND_STAFFING_PLAN.md + tests/agents_v0_contract.test.mjs
+  - التشغيل التجريبي على أرشيف SOM-BAY: `مُؤرشف خارج النطاق (SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004)`
+- **Execution & Measurement**: 1) صون عقود الخريطة الثلاثية في الاختبارات. 2) تشغيل Convergence / Divergence الفعلي على المنصات الحية الست (`platform_registry.json`).
+- **Verification Evidence**: docs/decisions/ADR-0004-som-bay-superseded-and-live-forward-d3.md + tests/agents_v0_contract.test.mjs
 
 ---
 
-## ACT-04D (Stage 4) — تنفيذ V0 — التكذيب التاريخي (Rolling-Origin) وبوابة Kill Gate في GitHub Actions (SYS-L6)
-- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (V0: SOM-BAY) أمام خط الأساس في GitHub Actions
-- **Execution Status**: `synthetic_contract_verified (التشغيل التجريبي الفعلي لـ SOM-BAY لم يُنفذ بعد)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **D1+D2 Readiness (%)**: `100% (اختبار عقد اصطناعي)` | **D3 Attainment (%)**: `[Deferred — Stage 4]` | **Completion (%)**: `غير معبأ (بانتظار التشغيل التجريبي لـ SOM-BAY)` | **Gate Status**: `unstarted` | **Realization**: `contract_verified (empirical 0%)` | **Epistemic**: `deferred`
-- **Executor**: ROLE-02 Contract Suite (`tests/agents_v0_contract.test.mjs`) | **Executed At**: `2026-12-11T20:32:00Z (synthetic_contract_verified)`
+## ACT-04D (Stage 4) — تنفيذ V0 — التكذيب التاريخي (Rolling-Origin) وبوابة Kill Gate في GitHub Actions (SYS-L6) [مُؤرشف خارج النطاق بموجب ADR-0004]
+- **Goal**: `GOAL-004` — إثبات الجدوى التجريبية خارج العينة (طُوي مسار SOM-BAY بموجب ADR-0004 لصالح الجسور العالمية + نضج التوقعات الحية D3)
+- **Execution Status**: `synthetic_contract_verified (مُؤرشف خارج النطاق بموجب ADR-0004؛ عقود ROLE-02 مختبرة فقط)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **D1+D2 Readiness (%)**: `100% (اختبار عقد اصطناعي)` | **D3 Attainment (%)**: `[Deferred — Stage 4]` | **Completion (%)**: `غير معبأ (مُؤرشف خارج النطاق بموجب ADR-0004)` | **Gate Status**: `unstarted` | **Realization**: `contract_verified (superseded_out_of_scope)` | **Epistemic**: `deferred`
+- **Executor**: ROLE-02 Contract Suite (`tests/agents_v0_contract.test.mjs`) — أُرشف بموجب ADR-0004 | **Executed At**: `2026-12-11T20:32:00Z (synthetic_contract_verified; superseded by ADR-0004)`
 - **Charter Reference**: `ART-04` — المرحلة 2 — حوكمة القرار والنتائج وبوابات الإغلاق (ADRs & Kill Gates)
-- **Inputs**: مخرجات ACT-04C + مسودة `ADR-0000-som-bay-draft` + خط أساس Persistence وML1 + بوابة ACT-03D.
-- **Outputs**: تقرير RUN-GHA-* بمقياس mean_bss عبر طيّات خارج العينة وقرار PASS أو KILL_PERMANENTLY.
-- **Acceptance Gate (Pass/Fail)**: قبول نسبي محكوم بقاع قطعي: تحولات فعلية >= 5 وmean_bss > 0 (0..0.05 إشارة أولية؛ >0.10 نجاح للتوسع؛ <=0 إغلاق نهائي).
+- **Inputs**: مخرجات ACT-04C + مسودة `ADR-0000-som-bay-draft` (الملغاة بموجب `ADR-0004`) + بوابة ACT-03D.
+- **Outputs**: محرك تجارب Stage 4 الموحّد `src/engines/run_stage4_experiment.py` + وحدة تقييم نضج التوقعات الحية `src/engines/score_forward_predictions.py` (`D3 Scorecard`).
+- **Acceptance Gate (Pass/Fail)**: تشغيل بوابة `Rolling-Origin / Kill Gate` فعلياً على الجسور الحية والعابرة للمجالات في `stage4-heavy-experiments.yml` دون تنفيذ `SOM-BAY`.
 - **KPIs & Measurement Scopes**:
-  - التكذيب التاريخي Kill Gate: `100% تحقق على بيانات عقدية اصطناعية`
-  - التشغيل التجريبي الفعلي على SOM-BAY: `مؤجّل — لم يُشغّل بعد`
-- **Execution & Measurement**: 1) تشغيل طيّات Rolling-Origin في GitHub Actions حصراً. 2) تمرير النتيجة عبر evaluateAdrSeparationAndKillGate. 3) اعتماد التوسع أو الإغلاق النهائي.
-- **Verification Evidence**: tests/agents_v0_contract.test.mjs + docs/EXECUTION_AND_STAFFING_PLAN.md
+  - التكذيب التاريخي Kill Gate: `100% تحقق على بيانات عقدية اصطناعية؛ التشغيل الفعلي منقول إلى ENSO/Urea + D3 Forward Scorecard بموجب ADR-0004`
+  - التشغيل التجريبي الفعلي على SOM-BAY: `مُؤرشف خارج النطاق (SUPERSEDED_OUT_OF_SCOPE_BY_ADR_0004)`
+- **Execution & Measurement**: 1) تشغيل تجارب Stage 4 من المحرك الموحّد `run_stage4_experiment.py`. 2) تقييم التوقعات الحية عند النضج عبر `score_forward_predictions.py`.
+- **Verification Evidence**: docs/decisions/ADR-0004-som-bay-superseded-and-live-forward-d3.md + src/engines/score_forward_predictions.py
+
 
 

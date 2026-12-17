@@ -1,5 +1,5 @@
 # CDC-CHAOS Break & Anomaly Discovery Live Report
-Generated: 2026-12-17T16:26:38Z (`is_imputed=false`, zero external packages)
+Generated: 2026-12-17T17:06:17Z (`is_imputed=false`, zero external packages)
 - Financial Co-Fracture As-Of (`UNBACKTESTED_LOCAL_TENSION` — telemetry only, does not flip tails): `2026-12-16` · Regime: **localised stress** (`co_fracture=0`, `tension=4`)
 - Co-Fracture During `v1.1==QUIET` (2005-01-07..2026-12-16): `1796/5114` quiet days (`35.12%`, `16.99 ep/quiet-yr`); hard `cf>=1`: `3.62%` (`4.74 ep/quiet-yr`)
 - Financial Breadth v1.1 (Operational Tail Gate): `2026-12-11` -> **QUIET** (`0/8`, stressed=[])

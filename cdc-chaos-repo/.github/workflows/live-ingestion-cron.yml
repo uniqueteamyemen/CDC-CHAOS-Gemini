@@ -142,14 +142,23 @@ jobs:
           retention-days: 30
 
   live-ingestion-summary:
-    name: Publish Aggregate Live Ingestion Summary
+    name: Merge Vintages, Update Forecasts & Publish Summary
     needs: [select-platforms, ingest-isolated]
     if: ${{ always() && needs.select-platforms.outputs.has_platforms == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.12 (stdlib only; zero external pip packages)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -163,5 +172,34 @@ jobs:
           pattern: verify-*
           path: /tmp/live-ingest-reports
 
+      - name: Download verified platform vintage artifacts
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: live-vintage-*
+          path: /tmp/live-vintages-in
+
+      - name: Merge verified vintages and update Stage A -> B & D3 Scorecard
+        run: |
+          python3 src/live_ingestion/merge_registry_artifacts.py --artifacts-dir /tmp/live-vintages-in
+          python3 src/engines/break_anomaly_engine.py
+          python3 src/engines/run_break_to_forecast.py
+          python3 src/engines/score_forward_predictions.py
+
+      - name: Persist daily vintages, forecasts, and D3 scorecard on main ([skip ci])
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs/live_vintages/ runs/stage4/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(live-ingestion): update vintages, forecasts, and d3 scorecard [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          else
+            echo "No new changes in runs/ to persist."
+          fi
+
       - name: Write aggregate live ingestion summary
-        run: node scripts/write_workflow_summary.mjs --kind live-ingest-aggregate --reports-dir /tmp/live-ingest-reports
+        if: always()
+        run: node scripts/write_workflow_summary.mjs --kind live-ingest-aggregate --reports-dir /tmp/live-ingest-reports --repo-dir .
