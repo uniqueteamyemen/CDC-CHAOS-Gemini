@@ -238,7 +238,35 @@ export function buildStage4Summary(opts = {}) {
     `- **ADR**: \`${adrId}\` | **Stage 3 Locked Confirmed**: \`${locked}\` | **Target**: \`${target}\` | **Status**: \`${jobStatus}\``,
   ];
   if (manifest && phase === 'runner') {
-    lines.push(`- **Run ID**: \`${manifest.run_id ?? '—'}\` | **Started At**: \`${manifest.started_at ?? '—'}\``);
+    lines.push(
+      `- **Run ID**: \`${manifest.run_id ?? '—'}\` | **Started At**: \`${manifest.started_at ?? '—'}\` | **Elapsed**: \`${manifest.elapsed_sec ?? '—'}s\``,
+    );
+    if (Array.isArray(manifest.executed_steps) && manifest.executed_steps.length > 0) {
+      lines.push(
+        '',
+        '| Step | Duration (s) | Exit Code | Command |',
+        '|---|---|---|---|',
+        ...manifest.executed_steps.map(
+          (s) => `| \`${s.step}\` | \`${s.elapsed_sec}\` | \`${s.exit_code}\` | \`${s.cmd}\` |`,
+        ),
+      );
+    }
+    const enso = manifest.metrics?.enso_palm_oil;
+    if (enso) {
+      lines.push(
+        '',
+        `### ENSO -> Palm_oil 1,000-Rep Circular-Shift MaxStat`,
+        `- **Passed**: \`${String(enso.BRIDGE_PASSED)}\` | **Elapsed**: \`${enso.elapsed_sec ?? '—'}s\` | **L6 Skill / CW_t**: \`${typeof enso.L6_rel_gated_skill === 'number' ? enso.L6_rel_gated_skill.toFixed(4) : '—'}\` / \`${typeof enso.L6_cw_t === 'number' ? enso.L6_cw_t.toFixed(3) : '—'}\` | **L9 Skill / CW_t**: \`${typeof enso.L9_rel_gated_skill === 'number' ? enso.L9_rel_gated_skill.toFixed(4) : '—'}\` / \`${typeof enso.L9_cw_t === 'number' ? enso.L9_cw_t.toFixed(3) : '—'}\``,
+      );
+    }
+    const pool = manifest.metrics?.structural_pool;
+    if (pool) {
+      lines.push(
+        '',
+        `### Structural Pool (Pool G Pivotal NW-HAC)`,
+        `- **Cells Verified**: \`${pool.pool_g_cells_verified ?? '—'}\` | **Urea->Wheat L9 CW_t / DM_t**: \`${pool.urea_wheat_L9_cw_t ?? '—'}\` / \`${pool.urea_wheat_L9_dm_t ?? '—'}\``,
+      );
+    }
   }
   lines.push('');
   return lines.join('\n');

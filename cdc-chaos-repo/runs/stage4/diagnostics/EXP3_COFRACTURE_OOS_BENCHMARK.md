@@ -1,12 +1,12 @@
 # Experiment 3 — Co-Fracture Out-of-Sample Benchmark vs Reverse-Miner v1.1 & CLSD-01 Tails
-Generated: 2026-12-15T21:35:23Z (`is_imputed=false`, strictly causal `<= t_D - 1`)
+Generated: 2026-12-17T16:25:13Z (`is_imputed=false`, strictly causal `<= t_D - 1`)
 
 ## Part A — Crisis Anchor Detection Benchmark (2005–2026 Post-Calibration Span, 30d Lead / 5d Grace / 42d Cooldown)
 | Rule | Active Days (%) | Episodes (/yr) | Catches (Early>=1d) | False Alarms (FA/yr) | Episode Precision |
 |---|---:|---:|---:|---:|---:|
-| CF_LOCAL_TENSION | 2243 (39.17%) | 21 (0.96/yr) | 7/8 (6) | 15 (0.683/yr) | 28.6% |
-| CF_STRICT_TENSION | 1161 (20.27%) | 45 (2.05/yr) | 7/8 (5) | 39 (1.777/yr) | 13.3% |
-| CF_HARD_BREAK_GE1 | 342 (5.97%) | 41 (1.87/yr) | 5/8 (4) | 36 (1.64/yr) | 12.2% |
+| CF_LOCAL_TENSION | 2242 (39.14%) | 21 (0.96/yr) | 7/8 (6) | 15 (0.683/yr) | 28.6% |
+| CF_STRICT_TENSION | 1162 (20.29%) | 45 (2.05/yr) | 7/8 (5) | 39 (1.777/yr) | 13.3% |
+| CF_HARD_BREAK_GE1 | 343 (5.99%) | 41 (1.87/yr) | 5/8 (4) | 36 (1.64/yr) | 12.2% |
 | CF_MODERATE_GE2 | 78 (1.36%) | 13 (0.59/yr) | 0/8 (0) | 13 (0.592/yr) | 0.0% |
 | V11_WATCH_OR_ALARM | 610 (10.65%) | 31 (1.41/yr) | 6/8 (3) | 25 (1.139/yr) | 19.4% |
 | V11_ALARM_ONLY | 280 (4.89%) | 16 (0.73/yr) | 6/8 (3) | 10 (0.456/yr) | 37.5% |

@@ -14,10 +14,15 @@ on:
         type: boolean
         default: false
       experiment_target:
-        description: 'Frozen backlog target or experiment scope from STAGE4_ENGINE_BACKLOG.md'
+        description: 'Stage 4 heavy compute target to execute from scratch'
         required: true
-        type: string
-        default: 'STAGE4_PENDING_LOCK'
+        type: choice
+        default: 'ENSO_PALM_OIL_MAXSTAT_1000'
+        options:
+          - ENSO_PALM_OIL_MAXSTAT_1000
+          - STRUCTURAL_POOL_PIVOTAL_HAC
+          - CLSD_01_AND_DIAGNOSTICS
+          - ALL_STAGE4_HEAVY_REPLAY
 
 permissions:
   contents: read
@@ -70,7 +75,7 @@ jobs:
     name: Execute Large-Scale Historical Replay & Kill Gate on GitHub Runner
     needs: stage3-governance-gate
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: cdc-chaos-repo
@@ -88,13 +93,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Verify frozen ENSO -> Palm_oil bridge invariants and Stage 3 receipts
-        run: |
-          python3 --version
-          node --test tests/enso_palm_oil_bridge.test.mjs
-          node src/bridges/enso_palm_oil/verify_stage3_gates.mjs > /dev/null
-
-      - name: Prepare isolated GitHub Actions Run Manifest (ADR != RUN)
+      - name: Execute real Stage 4 heavy compute engines & Kill Gate
         env:
           INPUT_ADR_ID: ${{ inputs.adr_id }}
           INPUT_EXPERIMENT_TARGET: ${{ inputs.experiment_target }}
@@ -102,21 +101,92 @@ jobs:
           GITHUB_ACTOR_VAL: ${{ github.actor }}
           GITHUB_SHA_VAL: ${{ github.sha }}
         run: |
-          mkdir -p runs/stage4
-          node -e "
-            const fs = require('fs');
-            const manifest = {
-              adr_id: process.env.INPUT_ADR_ID,
-              run_id: 'RUN-GHA-' + process.env.GITHUB_RUN_ID_VAL,
-              github_actor: process.env.GITHUB_ACTOR_VAL,
-              git_sha: process.env.GITHUB_SHA_VAL,
-              experiment_target: process.env.INPUT_EXPERIMENT_TARGET,
-              execution_environment: 'github-actions-ubuntu-latest',
-              started_at: new Date().toISOString()
-            };
-            fs.writeFileSync('runs/stage4/run_manifest.json', JSON.stringify(manifest, null, 2));
-            console.log(JSON.stringify(manifest, null, 2));
-          "
+          mkdir -p runs/stage4 /tmp/stage4_replay/enso_palm_oil
+          python3 - <<'PY'
+          import json, os, subprocess, sys, time
+          from pathlib import Path
+
+          target = os.environ["INPUT_EXPERIMENT_TARGET"]
+          started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+          t0 = time.time()
+          executed = []
+          metrics = {}
+
+          def run_step(label, cmd):
+              s0 = time.time()
+              print(f"\n=== [{label}] Running: {' '.join(cmd)} ===", flush=True)
+              proc = subprocess.run(cmd, capture_output=True, text=True)
+              dt = round(time.time() - s0, 2)
+              if proc.stdout:
+                  print(proc.stdout[-3000:], flush=True)
+              if proc.stderr:
+                  print(proc.stderr[-1500:], file=sys.stderr, flush=True)
+              if proc.returncode != 0:
+                  raise SystemExit(f"Step '{label}' failed with exit code {proc.returncode}")
+              executed.append({"step": label, "cmd": " ".join(cmd), "elapsed_sec": dt, "exit_code": proc.returncode})
+              return proc.stdout.strip()
+
+          run_step("stage3_bridge_receipts", ["node", "src/bridges/enso_palm_oil/verify_stage3_gates.mjs"])
+
+          if target in ("ENSO_PALM_OIL_MAXSTAT_1000", "ALL_STAGE4_HEAVY_REPLAY"):
+              out = run_step(
+                  "enso_palm_oil_1000_rep_maxstat",
+                  ["python3", "src/bridges/enso_palm_oil/run_bridge.py", "--out-dir", "/tmp/stage4_replay/enso_palm_oil"],
+              )
+              try:
+                  metrics["enso_palm_oil"] = json.loads(out[out.rfind("{"):])
+              except Exception:
+                  metrics["enso_palm_oil"] = {"raw_tail": out[-400:]}
+              run_step("enso_palm_oil_contract_tests", ["node", "--test", "tests/enso_palm_oil_bridge.test.mjs"])
+
+          if target in ("STRUCTURAL_POOL_PIVOTAL_HAC", "ALL_STAGE4_HEAVY_REPLAY"):
+              out = run_step(
+                  "structural_pool_pivotal_hac",
+                  ["python3", "src/bridges/structural_pool/verify_and_build_dashboard.py"],
+              )
+              try:
+                  parsed = json.loads(out.splitlines()[-1])
+                  metrics["structural_pool"] = {
+                      "pool_g_cells_verified": parsed.get("pool_g_cells_verified"),
+                      "pool_g_null": parsed.get("pool_g_null"),
+                      "urea_wheat_L9_cw_t": parsed.get("urea_wheat_L9", {}).get("cw_nw_hac_tstat"),
+                      "urea_wheat_L9_dm_t": parsed.get("urea_wheat_L9", {}).get("dm_nw_hac_tstat"),
+                  }
+              except Exception:
+                  metrics["structural_pool"] = {"raw_tail": out[-400:]}
+              run_step("reproducibility_pivotal_tests", ["node", "--test", "tests/reproducibility.test.mjs"])
+
+          if target in ("CLSD_01_AND_DIAGNOSTICS", "ALL_STAGE4_HEAVY_REPLAY"):
+              run_step("clsd_01_modes_abcd", ["python3", "src/bridges/clsd_01/run_clsd_01.py"])
+              run_step("exp1_mode_c_repair", ["python3", "src/bridges/clsd_01/run_mode_c_repair_diagnostic.py"])
+              run_step("exp4_wheat_mode_c", ["python3", "src/bridges/clsd_01/run_exp4_wheat_mode_c.py"])
+              run_step("exp3_cofracture_benchmark", ["python3", "src/engines/run_exp3_cofracture_benchmark.py"])
+              run_step("policy_and_news_eval", ["python3", "src/bridges/policy_and_news/run_policy_news_eval.py"])
+              run_step("exp2_shock_magnitude", ["python3", "src/bridges/policy_and_news/run_shock_magnitude_diagnostic.py"])
+              run_step(
+                  "stage_ab_break_to_forecast",
+                  ["python3", "src/engines/run_break_to_forecast.py"],
+              )
+              run_step("stage4_governance_tests", ["node", "--test", "tests/stage4_convergence_and_ingestion.test.mjs"])
+
+          total_sec = round(time.time() - t0, 2)
+          manifest = {
+              "adr_id": os.environ["INPUT_ADR_ID"],
+              "run_id": f"RUN-GHA-{os.environ['GITHUB_RUN_ID_VAL']}",
+              "github_actor": os.environ["GITHUB_ACTOR_VAL"],
+              "git_sha": os.environ["GITHUB_SHA_VAL"],
+              "experiment_target": target,
+              "execution_environment": "github-actions-ubuntu-latest",
+              "started_at": started_at,
+              "completed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "elapsed_sec": total_sec,
+              "executed_steps": executed,
+              "metrics": metrics,
+          }
+          Path("runs/stage4/run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          print("\n=== STAGE 4 RUN MANIFEST ===")
+          print(json.dumps(manifest, indent=2))
+          PY
 
       - name: Publish Stage 4 runner summary (pass or fail)
         if: always()
@@ -128,9 +198,13 @@ jobs:
           INPUT_EXPERIMENT_TARGET: ${{ inputs.experiment_target }}
         run: node scripts/write_workflow_summary.mjs --kind stage4 --phase runner
 
-      - name: Upload heavy experiment manifest & logs
+      - name: Upload heavy experiment manifest & recomputed outputs
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: stage4-experiment-${{ inputs.adr_id }}-run-${{ github.run_id }}
-          path: cdc-chaos-repo/runs/stage4/run_manifest.json
+          path: |
+            cdc-chaos-repo/runs/stage4/run_manifest.json
+            /tmp/stage4_replay/
+          if-no-files-found: ignore
           retention-days: 90

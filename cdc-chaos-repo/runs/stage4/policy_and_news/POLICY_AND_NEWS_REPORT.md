@@ -1,5 +1,5 @@
 # CDC-CHAOS Stage 4 — Policy & News Empirical Evaluation (Federal Register & GDELT)
-Generated: 2026-12-14T13:11:27Z (`is_imputed=false`, zero post-hoc peak selection, zero weekly price disaggregation)
+Generated: 2026-12-17T16:25:23Z (`is_imputed=false`, zero post-hoc peak selection, zero weekly price disaggregation)
 
 ## 1. Federal Register (1994–2026) — Official API Field Cohorts
 - `Telegraphed_Proposed (PRORULE)`: 361 docs

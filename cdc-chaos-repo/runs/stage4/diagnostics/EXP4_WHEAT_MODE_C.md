@@ -1,5 +1,5 @@
 # Experiment 4 — WB_UREA -> Wheat_US_HRW Mode C Tail & Interaction Diagnostic (L=6 & L=9)
-Generated: 2026-12-15T21:36:08Z (`is_imputed=false`, strictly causal `<= t_D - 1`)
+Generated: 2026-12-17T16:24:49Z (`is_imputed=false`, strictly causal `<= t_D - 1`)
 
 ## L6 (2003-10..2026-05, common_window_tier=Watchlist, n_eval=272/296, stress_months=52)
 - C1 stress avg shrinkage: `0.2455` | C2 stress avg kappa: `1.0521` | C3 stress avg kappa: `1.0531`

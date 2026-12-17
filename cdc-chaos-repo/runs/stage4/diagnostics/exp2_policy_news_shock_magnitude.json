@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-exp2-policy-news-shock-v1",
-  "generated_at": "2026-12-14T14:16:03Z",
+  "generated_at": "2026-12-17T16:26:20Z",
   "is_imputed": false,
   "safeguards_preserved": {
     "causal_vol_ar_baseline": "Intercept + Seasonal Harmonics (monthly) + Trailing Realized Volatility <= t_D - 1",

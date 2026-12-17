@@ -1,5 +1,5 @@
 # Experiment 1 — CLSD-01 Mode C Repair Diagnostic (Palm_oil L=6 & L=9)
-Generated: 2026-12-14T14:15:31Z (`is_imputed=false`, strictly causal `<= t_D - 1`)
+Generated: 2026-12-17T16:24:48Z (`is_imputed=false`, strictly causal `<= t_D - 1`)
 
 ## L6 (2003-10..2026-05, n_eval=272, common_full=296, stress_months=52)
 - C1 active-stress avg shrinkage: `0.0819` | C2 stress avg kappa: `1.2649` | C3 stress avg kappa: `1.2649`

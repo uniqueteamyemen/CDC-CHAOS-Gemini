@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-clsd-01-v2",
-  "generated_at": "2026-12-14T13:11:29Z",
+  "generated_at": "2026-12-17T16:24:46Z",
   "is_imputed": false,
   "causal_guarantee": "v1.1 state strictly restricted to published_at <= t_D (month t_D - 1 with +4d release shift for NFCI/ICSA); never peeks into [t_D, t_D + L].",
   "architecture_mode": "Mode C \u2014 Conditional Risk Distribution (Physical Mean x Financial Stress Dispersion)",
@@ -13,18 +13,16 @@
       "false_alarms_per_year": 0.422,
       "live_latest": {
         "date": "2026-12-11",
-        "breadth": 1,
+        "breadth": 0,
         "state": "QUIET",
-        "stressed_layers": [
-          "S_03"
-        ],
+        "stressed_layers": [],
         "z_scores": {
           "S_01": 1.263,
           "S_02": -0.618,
-          "S_03": 1.925,
+          "S_03": 0.717,
           "S_04": 0.976,
-          "S_05": 0.055,
-          "S_06": 0.254,
+          "S_05": 1.059,
+          "S_06": -0.062,
           "S_07": 1.497,
           "S_08": 0.784
         }
@@ -145,7 +143,8 @@
           "avg_band_width_log": 0.4475,
           "mean_p10_pct": -15.77,
           "mean_p90_pct": 31.77,
-          "classification": "Watchlist"
+          "classification": "Operational_Tail_Baseline (EXP1/EXP4 Pinball Winner)",
+          "beats_raw_mode_c_on_pinball": true
         },
         "D2_remove_physical_mean_shift": {
           "n": 272,
@@ -277,7 +276,8 @@
           "avg_band_width_log": 0.5922,
           "mean_p10_pct": -20.01,
           "mean_p90_pct": 44.62,
-          "classification": "Watchlist"
+          "classification": "Operational_Tail_Baseline (EXP1/EXP4 Pinball Winner)",
+          "beats_raw_mode_c_on_pinball": true
         },
         "D2_remove_physical_mean_shift": {
           "n": 266,
@@ -308,7 +308,7 @@
     },
     {
       "pair": "Urea -> Wheat_US_HRW",
-      "target_tier": "Watchlist (Post-2001 L=6 Common Window; Pool G 1990-2026 Approved)",
+      "target_tier": "Approved",
       "lag_months": 6,
       "common_oos_span": "2001-10..2026-05",
       "n_common_oos": 296,
@@ -409,7 +409,8 @@
           "avg_band_width_log": 0.5471,
           "mean_p10_pct": -20.29,
           "mean_p90_pct": 37.76,
-          "classification": "Watchlist"
+          "classification": "Operational_Tail_Baseline (EXP1/EXP4 Pinball Winner)",
+          "beats_raw_mode_c_on_pinball": true
         },
         "D2_remove_physical_mean_shift": {
           "n": 272,
@@ -541,7 +542,8 @@
           "avg_band_width_log": 0.6331,
           "mean_p10_pct": -24.12,
           "mean_p90_pct": 42.92,
-          "classification": "Watchlist"
+          "classification": "Operational_Tail_Baseline (EXP1/EXP4 Pinball Winner)",
+          "beats_raw_mode_c_on_pinball": true
         },
         "D2_remove_physical_mean_shift": {
           "n": 266,
@@ -673,7 +675,8 @@
           "avg_band_width_log": 0.4954,
           "mean_p10_pct": -16.3,
           "mean_p90_pct": 37.36,
-          "classification": "Watchlist"
+          "classification": "Watchlist",
+          "beats_raw_mode_c_on_pinball": false
         },
         "D2_remove_physical_mean_shift": {
           "n": 272,
@@ -805,7 +808,8 @@
           "avg_band_width_log": 0.6244,
           "mean_p10_pct": -20.48,
           "mean_p90_pct": 48.46,
-          "classification": "Watchlist"
+          "classification": "Operational_Tail_Baseline (EXP1/EXP4 Pinball Winner)",
+          "beats_raw_mode_c_on_pinball": true
         },
         "D2_remove_physical_mean_shift": {
           "n": 266,
@@ -864,8 +868,8 @@
   "executive_verdict": {
     "Mode_A_Physical_Standalone": "Approved (Palm_oil L6/L9 & Wheat_US_HRW L9) / Watchlist (Wheat_US_HRW L6 post-2001 common window & Maize L6/L9)",
     "Mode_B_Naive_Intersection": "Killed \u2014 severe signal loss (18.4%..19.5% retention) & missed crisis catches",
-    "Mode_C_Conditional_Risk": "Approved (Risk-Band Engine for Palm_oil L6/L9 & Wheat_US_HRW L9; Watchlist for Wheat_US_HRW L6 & Maize L6/L9) \u2014 preserves Layer-1 mean skill while conditioning P10/P90 risk dispersion on causal v1.1 stress",
-    "Mode_D1_No_v11_Tails": "Watchlist \u2014 unconditional residual quantiles lose regime stress expansion (+30.7% width on Palm L6)",
+    "Mode_C_Conditional_Risk": "Approved Bridge Tier (Palm_oil L6/L9 & Wheat_US_HRW L9; Watchlist for Wheat_US_HRW L6 & Maize L6/L9) \u2014 preserves Layer-1 mean skill; per EXP1/EXP4 diagnostics, D1 serves as the active operational tail while EXP1 C2 remains non-operational Watchlist",
+    "Mode_D1_No_v11_Tails": "Operational Tail Winner (EXP1/EXP4) \u2014 unconditional residual quantiles beat raw-bucket Mode C on Pinball loss across Palm L6/L9 & Wheat L6/L9, while losing stress-regime band expansion (+30.7% width on Palm L6)",
     "Mode_D2_No_Physical_Mean": "Killed \u2014 removing physical bridge mean raises Pinball loss (+6% to +10.1% worse on Palm L6/L9)",
     "Mode_D3_Hard_Crisis_Gate": "Killed \u2014 cuts C6 episodes 37.5% and drops GFC_2008 & EURO_DEBT_2011 (6/8 -> 4/8)"
   }

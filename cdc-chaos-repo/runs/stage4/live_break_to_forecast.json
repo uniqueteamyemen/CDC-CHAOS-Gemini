@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-live-break-to-forecast-v3",
-  "generated_at": "2026-12-16T16:55:17Z",
+  "generated_at": "2026-12-17T16:26:39Z",
   "is_imputed": false,
   "live_sources_used": {
     "noaa_cpc": {
@@ -22,11 +22,11 @@
       "archive_fallback": false
     },
     "fred_yahoo": {
-      "source_dir": "runs/live_vintages/fred/2026-12-16__5c9750cc",
-      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
-      "raw_sha256": "5c9750cc2344184f32186e61b7d9e7ec35e9f94843c5401ca376784e882f6a13",
-      "published_at": "2026-12-16T16:54:34Z",
-      "ingested_at": "2026-12-16T16:54:53Z",
+      "source_dir": "runs/live_vintages/fred/2026-12-16__c25f24ea",
+      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-c25f24ea70",
+      "raw_sha256": "c25f24ea70773b1923b41bb828c680361cd426b25b11e8caa2c6ef0e969bd4a7",
+      "published_at": "2026-12-16T16:16:53Z",
+      "ingested_at": "2026-12-16T16:17:12Z",
       "is_imputed": false,
       "archive_fallback": false
     }
@@ -35,12 +35,12 @@
     "passed": true,
     "status": "PASS",
     "mode": "live",
-    "decision_time": "2026-12-16T16:55:17Z",
+    "decision_time": "2026-12-17T16:26:39Z",
     "archive_fallback_used": false,
     "archive_fallback_sources": [],
     "stale_platforms": [],
     "failed_platforms": [],
-    "input_vintages_sha256": "4c46e84048d4df9e678ff69df842f6da8f1280a1cf5a57176b26d7428a14d86d",
+    "input_vintages_sha256": "c56a06eeff7a67d3fc5fd700e17310cf2717de183ba73ef19ad2703500d6219d",
     "per_source": {
       "noaa_cpc": {
         "passed": true,
@@ -64,10 +64,10 @@
         "passed": true,
         "status": "PASS",
         "errors": [],
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
-        "raw_sha256": "5c9750cc2344184f32186e61b7d9e7ec35e9f94843c5401ca376784e882f6a13",
-        "ingested_at": "2026-12-16T16:54:53Z",
-        "published_at": "2026-12-16T16:54:34Z"
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-c25f24ea70",
+        "raw_sha256": "c25f24ea70773b1923b41bb828c680361cd426b25b11e8caa2c6ef0e969bd4a7",
+        "ingested_at": "2026-12-16T16:17:12Z",
+        "published_at": "2026-12-16T16:16:53Z"
       }
     },
     "provenance": {
@@ -90,11 +90,11 @@
         "archive_fallback": false
       },
       "fred": {
-        "source_dir": "runs/live_vintages/fred/2026-12-16__5c9750cc",
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
-        "raw_sha256": "5c9750cc2344184f32186e61b7d9e7ec35e9f94843c5401ca376784e882f6a13",
-        "published_at": "2026-12-16T16:54:34Z",
-        "ingested_at": "2026-12-16T16:54:53Z",
+        "source_dir": "runs/live_vintages/fred/2026-12-16__c25f24ea",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-c25f24ea70",
+        "raw_sha256": "c25f24ea70773b1923b41bb828c680361cd426b25b11e8caa2c6ef0e969bd4a7",
+        "published_at": "2026-12-16T16:16:53Z",
+        "ingested_at": "2026-12-16T16:17:12Z",
         "is_imputed": false,
         "archive_fallback": false
       }
@@ -120,7 +120,7 @@
           "published_at": "2026-12-03T19:31:56Z",
           "first_seen_at": "2026-12-16T15:22:11Z",
           "ingested_at": "2026-12-16T15:22:11Z",
-          "decision_time": "2026-12-16T16:55:17Z",
+          "decision_time": "2026-12-17T16:26:39Z",
           "revised_at": null
         }
       },
@@ -144,31 +144,31 @@
           "published_at": "2026-12-02T20:08:47Z",
           "first_seen_at": "2026-12-16T15:22:10Z",
           "ingested_at": "2026-12-16T15:22:10Z",
-          "decision_time": "2026-12-16T16:55:17Z",
+          "decision_time": "2026-12-17T16:26:39Z",
           "revised_at": null
         }
       },
       "fred": {
-        "record_id": "stage3:fred:2026-12-11:5c9750cc23",
+        "record_id": "stage3:fred:2026-12-11:c25f24ea70",
         "source_id": "fred",
         "series_id": "REVERSE_MINER_V11_BREADTH",
         "geo_id": "US_GLOBAL_FINANCIAL",
         "reference_period": "2026-12-11",
         "unit": "layers_of_8",
         "value": 0,
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
-        "raw_sha256": "5c9750cc2344184f32186e61b7d9e7ec35e9f94843c5401ca376784e882f6a13",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-c25f24ea70",
+        "raw_sha256": "c25f24ea70773b1923b41bb828c680361cd426b25b11e8caa2c6ef0e969bd4a7",
         "is_imputed": false,
         "epistemic_status": "verified",
         "source_uri": "https://fred.stlouisfed.org/",
-        "ingest_run_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
+        "ingest_run_id": "VINTAGE-FRED-RMV11-2026-12-11-c25f24ea70",
         "time": {
           "reference_period": "2026-12-11",
           "event_time": "2026-12-11T00:00:00Z",
-          "published_at": "2026-12-16T16:54:34Z",
-          "first_seen_at": "2026-12-16T16:54:53Z",
-          "ingested_at": "2026-12-16T16:54:53Z",
-          "decision_time": "2026-12-16T16:55:17Z",
+          "published_at": "2026-12-16T16:16:53Z",
+          "first_seen_at": "2026-12-16T16:17:12Z",
+          "ingested_at": "2026-12-16T16:17:12Z",
+          "decision_time": "2026-12-17T16:26:39Z",
           "revised_at": null
         }
       }
@@ -303,8 +303,8 @@
     }
   ],
   "forward_prediction_log": {
-    "appended": true,
-    "reason": "LOGGED",
+    "appended": false,
+    "reason": "DUPLICATE_ENTRY",
     "entry_count": 3,
     "log_path": "runs/stage4/forward_predictions_log.jsonl"
   }

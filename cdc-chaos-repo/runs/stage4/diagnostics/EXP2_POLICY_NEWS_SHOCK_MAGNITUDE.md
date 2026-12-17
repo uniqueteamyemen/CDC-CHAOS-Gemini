@@ -1,5 +1,5 @@
 # Experiment 2 — Policy & News Shock Magnitude / Volatility Diagnostic
-Generated: 2026-12-14T14:16:03Z (`is_imputed=false`, Baseline = Causal Trailing/Seasonal Volatility AR <= t_D - 1)
+Generated: 2026-12-17T16:26:20Z (`is_imputed=false`, Baseline = Causal Trailing/Seasonal Volatility AR <= t_D - 1)
 
 ## 1. Component Summary Recommendations
 - **Federal Register — `Telegraphed_Proposed` (16 evals)**: `PROMOTE=0`, `WATCHLIST=1` (`Palm_oil post2015 L=3 RV`: `oos=+0.00892`, `medae=+0.0489`, `CW p=0.0349`, `DM p=0.0542`), `REJECT=15` -> **WATCHLIST (narrow post-2015 biofuel RV only)**

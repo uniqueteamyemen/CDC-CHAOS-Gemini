@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-exp4-wheat-mode-c-v1",
-  "generated_at": "2026-12-15T21:36:08Z",
+  "generated_at": "2026-12-17T16:24:49Z",
   "is_imputed": false,
   "target": "Urea -> Wheat_US_HRW",
   "preserved_governance": {

@@ -633,7 +633,7 @@ print(json.dumps({"ok": True, "calls": calls["n"], "sleeps": sleeps}))
   assert.equal(parsed.calls, 3);
 });
 
-test('stage4-heavy-experiments.yml sets required: false on boolean dispatch input and passes inputs safely via env', () => {
+test('stage4-heavy-experiments.yml sets required: false on boolean dispatch input, passes inputs via env, and executes real Stage 4 engines', () => {
   const s4Paths = [
     path.resolve(REPO_ROOT, '../.github/workflows/stage4-heavy-experiments.yml'),
     path.join(REPO_ROOT, '.github/workflows/stage4-heavy-experiments.yml'),
@@ -644,5 +644,11 @@ test('stage4-heavy-experiments.yml sets required: false on boolean dispatch inpu
     assert.match(text, /stage3_locked_confirmed:\s*\n\s+description:.*\n\s+required:\s*false\s*\n\s+type:\s*boolean/);
     assert.equal(/required:\s*true\s*\n\s+type:\s*boolean/.test(text), false, `Must not combine required:true with type:boolean in ${wfPath}`);
     assert.match(text, /INPUT_STAGE3_LOCKED:\s*\$\{\{\s*inputs\.stage3_locked_confirmed\s*\}\}/);
+    assert.match(text, /ENSO_PALM_OIL_MAXSTAT_1000/);
+    assert.match(text, /STRUCTURAL_POOL_PIVOTAL_HAC/);
+    assert.match(text, /CLSD_01_AND_DIAGNOSTICS/);
+    assert.match(text, /ALL_STAGE4_HEAVY_REPLAY/);
+    assert.match(text, /src\/bridges\/enso_palm_oil\/run_bridge\.py/);
+    assert.match(text, /src\/bridges\/structural_pool\/verify_and_build_dashboard\.py/);
   }
 });
