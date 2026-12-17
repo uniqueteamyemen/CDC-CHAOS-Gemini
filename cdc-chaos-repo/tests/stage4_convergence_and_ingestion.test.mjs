@@ -632,3 +632,17 @@ print(json.dumps({"ok": True, "calls": calls["n"], "sleeps": sleeps}))
   assert.equal(parsed.ok, true);
   assert.equal(parsed.calls, 3);
 });
+
+test('stage4-heavy-experiments.yml sets required: false on boolean dispatch input and passes inputs safely via env', () => {
+  const s4Paths = [
+    path.resolve(REPO_ROOT, '../.github/workflows/stage4-heavy-experiments.yml'),
+    path.join(REPO_ROOT, '.github/workflows/stage4-heavy-experiments.yml'),
+  ];
+  for (const wfPath of s4Paths) {
+    assert.equal(fs.existsSync(wfPath), true, `Missing workflow file ${wfPath}`);
+    const text = fs.readFileSync(wfPath, 'utf8');
+    assert.match(text, /stage3_locked_confirmed:\s*\n\s+description:.*\n\s+required:\s*false\s*\n\s+type:\s*boolean/);
+    assert.equal(/required:\s*true\s*\n\s+type:\s*boolean/.test(text), false, `Must not combine required:true with type:boolean in ${wfPath}`);
+    assert.match(text, /INPUT_STAGE3_LOCKED:\s*\$\{\{\s*inputs\.stage3_locked_confirmed\s*\}\}/);
+  }
+});

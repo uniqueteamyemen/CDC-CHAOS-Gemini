@@ -6,15 +6,17 @@ on:
       adr_id:
         description: 'Architectural Decision Record ID (e.g. ADR-0001)'
         required: true
+        type: string
         default: 'ADR-0001'
       stage3_locked_confirmed:
         description: 'Confirm Founder locked ACT-03A..E before heavy experiments'
-        required: true
+        required: false
         type: boolean
         default: false
       experiment_target:
         description: 'Frozen backlog target or experiment scope from STAGE4_ENGINE_BACKLOG.md'
         required: true
+        type: string
         default: 'STAGE4_PENDING_LOCK'
 
 permissions:
@@ -24,6 +26,7 @@ jobs:
   stage3-governance-gate:
     name: Enforce Stage 3 Lock & Deterministic Tests Before Heavy Compute
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: cdc-chaos-repo
@@ -37,12 +40,15 @@ jobs:
           node-version: '22'
 
       - name: Verify Stage 3 founder lock confirmation & ADR ID format
+        env:
+          INPUT_STAGE3_LOCKED: ${{ inputs.stage3_locked_confirmed }}
+          INPUT_ADR_ID: ${{ inputs.adr_id }}
         run: |
-          if [ "${{ inputs.stage3_locked_confirmed }}" != "true" ]; then
+          if [ "${INPUT_STAGE3_LOCKED}" != "true" ]; then
             echo "BLOCKED: Heavy Stage 4 experiments cannot start until Stage 3 (ACT-03A..E) is locked."
             exit 1
           fi
-          if ! echo "${{ inputs.adr_id }}" | grep -Eq '^ADR-[0-9]{4}$'; then
+          if ! echo "${INPUT_ADR_ID}" | grep -Eq '^ADR-[0-9]{4}$'; then
             echo "BLOCKED: Invalid adr_id format (expected ADR-XXXX)."
             exit 1
           fi
@@ -64,6 +70,7 @@ jobs:
     name: Execute Large-Scale Historical Replay & Kill Gate on GitHub Runner
     needs: stage3-governance-gate
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: cdc-chaos-repo
@@ -88,16 +95,22 @@ jobs:
           node src/bridges/enso_palm_oil/verify_stage3_gates.mjs > /dev/null
 
       - name: Prepare isolated GitHub Actions Run Manifest (ADR != RUN)
+        env:
+          INPUT_ADR_ID: ${{ inputs.adr_id }}
+          INPUT_EXPERIMENT_TARGET: ${{ inputs.experiment_target }}
+          GITHUB_RUN_ID_VAL: ${{ github.run_id }}
+          GITHUB_ACTOR_VAL: ${{ github.actor }}
+          GITHUB_SHA_VAL: ${{ github.sha }}
         run: |
           mkdir -p runs/stage4
           node -e "
             const fs = require('fs');
             const manifest = {
-              adr_id: '${{ inputs.adr_id }}',
-              run_id: 'RUN-GHA-${{ github.run_id }}',
-              github_actor: '${{ github.actor }}',
-              git_sha: '${{ github.sha }}',
-              experiment_target: '${{ inputs.experiment_target }}',
+              adr_id: process.env.INPUT_ADR_ID,
+              run_id: 'RUN-GHA-' + process.env.GITHUB_RUN_ID_VAL,
+              github_actor: process.env.GITHUB_ACTOR_VAL,
+              git_sha: process.env.GITHUB_SHA_VAL,
+              experiment_target: process.env.INPUT_EXPERIMENT_TARGET,
               execution_environment: 'github-actions-ubuntu-latest',
               started_at: new Date().toISOString()
             };
