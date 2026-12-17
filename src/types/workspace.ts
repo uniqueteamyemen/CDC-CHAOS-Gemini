@@ -145,6 +145,7 @@ export interface WorkspaceState {
 }
 
 export type ActiveTab =
+  | 'forecasts'
   | 'observatory'
   | 'council'
   | 'charter'

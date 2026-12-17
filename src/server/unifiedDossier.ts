@@ -388,6 +388,9 @@ export function getUnifiedLiveState(appRoot: string) {
   const liveBreakToForecast = safeReadJson<Record<string, unknown>>(
     path.join(stage4Dir, 'live_break_to_forecast.json'),
   );
+  const d3ForwardScorecard = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'd3_forward_scorecard.json'),
+  );
   const forwardLogRaw = safeReadText(
     path.join(stage4Dir, 'forward_predictions_log.jsonl'),
   );
@@ -410,6 +413,7 @@ export function getUnifiedLiveState(appRoot: string) {
     livePlatforms: platformRegistry,
     breakAnomalyLive,
     liveBreakToForecast,
+    d3ForwardScorecard,
     forwardPredictionsLog,
     layer1PhysicalBridges: {
       liveDashboard,

@@ -7,6 +7,7 @@ interface TopBarProps {
 }
 
 const NAV_ITEMS: Array<{id: ActiveTab; label: string}> = [
+  {id: 'forecasts', label: 'نتائج التنبؤ والتحقق'},
   {id: 'observatory', label: 'الشاشة الموحدة'},
   {id: 'council', label: 'المجلس'},
   {id: 'design', label: 'التصميم الشامل'},
@@ -17,21 +18,21 @@ const NAV_ITEMS: Array<{id: ActiveTab; label: string}> = [
 export function TopBar({activeTab, onSelectTab, onExportAction}: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-8 px-6 py-4">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-6 px-6 py-4">
         {/* Zone 1: Single-element brand wordmark */}
         <button
           type="button"
-          onClick={() => onSelectTab('observatory')}
+          onClick={() => onSelectTab('forecasts')}
           dir="ltr"
           className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-900 cursor-pointer"
         >
           CDC-CHAOS
         </button>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
+        {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="التنقل الرئيسي"
-          className="hidden md:flex items-center gap-7 text-sm font-medium"
+          className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;

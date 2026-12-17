@@ -348,7 +348,14 @@ async function createServer() {
     if (ingestOutcome.exitCode !== 0) {
       return ingestOutcome;
     }
-    return runPythonStep(['src/engines/run_break_to_forecast.py'], 60_000);
+    const forecastOutcome = await runPythonStep(
+      ['src/engines/run_break_to_forecast.py'],
+      60_000,
+    );
+    if (forecastOutcome.exitCode !== 0) {
+      return forecastOutcome;
+    }
+    return runPythonStep(['src/engines/score_forward_predictions.py'], 60_000);
   }
 
   function inspectLivePlatformHealth(): {
@@ -463,9 +470,79 @@ async function createServer() {
   app.get('/api/state', (_req, res) => {
     try {
       const payload = getUnifiedLiveState(__dirname);
+      res.setHeader('Cache-Control', 'no-store');
       res.json({...payload, refreshJob: {...liveRefreshJob}});
     } catch {
       res.status(500).json({error: 'Failed to load observatory state.'});
+    }
+  });
+
+  app.get('/api/forecasts', (_req, res) => {
+    try {
+      const payload = getUnifiedLiveState(__dirname);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        generatedAt: payload.generatedAt,
+        lastExternalRefresh: payload.lastExternalRefresh,
+        livePlatforms: payload.livePlatforms,
+        breakAnomalyLive: payload.breakAnomalyLive,
+        liveBreakToForecast: payload.liveBreakToForecast,
+        d3ForwardScorecard: payload.d3ForwardScorecard,
+        forwardPredictionsLog: payload.forwardPredictionsLog,
+        liveDashboard: payload.layer1PhysicalBridges.liveDashboard,
+        refreshJob: {...liveRefreshJob},
+      });
+    } catch {
+      res.status(500).json({error: 'Failed to load forecast verification data.'});
+    }
+  });
+
+  app.post('/api/forecasts/score', async (_req, res) => {
+    try {
+      const btfOutcome = await runPythonStep(
+        ['src/engines/run_break_to_forecast.py'],
+        60_000,
+      );
+      if (btfOutcome.exitCode !== 0) {
+        res.status(500).json({
+          ok: false,
+          error: btfOutcome.error || 'Failed to run run_break_to_forecast.py',
+        });
+        return;
+      }
+      const scoreOutcome = await runPythonStep(
+        ['src/engines/score_forward_predictions.py'],
+        60_000,
+      );
+      if (scoreOutcome.exitCode !== 0) {
+        res.status(500).json({
+          ok: false,
+          error: scoreOutcome.error || 'Failed to run score_forward_predictions.py',
+        });
+        return;
+      }
+      const payload = getUnifiedLiveState(__dirname);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        ok: true,
+        scoredAt: new Date().toISOString(),
+        data: {
+          generatedAt: payload.generatedAt,
+          lastExternalRefresh: payload.lastExternalRefresh,
+          livePlatforms: payload.livePlatforms,
+          breakAnomalyLive: payload.breakAnomalyLive,
+          liveBreakToForecast: payload.liveBreakToForecast,
+          d3ForwardScorecard: payload.d3ForwardScorecard,
+          forwardPredictionsLog: payload.forwardPredictionsLog,
+          liveDashboard: payload.layer1PhysicalBridges.liveDashboard,
+          refreshJob: {...liveRefreshJob},
+        },
+      });
+    } catch (err) {
+      res.status(500).json({
+        ok: false,
+        error: err instanceof Error ? err.message : 'Forecast rescoring failed.',
+      });
     }
   });
 

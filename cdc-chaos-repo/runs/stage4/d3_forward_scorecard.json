@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-d3-forward-scorecard-v1",
-  "generated_at": "2026-12-17T17:05:17Z",
+  "generated_at": "2026-12-17T17:23:24Z",
   "governance_adr": "ADR-0004",
   "is_imputed": false,
   "d3_status": "AWAITING_FORWARD_MATURATION",

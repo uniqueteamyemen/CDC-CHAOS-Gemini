@@ -4,6 +4,7 @@ import {CharterStudio} from './components/CharterStudio';
 import {CouncilDesk} from './components/CouncilDesk';
 import {DesignStudio} from './components/DesignStudio';
 import {EnginesAndExport} from './components/EnginesAndExport';
+import {ForecastVerificationDesk} from './components/ForecastVerificationDesk';
 import {OverviewStrip} from './components/OverviewStrip';
 import {TopBar} from './components/TopBar';
 import {UnifiedObservatory} from './components/UnifiedObservatory';
@@ -12,9 +13,10 @@ import type {ActiveTab, WorkspaceState} from './types/workspace';
 
 export default function App() {
   const [workspace, setWorkspace] = useState<WorkspaceState | null>(null);
-  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
+  const [activeTab, setActiveTabState] = useState<ActiveTab>(() => {
     const param = new URLSearchParams(window.location.search).get('tab');
     if (
+      param === 'forecasts' ||
       param === 'observatory' ||
       param === 'council' ||
       param === 'charter' ||
@@ -24,8 +26,15 @@ export default function App() {
     ) {
       return param;
     }
-    return 'observatory';
+    return 'forecasts';
   });
+
+  const setActiveTab = useCallback((tab: ActiveTab) => {
+    setActiveTabState(tab);
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', tab);
+    window.history.replaceState({}, '', url.toString());
+  }, []);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -122,7 +131,7 @@ export default function App() {
         </main>
       ) : (
         <>
-          {activeTab !== 'observatory' && (
+          {activeTab !== 'observatory' && activeTab !== 'forecasts' && (
             <OverviewStrip
               workspace={workspace}
               activeTab={activeTab}
@@ -146,7 +155,19 @@ export default function App() {
               </div>
             )}
 
-            {activeTab === 'observatory' && <UnifiedObservatory onNotify={showToast} />}
+            {activeTab === 'forecasts' && (
+              <ForecastVerificationDesk
+                onNotify={showToast}
+                onOpenObservatory={() => setActiveTab('observatory')}
+              />
+            )}
+
+            {activeTab === 'observatory' && (
+              <UnifiedObservatory
+                onNotify={showToast}
+                onOpenForecasts={() => setActiveTab('forecasts')}
+              />
+            )}
 
             {activeTab === 'council' && (
               <CouncilDesk

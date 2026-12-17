@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-live-break-to-forecast-v3",
-  "generated_at": "2026-12-17T16:26:39Z",
+  "generated_at": "2026-12-17T17:23:23Z",
   "is_imputed": false,
   "live_sources_used": {
     "noaa_cpc": {
@@ -35,7 +35,7 @@
     "passed": true,
     "status": "PASS",
     "mode": "live",
-    "decision_time": "2026-12-17T16:26:39Z",
+    "decision_time": "2026-12-17T17:23:23Z",
     "archive_fallback_used": false,
     "archive_fallback_sources": [],
     "stale_platforms": [],
@@ -120,7 +120,7 @@
           "published_at": "2026-12-03T19:31:56Z",
           "first_seen_at": "2026-12-16T15:22:11Z",
           "ingested_at": "2026-12-16T15:22:11Z",
-          "decision_time": "2026-12-17T16:26:39Z",
+          "decision_time": "2026-12-17T17:23:23Z",
           "revised_at": null
         }
       },
@@ -144,7 +144,7 @@
           "published_at": "2026-12-02T20:08:47Z",
           "first_seen_at": "2026-12-16T15:22:10Z",
           "ingested_at": "2026-12-16T15:22:10Z",
-          "decision_time": "2026-12-17T16:26:39Z",
+          "decision_time": "2026-12-17T17:23:23Z",
           "revised_at": null
         }
       },
@@ -168,7 +168,7 @@
           "published_at": "2026-12-16T16:16:53Z",
           "first_seen_at": "2026-12-16T16:17:12Z",
           "ingested_at": "2026-12-16T16:17:12Z",
-          "decision_time": "2026-12-17T16:26:39Z",
+          "decision_time": "2026-12-17T17:23:23Z",
           "revised_at": null
         }
       }

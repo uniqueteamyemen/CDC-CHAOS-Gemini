@@ -914,6 +914,7 @@ interface UnifiedObservatoryState {
 
 interface UnifiedObservatoryProps {
   onNotify: (msg: string) => void;
+  onOpenForecasts?: () => void;
 }
 
 function fmtSigned(val: number | undefined, digits = 2, suffix = ''): string {
@@ -979,7 +980,10 @@ function DecadeStrip({
   );
 }
 
-export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
+export function UnifiedObservatory({
+  onNotify,
+  onOpenForecasts,
+}: UnifiedObservatoryProps) {
   const [data, setData] = useState<UnifiedObservatoryState | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -1383,6 +1387,15 @@ export function UnifiedObservatory({onNotify}: UnifiedObservatoryProps) {
                   {btfStage1?.trigger_mode ?? breakLive?.unified_trigger_summary?.recommended_mode ?? '—'}
                 </span>
               </span>
+              {onOpenForecasts && (
+                <button
+                  type="button"
+                  onClick={onOpenForecasts}
+                  className="rounded-lg bg-blue-900 px-3 py-1.5 font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  فتح لوحة نتائج التنبؤ والتحقق D3
+                </button>
+              )}
             </div>
           </div>
 
