@@ -543,3 +543,92 @@ test('Automatic workflow summary generator renders both PASS and FAIL diagnostic
     fs.rmSync(tmpReports, { recursive: true, force: true });
   }
 });
+
+test('live-ingestion-cron.yml uses select-platforms dynamic matrix without matrix.* in job-level if, and ingest_platforms.http_get honors Retry-After and backoff retries', () => {
+  const wfPaths = [
+    path.resolve(REPO_ROOT, '../.github/workflows/live-ingestion-cron.yml'),
+    path.join(REPO_ROOT, '.github/workflows/live-ingestion-cron.yml'),
+  ];
+  for (const wfPath of wfPaths) {
+    assert.equal(fs.existsSync(wfPath), true, `Missing workflow file ${wfPath}`);
+    const text = fs.readFileSync(wfPath, 'utf8');
+    assert.match(text, /^\s{2}select-platforms:/m);
+    assert.match(text, /platforms:\s*\$\{\{\s*steps\.pick\.outputs\.platforms\s*\}\}/);
+    assert.match(text, /has_platforms:\s*\$\{\{\s*steps\.pick\.outputs\.has_platforms\s*\}\}/);
+    assert.match(text, /fromJSON\(needs\.select-platforms\.outputs\.platforms\)/);
+    assert.match(text, /max-parallel:\s*3/);
+    assert.match(text, /timeout-minutes:\s*30/);
+    assert.match(text, /group:\s*ingestion-\$\{\{\s*matrix\.platform\s*\}\}/);
+
+    // Ensure no job-level `if:` (4 spaces indentation under `jobs:<job>:`) references `matrix.`
+    const jobIfLines = text.match(/^ {4}if:.*$/gm) || [];
+    assert.ok(jobIfLines.length >= 3, `Expected job-level if clauses in ${wfPath}`);
+    for (const line of jobIfLines) {
+      assert.equal(/matrix\./.test(line), false, `Illegal matrix context in job-level if (${wfPath}): ${line}`);
+    }
+  }
+
+  const pyScript = `
+import email.utils, datetime, io, json, sys, urllib.error, urllib.request
+from pathlib import Path
+repo_root = Path(${JSON.stringify(REPO_ROOT)})
+sys.path.insert(0, str(repo_root / "src" / "live_ingestion"))
+import ingest_platforms as ip
+
+# 1. _parse_retry_after numeric, capped, HTTP-date, and fallback
+assert ip._parse_retry_after("7", 2.0, max_cap=45.0) == 7.0
+assert ip._parse_retry_after("120", 2.0, max_cap=45.0) == 45.0
+assert ip._parse_retry_after(None, 3.5, max_cap=45.0) == 3.5
+future_dt = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=12)
+future_hdr = email.utils.format_datetime(future_dt, usegmt=True)
+parsed_future = ip._parse_retry_after(future_hdr, 2.0, max_cap=45.0)
+assert 5.0 <= parsed_future <= 15.0, f"Unexpected HTTP-date delta: {parsed_future}"
+
+# 2. http_get retries transient 429 with Retry-After and succeeds on 3rd attempt
+calls = {"n": 0}
+sleeps = []
+orig_urlopen = urllib.request.urlopen
+orig_sleep = ip.time.sleep
+
+class FakeResp:
+    def __init__(self, body):
+        self._body = body
+        self.status = 200
+        self.headers = {"Content-Type": "application/json"}
+    def read(self):
+        return self._body
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        return False
+
+def fake_urlopen(req, timeout=20):
+    calls["n"] += 1
+    if calls["n"] == 1:
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {"Retry-After": "1"}, io.BytesIO(b"rate limit"))
+    if calls["n"] == 2:
+        raise TimeoutError("transient tls timeout")
+    return FakeResp(b'{"ok":true}')
+
+try:
+    urllib.request.urlopen = fake_urlopen
+    ip.time.sleep = lambda s: sleeps.append(s)
+    data, hdrs, status = ip.http_get("https://example.invalid/test", timeout=5, max_retries=4)
+finally:
+    urllib.request.urlopen = orig_urlopen
+    ip.time.sleep = orig_sleep
+
+assert status == 200
+assert data == b'{"ok":true}'
+assert calls["n"] == 3
+assert len(sleeps) == 2 and sleeps[0] == 1.0 and 0.0 < sleeps[1] <= 45.0
+print(json.dumps({"ok": True, "calls": calls["n"], "sleeps": sleeps}))
+`;
+  const stdout = execFileSync('python3', ['-c', pyScript], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+  });
+  const parsed = JSON.parse(stdout.trim());
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.calls, 3);
+});

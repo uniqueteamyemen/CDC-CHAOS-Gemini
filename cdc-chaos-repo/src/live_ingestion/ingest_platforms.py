@@ -23,12 +23,16 @@ import concurrent.futures
 import copy
 import csv
 import datetime
+import email.utils
 import hashlib
+import http.client
 import io
 import json
 import math
+import random
 import re
 import shutil
+import socket
 import sys
 import tempfile
 import time
@@ -95,19 +99,77 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def http_get(url: str, timeout: int = 20) -> tuple[bytes, dict[str, str], int]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "*/*",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = resp.read()
-        headers = {k.lower(): v for k, v in resp.headers.items()}
-        status = getattr(resp, "status", 200) or 200
-        return data, headers, int(status)
+RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
+
+
+def _parse_retry_after(header_val: str | None, default_wait: float, max_cap: float = 45.0) -> float:
+    if not header_val:
+        return min(default_wait, max_cap)
+    raw = str(header_val).strip()
+    if not raw:
+        return min(default_wait, max_cap)
+    try:
+        seconds = float(raw)
+        if math.isfinite(seconds) and seconds >= 0.0:
+            return min(seconds, max_cap)
+    except ValueError:
+        pass
+    try:
+        dt = email.utils.parsedate_to_datetime(raw)
+        if dt is not None:
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            now_utc = datetime.datetime.now(datetime.timezone.utc)
+            delta = (dt - now_utc).total_seconds()
+            return max(0.0, min(delta, max_cap))
+    except Exception:
+        pass
+    return min(default_wait, max_cap)
+
+
+def http_get(url: str, timeout: int = 20, max_retries: int = 4) -> tuple[bytes, dict[str, str], int]:
+    attempts = max(1, int(max_retries))
+    last_err: Exception | None = None
+    for attempt in range(attempts):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "*/*",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = resp.read()
+                headers = {k.lower(): v for k, v in resp.headers.items()}
+                status = getattr(resp, "status", 200) or 200
+                return data, headers, int(status)
+        except urllib.error.HTTPError as err:
+            last_err = err
+            if err.code in RETRYABLE_HTTP_CODES and attempt < attempts - 1:
+                base_wait = min(45.0, (2 ** attempt) + random.uniform(0.1, 0.9))
+                retry_after = err.headers.get("Retry-After") if err.headers else None
+                wait = _parse_retry_after(retry_after, base_wait, max_cap=45.0)
+                time.sleep(wait)
+                continue
+            raise
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            socket.timeout,
+            ConnectionResetError,
+            http.client.RemoteDisconnected,
+            http.client.IncompleteRead,
+            OSError,
+        ) as err:
+            last_err = err
+            if attempt < attempts - 1:
+                wait = min(45.0, (2 ** attempt) + random.uniform(0.1, 0.9))
+                time.sleep(wait)
+                continue
+            raise
+    assert last_err is not None
+    raise last_err
 
 
 def parse_last_modified_iso(headers: dict[str, str], fallback: str | None = None) -> str:
@@ -539,17 +601,17 @@ def ingest_fred(snap_date: str, reg_entry: dict | None) -> dict:
     def _fetch_yahoo(item: tuple[str, str]):
         yid, url = item
         alt_url = url.replace("https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com")
-        urls = [url, alt_url, url]
+        urls = [url, alt_url]
         last_err: Exception | None = None
         for attempt, candidate_url in enumerate(urls):
             try:
-                data, headers, _ = http_get(candidate_url, timeout=18)
+                data, headers, _ = http_get(candidate_url, timeout=18, max_retries=2)
                 mp, latest_obs, latest_val = parse_yahoo_chart_json(data.decode("utf-8", "replace"))
                 return ("yahoo", yid, "", data, mp, latest_obs, latest_val, parse_last_modified_iso(headers, fallback=started_at))
             except Exception as err:
                 last_err = err
                 if attempt < len(urls) - 1:
-                    time.sleep(2.0 * (attempt + 1))
+                    time.sleep(1.5)
         assert last_err is not None
         raise last_err
 
@@ -720,31 +782,25 @@ def ingest_gdelt(snap_date: str, reg_entry: dict | None) -> dict:
         cache_path = cache_dir / f"gdelt_{name}.json"
         fetched_live = False
         last_err: Exception | None = None
-        for attempt in range(4):
-            try:
-                data, _, status = http_get(url, timeout=15)
-                payload = json.loads(data.decode("utf-8", "replace"))
-                series = payload.get("timeline", [{}])[0].get("data", [])
-                cache_path.write_bytes(data)
-                raw_files[f"gdelt_{name}.json"] = data
-                latest_pt = series[-1] if series else {}
-                results[name] = {
-                    "http_status": status,
-                    "points": len(series),
-                    "latest_date": latest_pt.get("date"),
-                    "latest_value": latest_pt.get("value"),
-                    "raw_sha256": sha256_bytes(data),
-                    "cache_used": False,
-                }
-                success_count += 1
-                fetched_live = True
-                break
-            except Exception as err:
-                last_err = err
-                if "429" in str(err) and attempt < 3:
-                    time.sleep(6.0 * (attempt + 1))
-                    continue
-                break
+        try:
+            data, _, status = http_get(url, timeout=15, max_retries=4)
+            payload = json.loads(data.decode("utf-8", "replace"))
+            series = payload.get("timeline", [{}])[0].get("data", [])
+            cache_path.write_bytes(data)
+            raw_files[f"gdelt_{name}.json"] = data
+            latest_pt = series[-1] if series else {}
+            results[name] = {
+                "http_status": status,
+                "points": len(series),
+                "latest_date": latest_pt.get("date"),
+                "latest_value": latest_pt.get("value"),
+                "raw_sha256": sha256_bytes(data),
+                "cache_used": False,
+            }
+            success_count += 1
+            fetched_live = True
+        except Exception as err:
+            last_err = err
 
         if not fetched_live:
             errors.append(f"{name}: {last_err}")

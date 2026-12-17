@@ -23,23 +23,66 @@ permissions:
   contents: read
 
 jobs:
+  select-platforms:
+    name: Select Target Platforms
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      platforms: ${{ steps.pick.outputs.platforms }}
+      has_platforms: ${{ steps.pick.outputs.has_platforms }}
+    steps:
+      - name: Build platform matrix JSON
+        id: pick
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PLATFORM: ${{ inputs.platform }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+
+          allowed = [
+              "noaa_cpc",
+              "wb_pink_sheet",
+              "fred",
+              "federal_register",
+              "gdelt",
+              "nasa_power",
+          ]
+          event_name = os.environ.get("EVENT_NAME", "")
+          inp = (os.environ.get("INPUT_PLATFORM") or "all").strip()
+
+          if event_name == "schedule" or inp == "all":
+              selected = allowed
+          elif inp in allowed:
+              selected = [inp]
+          else:
+              selected = []
+
+          out_path = os.environ["GITHUB_OUTPUT"]
+          with open(out_path, "a", encoding="utf-8") as fh:
+              fh.write(f"platforms={json.dumps(selected)}\n")
+              fh.write(f"has_platforms={'true' if selected else 'false'}\n")
+          print(f"Selected platforms ({event_name}/{inp}): {selected}")
+          PY
+
   ingest-isolated:
     name: Ingest ${{ matrix.platform }} (Isolated)
+    needs: select-platforms
+    if: ${{ needs.select-platforms.outputs.has_platforms == 'true' }}
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'schedule' || inputs.platform == 'all' || inputs.platform == matrix.platform }}
+    timeout-minutes: 30
+    concurrency:
+      group: ingestion-${{ matrix.platform }}
+      cancel-in-progress: false
     defaults:
       run:
         working-directory: cdc-chaos-repo
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
-        platform:
-          - noaa_cpc
-          - wb_pink_sheet
-          - fred
-          - federal_register
-          - gdelt
-          - nasa_power
+        platform: ${{ fromJSON(needs.select-platforms.outputs.platforms) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -59,16 +102,16 @@ jobs:
         continue-on-error: ${{ matrix.platform == 'gdelt' }}
         run: |
           set -o pipefail
-          python3 src/live_ingestion/ingest_platforms.py --platform ${{ matrix.platform }} | tee /tmp/ingest_${{ matrix.platform }}.json
+          python3 src/live_ingestion/ingest_platforms.py --platform "${{ matrix.platform }}" | tee "/tmp/ingest_${{ matrix.platform }}.json"
 
       - name: Verify LAST_GOOD status, non-imputation & Stage 3 As-Of (mode=live)
         id: verify
         continue-on-error: ${{ matrix.platform == 'gdelt' }}
         run: |
           set +e
-          node scripts/verify_live_ingestion_platform.mjs --platform ${{ matrix.platform }} > /tmp/verify_${{ matrix.platform }}.json
+          node scripts/verify_live_ingestion_platform.mjs --platform "${{ matrix.platform }}" > "/tmp/verify_${{ matrix.platform }}.json"
           rc=$?
-          cat /tmp/verify_${{ matrix.platform }}.json
+          cat "/tmp/verify_${{ matrix.platform }}.json"
           exit $rc
 
       - name: Publish per-platform workflow summary (pass or fail)
@@ -78,7 +121,7 @@ jobs:
           JOB_STATUS: ${{ steps.verify.outcome }}
           STEP_INGEST_OUTCOME: ${{ steps.ingest.outcome }}
           STEP_VERIFY_OUTCOME: ${{ steps.verify.outcome }}
-        run: node scripts/write_workflow_summary.mjs --kind live-ingest --platform ${{ matrix.platform }}
+        run: node scripts/write_workflow_summary.mjs --kind live-ingest --platform "${{ matrix.platform }}"
 
       - name: Upload per-platform verification report (pass or fail)
         if: always()
@@ -103,9 +146,10 @@ jobs:
 
   live-ingestion-summary:
     name: Publish Aggregate Live Ingestion Summary
-    needs: ingest-isolated
-    if: always()
+    needs: [select-platforms, ingest-isolated]
+    if: ${{ always() && needs.select-platforms.outputs.has_platforms == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
