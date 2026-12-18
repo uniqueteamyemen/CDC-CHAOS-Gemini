@@ -1,0 +1,283 @@
+{
+  "platform": "fred",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-904c6f20ba",
+  "raw_sha256": "904c6f20bad8030cf1119b5312d0176dfc8fef44a5598cde27325d44e8015efb",
+  "published_at": "2026-12-18T12:52:57Z",
+  "fetched_at": "2026-12-18T12:53:15Z",
+  "ingested_at": "2026-12-18T12:53:15Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "series": {
+    "DCOILBRENTEU": {
+      "role": "Brent crude spot ($/bbl); Reverse-Miner S_08",
+      "n_valid": 9152,
+      "latest_obs_date": "2026-12-15",
+      "latest_value": 83.33,
+      "raw_sha256": "b16b23733576dc65c71df36efd207561e9fdab89d0a0041780a59be987b4ba66",
+      "series_isolated": true
+    },
+    "VIXCLS": {
+      "role": "CBOE Volatility Index; Reverse-Miner S_03",
+      "n_valid": 9340,
+      "latest_obs_date": "2026-12-16",
+      "latest_value": 23.77,
+      "raw_sha256": "1824c70b159394a9c3b112002a244694d0d728dff1a4616758ef49af4768576b",
+      "series_isolated": true
+    },
+    "T10Y2Y": {
+      "role": "10Y-2Y Treasury spread; Reverse-Miner S_04",
+      "n_valid": 12633,
+      "latest_obs_date": "2026-12-17",
+      "latest_value": 0.18,
+      "raw_sha256": "0bc668ff54869debce06f89b815961fdae4a41004aa1dd0b79e4881f1556c192",
+      "series_isolated": true
+    },
+    "BAA10Y": {
+      "role": "Moody's Baa-10Y spread (1986+); Reverse-Miner S_05",
+      "n_valid": 10239,
+      "latest_obs_date": "2026-12-16",
+      "latest_value": 1.65,
+      "raw_sha256": "fd6fd65dbf62e2f7d51174fb917df409225932b4df00fc790f48af2e04ee687c",
+      "series_isolated": true
+    },
+    "BAMLH0A0HYM2": {
+      "role": "ICE BofA HY OAS (trailing 3y FRED cap; strictly separate from BAA10Y)",
+      "n_valid": 786,
+      "latest_obs_date": "2026-12-16",
+      "latest_value": 3.89,
+      "raw_sha256": "8fe7869a014022e90efde6421d3564ca1c55722aef37bba59c3ef074dc601da9",
+      "series_isolated": true
+    },
+    "NFCI": {
+      "role": "Chicago Fed NFCI (+4d release lag); Reverse-Miner S_06",
+      "n_valid": 2919,
+      "latest_obs_date": "2026-12-11",
+      "latest_value": -0.433,
+      "raw_sha256": "7b2d6517c007450856c0028ec4191571347c0335dd8bdf8443a31ef720bec886",
+      "series_isolated": true
+    },
+    "ICSA": {
+      "role": "Initial Jobless Claims (+4d release lag); Reverse-Miner S_07",
+      "n_valid": 3128,
+      "latest_obs_date": "2026-12-12",
+      "latest_value": 181000.0,
+      "raw_sha256": "453332d7b4e46a455b7f5144d39b1e033eb47425f144e4414ea158a3efdecf5a",
+      "series_isolated": true
+    },
+    "PNGASEUUSDM": {
+      "role": "IMF EU Natural Gas ($/MMBTU)",
+      "n_valid": 419,
+      "latest_obs_date": "2026-11-01",
+      "latest_value": 28.425,
+      "raw_sha256": "803a3e1a11c4f191bebc7c4e3fa5ec99d4a47c110d109a6a7226338c98b10ddc",
+      "series_isolated": true
+    },
+    "DHHNGSP": {
+      "role": "Henry Hub Natural Gas Spot ($/MMBTU)",
+      "n_valid": 5751,
+      "latest_obs_date": "2026-12-15",
+      "latest_value": 3.29,
+      "raw_sha256": "96419f65e8d63fd9b485cda55e2463f180b3a1a5c1b59580897420a6701d156a",
+      "series_isolated": true
+    },
+    "SP500": {
+      "role": "FRED S&P 500 (trailing 10y cap; never mixed into S_01 pre-2005 cal)",
+      "n_valid": 2512,
+      "latest_obs_date": "2026-12-16",
+      "latest_value": 6974.08,
+      "raw_sha256": "c9fc13fd8755e0284a2fb1f86e7bf47f266d84947b360f6354e0311fd4e80fb3",
+      "series_isolated": true
+    },
+    "YAHOO_GSPC": {
+      "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
+      "n_valid": 6781,
+      "latest_obs_date": "2026-12-17",
+      "latest_value": 7196.60009765625,
+      "raw_sha256": "782b0e35612596b4eb603df64b5ba2f0244c18f9a1b043bc5d76b42f45cc3fe0"
+    },
+    "YAHOO_GOLD": {
+      "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
+      "n_valid": 6602,
+      "latest_obs_date": "2026-12-18",
+      "latest_value": 3675.89990234375,
+      "raw_sha256": "2b2f74fa4d5e9db80c0964186f484a715716788f94c7f3cfb7880dda16e6200b"
+    }
+  },
+  "reading": {
+    "reverse_miner_v11_latest": {
+      "date": "2026-12-11",
+      "breadth": 2,
+      "state": "QUIET",
+      "stressed_layers": [
+        "S_07",
+        "S_08"
+      ],
+      "z_scores": {
+        "S_01": 1.263,
+        "S_02": -0.618,
+        "S_03": 0.717,
+        "S_04": 0.976,
+        "S_05": 1.059,
+        "S_06": -0.062,
+        "S_07": 1.738,
+        "S_08": 2.451
+      }
+    },
+    "reverse_miner_v11_last_8_weeks": [
+      {
+        "date": "2026-10-23",
+        "breadth": 0,
+        "state": "QUIET",
+        "stressed_layers": [],
+        "z_scores": {
+          "S_01": 0.149,
+          "S_02": -2.184,
+          "S_03": -0.262,
+          "S_04": 0.527,
+          "S_05": 0.326,
+          "S_06": 1.121,
+          "S_07": -0.594,
+          "S_08": 1.267
+        }
+      },
+      {
+        "date": "2026-10-30",
+        "breadth": 1,
+        "state": "QUIET",
+        "stressed_layers": [
+          "S_05"
+        ],
+        "z_scores": {
+          "S_01": 0.192,
+          "S_02": -1.458,
+          "S_03": -0.003,
+          "S_04": -0.708,
+          "S_05": 1.642,
+          "S_06": 1.121,
+          "S_07": -0.003,
+          "S_08": 1.168
+        }
+      },
+      {
+        "date": "2026-11-06",
+        "breadth": 3,
+        "state": "WATCH",
+        "stressed_layers": [
+          "S_02",
+          "S_03",
+          "S_08"
+        ],
+        "z_scores": {
+          "S_01": 1.061,
+          "S_02": 2.075,
+          "S_03": 2.795,
+          "S_04": 0.415,
+          "S_05": 0.825,
+          "S_06": 0.964,
+          "S_07": -0.487,
+          "S_08": 3.635
+        }
+      },
+      {
+        "date": "2026-11-13",
+        "breadth": 0,
+        "state": "WATCH",
+        "stressed_layers": [],
+        "z_scores": {
+          "S_01": -1.044,
+          "S_02": -2.434,
+          "S_03": -2.833,
+          "S_04": 0.976,
+          "S_05": -2.303,
+          "S_06": 0.964,
+          "S_07": 1.305,
+          "S_08": 0.497
+        }
+      },
+      {
+        "date": "2026-11-20",
+        "breadth": 3,
+        "state": "WATCH",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05"
+        ],
+        "z_scores": {
+          "S_01": 3.61,
+          "S_02": -5.041,
+          "S_03": 6.0,
+          "S_04": -0.147,
+          "S_05": 3.665,
+          "S_06": 0.648,
+          "S_07": -0.003,
+          "S_08": 0.463
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "breadth": 1,
+        "state": "WATCH",
+        "stressed_layers": [
+          "S_02"
+        ],
+        "z_scores": {
+          "S_01": -2.25,
+          "S_02": 1.611,
+          "S_03": -4.119,
+          "S_04": 0.527,
+          "S_05": -1.197,
+          "S_06": 0.648,
+          "S_07": -1.311,
+          "S_08": 1.298
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "breadth": 1,
+        "state": "QUIET",
+        "stressed_layers": [
+          "S_02"
+        ],
+        "z_scores": {
+          "S_01": -0.038,
+          "S_02": 1.808,
+          "S_03": -0.91,
+          "S_04": 0.415,
+          "S_05": 0.055,
+          "S_06": 0.254,
+          "S_07": -1.259,
+          "S_08": 0.552
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "breadth": 2,
+        "state": "QUIET",
+        "stressed_layers": [
+          "S_07",
+          "S_08"
+        ],
+        "z_scores": {
+          "S_01": 1.263,
+          "S_02": -0.618,
+          "S_03": 0.717,
+          "S_04": 0.976,
+          "S_05": 1.059,
+          "S_06": -0.062,
+          "S_07": 1.738,
+          "S_08": 2.451
+        }
+      }
+    ],
+    "baa10y_vs_bamlh0a0hym2_separated": true,
+    "yahoo_gspc_vs_fred_sp500_separated": true,
+    "brent_latest": 83.33,
+    "vix_latest": 23.77,
+    "henry_hub_latest": 3.29,
+    "eu_gas_latest": 28.425,
+    "baa10y_latest": 1.65,
+    "bamlh0a0hym2_latest": 3.89
+  }
+}

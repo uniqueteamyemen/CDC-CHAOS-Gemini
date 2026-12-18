@@ -1,11 +1,11 @@
 {
   "schema_version": "cdc-chaos-live-registry-v1",
-  "updated_at": "2026-12-16T16:54:56Z",
+  "updated_at": "2026-12-18T12:55:42Z",
   "platforms": {
     "noaa_cpc": {
       "platform": "noaa_cpc",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NOAA-2026-12-16-392084ced3",
+      "vintage_id": "VINTAGE-NOAA-2026-12-18-392084ced3",
       "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
       "file_sha256": {
         "detrend.nino34.ascii.txt": "6d07d63d9d621906f4ec5e8fc72af354d80b4c331ae8cc6da7f0719e253c6da0",
@@ -13,8 +13,8 @@
         "RONI.ascii.txt": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c"
       },
       "published_at": "2026-12-03T19:31:56Z",
-      "fetched_at": "2026-12-16T16:54:33Z",
-      "ingested_at": "2026-12-16T16:54:33Z",
+      "fetched_at": "2026-12-18T12:53:12Z",
+      "ingested_at": "2026-12-18T12:53:12Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "source_urls": {
@@ -29,15 +29,15 @@
         "latest_roni": "SON 2026 = 2.15",
         "nino34_rows": 924
       },
-      "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-16__392084ce",
+      "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-18__392084ce",
       "last_good": {
-        "vintage_id": "VINTAGE-NOAA-2026-12-16-392084ced3",
+        "vintage_id": "VINTAGE-NOAA-2026-12-18-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
         "published_at": "2026-12-03T19:31:56Z",
-        "fetched_at": "2026-12-16T16:54:33Z",
-        "ingested_at": "2026-12-16T16:54:33Z",
+        "fetched_at": "2026-12-18T12:53:12Z",
+        "ingested_at": "2026-12-18T12:53:12Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-16__392084ce",
+        "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-18__392084ce",
         "reading": {
           "latest_nino34_ym": "2026-11",
           "nino34_total_C": 29.53,
@@ -46,7 +46,7 @@
           "nino34_rows": 924
         }
       },
-      "last_attempt_at": "2026-12-16T16:54:33Z",
+      "last_attempt_at": "2026-12-18T12:53:12Z",
       "last_error": null
     },
     "wb_pink_sheet": {
@@ -55,8 +55,8 @@
       "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
       "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
       "published_at": "2026-12-02T20:08:47Z",
-      "fetched_at": "2026-12-16T16:54:34Z",
-      "ingested_at": "2026-12-16T16:54:34Z",
+      "fetched_at": "2026-12-18T12:52:53Z",
+      "ingested_at": "2026-12-18T12:52:53Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "resolved_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
@@ -71,15 +71,15 @@
           "DAP": 779.8
         }
       },
-      "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-16__d7a05495",
+      "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-18__d7a05495",
       "last_good": {
         "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
         "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
         "published_at": "2026-12-02T20:08:47Z",
-        "fetched_at": "2026-12-16T16:54:34Z",
-        "ingested_at": "2026-12-16T16:54:34Z",
+        "fetched_at": "2026-12-18T12:52:53Z",
+        "ingested_at": "2026-12-18T12:52:53Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-16__d7a05495",
+        "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-18__d7a05495",
         "reading": {
           "latest_reference_period": "2026M11",
           "prices_usd_mt": {
@@ -91,58 +91,58 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-16T16:54:34Z",
+      "last_attempt_at": "2026-12-18T12:52:53Z",
       "last_error": null
     },
     "fred": {
       "platform": "fred",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
-      "raw_sha256": "5c9750cc2344184f32186e61b7d9e7ec35e9f94843c5401ca376784e882f6a13",
-      "published_at": "2026-12-16T16:54:34Z",
-      "fetched_at": "2026-12-16T16:54:53Z",
-      "ingested_at": "2026-12-16T16:54:53Z",
+      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-904c6f20ba",
+      "raw_sha256": "904c6f20bad8030cf1119b5312d0176dfc8fef44a5598cde27325d44e8015efb",
+      "published_at": "2026-12-18T12:52:57Z",
+      "fetched_at": "2026-12-18T12:53:15Z",
+      "ingested_at": "2026-12-18T12:53:15Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "series": {
         "DCOILBRENTEU": {
           "role": "Brent crude spot ($/bbl); Reverse-Miner S_08",
-          "n_valid": 9147,
-          "latest_obs_date": "2026-12-08",
-          "latest_value": 101.36,
-          "raw_sha256": "382aad216be76e478fe62edf376d99a28ec19d6e8078e19e60b05abe1b0ad616",
+          "n_valid": 9152,
+          "latest_obs_date": "2026-12-15",
+          "latest_value": 83.33,
+          "raw_sha256": "b16b23733576dc65c71df36efd207561e9fdab89d0a0041780a59be987b4ba66",
           "series_isolated": true
         },
         "VIXCLS": {
           "role": "CBOE Volatility Index; Reverse-Miner S_03",
-          "n_valid": 9339,
-          "latest_obs_date": "2026-12-15",
-          "latest_value": 25.4,
-          "raw_sha256": "2f4632c8ce4e229f25489abbe7faeee9a9cf3dd2a810763128bfd86eded2fa6a",
+          "n_valid": 9340,
+          "latest_obs_date": "2026-12-16",
+          "latest_value": 23.77,
+          "raw_sha256": "1824c70b159394a9c3b112002a244694d0d728dff1a4616758ef49af4768576b",
           "series_isolated": true
         },
         "T10Y2Y": {
           "role": "10Y-2Y Treasury spread; Reverse-Miner S_04",
-          "n_valid": 12631,
-          "latest_obs_date": "2026-12-15",
-          "latest_value": 0.17,
-          "raw_sha256": "b5796bffb18834f83ee0a0e9b9e0a3363865a15399c21054d930b928e70ab3f7",
+          "n_valid": 12633,
+          "latest_obs_date": "2026-12-17",
+          "latest_value": 0.18,
+          "raw_sha256": "0bc668ff54869debce06f89b815961fdae4a41004aa1dd0b79e4881f1556c192",
           "series_isolated": true
         },
         "BAA10Y": {
           "role": "Moody's Baa-10Y spread (1986+); Reverse-Miner S_05",
-          "n_valid": 10237,
-          "latest_obs_date": "2026-12-14",
-          "latest_value": 1.62,
-          "raw_sha256": "6fe736a943694b9a8c9b63ff0d8e4309f4135ef4f03cbf93906dc7d37a1d20ee",
+          "n_valid": 10239,
+          "latest_obs_date": "2026-12-16",
+          "latest_value": 1.65,
+          "raw_sha256": "fd6fd65dbf62e2f7d51174fb917df409225932b4df00fc790f48af2e04ee687c",
           "series_isolated": true
         },
         "BAMLH0A0HYM2": {
           "role": "ICE BofA HY OAS (trailing 3y FRED cap; strictly separate from BAA10Y)",
-          "n_valid": 785,
-          "latest_obs_date": "2026-12-15",
-          "latest_value": 3.91,
-          "raw_sha256": "920ed9ed5b879553ad18823faee3184c01c603cae04b48dacb3cea19f3d8cb5e",
+          "n_valid": 786,
+          "latest_obs_date": "2026-12-16",
+          "latest_value": 3.89,
+          "raw_sha256": "8fe7869a014022e90efde6421d3564ca1c55722aef37bba59c3ef074dc601da9",
           "series_isolated": true
         },
         "NFCI": {
@@ -155,57 +155,60 @@
         },
         "ICSA": {
           "role": "Initial Jobless Claims (+4d release lag); Reverse-Miner S_07",
-          "n_valid": 3127,
-          "latest_obs_date": "2026-12-05",
-          "latest_value": 193000.0,
-          "raw_sha256": "4a373ee38cef839d33329fb5e0c99a8674ebdb110bc983d63762469bfb8e1c7d",
+          "n_valid": 3128,
+          "latest_obs_date": "2026-12-12",
+          "latest_value": 181000.0,
+          "raw_sha256": "453332d7b4e46a455b7f5144d39b1e033eb47425f144e4414ea158a3efdecf5a",
           "series_isolated": true
         },
         "PNGASEUUSDM": {
           "role": "IMF EU Natural Gas ($/MMBTU)",
-          "n_valid": 418,
-          "latest_obs_date": "2026-10-01",
-          "latest_value": 28.626,
-          "raw_sha256": "d6a1aca486d8a22e0b843e4656200d4b128715f0bf99d094e1c68f9d8db1f44b",
+          "n_valid": 419,
+          "latest_obs_date": "2026-11-01",
+          "latest_value": 28.425,
+          "raw_sha256": "803a3e1a11c4f191bebc7c4e3fa5ec99d4a47c110d109a6a7226338c98b10ddc",
           "series_isolated": true
         },
         "DHHNGSP": {
           "role": "Henry Hub Natural Gas Spot ($/MMBTU)",
-          "n_valid": 5746,
-          "latest_obs_date": "2026-12-08",
-          "latest_value": 3.09,
-          "raw_sha256": "7038dd69ea59fe7bd15091d75811f60ae89ca0d7bd6cbd5fd4985937b66e7ba6",
+          "n_valid": 5751,
+          "latest_obs_date": "2026-12-15",
+          "latest_value": 3.29,
+          "raw_sha256": "96419f65e8d63fd9b485cda55e2463f180b3a1a5c1b59580897420a6701d156a",
           "series_isolated": true
         },
         "SP500": {
           "role": "FRED S&P 500 (trailing 10y cap; never mixed into S_01 pre-2005 cal)",
           "n_valid": 2512,
-          "latest_obs_date": "2026-12-15",
-          "latest_value": 6893.46,
-          "raw_sha256": "f3a953d2d8ecff66c9766b212bfb8f28e24afcc1cbe0e9224be0ded92ab5d4c2",
+          "latest_obs_date": "2026-12-16",
+          "latest_value": 6974.08,
+          "raw_sha256": "c9fc13fd8755e0284a2fb1f86e7bf47f266d84947b360f6354e0311fd4e80fb3",
           "series_isolated": true
         },
         "YAHOO_GSPC": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
-          "n_valid": 6780,
-          "latest_obs_date": "2026-12-16",
-          "latest_value": 6930.56982421875,
-          "raw_sha256": "7697f02cc2020f176af81cf75c4ec980e1e3030fd856440c8f9df942569bc9f0"
+          "n_valid": 6781,
+          "latest_obs_date": "2026-12-17",
+          "latest_value": 7196.60009765625,
+          "raw_sha256": "782b0e35612596b4eb603df64b5ba2f0244c18f9a1b043bc5d76b42f45cc3fe0"
         },
         "YAHOO_GOLD": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
-          "n_valid": 6600,
-          "latest_obs_date": "2026-12-16",
-          "latest_value": 3638.699951171875,
-          "raw_sha256": "6985be5208d7df9e70e35cb300e13ec9985c1d3009ea71889363e77c49742c20"
+          "n_valid": 6602,
+          "latest_obs_date": "2026-12-18",
+          "latest_value": 3675.89990234375,
+          "raw_sha256": "2b2f74fa4d5e9db80c0964186f484a715716788f94c7f3cfb7880dda16e6200b"
         }
       },
       "reading": {
         "reverse_miner_v11_latest": {
           "date": "2026-12-11",
-          "breadth": 0,
+          "breadth": 2,
           "state": "QUIET",
-          "stressed_layers": [],
+          "stressed_layers": [
+            "S_07",
+            "S_08"
+          ],
           "z_scores": {
             "S_01": 1.263,
             "S_02": -0.618,
@@ -213,8 +216,8 @@
             "S_04": 0.976,
             "S_05": 1.059,
             "S_06": -0.062,
-            "S_07": 1.497,
-            "S_08": 0.784
+            "S_07": 1.738,
+            "S_08": 2.451
           }
         },
         "reverse_miner_v11_last_8_weeks": [
@@ -346,9 +349,12 @@
           },
           {
             "date": "2026-12-11",
-            "breadth": 0,
+            "breadth": 2,
             "state": "QUIET",
-            "stressed_layers": [],
+            "stressed_layers": [
+              "S_07",
+              "S_08"
+            ],
             "z_scores": {
               "S_01": 1.263,
               "S_02": -0.618,
@@ -356,35 +362,38 @@
               "S_04": 0.976,
               "S_05": 1.059,
               "S_06": -0.062,
-              "S_07": 1.497,
-              "S_08": 0.784
+              "S_07": 1.738,
+              "S_08": 2.451
             }
           }
         ],
         "baa10y_vs_bamlh0a0hym2_separated": true,
         "yahoo_gspc_vs_fred_sp500_separated": true,
-        "brent_latest": 101.36,
-        "vix_latest": 25.4,
-        "henry_hub_latest": 3.09,
-        "eu_gas_latest": 28.626,
-        "baa10y_latest": 1.62,
-        "bamlh0a0hym2_latest": 3.91
+        "brent_latest": 83.33,
+        "vix_latest": 23.77,
+        "henry_hub_latest": 3.29,
+        "eu_gas_latest": 28.425,
+        "baa10y_latest": 1.65,
+        "bamlh0a0hym2_latest": 3.89
       },
-      "snapshot_dir": "runs/live_vintages/fred/2026-12-16__5c9750cc",
+      "snapshot_dir": "runs/live_vintages/fred/2026-12-18__904c6f20",
       "last_good": {
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-5c9750cc23",
-        "raw_sha256": "5c9750cc2344184f32186e61b7d9e7ec35e9f94843c5401ca376784e882f6a13",
-        "published_at": "2026-12-16T16:54:34Z",
-        "fetched_at": "2026-12-16T16:54:53Z",
-        "ingested_at": "2026-12-16T16:54:53Z",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-904c6f20ba",
+        "raw_sha256": "904c6f20bad8030cf1119b5312d0176dfc8fef44a5598cde27325d44e8015efb",
+        "published_at": "2026-12-18T12:52:57Z",
+        "fetched_at": "2026-12-18T12:53:15Z",
+        "ingested_at": "2026-12-18T12:53:15Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/fred/2026-12-16__5c9750cc",
+        "snapshot_dir": "runs/live_vintages/fred/2026-12-18__904c6f20",
         "reading": {
           "reverse_miner_v11_latest": {
             "date": "2026-12-11",
-            "breadth": 0,
+            "breadth": 2,
             "state": "QUIET",
-            "stressed_layers": [],
+            "stressed_layers": [
+              "S_07",
+              "S_08"
+            ],
             "z_scores": {
               "S_01": 1.263,
               "S_02": -0.618,
@@ -392,8 +401,8 @@
               "S_04": 0.976,
               "S_05": 1.059,
               "S_06": -0.062,
-              "S_07": 1.497,
-              "S_08": 0.784
+              "S_07": 1.738,
+              "S_08": 2.451
             }
           },
           "reverse_miner_v11_last_8_weeks": [
@@ -525,9 +534,12 @@
             },
             {
               "date": "2026-12-11",
-              "breadth": 0,
+              "breadth": 2,
               "state": "QUIET",
-              "stressed_layers": [],
+              "stressed_layers": [
+                "S_07",
+                "S_08"
+              ],
               "z_scores": {
                 "S_01": 1.263,
                 "S_02": -0.618,
@@ -535,138 +547,138 @@
                 "S_04": 0.976,
                 "S_05": 1.059,
                 "S_06": -0.062,
-                "S_07": 1.497,
-                "S_08": 0.784
+                "S_07": 1.738,
+                "S_08": 2.451
               }
             }
           ],
           "baa10y_vs_bamlh0a0hym2_separated": true,
           "yahoo_gspc_vs_fred_sp500_separated": true,
-          "brent_latest": 101.36,
-          "vix_latest": 25.4,
-          "henry_hub_latest": 3.09,
-          "eu_gas_latest": 28.626,
-          "baa10y_latest": 1.62,
-          "bamlh0a0hym2_latest": 3.91
+          "brent_latest": 83.33,
+          "vix_latest": 23.77,
+          "henry_hub_latest": 3.29,
+          "eu_gas_latest": 28.425,
+          "baa10y_latest": 1.65,
+          "bamlh0a0hym2_latest": 3.89
         }
       },
-      "last_attempt_at": "2026-12-16T16:54:53Z",
+      "last_attempt_at": "2026-12-18T12:53:15Z",
       "last_error": null
     },
     "federal_register": {
       "platform": "federal_register",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FEDREG-2026-12-16-3d6b162e77",
-      "raw_sha256": "3d6b162e77b244d17cd4fc464b3d6a8febee5b07f4c7020f01e7a6117d658700",
+      "vintage_id": "VINTAGE-FEDREG-2026-12-18-611d7794f2",
+      "raw_sha256": "611d7794f2387d17db786738ef86c3f9deec50fa5ce6296672880f762dd98a13",
       "file_sha256": {
         "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
         "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
         "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
-        "tariff_sanction_all": "02fe07f0e36910ffe2e204ca18867017813f8da62c55116dcfb1f85ea0814477",
-        "latest_relevant_docs": "014b8074e63f6339d22ad018009ec9fdf6a04a186313bc418627a5a3c2e0f65e"
+        "tariff_sanction_all": "c3c0e6946202f4dd1272cca5e96b258b3e5954d5c0ff7a22db796bb3e2f01d57",
+        "latest_relevant_docs": "349461aef3a7a233f5af219772e2e21998c1342fa35d178af712d1ed1388b288"
       },
-      "published_at": "2026-12-16T00:00:00Z",
-      "fetched_at": "2026-12-16T16:54:54Z",
-      "ingested_at": "2026-12-16T16:54:54Z",
+      "published_at": "2026-12-18T00:00:00Z",
+      "fetched_at": "2026-12-18T12:53:08Z",
+      "ingested_at": "2026-12-18T12:53:08Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
-        "latest_publication_date": "2026-12-16",
+        "latest_publication_date": "2026-12-18",
         "recent_docs_count": 20,
         "biofuel_months": 396,
         "tariff_sanction_months": 396,
         "latest_doc_sample": [
           {
-            "document_number": "2026-25624",
+            "document_number": "2026-25841",
             "type": "Notice",
-            "publication_date": "2026-12-16",
-            "effective_on": null,
-            "title": "Strontium Chromate From Austria: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+            "publication_date": "2026-12-18",
+            "effective_on": "2027-01-01",
+            "title": "340B Drug Pricing Program: Interpretation of Section 340B(a)(4)(K) of the Public Health Service Act Regarding Certain Sexually Transmitted Disease and Tuberculosis Clinics; Request for Comments"
           },
           {
-            "document_number": "2026-25623",
+            "document_number": "2026-25839",
             "type": "Notice",
-            "publication_date": "2026-12-16",
+            "publication_date": "2026-12-18",
             "effective_on": null,
-            "title": "Certain Softwood Lumber Products From Canada: Notice of Panel Decision Not in Harmony With Final Affirmative Antidumping Duty Determination Decision; Notice of Amended Final Determination; Notice of Amended Order"
+            "title": "Certain Non-Refillable Steel Cylinders From India: Final Results of Antidumping Duty Administrative Review; 2023-2025"
           },
           {
-            "document_number": "2026-25622",
+            "document_number": "2026-25837",
             "type": "Notice",
-            "publication_date": "2026-12-16",
+            "publication_date": "2026-12-18",
             "effective_on": null,
-            "title": "Passenger Vehicle and Light Truck Tires From the Socialist Republic of Vietnam: Final Results of the Countervailing Duty Administrative Review; 2024"
+            "title": "Certain Superabsorbent Polymers From the Republic of Korea: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
           },
           {
-            "document_number": "2026-25621",
+            "document_number": "2026-25835",
             "type": "Notice",
-            "publication_date": "2026-12-16",
+            "publication_date": "2026-12-18",
             "effective_on": null,
-            "title": "Certain Aluminum Foil From the Sultanate of Oman: Preliminary Results of Countervailing Duty Administrative Review; 2024"
+            "title": "Certain Aluminum Foil From the Republic of T\u00fcrkiye: Amended Final Results of Antidumping Duty Administrative Review; 2023-2024"
           },
           {
-            "document_number": "2026-25605",
+            "document_number": "2026-25834",
             "type": "Notice",
-            "publication_date": "2026-12-16",
+            "publication_date": "2026-12-18",
             "effective_on": null,
-            "title": "Sunshine Act Meetings; Open Commission Meeting Thursday, December 17, 2026"
+            "title": "Strontium Chromate From Austria: Amended Final Results of Antidumping Duty Administrative Review; 2023-2024"
           }
         ]
       },
-      "snapshot_dir": "runs/live_vintages/federal_register/2026-12-16__3d6b162e",
+      "snapshot_dir": "runs/live_vintages/federal_register/2026-12-18__611d7794",
       "last_good": {
-        "vintage_id": "VINTAGE-FEDREG-2026-12-16-3d6b162e77",
-        "raw_sha256": "3d6b162e77b244d17cd4fc464b3d6a8febee5b07f4c7020f01e7a6117d658700",
-        "published_at": "2026-12-16T00:00:00Z",
-        "fetched_at": "2026-12-16T16:54:54Z",
-        "ingested_at": "2026-12-16T16:54:54Z",
+        "vintage_id": "VINTAGE-FEDREG-2026-12-18-611d7794f2",
+        "raw_sha256": "611d7794f2387d17db786738ef86c3f9deec50fa5ce6296672880f762dd98a13",
+        "published_at": "2026-12-18T00:00:00Z",
+        "fetched_at": "2026-12-18T12:53:08Z",
+        "ingested_at": "2026-12-18T12:53:08Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/federal_register/2026-12-16__3d6b162e",
+        "snapshot_dir": "runs/live_vintages/federal_register/2026-12-18__611d7794",
         "reading": {
-          "latest_publication_date": "2026-12-16",
+          "latest_publication_date": "2026-12-18",
           "recent_docs_count": 20,
           "biofuel_months": 396,
           "tariff_sanction_months": 396,
           "latest_doc_sample": [
             {
-              "document_number": "2026-25624",
+              "document_number": "2026-25841",
               "type": "Notice",
-              "publication_date": "2026-12-16",
-              "effective_on": null,
-              "title": "Strontium Chromate From Austria: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+              "publication_date": "2026-12-18",
+              "effective_on": "2027-01-01",
+              "title": "340B Drug Pricing Program: Interpretation of Section 340B(a)(4)(K) of the Public Health Service Act Regarding Certain Sexually Transmitted Disease and Tuberculosis Clinics; Request for Comments"
             },
             {
-              "document_number": "2026-25623",
+              "document_number": "2026-25839",
               "type": "Notice",
-              "publication_date": "2026-12-16",
+              "publication_date": "2026-12-18",
               "effective_on": null,
-              "title": "Certain Softwood Lumber Products From Canada: Notice of Panel Decision Not in Harmony With Final Affirmative Antidumping Duty Determination Decision; Notice of Amended Final Determination; Notice of Amended Order"
+              "title": "Certain Non-Refillable Steel Cylinders From India: Final Results of Antidumping Duty Administrative Review; 2023-2025"
             },
             {
-              "document_number": "2026-25622",
+              "document_number": "2026-25837",
               "type": "Notice",
-              "publication_date": "2026-12-16",
+              "publication_date": "2026-12-18",
               "effective_on": null,
-              "title": "Passenger Vehicle and Light Truck Tires From the Socialist Republic of Vietnam: Final Results of the Countervailing Duty Administrative Review; 2024"
+              "title": "Certain Superabsorbent Polymers From the Republic of Korea: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
             },
             {
-              "document_number": "2026-25621",
+              "document_number": "2026-25835",
               "type": "Notice",
-              "publication_date": "2026-12-16",
+              "publication_date": "2026-12-18",
               "effective_on": null,
-              "title": "Certain Aluminum Foil From the Sultanate of Oman: Preliminary Results of Countervailing Duty Administrative Review; 2024"
+              "title": "Certain Aluminum Foil From the Republic of T\u00fcrkiye: Amended Final Results of Antidumping Duty Administrative Review; 2023-2024"
             },
             {
-              "document_number": "2026-25605",
+              "document_number": "2026-25834",
               "type": "Notice",
-              "publication_date": "2026-12-16",
+              "publication_date": "2026-12-18",
               "effective_on": null,
-              "title": "Sunshine Act Meetings; Open Commission Meeting Thursday, December 17, 2026"
+              "title": "Strontium Chromate From Austria: Amended Final Results of Antidumping Duty Administrative Review; 2023-2024"
             }
           ]
         }
       },
-      "last_attempt_at": "2026-12-16T16:54:54Z",
+      "last_attempt_at": "2026-12-18T12:53:08Z",
       "last_error": null
     },
     "gdelt": {
@@ -756,11 +768,11 @@
       "role": "PHYSICAL_WITNESS_ONLY",
       "in_ols_equation": false,
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NASA-POWER-2026-11-810230cab8",
-      "raw_sha256": "810230cab80ba813c23156800bf770cbecd52c3e3267c0125767711d9ac90892",
-      "published_at": "2026-12-13T00:00:00Z",
-      "fetched_at": "2026-12-16T16:54:56Z",
-      "ingested_at": "2026-12-16T16:54:56Z",
+      "vintage_id": "VINTAGE-NASA-POWER-2026-11-20f598ba93",
+      "raw_sha256": "20f598ba93af1d3f24bcf019529d957fe73c9e60ff789ae1c62cb99c81e3db8e",
+      "published_at": "2026-12-15T00:00:00Z",
+      "fetched_at": "2026-12-18T12:53:30Z",
+      "ingested_at": "2026-12-18T12:53:30Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -773,7 +785,7 @@
         ],
         "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
         "is_imputed": false,
-        "ingested_at": "2026-12-16T16:54:56Z",
+        "ingested_at": "2026-12-18T12:53:30Z",
         "monthly_clean_belt_latest": {
           "reference_period": "2026-11",
           "precip_mm_day": 15.863,
@@ -783,22 +795,22 @@
           "temp_z": 2.167
         },
         "daily_recent_10d": {
-          "window": "2026-12-04..2026-12-13",
-          "latest_day": "2026-12-13",
-          "mean_precip_mm_day": 9.441,
-          "mean_root_wetness": 0.8793,
-          "mean_tmax_C": 29.89
+          "window": "2026-12-06..2026-12-15",
+          "latest_day": "2026-12-15",
+          "mean_precip_mm_day": 9.18,
+          "mean_root_wetness": 0.876,
+          "mean_tmax_C": 29.94
         }
       },
-      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-16__810230ca",
+      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-18__20f598ba",
       "last_good": {
-        "vintage_id": "VINTAGE-NASA-POWER-2026-11-810230cab8",
-        "raw_sha256": "810230cab80ba813c23156800bf770cbecd52c3e3267c0125767711d9ac90892",
-        "published_at": "2026-12-13T00:00:00Z",
-        "fetched_at": "2026-12-16T16:54:56Z",
-        "ingested_at": "2026-12-16T16:54:56Z",
+        "vintage_id": "VINTAGE-NASA-POWER-2026-11-20f598ba93",
+        "raw_sha256": "20f598ba93af1d3f24bcf019529d957fe73c9e60ff789ae1c62cb99c81e3db8e",
+        "published_at": "2026-12-15T00:00:00Z",
+        "fetched_at": "2026-12-18T12:53:30Z",
+        "ingested_at": "2026-12-18T12:53:30Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-16__810230ca",
+        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-18__20f598ba",
         "reading": {
           "role": "PHYSICAL_WITNESS_ONLY",
           "in_ols_equation": false,
@@ -809,7 +821,7 @@
           ],
           "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
           "is_imputed": false,
-          "ingested_at": "2026-12-16T16:54:56Z",
+          "ingested_at": "2026-12-18T12:53:30Z",
           "monthly_clean_belt_latest": {
             "reference_period": "2026-11",
             "precip_mm_day": 15.863,
@@ -819,15 +831,15 @@
             "temp_z": 2.167
           },
           "daily_recent_10d": {
-            "window": "2026-12-04..2026-12-13",
-            "latest_day": "2026-12-13",
-            "mean_precip_mm_day": 9.441,
-            "mean_root_wetness": 0.8793,
-            "mean_tmax_C": 29.89
+            "window": "2026-12-06..2026-12-15",
+            "latest_day": "2026-12-15",
+            "mean_precip_mm_day": 9.18,
+            "mean_root_wetness": 0.876,
+            "mean_tmax_C": 29.94
           }
         }
       },
-      "last_attempt_at": "2026-12-16T16:54:56Z",
+      "last_attempt_at": "2026-12-18T12:53:30Z",
       "last_error": null
     }
   },
@@ -854,7 +866,7 @@
       "BAMLH0A0HYM2 (3y) & FRED SP500 (10y) truncated by upstream; kept strictly isolated from pre-2005 calibration."
     ],
     "transition": [
-      "Reverse-Miner v1.1 live weekly transition: 2026-11-27 WATCH (1/8 S_02) -> 2026-12-11 QUIET (0/8).",
+      "Reverse-Miner v1.1 live weekly transition: 2026-11-27 WATCH (1/8 S_02) -> 2026-12-11 QUIET (2/8).",
       "WB Pink Sheet rotated cleanly to -0050012026 (2026M11)."
     ]
   }
