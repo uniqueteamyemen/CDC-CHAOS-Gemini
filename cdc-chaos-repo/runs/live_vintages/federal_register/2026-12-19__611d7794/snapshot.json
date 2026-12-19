@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-18-611d7794f2",
+  "raw_sha256": "611d7794f2387d17db786738ef86c3f9deec50fa5ce6296672880f762dd98a13",
+  "file_sha256": {
+    "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
+    "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
+    "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+    "tariff_sanction_all": "c3c0e6946202f4dd1272cca5e96b258b3e5954d5c0ff7a22db796bb3e2f01d57",
+    "latest_relevant_docs": "349461aef3a7a233f5af219772e2e21998c1342fa35d178af712d1ed1388b288"
+  },
+  "published_at": "2026-12-18T00:00:00Z",
+  "fetched_at": "2026-12-19T01:26:28Z",
+  "ingested_at": "2026-12-19T01:26:28Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-18",
+    "recent_docs_count": 20,
+    "biofuel_months": 396,
+    "tariff_sanction_months": 396,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-25841",
+        "type": "Notice",
+        "publication_date": "2026-12-18",
+        "effective_on": "2027-01-01",
+        "title": "340B Drug Pricing Program: Interpretation of Section 340B(a)(4)(K) of the Public Health Service Act Regarding Certain Sexually Transmitted Disease and Tuberculosis Clinics; Request for Comments"
+      },
+      {
+        "document_number": "2026-25839",
+        "type": "Notice",
+        "publication_date": "2026-12-18",
+        "effective_on": null,
+        "title": "Certain Non-Refillable Steel Cylinders From India: Final Results of Antidumping Duty Administrative Review; 2023-2025"
+      },
+      {
+        "document_number": "2026-25837",
+        "type": "Notice",
+        "publication_date": "2026-12-18",
+        "effective_on": null,
+        "title": "Certain Superabsorbent Polymers From the Republic of Korea: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+      },
+      {
+        "document_number": "2026-25835",
+        "type": "Notice",
+        "publication_date": "2026-12-18",
+        "effective_on": null,
+        "title": "Certain Aluminum Foil From the Republic of T\u00fcrkiye: Amended Final Results of Antidumping Duty Administrative Review; 2023-2024"
+      },
+      {
+        "document_number": "2026-25834",
+        "type": "Notice",
+        "publication_date": "2026-12-18",
+        "effective_on": null,
+        "title": "Strontium Chromate From Austria: Amended Final Results of Antidumping Duty Administrative Review; 2023-2024"
+      }
+    ]
+  }
+}

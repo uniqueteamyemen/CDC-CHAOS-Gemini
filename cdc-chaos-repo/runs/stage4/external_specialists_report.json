@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-external-specialists-v1",
-  "generated_at": "2026-12-19T00:44:48Z",
+  "generated_at": "2026-12-19T01:29:20Z",
   "is_imputed": false,
   "core_principle": "CONSUME_SPECIALIST_OUTPUTS_NO_REINVENTION_NO_UNPROVEN_ASSUMPTIONS",
   "download_audit": {

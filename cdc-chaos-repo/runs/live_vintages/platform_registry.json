@@ -1,11 +1,11 @@
 {
   "schema_version": "cdc-chaos-live-registry-v1",
-  "updated_at": "2026-12-18T12:55:42Z",
+  "updated_at": "2026-12-19T01:28:09Z",
   "platforms": {
     "noaa_cpc": {
       "platform": "noaa_cpc",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NOAA-2026-12-18-392084ced3",
+      "vintage_id": "VINTAGE-NOAA-2026-12-19-392084ced3",
       "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
       "file_sha256": {
         "detrend.nino34.ascii.txt": "6d07d63d9d621906f4ec5e8fc72af354d80b4c331ae8cc6da7f0719e253c6da0",
@@ -13,8 +13,8 @@
         "RONI.ascii.txt": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c"
       },
       "published_at": "2026-12-03T19:31:56Z",
-      "fetched_at": "2026-12-18T12:53:12Z",
-      "ingested_at": "2026-12-18T12:53:12Z",
+      "fetched_at": "2026-12-19T01:26:19Z",
+      "ingested_at": "2026-12-19T01:26:19Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "source_urls": {
@@ -29,15 +29,15 @@
         "latest_roni": "SON 2026 = 2.15",
         "nino34_rows": 924
       },
-      "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-18__392084ce",
+      "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-19__392084ce",
       "last_good": {
-        "vintage_id": "VINTAGE-NOAA-2026-12-18-392084ced3",
+        "vintage_id": "VINTAGE-NOAA-2026-12-19-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
         "published_at": "2026-12-03T19:31:56Z",
-        "fetched_at": "2026-12-18T12:53:12Z",
-        "ingested_at": "2026-12-18T12:53:12Z",
+        "fetched_at": "2026-12-19T01:26:19Z",
+        "ingested_at": "2026-12-19T01:26:19Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-18__392084ce",
+        "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-19__392084ce",
         "reading": {
           "latest_nino34_ym": "2026-11",
           "nino34_total_C": 29.53,
@@ -46,7 +46,7 @@
           "nino34_rows": 924
         }
       },
-      "last_attempt_at": "2026-12-18T12:53:12Z",
+      "last_attempt_at": "2026-12-19T01:26:19Z",
       "last_error": null
     },
     "wb_pink_sheet": {
@@ -55,8 +55,8 @@
       "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
       "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
       "published_at": "2026-12-02T20:08:47Z",
-      "fetched_at": "2026-12-18T12:52:53Z",
-      "ingested_at": "2026-12-18T12:52:53Z",
+      "fetched_at": "2026-12-19T01:26:15Z",
+      "ingested_at": "2026-12-19T01:26:15Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "resolved_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
@@ -71,15 +71,15 @@
           "DAP": 779.8
         }
       },
-      "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-18__d7a05495",
+      "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-19__d7a05495",
       "last_good": {
         "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
         "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
         "published_at": "2026-12-02T20:08:47Z",
-        "fetched_at": "2026-12-18T12:52:53Z",
-        "ingested_at": "2026-12-18T12:52:53Z",
+        "fetched_at": "2026-12-19T01:26:15Z",
+        "ingested_at": "2026-12-19T01:26:15Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-18__d7a05495",
+        "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-19__d7a05495",
         "reading": {
           "latest_reference_period": "2026M11",
           "prices_usd_mt": {
@@ -91,7 +91,7 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-18T12:52:53Z",
+      "last_attempt_at": "2026-12-19T01:26:15Z",
       "last_error": null
     },
     "fred": {
@@ -578,8 +578,8 @@
         "latest_relevant_docs": "349461aef3a7a233f5af219772e2e21998c1342fa35d178af712d1ed1388b288"
       },
       "published_at": "2026-12-18T00:00:00Z",
-      "fetched_at": "2026-12-18T12:53:08Z",
-      "ingested_at": "2026-12-18T12:53:08Z",
+      "fetched_at": "2026-12-19T01:26:28Z",
+      "ingested_at": "2026-12-19T01:26:28Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -625,15 +625,15 @@
           }
         ]
       },
-      "snapshot_dir": "runs/live_vintages/federal_register/2026-12-18__611d7794",
+      "snapshot_dir": "runs/live_vintages/federal_register/2026-12-19__611d7794",
       "last_good": {
         "vintage_id": "VINTAGE-FEDREG-2026-12-18-611d7794f2",
         "raw_sha256": "611d7794f2387d17db786738ef86c3f9deec50fa5ce6296672880f762dd98a13",
         "published_at": "2026-12-18T00:00:00Z",
-        "fetched_at": "2026-12-18T12:53:08Z",
-        "ingested_at": "2026-12-18T12:53:08Z",
+        "fetched_at": "2026-12-19T01:26:28Z",
+        "ingested_at": "2026-12-19T01:26:28Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/federal_register/2026-12-18__611d7794",
+        "snapshot_dir": "runs/live_vintages/federal_register/2026-12-19__611d7794",
         "reading": {
           "latest_publication_date": "2026-12-18",
           "recent_docs_count": 20,
@@ -678,34 +678,34 @@
           ]
         }
       },
-      "last_attempt_at": "2026-12-18T12:53:08Z",
+      "last_attempt_at": "2026-12-19T01:26:28Z",
       "last_error": null
     },
     "gdelt": {
       "platform": "gdelt",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-GDELT-2026-12-16-585ea37bf0",
-      "raw_sha256": "585ea37bf00409e7d2f20dca623b7133981f47743ec69bc786d005889a285727",
-      "published_at": "2026-12-16T15:22:09Z",
-      "fetched_at": "2026-12-16T15:22:55Z",
-      "ingested_at": "2026-12-16T15:22:55Z",
-      "reconstructed_at": "2026-12-16T15:22:55Z",
+      "vintage_id": "VINTAGE-GDELT-2026-12-19-ef08b7d618",
+      "raw_sha256": "ef08b7d618c6fa8470f766649382ca2c2a7cf95204767ba5efaf9a4c4c549dc4",
+      "published_at": "2026-12-19T01:26:35Z",
+      "fetched_at": "2026-12-19T01:27:52Z",
+      "ingested_at": "2026-12-19T01:27:52Z",
+      "reconstructed_at": "2026-12-19T01:27:52Z",
       "is_imputed": false,
       "queries": {
         "fertwheat": {
           "http_status": 200,
-          "points": 39,
-          "latest_date": "20261213T000000Z",
-          "latest_value": 2,
-          "raw_sha256": "6d474b34b4d80daf24aca05b9e2b4e3eeb3c836b3eb90e450db35065d445ee88",
+          "points": 44,
+          "latest_date": "20261219T000000Z",
+          "latest_value": 1,
+          "raw_sha256": "4c267455ec7a2bf7ae0c5eb4a54f92417691f14499e51502b95d9868bf49796d",
           "cache_used": false
         },
         "palm_el_nino": {
           "http_status": 200,
-          "points": 39,
-          "latest_date": "20261213T000000Z",
+          "points": 44,
+          "latest_date": "20261219T000000Z",
           "latest_value": 0,
-          "raw_sha256": "2f4a6d5167582634fe87ac767f44d79c06a5794e59bada9af7ff6c465bd58954",
+          "raw_sha256": "e66837cbf18ec6ef42d524f3956467c1b9b40b5594ec9dbc673b06b649bb508e",
           "cache_used": false
         }
       },
@@ -715,52 +715,52 @@
         "total_queries": 2,
         "fertwheat_latest": {
           "http_status": 200,
-          "points": 39,
-          "latest_date": "20261213T000000Z",
-          "latest_value": 2,
-          "raw_sha256": "6d474b34b4d80daf24aca05b9e2b4e3eeb3c836b3eb90e450db35065d445ee88",
+          "points": 44,
+          "latest_date": "20261219T000000Z",
+          "latest_value": 1,
+          "raw_sha256": "4c267455ec7a2bf7ae0c5eb4a54f92417691f14499e51502b95d9868bf49796d",
           "cache_used": false
         },
         "palm_el_nino_latest": {
           "http_status": 200,
-          "points": 39,
-          "latest_date": "20261213T000000Z",
+          "points": 44,
+          "latest_date": "20261219T000000Z",
           "latest_value": 0,
-          "raw_sha256": "2f4a6d5167582634fe87ac767f44d79c06a5794e59bada9af7ff6c465bd58954",
+          "raw_sha256": "e66837cbf18ec6ef42d524f3956467c1b9b40b5594ec9dbc673b06b649bb508e",
           "cache_used": false
         }
       },
-      "snapshot_dir": "runs/live_vintages/gdelt/2026-12-16__585ea37b",
+      "snapshot_dir": "runs/live_vintages/gdelt/2026-12-19__ef08b7d6",
       "last_good": {
-        "vintage_id": "VINTAGE-GDELT-2026-12-16-585ea37bf0",
-        "raw_sha256": "585ea37bf00409e7d2f20dca623b7133981f47743ec69bc786d005889a285727",
-        "published_at": "2026-12-16T15:22:09Z",
-        "fetched_at": "2026-12-16T15:22:55Z",
-        "ingested_at": "2026-12-16T15:22:55Z",
-        "reconstructed_at": "2026-12-16T15:22:55Z",
-        "snapshot_dir": "runs/live_vintages/gdelt/2026-12-16__585ea37b",
+        "vintage_id": "VINTAGE-GDELT-2026-12-19-ef08b7d618",
+        "raw_sha256": "ef08b7d618c6fa8470f766649382ca2c2a7cf95204767ba5efaf9a4c4c549dc4",
+        "published_at": "2026-12-19T01:26:35Z",
+        "fetched_at": "2026-12-19T01:27:52Z",
+        "ingested_at": "2026-12-19T01:27:52Z",
+        "reconstructed_at": "2026-12-19T01:27:52Z",
+        "snapshot_dir": "runs/live_vintages/gdelt/2026-12-19__ef08b7d6",
         "reading": {
           "succeeded_queries": 2,
           "total_queries": 2,
           "fertwheat_latest": {
             "http_status": 200,
-            "points": 39,
-            "latest_date": "20261213T000000Z",
-            "latest_value": 2,
-            "raw_sha256": "6d474b34b4d80daf24aca05b9e2b4e3eeb3c836b3eb90e450db35065d445ee88",
+            "points": 44,
+            "latest_date": "20261219T000000Z",
+            "latest_value": 1,
+            "raw_sha256": "4c267455ec7a2bf7ae0c5eb4a54f92417691f14499e51502b95d9868bf49796d",
             "cache_used": false
           },
           "palm_el_nino_latest": {
             "http_status": 200,
-            "points": 39,
-            "latest_date": "20261213T000000Z",
+            "points": 44,
+            "latest_date": "20261219T000000Z",
             "latest_value": 0,
-            "raw_sha256": "2f4a6d5167582634fe87ac767f44d79c06a5794e59bada9af7ff6c465bd58954",
+            "raw_sha256": "e66837cbf18ec6ef42d524f3956467c1b9b40b5594ec9dbc673b06b649bb508e",
             "cache_used": false
           }
         }
       },
-      "last_attempt_at": "2026-12-16T15:22:55Z",
+      "last_attempt_at": "2026-12-19T01:27:52Z",
       "last_error": null
     },
     "nasa_power": {
@@ -768,11 +768,11 @@
       "role": "PHYSICAL_WITNESS_ONLY",
       "in_ols_equation": false,
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NASA-POWER-2026-11-20f598ba93",
-      "raw_sha256": "20f598ba93af1d3f24bcf019529d957fe73c9e60ff789ae1c62cb99c81e3db8e",
+      "vintage_id": "VINTAGE-NASA-POWER-2026-11-ae02951470",
+      "raw_sha256": "ae02951470bb7e60cff95dbae5a2393ecb744da6056c1ae73085ef9c930bfd66",
       "published_at": "2026-12-15T00:00:00Z",
-      "fetched_at": "2026-12-18T12:53:30Z",
-      "ingested_at": "2026-12-18T12:53:30Z",
+      "fetched_at": "2026-12-19T01:26:43Z",
+      "ingested_at": "2026-12-19T01:26:43Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -785,7 +785,7 @@
         ],
         "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
         "is_imputed": false,
-        "ingested_at": "2026-12-18T12:53:30Z",
+        "ingested_at": "2026-12-19T01:26:43Z",
         "monthly_clean_belt_latest": {
           "reference_period": "2026-11",
           "precip_mm_day": 15.863,
@@ -802,15 +802,15 @@
           "mean_tmax_C": 29.94
         }
       },
-      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-18__20f598ba",
+      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-19__ae029514",
       "last_good": {
-        "vintage_id": "VINTAGE-NASA-POWER-2026-11-20f598ba93",
-        "raw_sha256": "20f598ba93af1d3f24bcf019529d957fe73c9e60ff789ae1c62cb99c81e3db8e",
+        "vintage_id": "VINTAGE-NASA-POWER-2026-11-ae02951470",
+        "raw_sha256": "ae02951470bb7e60cff95dbae5a2393ecb744da6056c1ae73085ef9c930bfd66",
         "published_at": "2026-12-15T00:00:00Z",
-        "fetched_at": "2026-12-18T12:53:30Z",
-        "ingested_at": "2026-12-18T12:53:30Z",
+        "fetched_at": "2026-12-19T01:26:43Z",
+        "ingested_at": "2026-12-19T01:26:43Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-18__20f598ba",
+        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-19__ae029514",
         "reading": {
           "role": "PHYSICAL_WITNESS_ONLY",
           "in_ols_equation": false,
@@ -821,7 +821,7 @@
           ],
           "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
           "is_imputed": false,
-          "ingested_at": "2026-12-18T12:53:30Z",
+          "ingested_at": "2026-12-19T01:26:43Z",
           "monthly_clean_belt_latest": {
             "reference_period": "2026-11",
             "precip_mm_day": 15.863,
@@ -839,7 +839,7 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-18T12:53:30Z",
+      "last_attempt_at": "2026-12-19T01:26:43Z",
       "last_error": null
     }
   },

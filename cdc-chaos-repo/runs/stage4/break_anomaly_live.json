@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-break-anomaly-live-v2",
-  "generated_at": "2026-12-18T12:55:59Z",
+  "generated_at": "2026-12-19T01:28:27Z",
   "is_imputed": false,
   "fred_snapshot_dir": "runs/live_vintages/fred/2026-12-18__904c6f20",
   "financial_co_fracture": {

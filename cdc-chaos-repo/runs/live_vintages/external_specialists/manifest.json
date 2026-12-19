@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-19T00:44:29Z",
-  "refreshed_live": 6,
-  "preserved_last_good": 2,
+  "fetched_at": "2026-12-19T01:29:08Z",
+  "refreshed_live": 7,
+  "preserved_last_good": 1,
   "failed_no_archive": [],
   "files": {
     "usmpd.xlsx": {
@@ -28,10 +28,9 @@
     "gepu_monthly.csv": {
       "url": "https://www.policyuncertainty.com/media/Global_Policy_Uncertainty_Data.csv",
       "kind": "csv",
-      "status": "PRESERVED_LAST_GOOD",
+      "status": "REFRESHED_LIVE",
       "bytes": 7132,
-      "sha256": "60ff52616a0cacc20ae67ba9f9113314b163bfa1b2359bd745289425c4c61b85",
-      "last_error": "HTML_ERROR_PAGE"
+      "sha256": "60ff52616a0cacc20ae67ba9f9113314b163bfa1b2359bd745289425c4c61b85"
     },
     "tpu_latest.xlsx": {
       "url": "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx",

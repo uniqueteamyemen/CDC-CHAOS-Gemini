@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-frozen-l5-desk-v1",
-  "generated_at": "2026-12-19T00:45:42Z",
+  "generated_at": "2026-12-19T01:30:27Z",
   "is_imputed": false,
   "production_policy": {
     "active_model_layer": "L5_SELECTIVE",
@@ -951,9 +951,9 @@
         "sharpe_delta_iv_vs_bh": -0.15,
         "drawdown_reduction_pct_pts": 8.48,
         "l5_last52_2w_paper": {
-          "band_coverage_pct": 55.8,
-          "dir_accuracy_pct": 61.5,
-          "mae_pct": 10.67
+          "band_coverage_pct": 53.8,
+          "dir_accuracy_pct": 63.5,
+          "mae_pct": 10.88
         }
       },
       {
@@ -1137,7 +1137,7 @@
         "l5_last52_2w_paper": {
           "band_coverage_pct": 88.5,
           "dir_accuracy_pct": 59.6,
-          "mae_pct": 20.69
+          "mae_pct": 20.83
         }
       }
     ]
