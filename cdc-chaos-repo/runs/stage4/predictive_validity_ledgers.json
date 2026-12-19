@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-three-ledgers-v2",
-  "generated_at": "2026-12-19T18:10:16Z",
+  "generated_at": "2026-12-19T19:33:01Z",
   "is_imputed": false,
   "revision_policy": "FIRST_RELEASE_SCORED_SEPARATE_REVISION_TRACKING",
   "parity_ok": true,
@@ -15,7 +15,7 @@
   "prediction_ledger": [
     {
       "prediction_id": "PRED:SH:brent:1w:2026-12-18->2026-12-25",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
@@ -28,11 +28,11 @@
       "baseline_pct": -1.32,
       "prob_up": 0.503,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:brent:2w:2026-12-18->2027-01-01",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
@@ -45,11 +45,11 @@
       "baseline_pct": -1.16,
       "prob_up": 0.507,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:brent:4w:2026-12-18->2027-01-15",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
@@ -62,11 +62,11 @@
       "baseline_pct": -0.58,
       "prob_up": 0.513,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:brent:12w:2026-12-18->2027-03-12",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
@@ -77,9 +77,9 @@
       "predicted_value": 90.55,
       "predicted_pct": 8.04,
       "baseline_pct": 7.0,
-      "prob_up": 0.661,
+      "prob_up": 0.66,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-12-04->2026-12-18",
@@ -96,7 +96,7 @@
       "baseline_pct": 0.4,
       "prob_up": 0.483,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-27->2026-12-11",
@@ -111,9 +111,9 @@
       "predicted_value": 96.05,
       "predicted_pct": 0.64,
       "baseline_pct": -2.08,
-      "prob_up": 0.533,
+      "prob_up": 0.534,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-20->2026-12-04",
@@ -130,7 +130,7 @@
       "baseline_pct": -2.8,
       "prob_up": 0.171,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-13->2026-11-27",
@@ -145,9 +145,9 @@
       "predicted_value": 91.82,
       "predicted_pct": -1.03,
       "baseline_pct": -3.93,
-      "prob_up": 0.445,
+      "prob_up": 0.446,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-06->2026-11-20",
@@ -162,9 +162,9 @@
       "predicted_value": 96.33,
       "predicted_pct": -4.06,
       "baseline_pct": -4.73,
-      "prob_up": 0.288,
+      "prob_up": 0.29,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-10-30->2026-11-13",
@@ -181,7 +181,7 @@
       "baseline_pct": -1.37,
       "prob_up": 0.412,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-11-20->2026-12-18",
@@ -196,9 +196,9 @@
       "predicted_value": 83.85,
       "predicted_pct": -10.16,
       "baseline_pct": -4.59,
-      "prob_up": 0.171,
+      "prob_up": 0.173,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-11-13->2026-12-11",
@@ -213,9 +213,9 @@
       "predicted_value": 90.77,
       "predicted_pct": -2.17,
       "baseline_pct": -6.07,
-      "prob_up": 0.422,
+      "prob_up": 0.423,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-11-06->2026-12-04",
@@ -230,9 +230,9 @@
       "predicted_value": 93.87,
       "predicted_pct": -6.51,
       "baseline_pct": -7.46,
-      "prob_up": 0.272,
+      "prob_up": 0.273,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-10-30->2026-11-27",
@@ -249,7 +249,7 @@
       "baseline_pct": -3.24,
       "prob_up": 0.367,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-10-23->2026-11-20",
@@ -266,7 +266,7 @@
       "baseline_pct": -3.29,
       "prob_up": 0.384,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-10-16->2026-11-13",
@@ -283,11 +283,11 @@
       "baseline_pct": -3.27,
       "prob_up": 0.334,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:hh_gas:1w:2026-12-18->2026-12-25",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
@@ -300,11 +300,11 @@
       "baseline_pct": -0.31,
       "prob_up": 0.503,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:hh_gas:2w:2026-12-18->2027-01-01",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
@@ -317,11 +317,11 @@
       "baseline_pct": -1.75,
       "prob_up": 0.503,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:hh_gas:4w:2026-12-18->2027-01-15",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
@@ -334,11 +334,11 @@
       "baseline_pct": -3.39,
       "prob_up": 0.488,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:hh_gas:12w:2026-12-18->2027-03-12",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
@@ -349,9 +349,9 @@
       "predicted_value": 3.05,
       "predicted_pct": -5.47,
       "baseline_pct": -6.23,
-      "prob_up": 0.444,
+      "prob_up": 0.443,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-12-04->2026-12-18",
@@ -368,7 +368,7 @@
       "baseline_pct": -2.0,
       "prob_up": 0.503,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-27->2026-12-11",
@@ -385,7 +385,7 @@
       "baseline_pct": -4.16,
       "prob_up": 0.506,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-20->2026-12-04",
@@ -402,7 +402,7 @@
       "baseline_pct": -2.17,
       "prob_up": 0.399,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-13->2026-11-27",
@@ -419,7 +419,7 @@
       "baseline_pct": -0.52,
       "prob_up": 0.518,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-06->2026-11-20",
@@ -436,7 +436,7 @@
       "baseline_pct": 2.88,
       "prob_up": 0.521,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-10-30->2026-11-13",
@@ -453,7 +453,7 @@
       "baseline_pct": 2.92,
       "prob_up": 0.54,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-11-20->2026-12-18",
@@ -470,7 +470,7 @@
       "baseline_pct": -3.61,
       "prob_up": 0.394,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-11-13->2026-12-11",
@@ -487,7 +487,7 @@
       "baseline_pct": -1.52,
       "prob_up": 0.501,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-11-06->2026-12-04",
@@ -504,7 +504,7 @@
       "baseline_pct": 3.68,
       "prob_up": 0.535,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-10-30->2026-11-27",
@@ -521,7 +521,7 @@
       "baseline_pct": 4.15,
       "prob_up": 0.541,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-10-23->2026-11-20",
@@ -538,7 +538,7 @@
       "baseline_pct": -0.1,
       "prob_up": 0.506,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-10-16->2026-11-13",
@@ -555,11 +555,11 @@
       "baseline_pct": -2.24,
       "prob_up": 0.473,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:gold:1w:2026-12-18->2026-12-25",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
@@ -572,11 +572,11 @@
       "baseline_pct": 0.49,
       "prob_up": 0.503,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:gold:2w:2026-12-18->2027-01-01",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
@@ -589,11 +589,11 @@
       "baseline_pct": 0.88,
       "prob_up": 0.518,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:gold:4w:2026-12-18->2027-01-15",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
@@ -606,11 +606,11 @@
       "baseline_pct": 1.65,
       "prob_up": 0.526,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:gold:12w:2026-12-18->2027-03-12",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
@@ -621,9 +621,9 @@
       "predicted_value": 3713.28,
       "predicted_pct": 0.96,
       "baseline_pct": 3.11,
-      "prob_up": 0.546,
+      "prob_up": 0.545,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-12-04->2026-12-18",
@@ -640,7 +640,7 @@
       "baseline_pct": 1.02,
       "prob_up": 0.518,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-27->2026-12-11",
@@ -657,7 +657,7 @@
       "baseline_pct": 1.02,
       "prob_up": 0.505,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-20->2026-12-04",
@@ -672,9 +672,9 @@
       "predicted_value": 3502.61,
       "predicted_pct": -0.36,
       "baseline_pct": 1.39,
-      "prob_up": 0.457,
+      "prob_up": 0.458,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-13->2026-11-27",
@@ -691,7 +691,7 @@
       "baseline_pct": 1.18,
       "prob_up": 0.52,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-06->2026-11-20",
@@ -708,7 +708,7 @@
       "baseline_pct": 0.85,
       "prob_up": 0.5,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-10-30->2026-11-13",
@@ -725,7 +725,7 @@
       "baseline_pct": 1.0,
       "prob_up": 0.535,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-11-20->2026-12-18",
@@ -742,7 +742,7 @@
       "baseline_pct": 2.61,
       "prob_up": 0.497,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-11-13->2026-12-11",
@@ -759,7 +759,7 @@
       "baseline_pct": 2.22,
       "prob_up": 0.525,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-11-06->2026-12-04",
@@ -776,7 +776,7 @@
       "baseline_pct": 1.71,
       "prob_up": 0.509,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-10-30->2026-11-27",
@@ -791,9 +791,9 @@
       "predicted_value": 3918.1,
       "predicted_pct": 0.49,
       "baseline_pct": 1.96,
-      "prob_up": 0.543,
+      "prob_up": 0.542,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-10-23->2026-11-20",
@@ -810,7 +810,7 @@
       "baseline_pct": 1.75,
       "prob_up": 0.511,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-10-16->2026-11-13",
@@ -827,11 +827,11 @@
       "baseline_pct": 1.48,
       "prob_up": 0.51,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:sp500:1w:2026-12-18->2026-12-25",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
@@ -844,11 +844,11 @@
       "baseline_pct": 0.13,
       "prob_up": 0.485,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:sp500:2w:2026-12-18->2027-01-01",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
@@ -861,11 +861,11 @@
       "baseline_pct": 0.36,
       "prob_up": 0.502,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:sp500:4w:2026-12-18->2027-01-15",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
@@ -878,11 +878,11 @@
       "baseline_pct": 0.54,
       "prob_up": 0.53,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:SH:sp500:12w:2026-12-18->2027-03-12",
-      "issued_at_t0": "2026-12-19T18:10:16Z",
+      "issued_at_t0": "2026-12-19T19:33:01Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
@@ -895,7 +895,7 @@
       "baseline_pct": 0.98,
       "prob_up": 0.624,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-12-04->2026-12-18",
@@ -912,7 +912,7 @@
       "baseline_pct": 0.41,
       "prob_up": 0.501,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-27->2026-12-11",
@@ -929,7 +929,7 @@
       "baseline_pct": 0.47,
       "prob_up": 0.544,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-20->2026-12-04",
@@ -946,7 +946,7 @@
       "baseline_pct": 0.55,
       "prob_up": 0.504,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-13->2026-11-27",
@@ -963,7 +963,7 @@
       "baseline_pct": 0.37,
       "prob_up": 0.454,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-06->2026-11-20",
@@ -980,7 +980,7 @@
       "baseline_pct": 0.46,
       "prob_up": 0.488,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-10-30->2026-11-13",
@@ -997,7 +997,7 @@
       "baseline_pct": 0.37,
       "prob_up": 0.448,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-11-20->2026-12-18",
@@ -1012,9 +1012,9 @@
       "predicted_value": 6963.38,
       "predicted_pct": 0.77,
       "baseline_pct": 1.26,
-      "prob_up": 0.571,
+      "prob_up": 0.57,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-11-13->2026-12-11",
@@ -1031,7 +1031,7 @@
       "baseline_pct": 0.65,
       "prob_up": 0.479,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-11-06->2026-12-04",
@@ -1048,7 +1048,7 @@
       "baseline_pct": 0.94,
       "prob_up": 0.53,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-10-30->2026-11-27",
@@ -1065,7 +1065,7 @@
       "baseline_pct": 0.73,
       "prob_up": 0.473,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-10-23->2026-11-20",
@@ -1082,7 +1082,7 @@
       "baseline_pct": 0.62,
       "prob_up": 0.489,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-10-16->2026-11-13",
@@ -1099,11 +1099,11 @@
       "baseline_pct": 0.56,
       "prob_up": 0.466,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "dae816cc667eb568"
+      "inputs_sha256": "cbfd45d5d5a4b798"
     },
     {
       "prediction_id": "PRED:M:ENSO_NINO34_TO_WB_PALM_OIL:L6:2026-12->2027-06",
-      "issued_at_t0": "2026-12-19T12:20:44Z",
+      "issued_at_t0": "2026-12-19T17:47:45Z",
       "engine_version": "cdc-chaos-monthly-stage4-v3",
       "prediction_type": "NUMERIC_AND_TAIL_RANGE",
       "series": "Palm oil",
@@ -1116,11 +1116,11 @@
       "baseline_pct": -0.36,
       "prob_up": 0.8,
       "governance_status": "APPROVED_ACTIVE",
-      "inputs_sha256": "93fd7f3bbf309d42"
+      "inputs_sha256": "09295f3ca7815666"
     },
     {
       "prediction_id": "PRED:M:ENSO_NINO34_TO_WB_PALM_OIL:L9:2026-12->2027-09",
-      "issued_at_t0": "2026-12-19T12:20:44Z",
+      "issued_at_t0": "2026-12-19T17:47:45Z",
       "engine_version": "cdc-chaos-monthly-stage4-v3",
       "prediction_type": "NUMERIC_AND_TAIL_RANGE",
       "series": "Palm oil",
@@ -1133,11 +1133,11 @@
       "baseline_pct": -4.18,
       "prob_up": 0.83,
       "governance_status": "APPROVED_ACTIVE",
-      "inputs_sha256": "93fd7f3bbf309d42"
+      "inputs_sha256": "09295f3ca7815666"
     },
     {
       "prediction_id": "PRED:M:WB_UREA_TO_WB_WHEAT_US_HRW:L6:2026-12->2027-06",
-      "issued_at_t0": "2026-12-19T12:20:44Z",
+      "issued_at_t0": "2026-12-19T17:47:45Z",
       "engine_version": "cdc-chaos-monthly-stage4-v3",
       "prediction_type": "NUMERIC_AND_TAIL_RANGE",
       "series": "Wheat, US HRW",
@@ -1150,11 +1150,11 @@
       "baseline_pct": -2.72,
       "prob_up": 0.39,
       "governance_status": "Watchlist",
-      "inputs_sha256": "93fd7f3bbf309d42"
+      "inputs_sha256": "09295f3ca7815666"
     },
     {
       "prediction_id": "PRED:M:WB_UREA_TO_WB_WHEAT_US_HRW:L9:2026-12->2027-09",
-      "issued_at_t0": "2026-12-19T12:20:44Z",
+      "issued_at_t0": "2026-12-19T17:47:45Z",
       "engine_version": "cdc-chaos-monthly-stage4-v3",
       "prediction_type": "NUMERIC_AND_TAIL_RANGE",
       "series": "Wheat, US HRW",
@@ -1167,7 +1167,7 @@
       "baseline_pct": -2.12,
       "prob_up": 0.41,
       "governance_status": "Approved",
-      "inputs_sha256": "93fd7f3bbf309d42"
+      "inputs_sha256": "09295f3ca7815666"
     },
     {
       "prediction_id": "PRED:R24:Wheat, US HRW:L9:2026-02->2026-11",
@@ -1453,13 +1453,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 83.81,
           "seen_at": "2026-12-19T17:31:06Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 83.81,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1473,8 +1478,8 @@
       "revision_delta": -4.79,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 98.28,
@@ -1485,6 +1490,11 @@
           "value": 93.49,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 93.49,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1498,8 +1508,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 99.13,
@@ -1510,6 +1520,11 @@
           "value": 99.13,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 99.13,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1523,8 +1538,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 95.43,
@@ -1535,6 +1550,11 @@
           "value": 95.43,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 95.43,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1548,8 +1568,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 93.33,
@@ -1560,6 +1580,11 @@
           "value": 93.33,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 93.33,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1573,8 +1598,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 92.78,
@@ -1585,6 +1610,11 @@
           "value": 92.78,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 92.78,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1598,13 +1628,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 83.81,
           "seen_at": "2026-12-19T17:31:06Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 83.81,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1618,8 +1653,8 @@
       "revision_delta": -4.79,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 98.28,
@@ -1630,6 +1665,11 @@
           "value": 93.49,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 93.49,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1643,8 +1683,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 99.13,
@@ -1655,6 +1695,11 @@
           "value": 99.13,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 99.13,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1668,8 +1713,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 95.43,
@@ -1680,6 +1725,11 @@
           "value": 95.43,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 95.43,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1693,8 +1743,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 93.33,
@@ -1705,6 +1755,11 @@
           "value": 93.33,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 93.33,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1718,8 +1773,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 92.78,
@@ -1730,6 +1785,11 @@
           "value": 92.78,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 92.78,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1743,13 +1803,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3.23,
           "seen_at": "2026-12-19T17:31:06Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3.23,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1763,8 +1828,8 @@
       "revision_delta": 0.06,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 2.81,
@@ -1775,6 +1840,11 @@
           "value": 2.87,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 2.87,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1788,8 +1858,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 2.94,
@@ -1800,6 +1870,11 @@
           "value": 2.94,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 2.94,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1813,8 +1888,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3.29,
@@ -1825,6 +1900,11 @@
           "value": 3.29,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3.29,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1838,8 +1918,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3.23,
@@ -1850,6 +1930,11 @@
           "value": 3.23,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3.23,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1863,8 +1948,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3.03,
@@ -1875,6 +1960,11 @@
           "value": 3.03,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3.03,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1888,13 +1978,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3.23,
           "seen_at": "2026-12-19T17:31:06Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3.23,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1908,8 +2003,8 @@
       "revision_delta": 0.06,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 2.81,
@@ -1920,6 +2015,11 @@
           "value": 2.87,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 2.87,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1933,8 +2033,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 2.94,
@@ -1945,6 +2045,11 @@
           "value": 2.94,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 2.94,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1958,8 +2063,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3.29,
@@ -1970,6 +2075,11 @@
           "value": 3.29,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3.29,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -1983,8 +2093,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3.23,
@@ -1995,6 +2105,11 @@
           "value": 3.23,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3.23,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2008,8 +2123,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3.03,
@@ -2020,6 +2135,11 @@
           "value": 3.03,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3.03,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2033,13 +2153,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3677.9,
           "seen_at": "2026-12-19T17:31:06Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3677.9,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2053,8 +2178,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3743.7,
@@ -2065,6 +2190,11 @@
           "value": 3743.7,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3743.7,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2078,8 +2208,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3783.3,
@@ -2090,6 +2220,11 @@
           "value": 3783.3,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3783.3,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2103,8 +2238,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3639.6,
@@ -2115,6 +2250,11 @@
           "value": 3639.6,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3639.6,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2128,8 +2268,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3515.4,
@@ -2140,6 +2280,11 @@
           "value": 3515.4,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3515.4,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2153,8 +2298,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3886.3,
@@ -2165,6 +2310,11 @@
           "value": 3886.3,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3886.3,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2178,13 +2328,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3677.9,
           "seen_at": "2026-12-19T17:31:06Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3677.9,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2198,8 +2353,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3743.7,
@@ -2210,6 +2365,11 @@
           "value": 3743.7,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3743.7,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2223,8 +2383,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3783.3,
@@ -2235,6 +2395,11 @@
           "value": 3783.3,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3783.3,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2248,8 +2413,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3639.6,
@@ -2260,6 +2425,11 @@
           "value": 3639.6,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3639.6,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2273,8 +2443,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3515.4,
@@ -2285,6 +2455,11 @@
           "value": 3515.4,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3515.4,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2298,8 +2473,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 3886.3,
@@ -2310,6 +2485,11 @@
           "value": 3886.3,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 3886.3,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2323,13 +2503,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7301.33,
           "seen_at": "2026-12-19T17:31:06Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7301.33,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2343,8 +2528,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7066.17,
@@ -2355,6 +2540,11 @@
           "value": 7066.17,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7066.17,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2368,8 +2558,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7297.07,
@@ -2380,6 +2570,11 @@
           "value": 7297.07,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7297.07,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2393,8 +2588,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7297.49,
@@ -2405,6 +2600,11 @@
           "value": 7297.49,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7297.49,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2418,8 +2618,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 6910.39,
@@ -2430,6 +2630,11 @@
           "value": 6910.39,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 6910.39,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2443,8 +2648,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7561.67,
@@ -2455,6 +2660,11 @@
           "value": 7561.67,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7561.67,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2468,13 +2678,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7301.33,
           "seen_at": "2026-12-19T17:31:06Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7301.33,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2488,8 +2703,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7066.17,
@@ -2500,6 +2715,11 @@
           "value": 7066.17,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7066.17,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2513,8 +2733,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7297.07,
@@ -2525,6 +2745,11 @@
           "value": 7297.07,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7297.07,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2538,8 +2763,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7297.49,
@@ -2550,6 +2775,11 @@
           "value": 7297.49,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7297.49,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2563,8 +2793,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 6910.39,
@@ -2575,6 +2805,11 @@
           "value": 6910.39,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 6910.39,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2588,8 +2823,8 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
-      "source_vintage_sha256": "dae816cc667eb568",
+      "last_checked_at": "2026-12-19T19:33:01Z",
+      "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
           "value": 7561.67,
@@ -2600,6 +2835,11 @@
           "value": 7561.67,
           "seen_at": "2026-12-19T18:10:16Z",
           "source_sha256": "dae816cc667eb568"
+        },
+        {
+          "value": 7561.67,
+          "seen_at": "2026-12-19T19:31:53Z",
+          "source_sha256": "cbfd45d5d5a4b798"
         }
       ]
     },
@@ -2613,7 +2853,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2633,7 +2873,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2653,7 +2893,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2673,7 +2913,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2693,7 +2933,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2713,7 +2953,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2733,7 +2973,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2753,7 +2993,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2773,7 +3013,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2793,7 +3033,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2813,7 +3053,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2833,7 +3073,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2853,7 +3093,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2873,7 +3113,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2893,7 +3133,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2913,7 +3153,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T18:10:16Z",
+      "last_checked_at": "2026-12-19T19:33:01Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {

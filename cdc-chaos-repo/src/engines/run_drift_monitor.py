@@ -940,6 +940,63 @@ def build_cpu_and_local_projections() -> dict:
     }
 
 
+def build_conformal_calibration_summary() -> dict:
+    sf = read_json(STAGE4_DIR / "short_horizon_forecast.json")
+    assets = sf.get("assets", {}) if isinstance(sf.get("assets"), dict) else {}
+    rows: list[dict] = []
+    conformal_recommended_count = 0
+    for aid in ("gold", "brent", "hh_gas", "sp500"):
+        a = assets.get(aid)
+        if not isinstance(a, dict):
+            continue
+        rh = a.get("return_horizons", {})
+        for h in ("1w", "2w", "4w", "12w"):
+            hz = rh.get(h)
+            if not isinstance(hz, dict):
+                continue
+            cc = hz.get("conformal_calibration")
+            lf = hz.get("live_forward") or {}
+            if not isinstance(cc, dict):
+                continue
+            mode = cc.get("recommended_band_mode", "LEGACY_STATIC_260W")
+            if mode == "CONFORMAL_ADAPTIVE":
+                conformal_recommended_count += 1
+            rows.append(
+                {
+                    "asset_id": aid,
+                    "label_ar": a.get("label_ar", aid),
+                    "horizon": h,
+                    "spot_price": a.get("spot_price"),
+                    "method": cc.get("method"),
+                    "full_oos_raw_cov_pct": cc.get("full_oos_raw_cov_pct"),
+                    "full_oos_conformal_cov_pct": cc.get("full_oos_conformal_cov_pct"),
+                    "full_oos_raw_winkler_pct": cc.get("full_oos_raw_winkler_pct"),
+                    "full_oos_conformal_winkler_pct": cc.get("full_oos_conformal_winkler_pct"),
+                    "recent_26w_raw_cov_pct": cc.get("recent_26w_raw_cov_pct"),
+                    "recent_26w_conformal_cov_pct": cc.get("recent_26w_conformal_cov_pct"),
+                    "recent_26w_raw_winkler_pct": cc.get("recent_26w_raw_winkler_pct"),
+                    "recent_26w_conformal_winkler_pct": cc.get("recent_26w_conformal_winkler_pct"),
+                    "winkler_improved_full_oos": cc.get("winkler_improved_full_oos"),
+                    "winkler_improved_recent_26w": cc.get("winkler_improved_recent_26w"),
+                    "live_legacy_p10_pct": lf.get("p10_pct"),
+                    "live_legacy_p90_pct": lf.get("p90_pct"),
+                    "live_conformal_p10_pct": lf.get("conformal_p10_pct"),
+                    "live_conformal_p90_pct": lf.get("conformal_p90_pct"),
+                    "live_conformal_p10_price": lf.get("conformal_p10_price"),
+                    "live_conformal_p90_price": lf.get("conformal_p90_price"),
+                    "recommended_band_mode": mode,
+                }
+            )
+    return {
+        "short_horizon_generated_at": sf.get("generated_at"),
+        "method": "VOL_SCALED_SPLIT_CONFORMAL_104W_RMS12W",
+        "target_coverage_pct": 80.0,
+        "total_asset_horizons": len(rows),
+        "conformal_recommended_count": conformal_recommended_count,
+        "rows": rows,
+    }
+
+
 def main() -> int:
     STAGE4_DIR.mkdir(parents=True, exist_ok=True)
     report = {
@@ -949,6 +1006,7 @@ def main() -> int:
         "advisory_only_on_frozen_weights": True,
         "l5_live_monitor": build_l5_live_monitor(),
         "tactical_drift_monitor": build_tactical_drift_monitor(),
+        "conformal_calibration_summary": build_conformal_calibration_summary(),
         "l5_feature_advantage_audit": build_l5_feature_advantage_audit(),
         "cpu_and_local_projections": build_cpu_and_local_projections(),
     }
@@ -961,6 +1019,7 @@ def main() -> int:
         "l5_live_drift_status": report["l5_live_monitor"]["drift_status"],
         "l5_matured": f"{report['l5_live_monitor']['n_matured']}/{report['l5_live_monitor']['n_total']}",
         "tactical_status_counts": report["tactical_drift_monitor"]["status_counts"],
+        "conformal_recommended": f"{report['conformal_calibration_summary']['conformal_recommended_count']}/{report['conformal_calibration_summary']['total_asset_horizons']}",
         "l5_audit_counts": report["l5_feature_advantage_audit"]["status_counts"],
         "cpu_verdict_counts": report["cpu_and_local_projections"]["verdict_counts"],
     }

@@ -85,6 +85,30 @@ interface CpuLpRow {
   verdict: 'PROVEN_LIFT' | 'WATCHLIST' | 'REJECTED';
 }
 
+interface ConformalRow {
+  asset_id: string;
+  label_ar: string;
+  horizon: string;
+  spot_price: number | null;
+  full_oos_raw_cov_pct: number | null;
+  full_oos_conformal_cov_pct: number | null;
+  full_oos_raw_winkler_pct: number | null;
+  full_oos_conformal_winkler_pct: number | null;
+  recent_26w_raw_cov_pct: number | null;
+  recent_26w_conformal_cov_pct: number | null;
+  recent_26w_raw_winkler_pct: number | null;
+  recent_26w_conformal_winkler_pct: number | null;
+  winkler_improved_full_oos: boolean;
+  winkler_improved_recent_26w: boolean;
+  live_legacy_p10_pct: number | null;
+  live_legacy_p90_pct: number | null;
+  live_conformal_p10_pct: number | null;
+  live_conformal_p90_pct: number | null;
+  live_conformal_p10_price: number | null;
+  live_conformal_p90_price: number | null;
+  recommended_band_mode: string;
+}
+
 export interface DriftMonitorReport {
   schema_version?: string;
   generated_at?: string;
@@ -119,6 +143,13 @@ export interface DriftMonitorReport {
     };
     status_counts: Record<string, number>;
     series: TacticalSeriesDrift[];
+  };
+  conformal_calibration_summary?: {
+    method: string;
+    target_coverage_pct: number;
+    total_asset_horizons: number;
+    conformal_recommended_count: number;
+    rows: ConformalRow[];
   };
   l5_feature_advantage_audit?: {
     advisory_only: boolean;
@@ -189,12 +220,13 @@ function statusMeta(st: string): {label: string; cls: string; icon: typeof Check
 }
 
 export function DriftMonitorPanel({report}: Props) {
-  const [activeTab, setActiveTab] = useState<'drift' | 'l5_audit' | 'cpu_lp'>('drift');
+  const [activeTab, setActiveTab] = useState<'drift' | 'conformal' | 'l5_audit' | 'cpu_lp'>('drift');
 
   if (!report) return null;
 
   const l5 = report.l5_live_monitor;
   const tac = report.tactical_drift_monitor;
+  const conf = report.conformal_calibration_summary;
   const audit = report.l5_feature_advantage_audit;
   const cpu = report.cpu_and_local_projections;
 
@@ -238,6 +270,17 @@ export function DriftMonitorPanel({report}: Props) {
             }`}
           >
             انحراف السلاسل ({tac?.series?.length ?? 0})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('conformal')}
+            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+              activeTab === 'conformal'
+                ? 'border-slate-900 bg-slate-900 text-white'
+                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            معايرة Conformal ({conf?.conformal_recommended_count ?? 0}/{conf?.total_asset_horizons ?? 0})
           </button>
           <button
             type="button"
@@ -440,6 +483,87 @@ export function DriftMonitorPanel({report}: Props) {
             <span dir="ltr" className="font-mono">0.25–0.50</span> مرتفع،{' '}
             <span dir="ltr" className="font-mono">≥0.50</span> شديد (ومؤشر استرشادي فقط عندما{' '}
             <span dir="ltr" className="font-mono">n&lt;24</span> أو عند انخفاض الخطأ).
+          </p>
+        </div>
+      )}
+
+      {/* Tab 1b: Strictly Causal Conformal Prediction P10-P90 Calibration */}
+      {activeTab === 'conformal' && (
+        <div className="space-y-3">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[880px] border-collapse text-right text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 text-slate-500">
+                  <th className="py-2 pl-2 font-semibold">الأصل</th>
+                  <th className="py-2 px-2 font-semibold">الأفق</th>
+                  <th className="py-2 px-2 font-semibold">تغطية 21 سنة (قديم←مُعايَر)</th>
+                  <th className="py-2 px-2 font-semibold">تغطية آخر 26 أسبوعاً</th>
+                  <th className="py-2 px-2 font-semibold">درجة Winkler 26w (الأقل أفضل)</th>
+                  <th className="py-2 px-2 font-semibold">النطاق الحي القديم</th>
+                  <th className="py-2 px-2 font-semibold">النطاق الحي Conformal</th>
+                  <th className="py-2 pr-2 font-semibold">التوصية</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {(conf?.rows ?? []).map((r) => {
+                  const useConf = r.recommended_band_mode === 'CONFORMAL_ADAPTIVE';
+                  return (
+                    <tr key={`${r.asset_id}-${r.horizon}`} className="hover:bg-slate-50/70">
+                      <td className="py-2 pl-2 font-semibold text-slate-900">{r.label_ar}</td>
+                      <td dir="ltr" className="py-2 px-2 font-mono text-slate-700 text-right">
+                        {r.horizon}
+                      </td>
+                      <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right text-slate-700">
+                        {r.full_oos_raw_cov_pct?.toFixed(1) ?? '—'}% →{' '}
+                        <span className="font-semibold text-slate-900">
+                          {r.full_oos_conformal_cov_pct?.toFixed(1) ?? '—'}%
+                        </span>
+                      </td>
+                      <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right text-slate-700">
+                        {r.recent_26w_raw_cov_pct?.toFixed(1) ?? '—'}% →{' '}
+                        <span className={useConf ? 'font-bold text-emerald-700' : 'font-semibold text-slate-900'}>
+                          {r.recent_26w_conformal_cov_pct?.toFixed(1) ?? '—'}%
+                        </span>
+                      </td>
+                      <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right text-slate-700">
+                        {r.recent_26w_raw_winkler_pct?.toFixed(2) ?? '—'} →{' '}
+                        <span
+                          className={
+                            r.winkler_improved_recent_26w ? 'font-bold text-emerald-700' : 'text-red-700'
+                          }
+                        >
+                          {r.recent_26w_conformal_winkler_pct?.toFixed(2) ?? '—'}
+                        </span>
+                      </td>
+                      <td dir="ltr" className="py-2 px-2 font-mono tabular-nums text-right text-slate-500">
+                        [{fmtSigned(r.live_legacy_p10_pct, 1)} .. {fmtSigned(r.live_legacy_p90_pct, 1)}%]
+                      </td>
+                      <td dir="ltr" className="py-2 px-2 font-mono font-semibold tabular-nums text-right text-slate-900">
+                        [{fmtSigned(r.live_conformal_p10_pct, 1)} .. {fmtSigned(r.live_conformal_p90_pct, 1)}%]
+                      </td>
+                      <td className="py-2 pr-2 whitespace-nowrap">
+                        <span
+                          dir="ltr"
+                          className={`font-mono text-[11px] font-bold ${
+                            useConf ? 'text-emerald-700' : 'text-slate-500'
+                          }`}
+                        >
+                          {r.recommended_band_mode}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[11px] leading-relaxed text-slate-500">
+            معايرة <span dir="ltr" className="font-mono">Volatility-Scaled Split-Conformal</span> سببية بالكامل (تُطبع
+            الأخطاء بالتقلب المتحقق لآخر 12 أسبوعاً على نافذة 104 أسابيع منتهية). تُعتمد التوصية{' '}
+            <span dir="ltr" className="font-mono">CONFORMAL_ADAPTIVE</span> فقط عند تحسن{' '}
+            <span dir="ltr" className="font-mono">Winkler Score</span> في آخر 26 أسبوعاً واقتراب التغطية من{' '}
+            <span dir="ltr" className="font-mono">80%</span>، بينما يُبقى الأفق <span dir="ltr" className="font-mono">12w</span>{' '}
+            على النطاق التقليدي لمنع تضخيم الذيل الأسي.
           </p>
         </div>
       )}

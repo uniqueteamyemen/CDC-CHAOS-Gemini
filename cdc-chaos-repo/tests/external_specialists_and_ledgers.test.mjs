@@ -230,4 +230,17 @@ test('drift_monitor_report enforces zero-fabrication, advisory L5 audit, honest 
     cpuVc.PROVEN_LIFT + cpuVc.WATCHLIST + cpuVc.REJECTED,
     cpu.results.filter((r) => r.signal_group === 'CPU').length,
   );
+
+  // Section E: Volatility-Scaled Split-Conformal P10-P90 calibration comparison
+  const conf = rep.conformal_calibration_summary;
+  assert.ok(conf);
+  assert.equal(conf.total_asset_horizons, 16);
+  assert.ok(conf.conformal_recommended_count >= 1);
+  assert.equal(conf.rows.length, 16);
+  for (const r of conf.rows) {
+    assert.ok(
+      r.recommended_band_mode === 'CONFORMAL_ADAPTIVE' ||
+        r.recommended_band_mode === 'LEGACY_STATIC_260W',
+    );
+  }
 });

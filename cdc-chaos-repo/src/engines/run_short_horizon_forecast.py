@@ -215,20 +215,32 @@ def _incremental_ridge_eval(
     j_ptr = 0
     oos_rows: list[dict] = []
     past_resids: list[float] = []
-    pending_resids: list[tuple[int, float]] = []
+    pending_resids: list[tuple[int, float, float]] = []
+    past_norm_resids: list[float] = []
     latest_live: dict | None = None
 
-    # Trailing realized weekly volatility for break/shock threshold
+    # Trailing realized weekly volatility for break/shock threshold & conformal scaling
     trail_abs_r: list[float] = []
+    trail_r2: list[float] = []
     break_hits = 0
     break_misses = 0
     break_fa = 0
     break_tn = 0
 
     for t in range(n):
-        # Update trailing 1w realized abs move strictly <= t
+        # Update trailing 1w realized return stats strictly <= t
         if t >= 1 and spot_arr[t] is not None and spot_arr[t - 1] is not None and spot_arr[t - 1] > 0:
-            trail_abs_r.append(abs(math.log(spot_arr[t]) - math.log(spot_arr[t - 1])))
+            lr_1w = math.log(spot_arr[t]) - math.log(spot_arr[t - 1])
+            trail_abs_r.append(abs(lr_1w))
+            trail_r2.append(lr_1w * lr_1w)
+
+        # Strictly causal current h-week volatility scale sigma_t (trailing 12w RMS scaled by sqrt(h))
+        if len(trail_r2) >= 8:
+            w_r2 = trail_r2[-12:]
+            sigma_1w = math.sqrt(sum(w_r2) / len(w_r2))
+        else:
+            sigma_1w = 0.02
+        sigma_h_t = max(0.005, sigma_1w * math.sqrt(h_weeks))
 
         # Add newly matured training pairs (j + h_weeks <= t)
         while j_ptr <= t - h_weeks:
@@ -268,7 +280,18 @@ def _incremental_ridge_eval(
             pred_b = max(0.0, pred_b)
             pred_f = max(0.0, pred_f)
 
-        # Empirical trailing P10..P90 residual quantiles (last 260 matured residuals)
+        # Admit residuals strictly by calendar maturation index (mature_t <= t) to avoid gap drift
+        if pending_resids:
+            still_pending: list[tuple[int, float, float]] = []
+            for mat_t, resid, sig_orig in pending_resids:
+                if mat_t <= t:
+                    past_resids.append(resid)
+                    past_norm_resids.append(max(-6.0, min(6.0, resid / max(0.005, sig_orig))))
+                else:
+                    still_pending.append((mat_t, resid, sig_orig))
+            pending_resids = still_pending
+
+        # Legacy empirical trailing P10..P90 residual quantiles (last 260 matured residuals)
         if len(past_resids) >= 52:
             sr = sorted(past_resids[-260:])
             q10 = rb.quantile_sorted(sr, 0.10)
@@ -277,28 +300,38 @@ def _incremental_ridge_eval(
         else:
             q10, q90, rmse = -0.05, 0.05, 0.04
 
+        # Strictly causal volatility-scaled Split-Conformal P10..P90 (trailing 104 normalized scores)
+        if len(past_norm_resids) >= 52:
+            snr = sorted(past_norm_resids[-104:])
+            nc = len(snr)
+            # Finite-sample conformal quantile levels for 80% target coverage (alpha = 0.20)
+            lo_q = max(0.0, math.floor((nc + 1) * 0.10) / nc)
+            hi_q = min(1.0, math.ceil((nc + 1) * 0.90) / nc)
+            z10 = max(-3.5, min(3.5, rb.quantile_sorted(snr, lo_q)))
+            z90 = max(-3.5, min(3.5, rb.quantile_sorted(snr, hi_q)))
+            # Prevent exponential tail blow-up on 12w gas/crude spikes
+            band_cap = 0.45 if h_weeks <= 4 else 0.65
+            q10_conf = max(-band_cap, min(band_cap, z10 * sigma_h_t))
+            q90_conf = max(-band_cap, min(band_cap, z90 * sigma_h_t))
+        else:
+            q10_conf, q90_conf = q10, q90
+
         if target_mode == "return":
             p10_pct = (math.exp(pred_f + q10) - 1.0) * 100.0
             p90_pct = (math.exp(pred_f + q90) - 1.0) * 100.0
+            p10_conf_pct = (math.exp(pred_f + q10_conf) - 1.0) * 100.0
+            p90_conf_pct = (math.exp(pred_f + q90_conf) - 1.0) * 100.0
             prob_up = rb.norm_cdf(pred_f / max(1e-6, rmse))
         else:
             p10_pct = max(0.0, (math.exp(pred_f + q10) - 1.0) * 100.0)
             p90_pct = max(0.0, (math.exp(pred_f + q90) - 1.0) * 100.0)
+            p10_conf_pct = max(0.0, (math.exp(pred_f + q10_conf) - 1.0) * 100.0)
+            p90_conf_pct = max(0.0, (math.exp(pred_f + q90_conf) - 1.0) * 100.0)
             prob_up = 1.0
-
-        # Admit residuals strictly by calendar maturation index (mature_t <= t) to avoid gap drift
-        if pending_resids:
-            still_pending: list[tuple[int, float]] = []
-            for mat_t, resid in pending_resids:
-                if mat_t <= t:
-                    past_resids.append(resid)
-                else:
-                    still_pending.append((mat_t, resid))
-            pending_resids = still_pending
 
         y_t = y_arr[t]
         if y_t is not None:
-            pending_resids.append((t + h_weeks, y_t - pred_f))
+            pending_resids.append((t + h_weeks, y_t - pred_f, sigma_h_t))
 
         if y_t is not None and dates[t] >= eval_start_date:
             t_target = dates[t + h_weeks]
@@ -312,6 +345,19 @@ def _incremental_ridge_eval(
             b_err_pct = abs(act_pct - base_pct)
             dir_ok = None if target_mode != "return" else bool((pred_f > 0) == (y_t > 0))
             in_band = bool(p10_pct <= act_pct <= p90_pct)
+            in_band_conf = bool(p10_conf_pct <= act_pct <= p90_conf_pct)
+
+            # Winkler interval score (alpha = 0.20 => 2/alpha = 10.0); lower is strictly better
+            def _winkler(lo: float, hi: float, act: float) -> float:
+                w = max(0.0, hi - lo)
+                if act < lo:
+                    w += 10.0 * (lo - act)
+                elif act > hi:
+                    w += 10.0 * (act - hi)
+                return w
+
+            wink_raw = _winkler(p10_pct, p90_pct, act_pct)
+            wink_conf = _winkler(p10_conf_pct, p90_conf_pct, act_pct)
 
             # Break/shock classification on 1w..12w magnitude (> 1.5x scaled trailing median weekly abs move)
             if target_mode == "return" and len(trail_abs_r) >= 20:
@@ -346,6 +392,13 @@ def _incremental_ridge_eval(
                 "p10_pct": round(p10_pct, 2),
                 "p90_pct": round(p90_pct, 2),
                 "in_p10_p90": in_band,
+                "conformal_p10_pct": round(p10_conf_pct, 2),
+                "conformal_p90_pct": round(p90_conf_pct, 2),
+                "in_conformal_p10_p90": in_band_conf,
+                "_winkler_raw": wink_raw,
+                "_winkler_conf": wink_conf,
+                "_width_raw": max(0.0, p90_pct - p10_pct),
+                "_width_conf": max(0.0, p90_conf_pct - p10_conf_pct),
                 "_y_log": y_t,
                 "_pred_b_log": pred_b,
                 "_pred_f_log": pred_f,
@@ -369,6 +422,10 @@ def _incremental_ridge_eval(
                 "p90_pct": round(p90_pct, 2),
                 "p10_price": round(float(p_t * (1.0 + p10_pct / 100.0)), 2) if target_mode == "return" else None,
                 "p90_price": round(float(p_t * (1.0 + p90_pct / 100.0)), 2) if target_mode == "return" else None,
+                "conformal_p10_pct": round(p10_conf_pct, 2),
+                "conformal_p90_pct": round(p90_conf_pct, 2),
+                "conformal_p10_price": round(float(p_t * (1.0 + p10_conf_pct / 100.0)), 2) if target_mode == "return" else None,
+                "conformal_p90_price": round(float(p_t * (1.0 + p90_conf_pct / 100.0)), 2) if target_mode == "return" else None,
                 "n_train_weeks": matured_count,
             }
 
@@ -390,6 +447,16 @@ def _incremental_ridge_eval(
     mae_c = sum(r["abs_err_pct"] for r in oos_rows) / len(oos_rows)
     mae_b = sum(r["baseline_abs_err_pct"] for r in oos_rows) / len(oos_rows)
     cov = sum(1 for r in oos_rows if r["in_p10_p90"]) / len(oos_rows)
+    cov_conf = sum(1 for r in oos_rows if r["in_conformal_p10_p90"]) / len(oos_rows)
+    wink_raw_mean = sum(r["_winkler_raw"] for r in oos_rows) / len(oos_rows)
+    wink_conf_mean = sum(r["_winkler_conf"] for r in oos_rows) / len(oos_rows)
+    width_raw_mean = sum(r["_width_raw"] for r in oos_rows) / len(oos_rows)
+    width_conf_mean = sum(r["_width_conf"] for r in oos_rows) / len(oos_rows)
+    tail26 = oos_rows[-26:]
+    cov_raw_26 = sum(1 for r in tail26 if r["in_p10_p90"]) / len(tail26)
+    cov_conf_26 = sum(1 for r in tail26 if r["in_conformal_p10_p90"]) / len(tail26)
+    wink_raw_26 = sum(r["_winkler_raw"] for r in tail26) / len(tail26)
+    wink_conf_26 = sum(r["_winkler_conf"] for r in tail26) / len(tail26)
 
     if target_mode == "return":
         dir_acc = sum(1 for r in oos_rows if r["direction_correct"]) / len(oos_rows)
@@ -401,7 +468,7 @@ def _incremental_ridge_eval(
     # Last 26 matured weeks for instant Predicted vs Actual verification
     recent_26 = [
         {k: v for k, v in r.items() if not k.startswith("_")}
-        for r in reversed(oos_rows[-26:])
+        for r in reversed(tail26)
     ]
 
     # Break / shock onset metrics
@@ -430,6 +497,31 @@ def _incremental_ridge_eval(
         "dm_nw_hac_t": round(dm_t, 4),
         "dm_p_value": round(dm_p, 5),
         "p10_p90_coverage_pct": round(cov * 100.0, 1),
+        "conformal_calibration": {
+            "method": "VOL_SCALED_SPLIT_CONFORMAL_104W_RMS12W",
+            "target_coverage_pct": 80.0,
+            "full_oos_raw_cov_pct": round(cov * 100.0, 1),
+            "full_oos_conformal_cov_pct": round(cov_conf * 100.0, 1),
+            "full_oos_raw_winkler_pct": round(wink_raw_mean, 2),
+            "full_oos_conformal_winkler_pct": round(wink_conf_mean, 2),
+            "full_oos_raw_width_pct": round(width_raw_mean, 2),
+            "full_oos_conformal_width_pct": round(width_conf_mean, 2),
+            "recent_26w_raw_cov_pct": round(cov_raw_26 * 100.0, 1),
+            "recent_26w_conformal_cov_pct": round(cov_conf_26 * 100.0, 1),
+            "recent_26w_raw_winkler_pct": round(wink_raw_26, 2),
+            "recent_26w_conformal_winkler_pct": round(wink_conf_26, 2),
+            "winkler_improved_full_oos": bool(wink_conf_mean < wink_raw_mean),
+            "winkler_improved_recent_26w": bool(wink_conf_26 < wink_raw_26),
+            "recommended_band_mode": (
+                "CONFORMAL_ADAPTIVE"
+                if (
+                    h_weeks <= 4
+                    and wink_conf_26 < wink_raw_26
+                    and abs(cov_conf * 100.0 - 80.0) <= abs(cov * 100.0 - 80.0) + 1.5
+                )
+                else "LEGACY_STATIC_260W"
+            ),
+        },
         "status": status,
         "status_ar": status_ar,
         "live_forward": latest_live,
