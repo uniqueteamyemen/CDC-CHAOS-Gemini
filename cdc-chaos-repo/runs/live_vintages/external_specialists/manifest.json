@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-19T12:21:25Z",
-  "refreshed_live": 6,
-  "preserved_last_good": 2,
+  "fetched_at": "2026-12-19T17:09:05Z",
+  "refreshed_live": 7,
+  "preserved_last_good": 1,
   "failed_no_archive": [],
   "files": {
     "usmpd.xlsx": {
@@ -43,10 +43,9 @@
     "gscpi_data.xlsx": {
       "url": "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx",
       "kind": "xlsx",
-      "status": "PRESERVED_LAST_GOOD",
+      "status": "REFRESHED_LIVE",
       "bytes": 278528,
-      "sha256": "53a54e8a69857a2d2e9e1043eca9d49541dea92216635c61c8113613323736bf",
-      "last_error": "BAD_XLSX_MAGIC"
+      "sha256": "53a54e8a69857a2d2e9e1043eca9d49541dea92216635c61c8113613323736bf"
     },
     "gpr_daily_recent.xls": {
       "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls",

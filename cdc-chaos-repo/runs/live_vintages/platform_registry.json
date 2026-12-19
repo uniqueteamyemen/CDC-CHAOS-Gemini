@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-live-registry-v1",
-  "updated_at": "2026-12-19T12:20:29Z",
+  "updated_at": "2026-12-19T17:31:06Z",
   "platforms": {
     "noaa_cpc": {
       "platform": "noaa_cpc",
@@ -97,11 +97,11 @@
     "fred": {
       "platform": "fred",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-904c6f20ba",
-      "raw_sha256": "904c6f20bad8030cf1119b5312d0176dfc8fef44a5598cde27325d44e8015efb",
-      "published_at": "2026-12-18T12:52:57Z",
-      "fetched_at": "2026-12-18T12:53:15Z",
-      "ingested_at": "2026-12-18T12:53:15Z",
+      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-dae816cc66",
+      "raw_sha256": "dae816cc667eb56850a4965520c235f18657bd32527ace104a58f874d5c72fae",
+      "published_at": "2026-12-19T17:30:29Z",
+      "fetched_at": "2026-12-19T17:31:06Z",
+      "ingested_at": "2026-12-19T17:31:06Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "series": {
@@ -110,39 +110,39 @@
           "n_valid": 9152,
           "latest_obs_date": "2026-12-15",
           "latest_value": 83.33,
-          "raw_sha256": "b16b23733576dc65c71df36efd207561e9fdab89d0a0041780a59be987b4ba66",
+          "raw_sha256": "3026afa616487737c84dcb806987ed0a3797ed6ad726337f08d723fee849fbcd",
           "series_isolated": true
         },
         "VIXCLS": {
           "role": "CBOE Volatility Index; Reverse-Miner S_03",
-          "n_valid": 9340,
-          "latest_obs_date": "2026-12-16",
-          "latest_value": 23.77,
-          "raw_sha256": "1824c70b159394a9c3b112002a244694d0d728dff1a4616758ef49af4768576b",
+          "n_valid": 9341,
+          "latest_obs_date": "2026-12-17",
+          "latest_value": 20.38,
+          "raw_sha256": "91968464a3d700f7c0fead00d63094c5bcac96d6a235dc933b07363c2dfbb8df",
           "series_isolated": true
         },
         "T10Y2Y": {
           "role": "10Y-2Y Treasury spread; Reverse-Miner S_04",
-          "n_valid": 12633,
-          "latest_obs_date": "2026-12-17",
-          "latest_value": 0.18,
-          "raw_sha256": "0bc668ff54869debce06f89b815961fdae4a41004aa1dd0b79e4881f1556c192",
+          "n_valid": 12634,
+          "latest_obs_date": "2026-12-18",
+          "latest_value": 0.17,
+          "raw_sha256": "127d52b829e3be6c895a39cb8009edb4096b4b8d9253d91ce330d3cdb6cca9f7",
           "series_isolated": true
         },
         "BAA10Y": {
           "role": "Moody's Baa-10Y spread (1986+); Reverse-Miner S_05",
-          "n_valid": 10239,
-          "latest_obs_date": "2026-12-16",
-          "latest_value": 1.65,
-          "raw_sha256": "fd6fd65dbf62e2f7d51174fb917df409225932b4df00fc790f48af2e04ee687c",
+          "n_valid": 10240,
+          "latest_obs_date": "2026-12-17",
+          "latest_value": 1.59,
+          "raw_sha256": "3ea374ab8ca8d4a8e815376bb6543b364e678736e42b0ff3026a1668b7c9801b",
           "series_isolated": true
         },
         "BAMLH0A0HYM2": {
           "role": "ICE BofA HY OAS (trailing 3y FRED cap; strictly separate from BAA10Y)",
           "n_valid": 786,
-          "latest_obs_date": "2026-12-16",
-          "latest_value": 3.89,
-          "raw_sha256": "8fe7869a014022e90efde6421d3564ca1c55722aef37bba59c3ef074dc601da9",
+          "latest_obs_date": "2026-12-17",
+          "latest_value": 3.71,
+          "raw_sha256": "d550e2d2ed2b2488123527f3f81e6656db70e00467e18d8bb5078a6a6dc04ad0",
           "series_isolated": true
         },
         "NFCI": {
@@ -150,7 +150,7 @@
           "n_valid": 2919,
           "latest_obs_date": "2026-12-11",
           "latest_value": -0.433,
-          "raw_sha256": "7b2d6517c007450856c0028ec4191571347c0335dd8bdf8443a31ef720bec886",
+          "raw_sha256": "ea05d15c387fa93f9f33b859943c62806bdd464259c3dc42328fc312d8dacbe6",
           "series_isolated": true
         },
         "ICSA": {
@@ -166,7 +166,7 @@
           "n_valid": 419,
           "latest_obs_date": "2026-11-01",
           "latest_value": 28.425,
-          "raw_sha256": "803a3e1a11c4f191bebc7c4e3fa5ec99d4a47c110d109a6a7226338c98b10ddc",
+          "raw_sha256": "a4f71a1a6463a1eecc6cd2f332a3610b64db7dca6f79ba8cf481fc880f01b70c",
           "series_isolated": true
         },
         "DHHNGSP": {
@@ -174,69 +174,50 @@
           "n_valid": 5751,
           "latest_obs_date": "2026-12-15",
           "latest_value": 3.29,
-          "raw_sha256": "96419f65e8d63fd9b485cda55e2463f180b3a1a5c1b59580897420a6701d156a",
+          "raw_sha256": "d8c22b988220e84053ea6f6ebc817a4e824bf2e417147e9b1f3c0d7a4e223ea1",
           "series_isolated": true
         },
         "SP500": {
           "role": "FRED S&P 500 (trailing 10y cap; never mixed into S_01 pre-2005 cal)",
-          "n_valid": 2512,
-          "latest_obs_date": "2026-12-16",
-          "latest_value": 6974.08,
-          "raw_sha256": "c9fc13fd8755e0284a2fb1f86e7bf47f266d84947b360f6354e0311fd4e80fb3",
+          "n_valid": 2513,
+          "latest_obs_date": "2026-12-17",
+          "latest_value": 7196.6,
+          "raw_sha256": "5261b728eb6c80ca8cb8ed918eefd1bbb716cee791e13f652fc3e7dc5f8b731a",
           "series_isolated": true
         },
         "YAHOO_GSPC": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
-          "n_valid": 6781,
-          "latest_obs_date": "2026-12-17",
-          "latest_value": 7196.60009765625,
-          "raw_sha256": "782b0e35612596b4eb603df64b5ba2f0244c18f9a1b043bc5d76b42f45cc3fe0"
+          "n_valid": 6782,
+          "latest_obs_date": "2026-12-18",
+          "latest_value": 7301.330078125,
+          "raw_sha256": "d76d905ecc0b4bdaf4f55eb33646194dd31d523c87771bcbf67268e342838ed2"
         },
         "YAHOO_GOLD": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
           "n_valid": 6602,
           "latest_obs_date": "2026-12-18",
-          "latest_value": 3675.89990234375,
-          "raw_sha256": "2b2f74fa4d5e9db80c0964186f484a715716788f94c7f3cfb7880dda16e6200b"
+          "latest_value": 3677.89990234375,
+          "raw_sha256": "cd865dd94e1b76cd3441eadfa0e7df431c29e7072831701122077bc19b307e72"
         }
       },
       "reading": {
         "reverse_miner_v11_latest": {
-          "date": "2026-12-11",
-          "breadth": 2,
+          "date": "2026-12-18",
+          "breadth": 0,
           "state": "QUIET",
-          "stressed_layers": [
-            "S_07",
-            "S_08"
-          ],
+          "stressed_layers": [],
           "z_scores": {
-            "S_01": 1.263,
-            "S_02": -0.618,
-            "S_03": 0.717,
-            "S_04": 0.976,
-            "S_05": 1.059,
-            "S_06": -0.062,
-            "S_07": 1.738,
-            "S_08": 2.451
+            "S_01": -1.368,
+            "S_02": -0.973,
+            "S_03": -1.307,
+            "S_04": -0.259,
+            "S_05": -0.194,
+            "S_06": -0.141,
+            "S_07": -1.743,
+            "S_08": 0.23
           }
         },
         "reverse_miner_v11_last_8_weeks": [
-          {
-            "date": "2026-10-23",
-            "breadth": 0,
-            "state": "QUIET",
-            "stressed_layers": [],
-            "z_scores": {
-              "S_01": 0.149,
-              "S_02": -2.184,
-              "S_03": -0.262,
-              "S_04": 0.527,
-              "S_05": 0.326,
-              "S_06": 1.121,
-              "S_07": -0.594,
-              "S_08": 1.267
-            }
-          },
           {
             "date": "2026-10-30",
             "breadth": 1,
@@ -365,63 +346,60 @@
               "S_07": 1.738,
               "S_08": 2.451
             }
+          },
+          {
+            "date": "2026-12-18",
+            "breadth": 0,
+            "state": "QUIET",
+            "stressed_layers": [],
+            "z_scores": {
+              "S_01": -1.368,
+              "S_02": -0.973,
+              "S_03": -1.307,
+              "S_04": -0.259,
+              "S_05": -0.194,
+              "S_06": -0.141,
+              "S_07": -1.743,
+              "S_08": 0.23
+            }
           }
         ],
         "baa10y_vs_bamlh0a0hym2_separated": true,
         "yahoo_gspc_vs_fred_sp500_separated": true,
         "brent_latest": 83.33,
-        "vix_latest": 23.77,
+        "vix_latest": 20.38,
         "henry_hub_latest": 3.29,
         "eu_gas_latest": 28.425,
-        "baa10y_latest": 1.65,
-        "bamlh0a0hym2_latest": 3.89
+        "baa10y_latest": 1.59,
+        "bamlh0a0hym2_latest": 3.71
       },
-      "snapshot_dir": "runs/live_vintages/fred/2026-12-18__904c6f20",
+      "snapshot_dir": "runs/live_vintages/fred/2026-12-19__dae816cc",
       "last_good": {
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-11-904c6f20ba",
-        "raw_sha256": "904c6f20bad8030cf1119b5312d0176dfc8fef44a5598cde27325d44e8015efb",
-        "published_at": "2026-12-18T12:52:57Z",
-        "fetched_at": "2026-12-18T12:53:15Z",
-        "ingested_at": "2026-12-18T12:53:15Z",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-dae816cc66",
+        "raw_sha256": "dae816cc667eb56850a4965520c235f18657bd32527ace104a58f874d5c72fae",
+        "published_at": "2026-12-19T17:30:29Z",
+        "fetched_at": "2026-12-19T17:31:06Z",
+        "ingested_at": "2026-12-19T17:31:06Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/fred/2026-12-18__904c6f20",
+        "snapshot_dir": "runs/live_vintages/fred/2026-12-19__dae816cc",
         "reading": {
           "reverse_miner_v11_latest": {
-            "date": "2026-12-11",
-            "breadth": 2,
+            "date": "2026-12-18",
+            "breadth": 0,
             "state": "QUIET",
-            "stressed_layers": [
-              "S_07",
-              "S_08"
-            ],
+            "stressed_layers": [],
             "z_scores": {
-              "S_01": 1.263,
-              "S_02": -0.618,
-              "S_03": 0.717,
-              "S_04": 0.976,
-              "S_05": 1.059,
-              "S_06": -0.062,
-              "S_07": 1.738,
-              "S_08": 2.451
+              "S_01": -1.368,
+              "S_02": -0.973,
+              "S_03": -1.307,
+              "S_04": -0.259,
+              "S_05": -0.194,
+              "S_06": -0.141,
+              "S_07": -1.743,
+              "S_08": 0.23
             }
           },
           "reverse_miner_v11_last_8_weeks": [
-            {
-              "date": "2026-10-23",
-              "breadth": 0,
-              "state": "QUIET",
-              "stressed_layers": [],
-              "z_scores": {
-                "S_01": 0.149,
-                "S_02": -2.184,
-                "S_03": -0.262,
-                "S_04": 0.527,
-                "S_05": 0.326,
-                "S_06": 1.121,
-                "S_07": -0.594,
-                "S_08": 1.267
-              }
-            },
             {
               "date": "2026-10-30",
               "breadth": 1,
@@ -550,19 +528,35 @@
                 "S_07": 1.738,
                 "S_08": 2.451
               }
+            },
+            {
+              "date": "2026-12-18",
+              "breadth": 0,
+              "state": "QUIET",
+              "stressed_layers": [],
+              "z_scores": {
+                "S_01": -1.368,
+                "S_02": -0.973,
+                "S_03": -1.307,
+                "S_04": -0.259,
+                "S_05": -0.194,
+                "S_06": -0.141,
+                "S_07": -1.743,
+                "S_08": 0.23
+              }
             }
           ],
           "baa10y_vs_bamlh0a0hym2_separated": true,
           "yahoo_gspc_vs_fred_sp500_separated": true,
           "brent_latest": 83.33,
-          "vix_latest": 23.77,
+          "vix_latest": 20.38,
           "henry_hub_latest": 3.29,
           "eu_gas_latest": 28.425,
-          "baa10y_latest": 1.65,
-          "bamlh0a0hym2_latest": 3.89
+          "baa10y_latest": 1.59,
+          "bamlh0a0hym2_latest": 3.71
         }
       },
-      "last_attempt_at": "2026-12-18T12:53:15Z",
+      "last_attempt_at": "2026-12-19T17:31:06Z",
       "last_error": null
     },
     "federal_register": {
@@ -866,7 +860,7 @@
       "BAMLH0A0HYM2 (3y) & FRED SP500 (10y) truncated by upstream; kept strictly isolated from pre-2005 calibration."
     ],
     "transition": [
-      "Reverse-Miner v1.1 live weekly transition: 2026-11-27 WATCH (1/8 S_02) -> 2026-12-11 QUIET (2/8).",
+      "Reverse-Miner v1.1 live weekly transition: 2026-11-27 WATCH (1/8 S_02) -> 2026-12-18 QUIET (0/8).",
       "WB Pink Sheet rotated cleanly to -0050012026 (2026M11)."
     ]
   }

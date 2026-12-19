@@ -39,6 +39,9 @@ USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 )
+YAHOO_USER_AGENT = (
+    "CDC-CHAOS-Live-Ingestor/1.0 (+https://github.com/uniqueteamyemen/CDC-CHAOS-Gemini)"
+)
 
 YAHOO_SYMBOLS: dict[str, str] = {
     "ovx": "^OVX",
@@ -80,11 +83,17 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def http_get_bytes(url: str, timeout: int = 30, retries: int = 2, referer: str | None = None) -> bytes:
+def http_get_bytes(
+    url: str,
+    timeout: int = 30,
+    retries: int = 2,
+    referer: str | None = None,
+    user_agent: str | None = None,
+) -> bytes:
     last_err: Exception | None = None
     for attempt in range(retries):
         headers = {
-            "User-Agent": USER_AGENT,
+            "User-Agent": user_agent or USER_AGENT,
             "Accept": "*/*",
             "Accept-Language": "en-US,en;q=0.9",
         }
@@ -129,7 +138,8 @@ def validate_specialist_bytes(raw: bytes, kind: str) -> tuple[bool, str]:
     if len(raw) < 1024:
         return False, f"TOO_SMALL:{len(raw)}"
     if kind == "xlsx":
-        if not raw.startswith(b"PK\x03\x04"):
+        # Some official servers (e.g., NY Fed GSCPI) serve legacy OLE2 .xls content under a .xlsx filename.
+        if not (raw.startswith(b"PK\x03\x04") or raw.startswith(b"\xd0\xcf\x11\xe0")):
             return False, "BAD_XLSX_MAGIC"
         return True, "OK"
     if kind == "xls":
@@ -176,7 +186,13 @@ def refresh_yahoo() -> dict:
             last_exc: Exception | None = None
             for u in urls:
                 try:
-                    cand = http_get_bytes(u, timeout=20, retries=2, referer="https://finance.yahoo.com/")
+                    cand = http_get_bytes(
+                        u,
+                        timeout=20,
+                        retries=2,
+                        referer=None,
+                        user_agent=YAHOO_USER_AGENT,
+                    )
                     valid, reason, n_pts = validate_yahoo_json(cand)
                     if not valid:
                         raise RuntimeError(reason)

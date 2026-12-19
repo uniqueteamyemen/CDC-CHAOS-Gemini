@@ -38,6 +38,8 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -301,6 +303,69 @@ def parse_fred_csv(text: str, avail_shift_days: int = 0) -> tuple[dict[datetime.
         latest_obs_date = d_str
         latest_val = val
     return out, latest_obs_date, latest_val
+
+
+def fred_xlsx_to_csv_bytes(data: bytes, sid: str) -> bytes:
+    """Convert official St. Louis Fed fredgraph.xls (OOXML .xlsx) to canonical fredgraph CSV bytes."""
+    ns_main = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    with zipfile.ZipFile(io.BytesIO(data)) as zf:
+        names = set(zf.namelist())
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in names:
+            ss_root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in ss_root.findall("m:si", ns_main):
+                shared.append("".join(t.text or "" for t in si.findall(".//m:t", ns_main)))
+        sheet_names = sorted(
+            n for n in names if n.startswith("xl/worksheets/sheet") and n.endswith(".xml")
+        )
+        if not sheet_names:
+            raise ValueError(f"FRED XLSX missing worksheets for {sid}")
+        # FRED places README on sheet1 and the time series on the last worksheet.
+        sheet_root = ET.fromstring(zf.read(sheet_names[-1]))
+
+    lines = [f"observation_date,{sid}"]
+    epoch = datetime.date(1899, 12, 30)
+    for row in sheet_root.findall(".//m:sheetData/m:row", ns_main):
+        col_vals: dict[str, str] = {}
+        for cell in row.findall("m:c", ns_main):
+            ref = cell.attrib.get("r", "")
+            col = "".join(ch for ch in ref if ch.isalpha())
+            if col not in ("A", "B"):
+                continue
+            ctype = cell.attrib.get("t", "")
+            if ctype == "inlineStr":
+                val = "".join(t.text or "" for t in cell.findall(".//m:t", ns_main))
+            else:
+                v_txt = cell.findtext("m:v", default="", namespaces=ns_main)
+                if ctype == "s" and v_txt.isdigit():
+                    idx = int(v_txt)
+                    val = shared[idx] if 0 <= idx < len(shared) else ""
+                else:
+                    val = v_txt
+            col_vals[col] = val.strip()
+
+        raw_d = col_vals.get("A", "")
+        raw_v = col_vals.get("B", "")
+        if not raw_d or raw_d.lower() in ("observation_date", "date"):
+            continue
+        dt_str: str | None = None
+        try:
+            datetime.date.fromisoformat(raw_d[:10])
+            dt_str = raw_d[:10]
+        except ValueError:
+            try:
+                serial = float(raw_d)
+                if math.isfinite(serial) and 1.0 <= serial <= 100000.0:
+                    dt_str = (epoch + datetime.timedelta(days=int(round(serial)))).isoformat()
+            except ValueError:
+                dt_str = None
+        if not dt_str:
+            continue
+        lines.append(f"{dt_str},{raw_v}")
+
+    if len(lines) < 20:
+        raise ValueError(f"FRED XLSX parsed too few rows ({len(lines) - 1}) for {sid}")
+    return ("\n".join(lines) + "\n").encode("utf-8")
 
 
 def parse_yahoo_chart_json(text: str) -> tuple[dict[datetime.date, float], str | None, float | None]:
@@ -592,11 +657,29 @@ def ingest_fred(snap_date: str, reg_entry: dict | None) -> dict:
 
     def _fetch_fred(item: tuple[str, int, str]):
         sid, shift_days, role = item
-        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
-        data, headers, _ = http_get(url, timeout=18)
-        text = data.decode("utf-8", "replace")
-        mp, latest_obs, latest_val = parse_fred_csv(text, shift_days)
-        return ("fred", sid, role, data, mp, latest_obs, latest_val, parse_last_modified_iso(headers, fallback=started_at))
+        csv_url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+        xls_url = f"https://fred.stlouisfed.org/graph/fredgraph.xls?id={sid}"
+        try:
+            data, headers, _ = http_get(csv_url, timeout=18, max_retries=2)
+            text = data.decode("utf-8", "replace")
+            head = text[:200].lstrip().lower()
+            if head.startswith("<!doctype html") or head.startswith("<html"):
+                raise ValueError(f"FRED CSV returned HTML for {sid}")
+            mp, latest_obs, latest_val = parse_fred_csv(text, shift_days)
+            if not mp:
+                raise ValueError(f"FRED CSV parsed empty for {sid}")
+            return ("fred", sid, role, data, mp, latest_obs, latest_val, parse_last_modified_iso(headers, fallback=started_at))
+        except Exception as csv_err:
+            # Official St. Louis Fed workbook fallback (same series) when Akamai WAF blocks fredgraph.csv.
+            xls_data, xls_headers, _ = http_get(xls_url, timeout=25, max_retries=2)
+            if not xls_data.startswith(b"PK\x03\x04"):
+                raise RuntimeError(f"FRED CSV failed ({csv_err}) and XLSX fallback invalid for {sid}") from csv_err
+            data = fred_xlsx_to_csv_bytes(xls_data, sid)
+            text = data.decode("utf-8", "replace")
+            mp, latest_obs, latest_val = parse_fred_csv(text, shift_days)
+            if not mp:
+                raise RuntimeError(f"FRED XLSX fallback empty for {sid}") from csv_err
+            return ("fred", sid, role, data, mp, latest_obs, latest_val, parse_last_modified_iso(xls_headers, fallback=started_at))
 
     def _fetch_yahoo(item: tuple[str, str]):
         yid, url = item

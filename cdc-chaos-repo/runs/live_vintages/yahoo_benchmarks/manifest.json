@@ -1,71 +1,71 @@
 {
-  "fetched_at": "2026-12-19T12:21:22Z",
-  "refreshed_live": 0,
-  "preserved_last_good": 9,
+  "fetched_at": "2026-12-19T17:09:03Z",
+  "refreshed_live": 9,
+  "preserved_last_good": 0,
   "failed_no_archive": [],
   "series": {
     "ovx": {
       "symbol": "^OVX",
-      "bytes": 507186,
-      "sha256": "d85b00852368b82faeb9db88a31c0b8ae2e1acbf4c22223db23313c821ff7fe6",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 4935,
+      "bytes": 507180,
+      "sha256": "de214de0b7f81617d2ca14357d6af2ea2165b30c2c31387a25ff3ae11c17b480"
     },
     "gvz": {
       "symbol": "^GVZ",
-      "bytes": 485498,
-      "sha256": "2572f859e571b2b3b7d64928c20d731c1b84b2003fd0bf81d3c52deba6a3693e",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 4667,
+      "bytes": 485488,
+      "sha256": "7e5ede9e1cc8c52cfcfadc68f80c61d245a9a5e3bbd6400624bf8e8b485b0762"
     },
     "dxy": {
       "symbol": "DX-Y.NYB",
-      "bytes": 748292,
-      "sha256": "f8ddae656d0c2f1e72930ceb3ee39aedd6ee03c4bde9053bb0d289df8e28ca6f",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 6811,
+      "bytes": 748291,
+      "sha256": "02fc312b7a96a0735823c047eb7347cd0269f1af9bb290b1df059daabf2af730"
     },
     "tnx": {
       "symbol": "^TNX",
-      "bytes": 708708,
-      "sha256": "17854009c60cec67d1ae9821e5de1afac7d0d92ab6af783c7df4dce56fef3ab1",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 6776,
+      "bytes": 708690,
+      "sha256": "af04d7cd8712c1238806a7d829f94749bc75bd0f746ce6f96e06dd12afb89bf7"
     },
     "bzf": {
       "symbol": "BZ=F",
-      "bytes": 508245,
-      "sha256": "43fb55c545561e588cb949c8a528e65acf10f4cf8bbb13e99072f600ecb7c4e4",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 4828,
+      "bytes": 508240,
+      "sha256": "7c26e6ab7331764c89422af83fd34af6c93fe8980dd65c6142b04b5fa576d044"
     },
     "zwf": {
       "symbol": "ZW=F",
-      "bytes": 325236,
-      "sha256": "a72c4ba3fad32a4b40c91388ae0f07e0d581bc40b5193983dd93c4d4ea70b4f6",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 6625,
+      "bytes": 325239,
+      "sha256": "8e670f55bb03398625a9e978ff4eda13fc3808b83fa2b789812125b846d94f84"
     },
     "tlt": {
       "symbol": "TLT",
-      "bytes": 665163,
-      "sha256": "64eb32e1ac7344739c205244190fa28db8b44e886ad1881ef086906ff91c9a57",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 6138,
+      "bytes": 665091,
+      "sha256": "e0a21abf5e49a318b04888863b41ed33a9a9e5dfad45d993fcce37bf97e9f5c4"
     },
     "hyg": {
       "symbol": "HYG",
-      "bytes": 524975,
-      "sha256": "eff7c489cf8d3ff40caed2ca1c12e19a8c0c68b9cad05328739b442a37e75dc1",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 4956,
+      "bytes": 525107,
+      "sha256": "3d08df3387218bce94a14b43e7538e48e9ec6bee601dcbd8eb22f01c5f48d59e"
     },
     "xle": {
       "symbol": "XLE",
-      "bytes": 732447,
-      "sha256": "85705f668618552a6b3b43574ed57514e8469e1ca48be56734c8c03e32b0dd47",
-      "status": "PRESERVED_LAST_GOOD",
-      "last_error": "HTTP Error 429: Too Many Requests"
+      "status": "REFRESHED_LIVE",
+      "points": 6782,
+      "bytes": 732450,
+      "sha256": "bece86a780d18f0067d9e0ba735c76099c79919dbbffb82a44975b109e61cc7a"
     }
   }
 }

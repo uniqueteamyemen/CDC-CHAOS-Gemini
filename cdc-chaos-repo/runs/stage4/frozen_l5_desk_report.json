@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-frozen-l5-desk-v1",
-  "generated_at": "2026-12-19T12:21:36Z",
+  "generated_at": "2026-12-19T17:31:21Z",
   "is_imputed": false,
   "production_policy": {
     "active_model_layer": "L5_SELECTIVE",
@@ -17,8 +17,8 @@
     "counts": {
       "prediction_ledger": 18,
       "verification_ledger": 18,
-      "matured_verified": 3,
-      "awaiting_maturation": 15
+      "matured_verified": 4,
+      "awaiting_maturation": 14
     },
     "parity_ok": true,
     "predictions": [
@@ -558,16 +558,16 @@
         "horizon": "1w",
         "as_of_date": "2026-12-11",
         "target_date": "2026-12-18",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-18",
         "spot_price": 7066.17,
         "projected_price": 7082.81,
-        "actual_price": null,
+        "actual_price": 7301.33,
         "predicted_pct": 0.24,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": 3.33,
+        "abs_err_pct": 3.09,
+        "in_band": false,
+        "dir_correct": true
       },
       {
         "record_id": "L5F:sp500:2w:2026-12-11",
@@ -664,10 +664,10 @@
         "realized_date": "2026-12-18",
         "spot_price": 84.77,
         "projected_price": 83.95,
-        "actual_price": 88.16,
+        "actual_price": 90.02,
         "predicted_pct": -0.97,
-        "actual_pct": 4.0,
-        "abs_err_pct": 4.97,
+        "actual_pct": 6.19,
+        "abs_err_pct": 7.16,
         "in_band": true,
         "dir_correct": false
       },
@@ -715,10 +715,10 @@
         "realized_date": "2026-12-18",
         "spot_price": 3743.7,
         "projected_price": 3748.4,
-        "actual_price": 3675.9,
+        "actual_price": 3677.9,
         "predicted_pct": 0.13,
-        "actual_pct": -1.81,
-        "abs_err_pct": 1.94,
+        "actual_pct": -1.76,
+        "abs_err_pct": 1.89,
         "in_band": true,
         "dir_correct": false
       },
@@ -766,10 +766,10 @@
         "realized_date": "2026-12-18",
         "spot_price": 534.75,
         "projected_price": 539.0,
-        "actual_price": 554.0,
+        "actual_price": 550.5,
         "predicted_pct": 0.8,
-        "actual_pct": 3.6,
-        "abs_err_pct": 2.8,
+        "actual_pct": 2.95,
+        "abs_err_pct": 2.15,
         "in_band": true,
         "dir_correct": true
       },
@@ -870,37 +870,37 @@
         "iv_proxy": "VIX",
         "target_ann_vol_pct": 15.0,
         "buy_and_hold": {
-          "weeks": 754,
-          "cagr_pct": 12.02,
-          "ann_vol_pct": 15.99,
-          "sharpe": 0.71,
-          "sortino": 0.99,
+          "weeks": 755,
+          "cagr_pct": 12.25,
+          "ann_vol_pct": 16.0,
+          "sharpe": 0.72,
+          "sortino": 1.01,
           "max_drawdown_pct": -31.81,
-          "calmar": 0.38,
+          "calmar": 0.39,
           "avg_exposure": 1.0,
           "total_cost_bps": 10.0
         },
         "rv12_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": 11.01,
-          "ann_vol_pct": 16.39,
-          "sharpe": 0.64,
-          "sortino": 0.87,
+          "weeks": 755,
+          "cagr_pct": 11.17,
+          "ann_vol_pct": 16.38,
+          "sharpe": 0.65,
+          "sortino": 0.88,
           "max_drawdown_pct": -28.3,
           "calmar": 0.39,
           "avg_exposure": 1.16,
-          "total_cost_bps": 413.2
+          "total_cost_bps": 414.0
         },
         "l2_iv_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": 8.77,
-          "ann_vol_pct": 12.94,
-          "sharpe": 0.65,
-          "sortino": 0.88,
+          "weeks": 755,
+          "cagr_pct": 8.92,
+          "ann_vol_pct": 12.95,
+          "sharpe": 0.66,
+          "sortino": 0.89,
           "max_drawdown_pct": -19.82,
-          "calmar": 0.44,
+          "calmar": 0.45,
           "avg_exposure": 1.0,
-          "total_cost_bps": 600.4
+          "total_cost_bps": 601.0
         },
         "sharpe_delta_iv_vs_bh": -0.06,
         "drawdown_reduction_pct_pts": 11.99,
@@ -916,9 +916,9 @@
         "iv_proxy": "^OVX",
         "target_ann_vol_pct": 28.0,
         "buy_and_hold": {
-          "weeks": 754,
-          "cagr_pct": -0.76,
-          "ann_vol_pct": 40.51,
+          "weeks": 755,
+          "cagr_pct": -0.85,
+          "ann_vol_pct": 40.49,
           "sharpe": -0.02,
           "sortino": -0.03,
           "max_drawdown_pct": -86.65,
@@ -927,26 +927,26 @@
           "total_cost_bps": 10.0
         },
         "rv12_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": -6.45,
-          "ann_vol_pct": 31.62,
+          "weeks": 755,
+          "cagr_pct": -6.47,
+          "ann_vol_pct": 31.6,
           "sharpe": -0.21,
           "sortino": -0.28,
           "max_drawdown_pct": -86.53,
           "calmar": -0.07,
           "avg_exposure": 0.95,
-          "total_cost_bps": 447.3
+          "total_cost_bps": 447.9
         },
         "l2_iv_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": -4.4,
-          "ann_vol_pct": 26.71,
+          "weeks": 755,
+          "cagr_pct": -4.44,
+          "ann_vol_pct": 26.7,
           "sharpe": -0.17,
           "sortino": -0.23,
           "max_drawdown_pct": -78.17,
           "calmar": -0.06,
           "avg_exposure": 0.86,
-          "total_cost_bps": 385.6
+          "total_cost_bps": 385.9
         },
         "sharpe_delta_iv_vs_bh": -0.15,
         "drawdown_reduction_pct_pts": 8.48,
@@ -962,39 +962,39 @@
         "iv_proxy": "^OVX",
         "target_ann_vol_pct": 28.0,
         "buy_and_hold": {
-          "weeks": 754,
-          "cagr_pct": -0.99,
-          "ann_vol_pct": 37.2,
-          "sharpe": -0.03,
-          "sortino": -0.04,
+          "weeks": 755,
+          "cagr_pct": -0.58,
+          "ann_vol_pct": 37.21,
+          "sharpe": -0.02,
+          "sortino": -0.02,
           "max_drawdown_pct": -81.97,
           "calmar": -0.01,
           "avg_exposure": 1.0,
           "total_cost_bps": 10.0
         },
         "rv12_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": -6.2,
+          "weeks": 755,
+          "cagr_pct": -5.93,
           "ann_vol_pct": 32.11,
-          "sharpe": -0.2,
-          "sortino": -0.26,
+          "sharpe": -0.19,
+          "sortino": -0.25,
           "max_drawdown_pct": -82.75,
           "calmar": -0.07,
           "avg_exposure": 1.01,
-          "total_cost_bps": 457.0
+          "total_cost_bps": 457.9
         },
         "l2_iv_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": -4.4,
-          "ann_vol_pct": 25.58,
-          "sharpe": -0.18,
-          "sortino": -0.23,
+          "weeks": 755,
+          "cagr_pct": -4.13,
+          "ann_vol_pct": 25.59,
+          "sharpe": -0.16,
+          "sortino": -0.22,
           "max_drawdown_pct": -75.31,
-          "calmar": -0.06,
+          "calmar": -0.05,
           "avg_exposure": 0.88,
-          "total_cost_bps": 401.6
+          "total_cost_bps": 401.7
         },
-        "sharpe_delta_iv_vs_bh": -0.15,
+        "sharpe_delta_iv_vs_bh": -0.14,
         "drawdown_reduction_pct_pts": 6.66,
         "l5_last52_2w_paper": {
           "band_coverage_pct": 59.6,
@@ -1008,37 +1008,37 @@
         "iv_proxy": "^GVZ",
         "target_ann_vol_pct": 14.0,
         "buy_and_hold": {
-          "weeks": 754,
-          "cagr_pct": 6.01,
+          "weeks": 755,
+          "cagr_pct": 5.88,
           "ann_vol_pct": 16.28,
-          "sharpe": 0.36,
-          "sortino": 0.51,
+          "sharpe": 0.35,
+          "sortino": 0.5,
           "max_drawdown_pct": -40.62,
-          "calmar": 0.15,
+          "calmar": 0.14,
           "avg_exposure": 1.0,
           "total_cost_bps": 10.0
         },
         "rv12_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": 6.13,
-          "ann_vol_pct": 15.4,
-          "sharpe": 0.39,
-          "sortino": 0.56,
+          "weeks": 755,
+          "cagr_pct": 6.07,
+          "ann_vol_pct": 15.39,
+          "sharpe": 0.38,
+          "sortino": 0.55,
           "max_drawdown_pct": -41.66,
           "calmar": 0.15,
           "avg_exposure": 1.01,
-          "total_cost_bps": 480.5
+          "total_cost_bps": 480.6
         },
         "l2_iv_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": 5.75,
-          "ann_vol_pct": 13.43,
-          "sharpe": 0.42,
-          "sortino": 0.61,
+          "weeks": 755,
+          "cagr_pct": 5.69,
+          "ann_vol_pct": 13.42,
+          "sharpe": 0.41,
+          "sortino": 0.6,
           "max_drawdown_pct": -38.6,
           "calmar": 0.15,
           "avg_exposure": 0.91,
-          "total_cost_bps": 428.6
+          "total_cost_bps": 428.7
         },
         "sharpe_delta_iv_vs_bh": 0.06,
         "drawdown_reduction_pct_pts": 2.02,
@@ -1054,37 +1054,37 @@
         "iv_proxy": "VIX",
         "target_ann_vol_pct": 24.0,
         "buy_and_hold": {
-          "weeks": 754,
-          "cagr_pct": -2.21,
-          "ann_vol_pct": 30.57,
+          "weeks": 755,
+          "cagr_pct": -2.01,
+          "ann_vol_pct": 30.56,
           "sharpe": -0.07,
-          "sortino": -0.11,
+          "sortino": -0.1,
           "max_drawdown_pct": -63.02,
-          "calmar": -0.04,
+          "calmar": -0.03,
           "avg_exposure": 1.0,
           "total_cost_bps": 10.0
         },
         "rv12_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": -2.22,
-          "ann_vol_pct": 27.73,
-          "sharpe": -0.08,
-          "sortino": -0.12,
+          "weeks": 755,
+          "cagr_pct": -2.01,
+          "ann_vol_pct": 27.72,
+          "sharpe": -0.07,
+          "sortino": -0.11,
           "max_drawdown_pct": -62.76,
-          "calmar": -0.04,
+          "calmar": -0.03,
           "avg_exposure": 0.96,
-          "total_cost_bps": 484.4
+          "total_cost_bps": 485.7
         },
         "l2_iv_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": -2.77,
-          "ann_vol_pct": 29.97,
+          "weeks": 755,
+          "cagr_pct": -2.56,
+          "ann_vol_pct": 29.96,
           "sharpe": -0.09,
-          "sortino": -0.14,
+          "sortino": -0.13,
           "max_drawdown_pct": -66.08,
           "calmar": -0.04,
           "avg_exposure": 1.05,
-          "total_cost_bps": 489.2
+          "total_cost_bps": 490.3
         },
         "sharpe_delta_iv_vs_bh": -0.02,
         "drawdown_reduction_pct_pts": -3.06,
@@ -1100,37 +1100,37 @@
         "iv_proxy": "^OVX",
         "target_ann_vol_pct": 35.0,
         "buy_and_hold": {
-          "weeks": 754,
-          "cagr_pct": 0.31,
-          "ann_vol_pct": 125.48,
-          "sharpe": 0.0,
-          "sortino": 0.0,
+          "weeks": 755,
+          "cagr_pct": 1.26,
+          "ann_vol_pct": 125.44,
+          "sharpe": 0.01,
+          "sortino": 0.01,
           "max_drawdown_pct": -92.12,
-          "calmar": 0.0,
+          "calmar": 0.01,
           "avg_exposure": 1.0,
           "total_cost_bps": 10.0
         },
         "rv12_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": 8.94,
-          "ann_vol_pct": 53.85,
-          "sharpe": 0.16,
-          "sortino": 0.25,
+          "weeks": 755,
+          "cagr_pct": 9.3,
+          "ann_vol_pct": 53.82,
+          "sharpe": 0.17,
+          "sortino": 0.26,
           "max_drawdown_pct": -70.76,
           "calmar": 0.13,
           "avg_exposure": 0.7,
           "total_cost_bps": 419.9
         },
         "l2_iv_vol_targeted": {
-          "weeks": 754,
-          "cagr_pct": 13.86,
-          "ann_vol_pct": 59.32,
-          "sharpe": 0.22,
-          "sortino": 0.37,
+          "weeks": 755,
+          "cagr_pct": 14.32,
+          "ann_vol_pct": 59.31,
+          "sharpe": 0.23,
+          "sortino": 0.38,
           "max_drawdown_pct": -69.49,
-          "calmar": 0.2,
+          "calmar": 0.21,
           "avg_exposure": 0.74,
-          "total_cost_bps": 360.6
+          "total_cost_bps": 360.7
         },
         "sharpe_delta_iv_vs_bh": 0.22,
         "drawdown_reduction_pct_pts": 22.63,
@@ -1149,31 +1149,31 @@
       "asset_impacts": [
         {
           "asset_id": "sp500",
-          "n_shock_weeks": 154,
+          "n_shock_weeks": 155,
           "n_calm_weeks": 808,
-          "avg_abs_1w_shock_pct": 1.89,
+          "avg_abs_1w_shock_pct": 1.9,
           "avg_abs_1w_calm_pct": 1.72,
-          "shock_to_calm_ratio": 1.1
+          "shock_to_calm_ratio": 1.11
         },
         {
           "asset_id": "brent_bzf",
-          "n_shock_weeks": 154,
+          "n_shock_weeks": 155,
           "n_calm_weeks": 808,
-          "avg_abs_1w_shock_pct": 4.08,
+          "avg_abs_1w_shock_pct": 4.1,
           "avg_abs_1w_calm_pct": 3.56,
           "shock_to_calm_ratio": 1.15
         },
         {
           "asset_id": "brent_fred",
-          "n_shock_weeks": 154,
+          "n_shock_weeks": 155,
           "n_calm_weeks": 808,
-          "avg_abs_1w_shock_pct": 4.43,
+          "avg_abs_1w_shock_pct": 4.41,
           "avg_abs_1w_calm_pct": 3.82,
-          "shock_to_calm_ratio": 1.16
+          "shock_to_calm_ratio": 1.15
         },
         {
           "asset_id": "gold",
-          "n_shock_weeks": 154,
+          "n_shock_weeks": 155,
           "n_calm_weeks": 808,
           "avg_abs_1w_shock_pct": 1.97,
           "avg_abs_1w_calm_pct": 1.8,
@@ -1181,15 +1181,15 @@
         },
         {
           "asset_id": "hh_gas",
-          "n_shock_weeks": 154,
+          "n_shock_weeks": 155,
           "n_calm_weeks": 808,
-          "avg_abs_1w_shock_pct": 7.11,
+          "avg_abs_1w_shock_pct": 7.15,
           "avg_abs_1w_calm_pct": 8.12,
           "shock_to_calm_ratio": 0.88
         },
         {
           "asset_id": "wheat",
-          "n_shock_weeks": 154,
+          "n_shock_weeks": 155,
           "n_calm_weeks": 808,
           "avg_abs_1w_shock_pct": 3.34,
           "avg_abs_1w_calm_pct": 3.34,
@@ -1204,15 +1204,15 @@
         {
           "asset_id": "sp500",
           "n_shock_weeks": 79,
-          "n_calm_weeks": 871,
+          "n_calm_weeks": 872,
           "avg_abs_1w_shock_pct": 2.74,
           "avg_abs_1w_calm_pct": 1.67,
-          "shock_to_calm_ratio": 1.65
+          "shock_to_calm_ratio": 1.64
         },
         {
           "asset_id": "brent_bzf",
           "n_shock_weeks": 79,
-          "n_calm_weeks": 871,
+          "n_calm_weeks": 872,
           "avg_abs_1w_shock_pct": 5.09,
           "avg_abs_1w_calm_pct": 3.51,
           "shock_to_calm_ratio": 1.45
@@ -1220,7 +1220,7 @@
         {
           "asset_id": "brent_fred",
           "n_shock_weeks": 79,
-          "n_calm_weeks": 871,
+          "n_calm_weeks": 872,
           "avg_abs_1w_shock_pct": 5.22,
           "avg_abs_1w_calm_pct": 3.79,
           "shock_to_calm_ratio": 1.38
@@ -1228,7 +1228,7 @@
         {
           "asset_id": "gold",
           "n_shock_weeks": 79,
-          "n_calm_weeks": 871,
+          "n_calm_weeks": 872,
           "avg_abs_1w_shock_pct": 2.14,
           "avg_abs_1w_calm_pct": 1.77,
           "shock_to_calm_ratio": 1.21
@@ -1236,15 +1236,15 @@
         {
           "asset_id": "hh_gas",
           "n_shock_weeks": 79,
-          "n_calm_weeks": 871,
+          "n_calm_weeks": 872,
           "avg_abs_1w_shock_pct": 8.47,
-          "avg_abs_1w_calm_pct": 7.92,
+          "avg_abs_1w_calm_pct": 7.93,
           "shock_to_calm_ratio": 1.07
         },
         {
           "asset_id": "wheat",
           "n_shock_weeks": 79,
-          "n_calm_weeks": 871,
+          "n_calm_weeks": 872,
           "avg_abs_1w_shock_pct": 4.3,
           "avg_abs_1w_calm_pct": 3.24,
           "shock_to_calm_ratio": 1.33
@@ -1258,7 +1258,7 @@
         {
           "asset_id": "sp500",
           "n_shock_weeks": 82,
-          "n_calm_weeks": 868,
+          "n_calm_weeks": 869,
           "avg_abs_1w_shock_pct": 1.71,
           "avg_abs_1w_calm_pct": 1.76,
           "shock_to_calm_ratio": 0.97
@@ -1266,23 +1266,23 @@
         {
           "asset_id": "brent_bzf",
           "n_shock_weeks": 82,
-          "n_calm_weeks": 868,
+          "n_calm_weeks": 869,
           "avg_abs_1w_shock_pct": 4.24,
-          "avg_abs_1w_calm_pct": 3.58,
+          "avg_abs_1w_calm_pct": 3.59,
           "shock_to_calm_ratio": 1.18
         },
         {
           "asset_id": "brent_fred",
           "n_shock_weeks": 82,
-          "n_calm_weeks": 868,
+          "n_calm_weeks": 869,
           "avg_abs_1w_shock_pct": 4.42,
           "avg_abs_1w_calm_pct": 3.86,
-          "shock_to_calm_ratio": 1.14
+          "shock_to_calm_ratio": 1.15
         },
         {
           "asset_id": "gold",
           "n_shock_weeks": 82,
-          "n_calm_weeks": 868,
+          "n_calm_weeks": 869,
           "avg_abs_1w_shock_pct": 1.74,
           "avg_abs_1w_calm_pct": 1.8,
           "shock_to_calm_ratio": 0.97
@@ -1290,7 +1290,7 @@
         {
           "asset_id": "hh_gas",
           "n_shock_weeks": 82,
-          "n_calm_weeks": 868,
+          "n_calm_weeks": 869,
           "avg_abs_1w_shock_pct": 6.65,
           "avg_abs_1w_calm_pct": 8.1,
           "shock_to_calm_ratio": 0.82
@@ -1298,7 +1298,7 @@
         {
           "asset_id": "wheat",
           "n_shock_weeks": 82,
-          "n_calm_weeks": 868,
+          "n_calm_weeks": 869,
           "avg_abs_1w_shock_pct": 3.75,
           "avg_abs_1w_calm_pct": 3.29,
           "shock_to_calm_ratio": 1.14
@@ -1312,15 +1312,15 @@
         {
           "asset_id": "sp500",
           "n_shock_weeks": 59,
-          "n_calm_weeks": 530,
+          "n_calm_weeks": 531,
           "avg_abs_1w_shock_pct": 1.93,
           "avg_abs_1w_calm_pct": 1.62,
-          "shock_to_calm_ratio": 1.19
+          "shock_to_calm_ratio": 1.18
         },
         {
           "asset_id": "brent_bzf",
           "n_shock_weeks": 59,
-          "n_calm_weeks": 530,
+          "n_calm_weeks": 531,
           "avg_abs_1w_shock_pct": 3.16,
           "avg_abs_1w_calm_pct": 3.98,
           "shock_to_calm_ratio": 0.79
@@ -1328,15 +1328,15 @@
         {
           "asset_id": "brent_fred",
           "n_shock_weeks": 59,
-          "n_calm_weeks": 530,
+          "n_calm_weeks": 531,
           "avg_abs_1w_shock_pct": 3.3,
-          "avg_abs_1w_calm_pct": 4.44,
+          "avg_abs_1w_calm_pct": 4.43,
           "shock_to_calm_ratio": 0.74
         },
         {
           "asset_id": "gold",
           "n_shock_weeks": 59,
-          "n_calm_weeks": 530,
+          "n_calm_weeks": 531,
           "avg_abs_1w_shock_pct": 1.96,
           "avg_abs_1w_calm_pct": 1.65,
           "shock_to_calm_ratio": 1.19
@@ -1344,15 +1344,15 @@
         {
           "asset_id": "hh_gas",
           "n_shock_weeks": 59,
-          "n_calm_weeks": 530,
+          "n_calm_weeks": 531,
           "avg_abs_1w_shock_pct": 11.95,
-          "avg_abs_1w_calm_pct": 8.75,
-          "shock_to_calm_ratio": 1.37
+          "avg_abs_1w_calm_pct": 8.76,
+          "shock_to_calm_ratio": 1.36
         },
         {
           "asset_id": "wheat",
           "n_shock_weeks": 59,
-          "n_calm_weeks": 530,
+          "n_calm_weeks": 531,
           "avg_abs_1w_shock_pct": 2.96,
           "avg_abs_1w_calm_pct": 3.13,
           "shock_to_calm_ratio": 0.95
