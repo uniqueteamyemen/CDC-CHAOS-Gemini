@@ -1,0 +1,160 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import {fileURLToPath} from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const STAGE4_DIR = path.resolve(__dirname, '../runs/stage4');
+
+function readJson(name) {
+  const p = path.join(STAGE4_DIR, name);
+  assert.equal(fs.existsSync(p), true, `Missing required artifact: ${name}`);
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
+}
+
+test('external_specialists_report enforces zero-fabrication and covers all 5 specialist groups', () => {
+  const rep = readJson('external_specialists_report.json');
+  assert.equal(rep.is_imputed, false);
+  assert.equal(rep.schema_version, 'cdc-chaos-external-specialists-v1');
+
+  const p = rep.providers;
+  assert.ok(p['1_usmpd_sffed']);
+  assert.ok(p['2_ravenpack_lseg']);
+  assert.ok(p['3_trading_economics']);
+  assert.ok(p['4_epu_gpr_tpu_gscpi']);
+  assert.ok(p['5_fred_alfred_eia']);
+
+  // Free public specialists must be live parsed
+  assert.equal(p['1_usmpd_sffed'].status, 'LIVE_PARSED');
+  assert.ok(p['1_usmpd_sffed'].rows > 200);
+  assert.equal(p['4_epu_gpr_tpu_gscpi'].epu_daily.status, 'LIVE_PARSED');
+  assert.equal(p['4_epu_gpr_tpu_gscpi'].gepu_monthly.status, 'LIVE_PARSED');
+  assert.equal(p['4_epu_gpr_tpu_gscpi'].gpr_daily.status, 'LIVE_PARSED');
+  assert.equal(p['4_epu_gpr_tpu_gscpi'].gpr_monthly.status, 'LIVE_PARSED');
+  assert.equal(p['4_epu_gpr_tpu_gscpi'].tpu_daily_monthly.status, 'LIVE_PARSED');
+  assert.equal(p['4_epu_gpr_tpu_gscpi'].nyfed_gscpi.status, 'LIVE_PARSED');
+
+  // Keyed/licensed specialists must never fabricate data
+  assert.equal(p['2_ravenpack_lseg'].ravenpack.fabricated_or_mock_data, false);
+  assert.equal(p['2_ravenpack_lseg'].lseg.fabricated_or_mock_data, false);
+  assert.equal(p['3_trading_economics'].fabricated_or_mock_data, false);
+
+  const s = rep.ablation_summary;
+  assert.ok(s.total_tests_run > 100);
+  assert.equal(
+    s.proven_lift_count + s.partial_watchlist_count + s.rejected_no_value_added_count,
+    s.total_tests_run,
+  );
+});
+
+test('predictive_validity_ledgers v2 preserves 1-to-1 prediction/verification parity and revision schema', () => {
+  const ledgers = readJson('predictive_validity_ledgers.json');
+  assert.equal(ledgers.is_imputed, false);
+  assert.equal(ledgers.parity_ok, true);
+  assert.equal(
+    ledgers.counts.prediction_ledger,
+    ledgers.counts.verification_ledger,
+  );
+  assert.equal(
+    ledgers.prediction_ledger.length,
+    ledgers.verification_ledger.length,
+  );
+  assert.equal(
+    ledgers.counts.matured_verified + ledgers.counts.awaiting_maturation,
+    ledgers.counts.verification_ledger,
+  );
+  assert.ok(ledgers.observation_ledger.length > 0);
+  assert.ok('vintages_seen' in ledgers.observation_ledger[0]);
+  assert.ok('revision_detected' in ledgers.observation_ledger[0]);
+});
+
+test('tactical_ensemble_report enforces non-imputed walk-forward metrics across 5 assets', () => {
+  const rep = readJson('tactical_ensemble_report.json');
+  assert.equal(rep.is_imputed, false);
+  assert.equal(rep.schema_version, 'cdc-chaos-tactical-ensemble-v1');
+  assert.equal(rep.transaction_cost_bps, 10);
+  const assets = Object.keys(rep.assets);
+  assert.equal(assets.length, 5);
+  assert.ok(rep.headline_summary.volatility_range_edges >= 1);
+  assert.ok(rep.headline_summary.crash_risk_edges >= 1);
+});
+
+test('controlled_ablation_report v2 enforces L0..L6 layer ablation, selective pruning, lag selection, Brent split, and 52-week audit', () => {
+  const rep = readJson('controlled_ablation_report.json');
+  assert.equal(rep.is_imputed, false);
+  assert.equal(rep.schema_version, 'cdc-chaos-controlled-ablation-v2');
+  assert.ok(rep.common_window && rep.common_window.weeks >= 500);
+
+  const ps = rep.pruning_and_lag_summary;
+  assert.equal(ps.total_asset_horizons, 18);
+  assert.ok(ps.vol_l5_beats_l4_dense >= 10);
+  assert.ok(ps.ret_l5_beats_l4_dense >= 10);
+  assert.deepEqual(ps.candidate_lags_weeks, [0, 1, 2, 4]);
+
+  const assetKeys = Object.keys(rep.assets);
+  assert.equal(assetKeys.length, 6);
+  assert.ok(rep.assets.brent_fred);
+  assert.ok(rep.assets.brent_bzf);
+
+  assert.equal(rep.brent_spot_vs_futures_check.length, 3);
+
+  for (const key of assetKeys) {
+    const asset = rep.assets[key];
+    for (const h of ['1w', '2w', '4w']) {
+      const hz = asset.horizons[h];
+      assert.ok(hz, `Missing horizon ${h} for ${key}`);
+      assert.equal(hz.volatility_layers.length, 7);
+      assert.equal(hz.return_layers.length, 7);
+      assert.ok(hz.volatility_layers[5].selection_summary);
+      assert.ok(hz.volatility_layers[6].selection_summary);
+      assert.ok(hz.return_layers[5].live_latest);
+      assert.equal(hz.last52_return_numeric_audit.length, 52);
+      assert.equal(hz.last52_volatility_numeric_audit.length, 52);
+      assert.equal(hz.last52_l5_return_numeric_audit.length, 52);
+      const sample = hz.last52_l5_return_numeric_audit[0];
+      assert.equal(typeof sample.projected_price, 'number');
+      assert.equal(typeof sample.abs_err_pct, 'number');
+    }
+  }
+});
+
+test('frozen_l5_desk_report enforces LAG0_ONLY_L6_EXCLUDED immutable ledger parity, risk sizing, and non-fabricated paid-data gate', () => {
+  const rep = readJson('frozen_l5_desk_report.json');
+  assert.equal(rep.is_imputed, false);
+  assert.equal(rep.schema_version, 'cdc-chaos-frozen-l5-desk-v1');
+  assert.equal(rep.production_policy.active_model_layer, 'L5_SELECTIVE');
+  assert.equal(rep.production_policy.lag_policy, 'LAG0_ONLY_L6_EXCLUDED');
+
+  const led = rep.immutable_live_ledger;
+  assert.equal(led.parity_ok, true);
+  assert.equal(led.counts.prediction_ledger, led.counts.verification_ledger);
+  assert.equal(led.counts.prediction_ledger, 18);
+  assert.equal(
+    led.counts.matured_verified + led.counts.awaiting_maturation,
+    led.counts.verification_ledger,
+  );
+
+  // Verify append-only JSONL ledger file exists with valid SHA-256 fingerprints
+  const jsonlPath = path.join(STAGE4_DIR, 'l5_frozen_prediction_ledger.jsonl');
+  assert.equal(fs.existsSync(jsonlPath), true);
+  const lines = fs
+    .readFileSync(jsonlPath, 'utf8')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => JSON.parse(l));
+  assert.equal(lines.length, led.counts.prediction_ledger);
+  const ids = new Set(lines.map((r) => r.record_id));
+  assert.equal(ids.size, lines.length);
+  assert.equal(lines[0].lag_mode, 'LAG0_ONLY_L6_EXCLUDED');
+  assert.match(lines[0].payload_sha256, /^[a-f0-9]{64}$/);
+
+  assert.equal(rep.risk_sizing_backtest_oos.assets.length, 6);
+  assert.equal(rep.event_window_regimes.length, 4);
+  for (const h of rep.paid_data_gate.subscription_hurdles) {
+    assert.equal(h.fabricated_data, false);
+  }
+});
+

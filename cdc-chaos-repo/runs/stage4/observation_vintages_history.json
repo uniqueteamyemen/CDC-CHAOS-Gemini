@@ -1,0 +1,642 @@
+{
+  "OBS:FRED_YAHOO:brent:2026-12-11": {
+    "observation_id": "OBS:FRED_YAHOO:brent:2026-12-11",
+    "series_id": "brent",
+    "target_period": "2026-12-11",
+    "first_release_value": 98.28,
+    "latest_revised_value": 98.28,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-11T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 98.28,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:brent:2026-12-04": {
+    "observation_id": "OBS:FRED_YAHOO:brent:2026-12-04",
+    "series_id": "brent",
+    "target_period": "2026-12-04",
+    "first_release_value": 99.13,
+    "latest_revised_value": 99.13,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-04T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 99.13,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:brent:2026-11-27": {
+    "observation_id": "OBS:FRED_YAHOO:brent:2026-11-27",
+    "series_id": "brent",
+    "target_period": "2026-11-27",
+    "first_release_value": 95.43,
+    "latest_revised_value": 95.43,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-27T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 95.43,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:brent:2026-11-20": {
+    "observation_id": "OBS:FRED_YAHOO:brent:2026-11-20",
+    "series_id": "brent",
+    "target_period": "2026-11-20",
+    "first_release_value": 93.33,
+    "latest_revised_value": 93.33,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-20T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 93.33,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:brent:2026-11-13": {
+    "observation_id": "OBS:FRED_YAHOO:brent:2026-11-13",
+    "series_id": "brent",
+    "target_period": "2026-11-13",
+    "first_release_value": 92.78,
+    "latest_revised_value": 92.78,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-13T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 92.78,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:brent:2026-11-06": {
+    "observation_id": "OBS:FRED_YAHOO:brent:2026-11-06",
+    "series_id": "brent",
+    "target_period": "2026-11-06",
+    "first_release_value": 100.41,
+    "latest_revised_value": 100.41,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-06T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 100.41,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:hh_gas:2026-12-11": {
+    "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-12-11",
+    "series_id": "hh_gas",
+    "target_period": "2026-12-11",
+    "first_release_value": 2.81,
+    "latest_revised_value": 2.81,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-11T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 2.81,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:hh_gas:2026-12-04": {
+    "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-12-04",
+    "series_id": "hh_gas",
+    "target_period": "2026-12-04",
+    "first_release_value": 2.94,
+    "latest_revised_value": 2.94,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-04T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 2.94,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:hh_gas:2026-11-27": {
+    "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-11-27",
+    "series_id": "hh_gas",
+    "target_period": "2026-11-27",
+    "first_release_value": 3.29,
+    "latest_revised_value": 3.29,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-27T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 3.29,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:hh_gas:2026-11-20": {
+    "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-11-20",
+    "series_id": "hh_gas",
+    "target_period": "2026-11-20",
+    "first_release_value": 3.23,
+    "latest_revised_value": 3.23,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-20T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 3.23,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:hh_gas:2026-11-13": {
+    "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-11-13",
+    "series_id": "hh_gas",
+    "target_period": "2026-11-13",
+    "first_release_value": 3.03,
+    "latest_revised_value": 3.03,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-13T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 3.03,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:hh_gas:2026-11-06": {
+    "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-11-06",
+    "series_id": "hh_gas",
+    "target_period": "2026-11-06",
+    "first_release_value": 2.6,
+    "latest_revised_value": 2.6,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-06T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 2.6,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:gold:2026-12-11": {
+    "observation_id": "OBS:FRED_YAHOO:gold:2026-12-11",
+    "series_id": "gold",
+    "target_period": "2026-12-11",
+    "first_release_value": 3743.7,
+    "latest_revised_value": 3743.7,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-11T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 3743.7,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:gold:2026-12-04": {
+    "observation_id": "OBS:FRED_YAHOO:gold:2026-12-04",
+    "series_id": "gold",
+    "target_period": "2026-12-04",
+    "first_release_value": 3783.3,
+    "latest_revised_value": 3783.3,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-04T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 3783.3,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:gold:2026-11-27": {
+    "observation_id": "OBS:FRED_YAHOO:gold:2026-11-27",
+    "series_id": "gold",
+    "target_period": "2026-11-27",
+    "first_release_value": 3639.6,
+    "latest_revised_value": 3639.6,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-27T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 3639.6,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:gold:2026-11-20": {
+    "observation_id": "OBS:FRED_YAHOO:gold:2026-11-20",
+    "series_id": "gold",
+    "target_period": "2026-11-20",
+    "first_release_value": 3515.4,
+    "latest_revised_value": 3515.4,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-20T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 3515.4,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:gold:2026-11-13": {
+    "observation_id": "OBS:FRED_YAHOO:gold:2026-11-13",
+    "series_id": "gold",
+    "target_period": "2026-11-13",
+    "first_release_value": 3886.3,
+    "latest_revised_value": 3886.3,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-13T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 3886.3,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:gold:2026-11-06": {
+    "observation_id": "OBS:FRED_YAHOO:gold:2026-11-06",
+    "series_id": "gold",
+    "target_period": "2026-11-06",
+    "first_release_value": 4074.9,
+    "latest_revised_value": 4074.9,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-06T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 4074.9,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:sp500:2026-12-11": {
+    "observation_id": "OBS:FRED_YAHOO:sp500:2026-12-11",
+    "series_id": "sp500",
+    "target_period": "2026-12-11",
+    "first_release_value": 7066.17,
+    "latest_revised_value": 7066.17,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-11T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 7066.17,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:sp500:2026-12-04": {
+    "observation_id": "OBS:FRED_YAHOO:sp500:2026-12-04",
+    "series_id": "sp500",
+    "target_period": "2026-12-04",
+    "first_release_value": 7297.07,
+    "latest_revised_value": 7297.07,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-04T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 7297.07,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:sp500:2026-11-27": {
+    "observation_id": "OBS:FRED_YAHOO:sp500:2026-11-27",
+    "series_id": "sp500",
+    "target_period": "2026-11-27",
+    "first_release_value": 7297.49,
+    "latest_revised_value": 7297.49,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-27T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 7297.49,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:sp500:2026-11-20": {
+    "observation_id": "OBS:FRED_YAHOO:sp500:2026-11-20",
+    "series_id": "sp500",
+    "target_period": "2026-11-20",
+    "first_release_value": 6910.39,
+    "latest_revised_value": 6910.39,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-20T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 6910.39,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:sp500:2026-11-13": {
+    "observation_id": "OBS:FRED_YAHOO:sp500:2026-11-13",
+    "series_id": "sp500",
+    "target_period": "2026-11-13",
+    "first_release_value": 7561.67,
+    "latest_revised_value": 7561.67,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-13T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 7561.67,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:FRED_YAHOO:sp500:2026-11-06": {
+    "observation_id": "OBS:FRED_YAHOO:sp500:2026-11-06",
+    "series_id": "sp500",
+    "target_period": "2026-11-06",
+    "first_release_value": 7376.86,
+    "latest_revised_value": 7376.86,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-11-06T22:00:00Z",
+    "first_seen_at": "2026-12-16T16:17:12Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "c25f24ea70773b19",
+    "vintages_seen": [
+      {
+        "value": 7376.86,
+        "seen_at": "2026-12-16T16:17:12Z",
+        "source_sha256": "c25f24ea70773b19"
+      }
+    ]
+  },
+  "OBS:WB_PINK:Wheat, US HRW:2026-11": {
+    "observation_id": "OBS:WB_PINK:Wheat, US HRW:2026-11",
+    "series_id": "Wheat, US HRW",
+    "target_period": "2026-11",
+    "first_release_value": 281.0,
+    "latest_revised_value": 281.0,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-02T20:08:47Z",
+    "first_seen_at": "2026-12-16T15:22:10Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "d7a0549513bec7dc",
+    "vintages_seen": [
+      {
+        "value": 281.0,
+        "seen_at": "2026-12-16T15:22:10Z",
+        "source_sha256": "d7a0549513bec7dc"
+      }
+    ]
+  },
+  "OBS:WB_PINK:Palm oil:2026-11": {
+    "observation_id": "OBS:WB_PINK:Palm oil:2026-11",
+    "series_id": "Palm oil",
+    "target_period": "2026-11",
+    "first_release_value": 1086.0,
+    "latest_revised_value": 1086.0,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-02T20:08:47Z",
+    "first_seen_at": "2026-12-16T15:22:10Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "d7a0549513bec7dc",
+    "vintages_seen": [
+      {
+        "value": 1086.0,
+        "seen_at": "2026-12-16T15:22:10Z",
+        "source_sha256": "d7a0549513bec7dc"
+      }
+    ]
+  },
+  "OBS:WB_PINK:Wheat, US HRW:2026-10": {
+    "observation_id": "OBS:WB_PINK:Wheat, US HRW:2026-10",
+    "series_id": "Wheat, US HRW",
+    "target_period": "2026-10",
+    "first_release_value": 317.0,
+    "latest_revised_value": 317.0,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-02T20:08:47Z",
+    "first_seen_at": "2026-12-16T15:22:10Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "d7a0549513bec7dc",
+    "vintages_seen": [
+      {
+        "value": 317.0,
+        "seen_at": "2026-12-16T15:22:10Z",
+        "source_sha256": "d7a0549513bec7dc"
+      }
+    ]
+  },
+  "OBS:WB_PINK:Palm oil:2026-10": {
+    "observation_id": "OBS:WB_PINK:Palm oil:2026-10",
+    "series_id": "Palm oil",
+    "target_period": "2026-10",
+    "first_release_value": 1125.0,
+    "latest_revised_value": 1125.0,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-02T20:08:47Z",
+    "first_seen_at": "2026-12-16T15:22:10Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "d7a0549513bec7dc",
+    "vintages_seen": [
+      {
+        "value": 1125.0,
+        "seen_at": "2026-12-16T15:22:10Z",
+        "source_sha256": "d7a0549513bec7dc"
+      }
+    ]
+  },
+  "OBS:WB_PINK:Wheat, US HRW:2026-09": {
+    "observation_id": "OBS:WB_PINK:Wheat, US HRW:2026-09",
+    "series_id": "Wheat, US HRW",
+    "target_period": "2026-09",
+    "first_release_value": 347.0,
+    "latest_revised_value": 347.0,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-02T20:08:47Z",
+    "first_seen_at": "2026-12-16T15:22:10Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "d7a0549513bec7dc",
+    "vintages_seen": [
+      {
+        "value": 347.0,
+        "seen_at": "2026-12-16T15:22:10Z",
+        "source_sha256": "d7a0549513bec7dc"
+      }
+    ]
+  },
+  "OBS:WB_PINK:Palm oil:2026-09": {
+    "observation_id": "OBS:WB_PINK:Palm oil:2026-09",
+    "series_id": "Palm oil",
+    "target_period": "2026-09",
+    "first_release_value": 1180.0,
+    "latest_revised_value": 1180.0,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-02T20:08:47Z",
+    "first_seen_at": "2026-12-16T15:22:10Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "d7a0549513bec7dc",
+    "vintages_seen": [
+      {
+        "value": 1180.0,
+        "seen_at": "2026-12-16T15:22:10Z",
+        "source_sha256": "d7a0549513bec7dc"
+      }
+    ]
+  },
+  "OBS:WB_PINK:Wheat, US HRW:2026-08": {
+    "observation_id": "OBS:WB_PINK:Wheat, US HRW:2026-08",
+    "series_id": "Wheat, US HRW",
+    "target_period": "2026-08",
+    "first_release_value": 330.0,
+    "latest_revised_value": 330.0,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-02T20:08:47Z",
+    "first_seen_at": "2026-12-16T15:22:10Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "d7a0549513bec7dc",
+    "vintages_seen": [
+      {
+        "value": 330.0,
+        "seen_at": "2026-12-16T15:22:10Z",
+        "source_sha256": "d7a0549513bec7dc"
+      }
+    ]
+  },
+  "OBS:WB_PINK:Palm oil:2026-08": {
+    "observation_id": "OBS:WB_PINK:Palm oil:2026-08",
+    "series_id": "Palm oil",
+    "target_period": "2026-08",
+    "first_release_value": 1132.0,
+    "latest_revised_value": 1132.0,
+    "revision_detected": false,
+    "revision_delta": 0.0,
+    "published_at": "2026-12-02T20:08:47Z",
+    "first_seen_at": "2026-12-16T15:22:10Z",
+    "last_checked_at": "2026-12-18T18:41:00Z",
+    "source_vintage_sha256": "d7a0549513bec7dc",
+    "vintages_seen": [
+      {
+        "value": 1132.0,
+        "seen_at": "2026-12-16T15:22:10Z",
+        "source_sha256": "d7a0549513bec7dc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1727 @@
+{
+  "schema_version": "cdc-chaos-tactical-ensemble-v1",
+  "generated_at": "2026-12-18T19:03:01Z",
+  "is_imputed": false,
+  "transaction_cost_bps": 10,
+  "benchmarks_added": [
+    "^OVX",
+    "^GVZ",
+    "DX-Y.NYB",
+    "^TNX",
+    "BZ=F",
+    "ZW=F",
+    "TLT",
+    "HYG",
+    "XLE"
+  ],
+  "headline_summary": {
+    "volatility_range_edges": 8,
+    "high_vol_regime_edges": 3,
+    "crash_risk_edges": 5,
+    "conviction_direction_edges": 9,
+    "top_volatility_range": [
+      {
+        "asset": "hh_gas",
+        "horizon": "4w",
+        "oos_r2_vs_trailing_vol_pct": 29.39,
+        "dm_nw_hac_t": 2.36,
+        "band_1_65x_coverage_pct": 77.4,
+        "verdict": "STRONG_EDGE"
+      },
+      {
+        "asset": "hh_gas",
+        "horizon": "2w",
+        "oos_r2_vs_trailing_vol_pct": 26.27,
+        "dm_nw_hac_t": 2.63,
+        "band_1_65x_coverage_pct": 79.6,
+        "verdict": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "1w",
+        "oos_r2_vs_trailing_vol_pct": 19.48,
+        "dm_nw_hac_t": 2.49,
+        "band_1_65x_coverage_pct": 79.5,
+        "verdict": "STRONG_EDGE"
+      },
+      {
+        "asset": "brent",
+        "horizon": "1w",
+        "oos_r2_vs_trailing_vol_pct": 17.79,
+        "dm_nw_hac_t": 3.47,
+        "band_1_65x_coverage_pct": 78.5,
+        "verdict": "STRONG_EDGE"
+      },
+      {
+        "asset": "brent",
+        "horizon": "2w",
+        "oos_r2_vs_trailing_vol_pct": 17.39,
+        "dm_nw_hac_t": 2.52,
+        "band_1_65x_coverage_pct": 77.5,
+        "verdict": "STRONG_EDGE"
+      },
+      {
+        "asset": "hh_gas",
+        "horizon": "1w",
+        "oos_r2_vs_trailing_vol_pct": 16.38,
+        "dm_nw_hac_t": 2.45,
+        "band_1_65x_coverage_pct": 79.1,
+        "verdict": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "2w",
+        "oos_r2_vs_trailing_vol_pct": 11.91,
+        "dm_nw_hac_t": 2.54,
+        "band_1_65x_coverage_pct": 84.0,
+        "verdict": "STRONG_EDGE"
+      },
+      {
+        "asset": "brent",
+        "horizon": "4w",
+        "oos_r2_vs_trailing_vol_pct": 11.59,
+        "dm_nw_hac_t": 1.78,
+        "band_1_65x_coverage_pct": 80.3,
+        "verdict": "MODERATE_EDGE"
+      }
+    ],
+    "top_high_vol_regimes": [
+      {
+        "asset": "brent",
+        "horizon": "1w",
+        "accuracy_pct": 61.89,
+        "roc_auc": 0.624,
+        "brier_skill_pct": 4.85,
+        "base_rate_pct": 51.3,
+        "verdict": "MODERATE_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "2w",
+        "accuracy_pct": 60.92,
+        "roc_auc": 0.647,
+        "brier_skill_pct": 6.55,
+        "base_rate_pct": 49.3,
+        "verdict": "MODERATE_EDGE"
+      },
+      {
+        "asset": "brent",
+        "horizon": "2w",
+        "accuracy_pct": 60.21,
+        "roc_auc": 0.637,
+        "brier_skill_pct": 4.6,
+        "base_rate_pct": 51.1,
+        "verdict": "MODERATE_EDGE"
+      }
+    ],
+    "top_crash_risk": [
+      {
+        "asset": "sp500",
+        "horizon": "1w",
+        "threshold_pct": -2.8,
+        "base_rate_pct": 6.1,
+        "top15pct_precision_pct": 18.8,
+        "lift_vs_base_rate": 3.08,
+        "roc_auc": 0.734,
+        "verdict": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "2w",
+        "threshold_pct": -4.0,
+        "base_rate_pct": 5.6,
+        "top15pct_precision_pct": 11.1,
+        "lift_vs_base_rate": 1.98,
+        "roc_auc": 0.629,
+        "verdict": "MODERATE_EDGE"
+      },
+      {
+        "asset": "brent",
+        "horizon": "4w",
+        "threshold_pct": -8.5,
+        "base_rate_pct": 15.8,
+        "top15pct_precision_pct": 31.3,
+        "lift_vs_base_rate": 1.98,
+        "roc_auc": 0.641,
+        "verdict": "MODERATE_EDGE"
+      },
+      {
+        "asset": "brent",
+        "horizon": "2w",
+        "threshold_pct": -6.0,
+        "base_rate_pct": 15.8,
+        "top15pct_precision_pct": 31.0,
+        "lift_vs_base_rate": 1.97,
+        "roc_auc": 0.645,
+        "verdict": "MODERATE_EDGE"
+      },
+      {
+        "asset": "brent",
+        "horizon": "1w",
+        "threshold_pct": -4.2,
+        "base_rate_pct": 14.7,
+        "top15pct_precision_pct": 24.8,
+        "lift_vs_base_rate": 1.69,
+        "roc_auc": 0.616,
+        "verdict": "MODERATE_EDGE"
+      }
+    ],
+    "top_conviction_direction": [
+      {
+        "asset": "sp500",
+        "horizon": "1w",
+        "always_long_hit_pct": 58.6,
+        "bucket": "HIGH_CONVICTION_GE_0.10",
+        "n_signals": 237,
+        "coverage_pct": 30.2,
+        "hit_rate_pct": 62.03,
+        "avg_ret_bps": 28.3,
+        "annualized_sharpe_after_10bps": 1.17,
+        "profit_factor": 1.55,
+        "cum_log_pct": 95.7,
+        "recent_2024_2026_n": 44,
+        "recent_2024_2026_hit_pct": 47.7,
+        "status": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "2w",
+        "always_long_hit_pct": 63.35,
+        "bucket": "UNANIMOUS_3OF3",
+        "n_signals": 474,
+        "coverage_pct": 60.5,
+        "hit_rate_pct": 64.77,
+        "avg_ret_bps": 48.8,
+        "annualized_sharpe_after_10bps": 1.07,
+        "profit_factor": 1.74,
+        "cum_log_pct": 910.1,
+        "recent_2024_2026_n": 112,
+        "recent_2024_2026_hit_pct": 62.5,
+        "status": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "2w",
+        "always_long_hit_pct": 63.35,
+        "bucket": "CONVICTION_GE_0.06",
+        "n_signals": 463,
+        "coverage_pct": 59.1,
+        "hit_rate_pct": 64.58,
+        "avg_ret_bps": 46.4,
+        "annualized_sharpe_after_10bps": 1.04,
+        "profit_factor": 1.71,
+        "cum_log_pct": 755.9,
+        "recent_2024_2026_n": 110,
+        "recent_2024_2026_hit_pct": 61.8,
+        "status": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "2w",
+        "always_long_hit_pct": 63.35,
+        "bucket": "HIGH_CONVICTION_GE_0.10",
+        "n_signals": 378,
+        "coverage_pct": 48.3,
+        "hit_rate_pct": 63.23,
+        "avg_ret_bps": 45.1,
+        "annualized_sharpe_after_10bps": 1.04,
+        "profit_factor": 1.7,
+        "cum_log_pct": 449.8,
+        "recent_2024_2026_n": 91,
+        "recent_2024_2026_hit_pct": 59.3,
+        "status": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "4w",
+        "always_long_hit_pct": 65.85,
+        "bucket": "HIGH_CONVICTION_GE_0.10",
+        "n_signals": 462,
+        "coverage_pct": 59.3,
+        "hit_rate_pct": 68.18,
+        "avg_ret_bps": 88.7,
+        "annualized_sharpe_after_10bps": 0.99,
+        "profit_factor": 2.01,
+        "cum_log_pct": 5922.2,
+        "recent_2024_2026_n": 111,
+        "recent_2024_2026_hit_pct": 66.7,
+        "status": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "4w",
+        "always_long_hit_pct": 65.85,
+        "bucket": "CONVICTION_GE_0.06",
+        "n_signals": 513,
+        "coverage_pct": 65.9,
+        "hit_rate_pct": 67.06,
+        "avg_ret_bps": 86.2,
+        "annualized_sharpe_after_10bps": 0.93,
+        "profit_factor": 1.93,
+        "cum_log_pct": 8210.6,
+        "recent_2024_2026_n": 119,
+        "recent_2024_2026_hit_pct": 65.5,
+        "status": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "4w",
+        "always_long_hit_pct": 65.85,
+        "bucket": "UNANIMOUS_3OF3",
+        "n_signals": 523,
+        "coverage_pct": 67.1,
+        "hit_rate_pct": 66.54,
+        "avg_ret_bps": 81.5,
+        "annualized_sharpe_after_10bps": 0.86,
+        "profit_factor": 1.84,
+        "cum_log_pct": 7015.2,
+        "recent_2024_2026_n": 122,
+        "recent_2024_2026_hit_pct": 66.4,
+        "status": "STRONG_EDGE"
+      },
+      {
+        "asset": "sp500",
+        "horizon": "1w",
+        "always_long_hit_pct": 58.6,
+        "bucket": "UNANIMOUS_3OF3",
+        "n_signals": 477,
+        "coverage_pct": 60.8,
+        "hit_rate_pct": 59.12,
+        "avg_ret_bps": 19.9,
+        "annualized_sharpe_after_10bps": 0.69,
+        "profit_factor": 1.32,
+        "cum_log_pct": 158.6,
+        "recent_2024_2026_n": 93,
+        "recent_2024_2026_hit_pct": 53.8,
+        "status": "MODERATE_EDGE"
+      }
+    ]
+  },
+  "assets": {
+    "sp500": {
+      "asset_id": "sp500",
+      "label_ar": "مؤشر S&P 500",
+      "horizons": {
+        "1w": {
+          "horizon": "1w",
+          "n_oos_weeks": 785,
+          "always_long_base_hit_pct": 58.6,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 19.48,
+            "dm_nw_hac_t": 2.49,
+            "band_1_65x_coverage_pct": 79.5,
+            "verdict": "STRONG_EDGE"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 58.73,
+            "roc_auc": 0.627,
+            "brier_skill_pct": 4.6,
+            "base_rate_pct": 49.2,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -2.8,
+            "base_rate_pct": 6.1,
+            "top15pct_precision_pct": 18.8,
+            "lift_vs_base_rate": 3.08,
+            "roc_auc": 0.734,
+            "verdict": "STRONG_EDGE"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 785,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 57.45,
+              "avg_ret_bps": 17.0,
+              "annualized_sharpe_after_10bps": 0.55,
+              "profit_factor": 1.24,
+              "cum_log_pct": 279.9,
+              "recent_2024_2026_n": 153,
+              "recent_2024_2026_hit_pct": 60.8,
+              "status": "MODERATE_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 477,
+              "coverage_pct": 60.8,
+              "hit_rate_pct": 59.12,
+              "avg_ret_bps": 19.9,
+              "annualized_sharpe_after_10bps": 0.69,
+              "profit_factor": 1.32,
+              "cum_log_pct": 158.6,
+              "recent_2024_2026_n": 93,
+              "recent_2024_2026_hit_pct": 53.8,
+              "status": "MODERATE_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 405,
+              "coverage_pct": 51.6,
+              "hit_rate_pct": 59.75,
+              "avg_ret_bps": 16.9,
+              "annualized_sharpe_after_10bps": 0.59,
+              "profit_factor": 1.27,
+              "cum_log_pct": 98.3,
+              "recent_2024_2026_n": 83,
+              "recent_2024_2026_hit_pct": 56.6,
+              "status": "MODERATE_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 237,
+              "coverage_pct": 30.2,
+              "hit_rate_pct": 62.03,
+              "avg_ret_bps": 28.3,
+              "annualized_sharpe_after_10bps": 1.17,
+              "profit_factor": 1.55,
+              "cum_log_pct": 95.7,
+              "recent_2024_2026_n": 44,
+              "recent_2024_2026_hit_pct": 47.7,
+              "status": "STRONG_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-18",
+            "spot_price": 7066.17,
+            "expected_move_pct": 2.25,
+            "band_low_price": 6811.59,
+            "band_high_price": 7330.27,
+            "high_vol_regime_prob_pct": 57.4,
+            "crash_risk_prob_pct": 12.6,
+            "direction_ensemble_prob_up_pct": 53.3,
+            "model_votes_up": "2/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        },
+        "2w": {
+          "horizon": "2w",
+          "n_oos_weeks": 783,
+          "always_long_base_hit_pct": 63.35,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 11.91,
+            "dm_nw_hac_t": 2.54,
+            "band_1_65x_coverage_pct": 84.0,
+            "verdict": "STRONG_EDGE"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 60.92,
+            "roc_auc": 0.647,
+            "brier_skill_pct": 6.55,
+            "base_rate_pct": 49.3,
+            "verdict": "MODERATE_EDGE"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -4.0,
+            "base_rate_pct": 5.6,
+            "top15pct_precision_pct": 11.1,
+            "lift_vs_base_rate": 1.98,
+            "roc_auc": 0.629,
+            "verdict": "MODERATE_EDGE"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 783,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 60.92,
+              "avg_ret_bps": 35.6,
+              "annualized_sharpe_after_10bps": 0.62,
+              "profit_factor": 1.41,
+              "cum_log_pct": 1528.4,
+              "recent_2024_2026_n": 152,
+              "recent_2024_2026_hit_pct": 59.2,
+              "status": "MODERATE_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 474,
+              "coverage_pct": 60.5,
+              "hit_rate_pct": 64.77,
+              "avg_ret_bps": 48.8,
+              "annualized_sharpe_after_10bps": 1.07,
+              "profit_factor": 1.74,
+              "cum_log_pct": 910.1,
+              "recent_2024_2026_n": 112,
+              "recent_2024_2026_hit_pct": 62.5,
+              "status": "STRONG_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 463,
+              "coverage_pct": 59.1,
+              "hit_rate_pct": 64.58,
+              "avg_ret_bps": 46.4,
+              "annualized_sharpe_after_10bps": 1.04,
+              "profit_factor": 1.71,
+              "cum_log_pct": 755.9,
+              "recent_2024_2026_n": 110,
+              "recent_2024_2026_hit_pct": 61.8,
+              "status": "STRONG_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 378,
+              "coverage_pct": 48.3,
+              "hit_rate_pct": 63.23,
+              "avg_ret_bps": 45.1,
+              "annualized_sharpe_after_10bps": 1.04,
+              "profit_factor": 1.7,
+              "cum_log_pct": 449.8,
+              "recent_2024_2026_n": 91,
+              "recent_2024_2026_hit_pct": 59.3,
+              "status": "STRONG_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-25",
+            "spot_price": 7066.17,
+            "expected_move_pct": 3.19,
+            "band_low_price": 6709.66,
+            "band_high_price": 7441.62,
+            "high_vol_regime_prob_pct": 59.6,
+            "crash_risk_prob_pct": 12.7,
+            "direction_ensemble_prob_up_pct": 49.8,
+            "model_votes_up": "1/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        },
+        "4w": {
+          "horizon": "4w",
+          "n_oos_weeks": 779,
+          "always_long_base_hit_pct": 65.85,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 3.49,
+            "dm_nw_hac_t": 0.56,
+            "band_1_65x_coverage_pct": 84.6,
+            "verdict": "WEAK"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 59.82,
+            "roc_auc": 0.61,
+            "brier_skill_pct": 3.72,
+            "base_rate_pct": 47.5,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -5.7,
+            "base_rate_pct": 6.7,
+            "top15pct_precision_pct": 12.9,
+            "lift_vs_base_rate": 1.94,
+            "roc_auc": 0.591,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 779,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 64.31,
+              "avg_ret_bps": 85.8,
+              "annualized_sharpe_after_10bps": 0.75,
+              "profit_factor": 1.78,
+              "cum_log_pct": 80050.7,
+              "recent_2024_2026_n": 150,
+              "recent_2024_2026_hit_pct": 70.0,
+              "status": "STRONG_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 523,
+              "coverage_pct": 67.1,
+              "hit_rate_pct": 66.54,
+              "avg_ret_bps": 81.5,
+              "annualized_sharpe_after_10bps": 0.86,
+              "profit_factor": 1.84,
+              "cum_log_pct": 7015.2,
+              "recent_2024_2026_n": 122,
+              "recent_2024_2026_hit_pct": 66.4,
+              "status": "STRONG_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 513,
+              "coverage_pct": 65.9,
+              "hit_rate_pct": 67.06,
+              "avg_ret_bps": 86.2,
+              "annualized_sharpe_after_10bps": 0.93,
+              "profit_factor": 1.93,
+              "cum_log_pct": 8210.6,
+              "recent_2024_2026_n": 119,
+              "recent_2024_2026_hit_pct": 65.5,
+              "status": "STRONG_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 462,
+              "coverage_pct": 59.3,
+              "hit_rate_pct": 68.18,
+              "avg_ret_bps": 88.7,
+              "annualized_sharpe_after_10bps": 0.99,
+              "profit_factor": 2.01,
+              "cum_log_pct": 5922.2,
+              "recent_2024_2026_n": 111,
+              "recent_2024_2026_hit_pct": 66.7,
+              "status": "STRONG_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2027-01-08",
+            "spot_price": 7066.17,
+            "expected_move_pct": 4.93,
+            "band_low_price": 6526.75,
+            "band_high_price": 7650.17,
+            "high_vol_regime_prob_pct": 63.8,
+            "crash_risk_prob_pct": 14.7,
+            "direction_ensemble_prob_up_pct": 56.3,
+            "model_votes_up": "2/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        }
+      }
+    },
+    "brent": {
+      "asset_id": "brent",
+      "label_ar": "نفط برنت (BZ=F)",
+      "horizons": {
+        "1w": {
+          "horizon": "1w",
+          "n_oos_weeks": 782,
+          "always_long_base_hit_pct": 51.79,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 17.79,
+            "dm_nw_hac_t": 3.47,
+            "band_1_65x_coverage_pct": 78.5,
+            "verdict": "STRONG_EDGE"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 61.89,
+            "roc_auc": 0.624,
+            "brier_skill_pct": 4.85,
+            "base_rate_pct": 51.3,
+            "verdict": "MODERATE_EDGE"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -4.2,
+            "base_rate_pct": 14.7,
+            "top15pct_precision_pct": 24.8,
+            "lift_vs_base_rate": 1.69,
+            "roc_auc": 0.616,
+            "verdict": "MODERATE_EDGE"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 782,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 51.41,
+              "avg_ret_bps": 8.7,
+              "annualized_sharpe_after_10bps": 0.12,
+              "profit_factor": 1.05,
+              "cum_log_pct": 97.9,
+              "recent_2024_2026_n": 153,
+              "recent_2024_2026_hit_pct": 49.0,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 428,
+              "coverage_pct": 54.7,
+              "hit_rate_pct": 50.47,
+              "avg_ret_bps": 9.7,
+              "annualized_sharpe_after_10bps": 0.14,
+              "profit_factor": 1.06,
+              "cum_log_pct": 51.5,
+              "recent_2024_2026_n": 74,
+              "recent_2024_2026_hit_pct": 52.7,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 280,
+              "coverage_pct": 35.8,
+              "hit_rate_pct": 48.21,
+              "avg_ret_bps": -14.6,
+              "annualized_sharpe_after_10bps": -0.21,
+              "profit_factor": 0.92,
+              "cum_log_pct": -33.5,
+              "recent_2024_2026_n": 46,
+              "recent_2024_2026_hit_pct": 45.7,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 129,
+              "coverage_pct": 16.5,
+              "hit_rate_pct": 53.49,
+              "avg_ret_bps": -7.0,
+              "annualized_sharpe_after_10bps": -0.1,
+              "profit_factor": 0.96,
+              "cum_log_pct": -8.6,
+              "recent_2024_2026_n": 8,
+              "recent_2024_2026_hit_pct": 62.5,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-18",
+            "spot_price": 84.77,
+            "expected_move_pct": 4.48,
+            "band_low_price": 78.86,
+            "band_high_price": 91.13,
+            "high_vol_regime_prob_pct": 62.9,
+            "crash_risk_prob_pct": 24.8,
+            "direction_ensemble_prob_up_pct": 49.5,
+            "model_votes_up": "2/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        },
+        "2w": {
+          "horizon": "2w",
+          "n_oos_weeks": 779,
+          "always_long_base_hit_pct": 52.5,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 17.39,
+            "dm_nw_hac_t": 2.52,
+            "band_1_65x_coverage_pct": 77.5,
+            "verdict": "STRONG_EDGE"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 60.21,
+            "roc_auc": 0.637,
+            "brier_skill_pct": 4.6,
+            "base_rate_pct": 51.1,
+            "verdict": "MODERATE_EDGE"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -6.0,
+            "base_rate_pct": 15.8,
+            "top15pct_precision_pct": 31.0,
+            "lift_vs_base_rate": 1.97,
+            "roc_auc": 0.645,
+            "verdict": "MODERATE_EDGE"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 779,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 53.27,
+              "avg_ret_bps": 33.4,
+              "annualized_sharpe_after_10bps": 0.23,
+              "profit_factor": 1.14,
+              "cum_log_pct": 1251.5,
+              "recent_2024_2026_n": 152,
+              "recent_2024_2026_hit_pct": 52.0,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 420,
+              "coverage_pct": 53.9,
+              "hit_rate_pct": 50.24,
+              "avg_ret_bps": -17.7,
+              "annualized_sharpe_after_10bps": -0.13,
+              "profit_factor": 0.93,
+              "cum_log_pct": -52.5,
+              "recent_2024_2026_n": 75,
+              "recent_2024_2026_hit_pct": 49.3,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 334,
+              "coverage_pct": 42.9,
+              "hit_rate_pct": 49.7,
+              "avg_ret_bps": -2.8,
+              "annualized_sharpe_after_10bps": -0.02,
+              "profit_factor": 0.99,
+              "cum_log_pct": -8.9,
+              "recent_2024_2026_n": 52,
+              "recent_2024_2026_hit_pct": 51.9,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 187,
+              "coverage_pct": 24.0,
+              "hit_rate_pct": 48.66,
+              "avg_ret_bps": -10.8,
+              "annualized_sharpe_after_10bps": -0.07,
+              "profit_factor": 0.96,
+              "cum_log_pct": -18.3,
+              "recent_2024_2026_n": 16,
+              "recent_2024_2026_hit_pct": 43.8,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-25",
+            "spot_price": 84.77,
+            "expected_move_pct": 7.49,
+            "band_low_price": 75.25,
+            "band_high_price": 95.5,
+            "high_vol_regime_prob_pct": 67.0,
+            "crash_risk_prob_pct": 26.4,
+            "direction_ensemble_prob_up_pct": 44.0,
+            "model_votes_up": "0/3",
+            "direction_signal": "DOWN_CONVICTION"
+          }
+        },
+        "4w": {
+          "horizon": "4w",
+          "n_oos_weeks": 773,
+          "always_long_base_hit_pct": 52.39,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 11.59,
+            "dm_nw_hac_t": 1.78,
+            "band_1_65x_coverage_pct": 80.3,
+            "verdict": "MODERATE_EDGE"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 56.4,
+            "roc_auc": 0.597,
+            "brier_skill_pct": 1.49,
+            "base_rate_pct": 51.5,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -8.5,
+            "base_rate_pct": 15.8,
+            "top15pct_precision_pct": 31.3,
+            "lift_vs_base_rate": 1.98,
+            "roc_auc": 0.641,
+            "verdict": "MODERATE_EDGE"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 773,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 53.17,
+              "avg_ret_bps": 78.2,
+              "annualized_sharpe_after_10bps": 0.27,
+              "profit_factor": 1.24,
+              "cum_log_pct": 42100.1,
+              "recent_2024_2026_n": 150,
+              "recent_2024_2026_hit_pct": 51.3,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 445,
+              "coverage_pct": 57.6,
+              "hit_rate_pct": 51.46,
+              "avg_ret_bps": 15.0,
+              "annualized_sharpe_after_10bps": 0.06,
+              "profit_factor": 1.05,
+              "cum_log_pct": 95.2,
+              "recent_2024_2026_n": 76,
+              "recent_2024_2026_hit_pct": 46.1,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 376,
+              "coverage_pct": 48.6,
+              "hit_rate_pct": 51.33,
+              "avg_ret_bps": 8.0,
+              "annualized_sharpe_after_10bps": 0.03,
+              "profit_factor": 1.02,
+              "cum_log_pct": 35.2,
+              "recent_2024_2026_n": 58,
+              "recent_2024_2026_hit_pct": 46.6,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 255,
+              "coverage_pct": 33.0,
+              "hit_rate_pct": 49.8,
+              "avg_ret_bps": -15.4,
+              "annualized_sharpe_after_10bps": -0.06,
+              "profit_factor": 0.96,
+              "cum_log_pct": -32.5,
+              "recent_2024_2026_n": 32,
+              "recent_2024_2026_hit_pct": 59.4,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2027-01-08",
+            "spot_price": 84.77,
+            "expected_move_pct": 12.04,
+            "band_low_price": 70.27,
+            "band_high_price": 102.26,
+            "high_vol_regime_prob_pct": 66.1,
+            "crash_risk_prob_pct": 23.2,
+            "direction_ensemble_prob_up_pct": 43.2,
+            "model_votes_up": "0/3",
+            "direction_signal": "DOWN_CONVICTION"
+          }
+        }
+      }
+    },
+    "gold": {
+      "asset_id": "gold",
+      "label_ar": "الذهب (GC=F)",
+      "horizons": {
+        "1w": {
+          "horizon": "1w",
+          "n_oos_weeks": 785,
+          "always_long_base_hit_pct": 54.27,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 2.19,
+            "dm_nw_hac_t": 0.94,
+            "band_1_65x_coverage_pct": 81.0,
+            "verdict": "WEAK"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 54.52,
+            "roc_auc": 0.57,
+            "brier_skill_pct": 0.01,
+            "base_rate_pct": 51.5,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -2.8,
+            "base_rate_pct": 8.8,
+            "top15pct_precision_pct": 10.3,
+            "lift_vs_base_rate": 1.17,
+            "roc_auc": 0.549,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 785,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 51.97,
+              "avg_ret_bps": -8.4,
+              "annualized_sharpe_after_10bps": -0.27,
+              "profit_factor": 0.91,
+              "cum_log_pct": -48.2,
+              "recent_2024_2026_n": 153,
+              "recent_2024_2026_hit_pct": 59.5,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 430,
+              "coverage_pct": 54.8,
+              "hit_rate_pct": 53.26,
+              "avg_ret_bps": -10.4,
+              "annualized_sharpe_after_10bps": -0.33,
+              "profit_factor": 0.88,
+              "cum_log_pct": -36.1,
+              "recent_2024_2026_n": 86,
+              "recent_2024_2026_hit_pct": 62.8,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 312,
+              "coverage_pct": 39.7,
+              "hit_rate_pct": 52.56,
+              "avg_ret_bps": -18.3,
+              "annualized_sharpe_after_10bps": -0.57,
+              "profit_factor": 0.8,
+              "cum_log_pct": -43.5,
+              "recent_2024_2026_n": 66,
+              "recent_2024_2026_hit_pct": 60.6,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 145,
+              "coverage_pct": 18.5,
+              "hit_rate_pct": 54.48,
+              "avg_ret_bps": -5.6,
+              "annualized_sharpe_after_10bps": -0.2,
+              "profit_factor": 0.93,
+              "cum_log_pct": -7.8,
+              "recent_2024_2026_n": 28,
+              "recent_2024_2026_hit_pct": 71.4,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-18",
+            "spot_price": 3743.7,
+            "expected_move_pct": 2.56,
+            "band_low_price": 3590.93,
+            "band_high_price": 3902.97,
+            "high_vol_regime_prob_pct": 61.7,
+            "crash_risk_prob_pct": 10.8,
+            "direction_ensemble_prob_up_pct": 54.9,
+            "model_votes_up": "3/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        },
+        "2w": {
+          "horizon": "2w",
+          "n_oos_weeks": 783,
+          "always_long_base_hit_pct": 53.51,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 2.48,
+            "dm_nw_hac_t": 0.78,
+            "band_1_65x_coverage_pct": 82.1,
+            "verdict": "WEAK"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 49.17,
+            "roc_auc": 0.501,
+            "brier_skill_pct": -1.51,
+            "base_rate_pct": 51.2,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -4.0,
+            "base_rate_pct": 8.0,
+            "top15pct_precision_pct": 11.1,
+            "lift_vs_base_rate": 1.38,
+            "roc_auc": 0.554,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 783,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 53.26,
+              "avg_ret_bps": 7.2,
+              "annualized_sharpe_after_10bps": 0.11,
+              "profit_factor": 1.06,
+              "cum_log_pct": 75.7,
+              "recent_2024_2026_n": 152,
+              "recent_2024_2026_hit_pct": 65.1,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 442,
+              "coverage_pct": 56.4,
+              "hit_rate_pct": 54.75,
+              "avg_ret_bps": 9.6,
+              "annualized_sharpe_after_10bps": 0.15,
+              "profit_factor": 1.08,
+              "cum_log_pct": 52.6,
+              "recent_2024_2026_n": 93,
+              "recent_2024_2026_hit_pct": 68.8,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 326,
+              "coverage_pct": 41.6,
+              "hit_rate_pct": 52.45,
+              "avg_ret_bps": -12.4,
+              "annualized_sharpe_after_10bps": -0.19,
+              "profit_factor": 0.9,
+              "cum_log_pct": -33.2,
+              "recent_2024_2026_n": 60,
+              "recent_2024_2026_hit_pct": 70.0,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 169,
+              "coverage_pct": 21.6,
+              "hit_rate_pct": 54.44,
+              "avg_ret_bps": -7.7,
+              "annualized_sharpe_after_10bps": -0.12,
+              "profit_factor": 0.94,
+              "cum_log_pct": -12.2,
+              "recent_2024_2026_n": 27,
+              "recent_2024_2026_hit_pct": 81.5,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-25",
+            "spot_price": 3743.7,
+            "expected_move_pct": 3.6,
+            "band_low_price": 3531.67,
+            "band_high_price": 3968.46,
+            "high_vol_regime_prob_pct": 58.5,
+            "crash_risk_prob_pct": 7.5,
+            "direction_ensemble_prob_up_pct": 49.6,
+            "model_votes_up": "2/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        },
+        "4w": {
+          "horizon": "4w",
+          "n_oos_weeks": 779,
+          "always_long_base_hit_pct": 52.37,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": -5.1,
+            "dm_nw_hac_t": -0.94,
+            "band_1_65x_coverage_pct": 78.7,
+            "verdict": "WEAK"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 46.98,
+            "roc_auc": 0.484,
+            "brier_skill_pct": -4.9,
+            "base_rate_pct": 51.1,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -5.7,
+            "base_rate_pct": 8.2,
+            "top15pct_precision_pct": 5.2,
+            "lift_vs_base_rate": 0.63,
+            "roc_auc": 0.489,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 779,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 49.17,
+              "avg_ret_bps": 0.6,
+              "annualized_sharpe_after_10bps": 0.01,
+              "profit_factor": 1.0,
+              "cum_log_pct": 5.0,
+              "recent_2024_2026_n": 150,
+              "recent_2024_2026_hit_pct": 64.0,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 438,
+              "coverage_pct": 56.2,
+              "hit_rate_pct": 47.49,
+              "avg_ret_bps": -19.7,
+              "annualized_sharpe_after_10bps": -0.16,
+              "profit_factor": 0.89,
+              "cum_log_pct": -57.8,
+              "recent_2024_2026_n": 88,
+              "recent_2024_2026_hit_pct": 69.3,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 361,
+              "coverage_pct": 46.3,
+              "hit_rate_pct": 48.48,
+              "avg_ret_bps": -18.3,
+              "annualized_sharpe_after_10bps": -0.15,
+              "profit_factor": 0.9,
+              "cum_log_pct": -48.4,
+              "recent_2024_2026_n": 67,
+              "recent_2024_2026_hit_pct": 73.1,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 231,
+              "coverage_pct": 29.7,
+              "hit_rate_pct": 48.48,
+              "avg_ret_bps": -32.9,
+              "annualized_sharpe_after_10bps": -0.26,
+              "profit_factor": 0.83,
+              "cum_log_pct": -53.2,
+              "recent_2024_2026_n": 40,
+              "recent_2024_2026_hit_pct": 75.0,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2027-01-08",
+            "spot_price": 3743.7,
+            "expected_move_pct": 5.08,
+            "band_low_price": 3450.0,
+            "band_high_price": 4062.41,
+            "high_vol_regime_prob_pct": 49.6,
+            "crash_risk_prob_pct": 7.7,
+            "direction_ensemble_prob_up_pct": 50.6,
+            "model_votes_up": "2/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        }
+      }
+    },
+    "wheat": {
+      "asset_id": "wheat",
+      "label_ar": "القمح (ZW=F)",
+      "horizons": {
+        "1w": {
+          "horizon": "1w",
+          "n_oos_weeks": 785,
+          "always_long_base_hit_pct": 49.43,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 2.49,
+            "dm_nw_hac_t": 0.96,
+            "band_1_65x_coverage_pct": 83.2,
+            "verdict": "WEAK"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 52.1,
+            "roc_auc": 0.526,
+            "brier_skill_pct": -0.85,
+            "base_rate_pct": 47.8,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -4.2,
+            "base_rate_pct": 12.6,
+            "top15pct_precision_pct": 15.4,
+            "lift_vs_base_rate": 1.22,
+            "roc_auc": 0.51,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 785,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 52.1,
+              "avg_ret_bps": 0.2,
+              "annualized_sharpe_after_10bps": 0.0,
+              "profit_factor": 1.0,
+              "cum_log_pct": 1.9,
+              "recent_2024_2026_n": 153,
+              "recent_2024_2026_hit_pct": 58.8,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 368,
+              "coverage_pct": 46.9,
+              "hit_rate_pct": 54.08,
+              "avg_ret_bps": 11.9,
+              "annualized_sharpe_after_10bps": 0.18,
+              "profit_factor": 1.08,
+              "cum_log_pct": 54.8,
+              "recent_2024_2026_n": 79,
+              "recent_2024_2026_hit_pct": 60.8,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 226,
+              "coverage_pct": 28.8,
+              "hit_rate_pct": 52.21,
+              "avg_ret_bps": -0.7,
+              "annualized_sharpe_after_10bps": -0.01,
+              "profit_factor": 1.0,
+              "cum_log_pct": -1.5,
+              "recent_2024_2026_n": 37,
+              "recent_2024_2026_hit_pct": 54.1,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 92,
+              "coverage_pct": 11.7,
+              "hit_rate_pct": 45.65,
+              "avg_ret_bps": -22.2,
+              "annualized_sharpe_after_10bps": -0.4,
+              "profit_factor": 0.86,
+              "cum_log_pct": -18.5,
+              "recent_2024_2026_n": 11,
+              "recent_2024_2026_hit_pct": 54.5,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-18",
+            "spot_price": 534.75,
+            "expected_move_pct": 3.27,
+            "band_low_price": 507.06,
+            "band_high_price": 563.95,
+            "high_vol_regime_prob_pct": 49.7,
+            "crash_risk_prob_pct": 13.0,
+            "direction_ensemble_prob_up_pct": 59.7,
+            "model_votes_up": "3/3",
+            "direction_signal": "UP_CONVICTION"
+          }
+        },
+        "2w": {
+          "horizon": "2w",
+          "n_oos_weeks": 783,
+          "always_long_base_hit_pct": 47.25,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 1.16,
+            "dm_nw_hac_t": 0.48,
+            "band_1_65x_coverage_pct": 85.7,
+            "verdict": "WEAK"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 54.28,
+            "roc_auc": 0.534,
+            "brier_skill_pct": -0.96,
+            "base_rate_pct": 47.5,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -6.0,
+            "base_rate_pct": 11.7,
+            "top15pct_precision_pct": 16.2,
+            "lift_vs_base_rate": 1.38,
+            "roc_auc": 0.512,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 783,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 51.47,
+              "avg_ret_bps": -4.5,
+              "annualized_sharpe_after_10bps": -0.04,
+              "profit_factor": 0.98,
+              "cum_log_pct": -29.7,
+              "recent_2024_2026_n": 152,
+              "recent_2024_2026_hit_pct": 54.6,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 421,
+              "coverage_pct": 53.8,
+              "hit_rate_pct": 52.49,
+              "avg_ret_bps": 2.2,
+              "annualized_sharpe_after_10bps": 0.02,
+              "profit_factor": 1.01,
+              "cum_log_pct": 9.6,
+              "recent_2024_2026_n": 78,
+              "recent_2024_2026_hit_pct": 47.4,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 278,
+              "coverage_pct": 35.5,
+              "hit_rate_pct": 52.52,
+              "avg_ret_bps": -10.9,
+              "annualized_sharpe_after_10bps": -0.09,
+              "profit_factor": 0.95,
+              "cum_log_pct": -26.2,
+              "recent_2024_2026_n": 33,
+              "recent_2024_2026_hit_pct": 51.5,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 151,
+              "coverage_pct": 19.3,
+              "hit_rate_pct": 51.66,
+              "avg_ret_bps": -25.9,
+              "annualized_sharpe_after_10bps": -0.18,
+              "profit_factor": 0.89,
+              "cum_log_pct": -32.3,
+              "recent_2024_2026_n": 5,
+              "recent_2024_2026_hit_pct": 80.0,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-25",
+            "spot_price": 534.75,
+            "expected_move_pct": 4.72,
+            "band_low_price": 495.6,
+            "band_high_price": 576.99,
+            "high_vol_regime_prob_pct": 47.8,
+            "crash_risk_prob_pct": 10.3,
+            "direction_ensemble_prob_up_pct": 56.0,
+            "model_votes_up": "2/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        },
+        "4w": {
+          "horizon": "4w",
+          "n_oos_weeks": 779,
+          "always_long_base_hit_pct": 48.01,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 1.35,
+            "dm_nw_hac_t": 0.36,
+            "band_1_65x_coverage_pct": 84.2,
+            "verdict": "WEAK"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 50.58,
+            "roc_auc": 0.501,
+            "brier_skill_pct": -2.73,
+            "base_rate_pct": 49.3,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -8.5,
+            "base_rate_pct": 11.2,
+            "top15pct_precision_pct": 8.6,
+            "lift_vs_base_rate": 0.77,
+            "roc_auc": 0.512,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 779,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 54.3,
+              "avg_ret_bps": 58.9,
+              "annualized_sharpe_after_10bps": 0.27,
+              "profit_factor": 1.22,
+              "cum_log_pct": 9696.5,
+              "recent_2024_2026_n": 150,
+              "recent_2024_2026_hit_pct": 63.3,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 422,
+              "coverage_pct": 54.2,
+              "hit_rate_pct": 54.98,
+              "avg_ret_bps": 59.7,
+              "annualized_sharpe_after_10bps": 0.28,
+              "profit_factor": 1.24,
+              "cum_log_pct": 1142.6,
+              "recent_2024_2026_n": 62,
+              "recent_2024_2026_hit_pct": 59.7,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 323,
+              "coverage_pct": 41.5,
+              "hit_rate_pct": 55.42,
+              "avg_ret_bps": 73.5,
+              "annualized_sharpe_after_10bps": 0.33,
+              "profit_factor": 1.29,
+              "cum_log_pct": 973.3,
+              "recent_2024_2026_n": 34,
+              "recent_2024_2026_hit_pct": 64.7,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 210,
+              "coverage_pct": 27.0,
+              "hit_rate_pct": 55.71,
+              "avg_ret_bps": 69.6,
+              "annualized_sharpe_after_10bps": 0.32,
+              "profit_factor": 1.28,
+              "cum_log_pct": 331.3,
+              "recent_2024_2026_n": 18,
+              "recent_2024_2026_hit_pct": 77.8,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2027-01-08",
+            "spot_price": 534.75,
+            "expected_move_pct": 7.32,
+            "band_low_price": 475.95,
+            "band_high_price": 600.82,
+            "high_vol_regime_prob_pct": 51.3,
+            "crash_risk_prob_pct": 7.4,
+            "direction_ensemble_prob_up_pct": 64.1,
+            "model_votes_up": "3/3",
+            "direction_signal": "UP_CONVICTION"
+          }
+        }
+      }
+    },
+    "hh_gas": {
+      "asset_id": "hh_gas",
+      "label_ar": "الغاز الطبيعي (Henry Hub)",
+      "horizons": {
+        "1w": {
+          "horizon": "1w",
+          "n_oos_weeks": 785,
+          "always_long_base_hit_pct": 48.15,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 16.38,
+            "dm_nw_hac_t": 2.45,
+            "band_1_65x_coverage_pct": 79.1,
+            "verdict": "STRONG_EDGE"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 54.01,
+            "roc_auc": 0.572,
+            "brier_skill_pct": 0.34,
+            "base_rate_pct": 50.1,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -5.7,
+            "base_rate_pct": 22.2,
+            "top15pct_precision_pct": 29.1,
+            "lift_vs_base_rate": 1.31,
+            "roc_auc": 0.525,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 785,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 52.23,
+              "avg_ret_bps": 42.1,
+              "annualized_sharpe_after_10bps": 0.18,
+              "profit_factor": 1.11,
+              "cum_log_pct": 2630.0,
+              "recent_2024_2026_n": 153,
+              "recent_2024_2026_hit_pct": 52.3,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 386,
+              "coverage_pct": 49.2,
+              "hit_rate_pct": 53.89,
+              "avg_ret_bps": 157.2,
+              "annualized_sharpe_after_10bps": 0.74,
+              "profit_factor": 1.52,
+              "cum_log_pct": 43125.7,
+              "recent_2024_2026_n": 38,
+              "recent_2024_2026_hit_pct": 50.0,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 280,
+              "coverage_pct": 35.7,
+              "hit_rate_pct": 53.21,
+              "avg_ret_bps": 155.3,
+              "annualized_sharpe_after_10bps": 0.66,
+              "profit_factor": 1.51,
+              "cum_log_pct": 7640.2,
+              "recent_2024_2026_n": 23,
+              "recent_2024_2026_hit_pct": 56.5,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 139,
+              "coverage_pct": 17.7,
+              "hit_rate_pct": 56.12,
+              "avg_ret_bps": 77.9,
+              "annualized_sharpe_after_10bps": 0.71,
+              "profit_factor": 1.31,
+              "cum_log_pct": 195.3,
+              "recent_2024_2026_n": 4,
+              "recent_2024_2026_hit_pct": 75.0,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-18",
+            "spot_price": 3.09,
+            "expected_move_pct": 11.65,
+            "band_low_price": 2.58,
+            "band_high_price": 3.71,
+            "high_vol_regime_prob_pct": 55.2,
+            "crash_risk_prob_pct": 17.2,
+            "direction_ensemble_prob_up_pct": 55.0,
+            "model_votes_up": "1/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        },
+        "2w": {
+          "horizon": "2w",
+          "n_oos_weeks": 783,
+          "always_long_base_hit_pct": 48.28,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 26.27,
+            "dm_nw_hac_t": 2.63,
+            "band_1_65x_coverage_pct": 79.6,
+            "verdict": "STRONG_EDGE"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 58.24,
+            "roc_auc": 0.595,
+            "brier_skill_pct": 2.17,
+            "base_rate_pct": 51.0,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -8.0,
+            "base_rate_pct": 22.1,
+            "top15pct_precision_pct": 28.2,
+            "lift_vs_base_rate": 1.28,
+            "roc_auc": 0.555,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 783,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 51.72,
+              "avg_ret_bps": 120.3,
+              "annualized_sharpe_after_10bps": 0.29,
+              "profit_factor": 1.24,
+              "cum_log_pct": 1236420.5,
+              "recent_2024_2026_n": 152,
+              "recent_2024_2026_hit_pct": 52.6,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 382,
+              "coverage_pct": 48.8,
+              "hit_rate_pct": 49.48,
+              "avg_ret_bps": 256.2,
+              "annualized_sharpe_after_10bps": 0.58,
+              "profit_factor": 1.56,
+              "cum_log_pct": 1778759.9,
+              "recent_2024_2026_n": 49,
+              "recent_2024_2026_hit_pct": 46.9,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 283,
+              "coverage_pct": 36.1,
+              "hit_rate_pct": 48.06,
+              "avg_ret_bps": 182.7,
+              "annualized_sharpe_after_10bps": 0.39,
+              "profit_factor": 1.37,
+              "cum_log_pct": 17502.7,
+              "recent_2024_2026_n": 29,
+              "recent_2024_2026_hit_pct": 48.3,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 160,
+              "coverage_pct": 20.4,
+              "hit_rate_pct": 48.75,
+              "avg_ret_bps": 47.7,
+              "annualized_sharpe_after_10bps": 0.18,
+              "profit_factor": 1.1,
+              "cum_log_pct": 114.4,
+              "recent_2024_2026_n": 7,
+              "recent_2024_2026_hit_pct": 57.1,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2026-12-25",
+            "spot_price": 3.09,
+            "expected_move_pct": 18.79,
+            "band_low_price": 2.33,
+            "band_high_price": 4.11,
+            "high_vol_regime_prob_pct": 65.0,
+            "crash_risk_prob_pct": 20.3,
+            "direction_ensemble_prob_up_pct": 46.6,
+            "model_votes_up": "0/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        },
+        "4w": {
+          "horizon": "4w",
+          "n_oos_weeks": 779,
+          "always_long_base_hit_pct": 48.65,
+          "expected_move_vol": {
+            "oos_r2_vs_trailing_vol_pct": 29.39,
+            "dm_nw_hac_t": 2.36,
+            "band_1_65x_coverage_pct": 77.4,
+            "verdict": "STRONG_EDGE"
+          },
+          "high_vol_regime_classifier": {
+            "accuracy_pct": 55.71,
+            "roc_auc": 0.571,
+            "brier_skill_pct": 0.35,
+            "base_rate_pct": 52.1,
+            "verdict": "WEAK"
+          },
+          "crash_risk_classifier": {
+            "threshold_pct": -11.3,
+            "base_rate_pct": 21.3,
+            "top15pct_precision_pct": 31.9,
+            "lift_vs_base_rate": 1.5,
+            "roc_auc": 0.551,
+            "verdict": "WEAK"
+          },
+          "direction_conviction_tiers": [
+            {
+              "bucket": "ALL_WEEKS",
+              "n_signals": 779,
+              "coverage_pct": 100.0,
+              "hit_rate_pct": 52.25,
+              "avg_ret_bps": 273.1,
+              "annualized_sharpe_after_10bps": 0.4,
+              "profit_factor": 1.46,
+              "cum_log_pct": 173011680185.5,
+              "recent_2024_2026_n": 150,
+              "recent_2024_2026_hit_pct": 56.7,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "UNANIMOUS_3OF3",
+              "n_signals": 474,
+              "coverage_pct": 60.8,
+              "hit_rate_pct": 51.9,
+              "avg_ret_bps": 295.6,
+              "annualized_sharpe_after_10bps": 0.44,
+              "profit_factor": 1.52,
+              "cum_log_pct": 121502291.6,
+              "recent_2024_2026_n": 67,
+              "recent_2024_2026_hit_pct": 56.7,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "CONVICTION_GE_0.06",
+              "n_signals": 396,
+              "coverage_pct": 50.8,
+              "hit_rate_pct": 53.28,
+              "avg_ret_bps": 347.0,
+              "annualized_sharpe_after_10bps": 0.5,
+              "profit_factor": 1.65,
+              "cum_log_pct": 93010919.6,
+              "recent_2024_2026_n": 38,
+              "recent_2024_2026_hit_pct": 57.9,
+              "status": "WEAK_OR_NO_EDGE"
+            },
+            {
+              "bucket": "HIGH_CONVICTION_GE_0.10",
+              "n_signals": 280,
+              "coverage_pct": 35.9,
+              "hit_rate_pct": 53.93,
+              "avg_ret_bps": 306.7,
+              "annualized_sharpe_after_10bps": 0.5,
+              "profit_factor": 1.61,
+              "cum_log_pct": 536448.2,
+              "recent_2024_2026_n": 16,
+              "recent_2024_2026_hit_pct": 43.8,
+              "status": "WEAK_OR_NO_EDGE"
+            }
+          ],
+          "live_latest": {
+            "as_of_date": "2026-12-11",
+            "target_date": "2027-01-08",
+            "spot_price": 3.09,
+            "expected_move_pct": 22.79,
+            "band_low_price": 2.2,
+            "band_high_price": 4.34,
+            "high_vol_regime_prob_pct": 61.1,
+            "crash_risk_prob_pct": 19.8,
+            "direction_ensemble_prob_up_pct": 46.8,
+            "model_votes_up": "1/3",
+            "direction_signal": "ABSTAIN_LOW_EDGE"
+          }
+        }
+      }
+    }
+  }
+}

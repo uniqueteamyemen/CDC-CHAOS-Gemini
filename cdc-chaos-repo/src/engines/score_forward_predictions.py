@@ -27,21 +27,26 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import math
 import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ENSO_BRIDGE_DIR = REPO_ROOT / "src" / "bridges" / "enso_palm_oil"
+POOL_DIR = REPO_ROOT / "src" / "bridges" / "structural_pool"
 ENGINES_DIR = REPO_ROOT / "src" / "engines"
 DEFAULT_VINTAGE_ROOT = REPO_ROOT / "runs" / "live_vintages"
 DEFAULT_OUT_DIR = REPO_ROOT / "runs" / "stage4"
 
-for d in (ENSO_BRIDGE_DIR, ENGINES_DIR):
+for d in (ENSO_BRIDGE_DIR, POOL_DIR, ENGINES_DIR):
     if str(d) not in sys.path:
         sys.path.insert(0, str(d))
 
 import run_bridge as rb  # noqa: E402
+import verify_and_build_dashboard as vb  # noqa: E402
 import run_break_to_forecast as rbf  # noqa: E402
 
 YM_HYPHEN_RE = re.compile(r"^(\d{4})-(\d{2})$")
@@ -186,6 +191,202 @@ def _aggregate_tier(items: list[dict]) -> dict:
         "directional_accuracy_pct": round((sum(dir_hits) / len(dir_hits)) * 100.0, 2) if dir_hits else None,
         "mean_brier_prob_up": r4(sum(briers) / len(briers)) if briers else None,
         "d1_p10_p90_coverage_pct": round((sum(tail_cov) / len(tail_cov)) * 100.0, 2) if tail_cov else None,
+    }
+
+
+def compute_rolling_24m_replay(
+    *,
+    xlsx_path: Path,
+    vintage_root: Path | None = None,
+    window_months: int = 24,
+) -> dict:
+    """
+    Immediate empirical Walk-Forward As-Of replay across the last `window_months`
+    observed non-imputed World Bank Pink Sheet months (e.g. 2025-01 .. 2026-11).
+    At each target month T = t_D + L, training uses strictly matured pairs t_D_j + L <= t_D - 1
+    and signal information strictly <= t_D - 1 (zero lookahead).
+    """
+    v_root = vintage_root or DEFAULT_VINTAGE_ROOT
+    noaa_dir = (
+        rbf.find_latest_live_dir(
+            "noaa_cpc",
+            ["detrend.nino34.ascii.txt", "oni.ascii.txt", "RONI.ascii.txt"],
+            v_root,
+        )
+        or rbf.ARCHIVE_FALLBACK
+    )
+
+    exp1_p = DEFAULT_OUT_DIR / "diagnostics" / "exp1_clsd01_mode_c_repair.json"
+    exp4_p = DEFAULT_OUT_DIR / "diagnostics" / "exp4_wheat_mode_c.json"
+    exp1_h = json.loads(exp1_p.read_text(encoding="utf-8")).get("horizons", {}) if exp1_p.exists() else {}
+    exp4_h = json.loads(exp4_p.read_text(encoding="utf-8")).get("horizons", {}) if exp4_p.exists() else {}
+
+    def _d1_bounds(h_map: dict, key: str, dflt: tuple[float, float]) -> tuple[float, float]:
+        d1 = (h_map.get(key, {}).get("models", {}) or {}).get("D1", {})
+        lo = d1.get("mean_p10_pct")
+        hi = d1.get("mean_p90_pct")
+        return (round(float(lo), 2), round(float(hi), 2)) if lo is not None and hi is not None else dflt
+
+    d1_map = {
+        ("Palm oil", "L6"): _d1_bounds(exp1_h, "L6", (-15.77, 31.77)),
+        ("Palm oil", "L9"): _d1_bounds(exp1_h, "L9", (-20.01, 44.62)),
+        ("Wheat, US HRW", "L9"): _d1_bounds(exp4_h, "L9", (-24.12, 42.92)),
+        ("Wheat, US HRW", "L6"): _d1_bounds(exp4_h, "L6", (-20.29, 37.76)),
+    }
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        for name in ("detrend.nino34.ascii.txt", "oni.ascii.txt", "RONI.ascii.txt"):
+            shutil.copy2(noaa_dir / name, tmp_dir / name)
+        shutil.copy2(xlsx_path, tmp_dir / "CMO-Historical-Data-Monthly.xlsx")
+
+        pink, n_grid = rb.load_pink_sheet(tmp_dir)
+        oni_map = rb.load_oni_roni(tmp_dir, "oni.ascii.txt")
+        roni_map = rb.load_oni_roni(tmp_dir, "RONI.ascii.txt")
+        enso_rel, _, _ = rb.load_causal_relative_nino34(tmp_dir, n_grid, oni_map, roni_map)
+        prices_map = rbf.load_live_pink_series_map(tmp_dir / "CMO-Historical-Data-Monthly.xlsx", n_grid)
+
+        latest_idx = n_grid - 1
+        replay_start_target_idx = max(rb.ym_to_idx(2005, 1), latest_idx - window_months + 1)
+        eval_start_dec_idx = replay_start_target_idx - 12
+
+        rows_out: list[dict] = []
+
+        def _fmt_ym(idx: int) -> str:
+            yy, mm = rb.idx_to_ym(idx)
+            return f"{yy:04d}-{mm:02d}"
+
+        # 1. Palm oil L6 & L9 (ENSO Causal Relative Nino3.4, regime threshold |rel| >= 0.5C)
+        palm_arr = pink["Palm_oil"]
+        for L in (6, 9):
+            h_key = f"L{L}"
+            p10_b, p90_b = d1_map[("Palm oil", h_key)]
+            samples, step_cache, d_b = rb.build_base_samples(
+                palm_arr, L, 1, eval_start_dec_idx, n_grid, extra_lag_after_m=1, include_6m_momentum=True
+            )
+            preds = rb.eval_with_enso(samples, step_cache, enso_rel, d_b, shift_months=0)
+            for t_D, _yv, pb, pe, abs_a, rel_a in preds:
+                target_idx = t_D + L
+                if not (replay_start_target_idx <= target_idx <= latest_idx):
+                    continue
+                t_M = t_D - 1
+                spot = palm_arr[t_M]
+                actual_px = palm_arr[target_idx]
+                if spot is None or actual_px is None or spot <= 0:
+                    continue
+                gate_active = abs_a >= 0.5
+                pred_log = pe if gate_active else pb
+                causal_pct = round((math.exp(pred_log) - 1.0) * 100.0, 2)
+                base_pct = round((math.exp(pb) - 1.0) * 100.0, 2)
+                proj_px = round(float(spot) * (1.0 + causal_pct / 100.0), 2)
+                actual_pct = round(((float(actual_px) / float(spot)) - 1.0) * 100.0, 2)
+                c_err = round(abs(actual_pct - causal_pct), 2)
+                b_err = round(abs(actual_pct - base_pct), 2)
+                dir_ok = None if causal_pct == 0 else bool((causal_pct > 0) == (actual_pct > 0))
+                rows_out.append({
+                    "decision_window": _fmt_ym(t_D),
+                    "as_of_reference_period": _fmt_ym(t_M),
+                    "target_month": _fmt_ym(target_idx),
+                    "bridge_id": "ENSO_NINO34_TO_WB_PALM_OIL",
+                    "commodity": "Palm oil",
+                    "horizon": h_key,
+                    "governance_tier": "Approved",
+                    "regime_gate_active": bool(gate_active),
+                    "driver_signal": f"Rel Nino3.4 {rel_a:+.2f}C",
+                    "spot_usd_mt": round(float(spot), 2),
+                    "projected_price_usd_mt": proj_px,
+                    "actual_price_usd_mt": round(float(actual_px), 2),
+                    "causal_linear_pct": causal_pct,
+                    "baseline_pct": base_pct,
+                    "actual_pct": actual_pct,
+                    "causal_abs_err_pct": c_err,
+                    "baseline_abs_err_pct": b_err,
+                    "beat_baseline_mae": bool(c_err < b_err),
+                    "direction_correct": dir_ok,
+                    "conditional_p10_pct": p10_b,
+                    "conditional_p90_pct": p90_b,
+                    "in_d1_p10_p90": bool(p10_b <= actual_pct <= p90_b),
+                    "maturation_status": "MATURED",
+                })
+
+        # 2. Wheat, US HRW L9 (Approved) & L6 (Watchlist) driven by Urea
+        urea_vec, urea_first = vb.price_to_driver_vec(prices_map["Urea"], n_grid)
+        wheat_arr = prices_map["Wheat, US HRW"]
+        wheat_first = next(i for i, v in enumerate(wheat_arr) if v is not None)
+        w_start = max(wheat_first, (urea_first or 12) - 12)
+        for L, tier in ((9, "Approved"), (6, "Watchlist")):
+            h_key = f"L{L}"
+            p10_b, p90_b = d1_map[("Wheat, US HRW", h_key)]
+            samples, step_cache, d_b = rb.build_base_samples(
+                wheat_arr, L, w_start, eval_start_dec_idx, n_grid, extra_lag_after_m=1, include_6m_momentum=True
+            )
+            preds = rb.eval_with_enso(samples, step_cache, urea_vec, d_b, shift_months=0)
+            for t_D, _yv, pb, pe, _abs_a, u1m in preds:
+                target_idx = t_D + L
+                if not (replay_start_target_idx <= target_idx <= latest_idx):
+                    continue
+                t_M = t_D - 1
+                spot = wheat_arr[t_M]
+                actual_px = wheat_arr[target_idx]
+                if spot is None or actual_px is None or spot <= 0:
+                    continue
+                causal_pct = round((math.exp(pe) - 1.0) * 100.0, 2)
+                base_pct = round((math.exp(pb) - 1.0) * 100.0, 2)
+                proj_px = round(float(spot) * (1.0 + causal_pct / 100.0), 2)
+                actual_pct = round(((float(actual_px) / float(spot)) - 1.0) * 100.0, 2)
+                c_err = round(abs(actual_pct - causal_pct), 2)
+                b_err = round(abs(actual_pct - base_pct), 2)
+                dir_ok = None if causal_pct == 0 else bool((causal_pct > 0) == (actual_pct > 0))
+                rows_out.append({
+                    "decision_window": _fmt_ym(t_D),
+                    "as_of_reference_period": _fmt_ym(t_M),
+                    "target_month": _fmt_ym(target_idx),
+                    "bridge_id": "WB_UREA_TO_WB_WHEAT_US_HRW",
+                    "commodity": "Wheat, US HRW",
+                    "horizon": h_key,
+                    "governance_tier": tier,
+                    "regime_gate_active": True,
+                    "driver_signal": f"Urea 12m log {urea_vec[t_M][2]:+.2f} (1m {u1m:+.2f})",
+                    "spot_usd_mt": round(float(spot), 2),
+                    "projected_price_usd_mt": proj_px,
+                    "actual_price_usd_mt": round(float(actual_px), 2),
+                    "causal_linear_pct": causal_pct,
+                    "baseline_pct": base_pct,
+                    "actual_pct": actual_pct,
+                    "causal_abs_err_pct": c_err,
+                    "baseline_abs_err_pct": b_err,
+                    "beat_baseline_mae": bool(c_err < b_err),
+                    "direction_correct": dir_ok,
+                    "conditional_p10_pct": p10_b,
+                    "conditional_p90_pct": p90_b,
+                    "in_d1_p10_p90": bool(p10_b <= actual_pct <= p90_b),
+                    "maturation_status": "MATURED",
+                })
+
+    rows_out.sort(key=lambda r: (r["target_month"], r["commodity"], r["horizon"]), reverse=True)
+    app_rows = [r for r in rows_out if r["governance_tier"] == "Approved"]
+    watch_rows = [r for r in rows_out if r["governance_tier"] != "Approved"]
+    by_bh: dict[str, dict] = {}
+    for bh_key in ("Palm oil@L6", "Palm oil@L9", "Wheat, US HRW@L9", "Wheat, US HRW@L6"):
+        c_name, h_name = bh_key.split("@", 1)
+        sub = [r for r in rows_out if r["commodity"] == c_name and r["horizon"] == h_name]
+        agg = _aggregate_tier(sub)
+        agg["beat_baseline_count"] = sum(1 for r in sub if r["beat_baseline_mae"])
+        agg["regime_active_count"] = sum(1 for r in sub if r["regime_gate_active"])
+        by_bh[bh_key] = agg
+
+    return {
+        "schema_version": "cdc-chaos-d3-rolling-24m-replay-v1",
+        "generated_at": utc_now_iso(),
+        "is_imputed": False,
+        "window_months": window_months,
+        "target_month_range": f"{_fmt_ym(replay_start_target_idx)}..{_fmt_ym(latest_idx)}",
+        "summary": {
+            "approved_horizons": _aggregate_tier(app_rows),
+            "watchlist_horizons": _aggregate_tier(watch_rows),
+            "by_bridge_horizon": by_bh,
+        },
+        "evaluations": rows_out,
     }
 
 
@@ -390,6 +591,12 @@ def score_forward_log(
         else:
             d3_status = "MATURED_FAIL"
 
+    rolling_24m_replay = compute_rolling_24m_replay(
+        xlsx_path=resolved_xlsx,
+        vintage_root=vintage_root,
+        window_months=24,
+    )
+
     scorecard = {
         "schema_version": "cdc-chaos-d3-forward-scorecard-v1",
         "generated_at": utc_now_iso(),
@@ -410,13 +617,17 @@ def score_forward_log(
             "by_bridge_horizon": by_bridge_horizon,
         },
         "evaluations": evaluations,
+        "rolling_24m_replay": rolling_24m_replay,
     }
 
     active_out_dir.mkdir(parents=True, exist_ok=True)
     json_path = active_out_dir / "d3_forward_scorecard.json"
+    replay_path = active_out_dir / "d3_rolling_24m_replay.json"
     md_path = active_out_dir / "D3_FORWARD_SCORECARD.md"
     json_path.write_text(json.dumps(scorecard, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    replay_path.write_text(json.dumps(rolling_24m_replay, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    r24_app = rolling_24m_replay["summary"]["approved_horizons"]
     md_lines = [
         "# CDC-CHAOS Stage 4 — D3 Forward Prediction Maturation Scorecard",
         f"- **Generated At**: `{scorecard['generated_at']}` | **Governance**: `{scorecard['governance_adr']}` | **is_imputed**: `false`",
@@ -428,6 +639,10 @@ def score_forward_log(
         f"- **Next Maturation Month**: `{approved_summary['next_maturation_month']}`",
         f"- **Mean MAE (Causal vs Baseline)**: `{approved_summary['mean_causal_abs_err_pct']}` vs `{approved_summary['mean_baseline_abs_err_pct']}` | **MAE Skill**: `{approved_summary['mae_skill_vs_baseline_pct']}%`",
         f"- **Directional Accuracy**: `{approved_summary['directional_accuracy_pct']}%` | **Mean Brier (prob_up)**: `{approved_summary['mean_brier_prob_up']}` | **D1 P10..P90 Coverage**: `{approved_summary['d1_p10_p90_coverage_pct']}%`",
+        "",
+        f"## Immediate 24-Month Causal Walk-Forward Replay (`{rolling_24m_replay['target_month_range']}`)",
+        f"- **Approved Matured Evaluations**: `{r24_app['matured_count']}` | **Mean MAE (Causal vs Baseline)**: `{r24_app['mean_causal_abs_err_pct']}%` vs `{r24_app['mean_baseline_abs_err_pct']}%` | **MAE Skill**: `{r24_app['mae_skill_vs_baseline_pct']}%`",
+        f"- **Directional Accuracy**: `{r24_app['directional_accuracy_pct']}%` | **D1 P10..P90 Coverage**: `{r24_app['d1_p10_p90_coverage_pct']}%`",
         "",
         "## Watchlist Horizon Summary (`Wheat, US HRW L6`)",
         f"- **Evaluations**: `{watchlist_summary['total_evaluations']}` (`matured={watchlist_summary['matured_count']}`, `pending={watchlist_summary['pending_count']}`)",
@@ -449,6 +664,7 @@ def score_forward_log(
     print(
         f"[d3_scorecard] status={d3_status} clean_records={len(clean_records)} "
         f"approved_matured={approved_summary['matured_count']}/{approved_summary['total_evaluations']} "
+        f"rolling24m={r24_app['matured_count']} skill={r24_app['mae_skill_vs_baseline_pct']}% "
         f"next_maturation={approved_summary['next_maturation_month']} latest_actual={latest_observed_ym}"
     )
     return scorecard

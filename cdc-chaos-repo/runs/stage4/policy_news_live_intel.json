@@ -1,0 +1,1488 @@
+{
+  "schema_version": "cdc-chaos-policy-news-live-intel-v1",
+  "generated_at": "2026-12-17T18:10:16Z",
+  "is_imputed": false,
+  "platforms": {
+    "platform_1_official_policy": {
+      "name": "Federal Register (EO-12866) + Fed FOMC + U.S. EIA",
+      "name_ar": "منصة السياسات الرسمية: السجل الفيدرالي + الاحتياطي الفيدرالي + وكالة الطاقة EIA",
+      "items_count": 22,
+      "sources": {
+        "fedreg_significant_recent.json": {
+          "mode": "LIVE",
+          "sha256": "3e2a0ea99ec79fcf0d41a1bdad55d6b5ecc01192e161635f4b1cb0e4748f150f"
+        },
+        "fedreg_domain_targeted_recent.json": {
+          "mode": "LIVE",
+          "sha256": "be1105535a9971126171fa1f48271e2db3ee0a7a77ecb138fade982ec4b5151d"
+        },
+        "fed_fomc_press.xml": {
+          "mode": "LIVE",
+          "sha256": "f961fb1bd10efc00f462fd18500752481eba956cdc410ccd05b92fe1d90da68d"
+        },
+        "eia_today_in_energy.xml": {
+          "mode": "LIVE",
+          "sha256": "b9908c3feaaa2aaff6c5559720813f7e7c18fd79291a46ef7cdedb263a4cc136"
+        }
+      },
+      "items": [
+        {
+          "id": "5c8a345d688b7d5b",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-17T14:00:00Z",
+          "effective_on": null,
+          "title": "Global seaborne diesel exports recovered in October",
+          "summary": "Global seaborne diesel flows increased in October and November following disruptions in the Middle East and Russia that kept diesel flows 11% lower from March to September of this year compared with the same period in 2025. Global diesel exports were at their lowest level this ye",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "fedreg:2026-25688",
+          "platform": "Policy_Official",
+          "sub_source": "Federal Register (Energy / Trade / Biofuel / Ag Decisions)",
+          "doc_type": "Rule",
+          "published_at": "2026-12-17T00:00:00Z",
+          "effective_on": "2027-01-19",
+          "title": "Partial Approval and Partial Disapproval of Air Quality State Implementation Plans; Arizona; Prevention of Significant Deterioration Infrastructure Requirements for the 2012 Fine Particulate Matter National Ambient Air Quality Standard",
+          "summary": "The U.S. Environmental Protection Agency (EPA) is taking final action to partially approve and partially disapprove a revision to the Arizona State Implementation Plan (SIP) as meeting the requirements of the Clean Air Act (CAA) for the implementation, maintenance, and enforcemen",
+          "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25688/partial-approval-and-partial-disapproval-of-air-quality-state-implementation-plans-arizona",
+          "targets": [
+            {
+              "id": "Palm_Oil_Biofuel",
+              "label_ar": "زيت النخيل والوقود الحيوي (Palm / RFS)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "fedreg:2026-25324",
+          "platform": "Policy_Official",
+          "sub_source": "Federal Register (EO-12866 Significant Actions)",
+          "doc_type": "Proposed Rule",
+          "published_at": "2026-12-14T00:00:00Z",
+          "effective_on": null,
+          "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities; Extension of Comment Period",
+          "summary": "On November 3, 2026, PHMSA published a notice of proposed rulemaking (NPRM), titled \"Pipeline Safety: Amendments to Liquefied Natural Gas Facilities,\" in the Federal Register which proposes updates to regulations for liquefied natural gas (LNG) facilities by incorporating by refe",
+          "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25324/pipeline-safety-amendments-to-liquefied-natural-gas-facilities-extension-of-comment-period",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "14a8044ccde171fc",
+          "platform": "Policy_Official",
+          "sub_source": "Federal Reserve FOMC (Monetary Policy)",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-09T19:00:00Z",
+          "effective_on": null,
+          "title": "Federal Reserve issues FOMC statement",
+          "summary": "Federal Reserve issues FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            },
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "3ee3147d4d2ef649",
+          "platform": "Policy_Official",
+          "sub_source": "Federal Reserve FOMC (Monetary Policy)",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-09T19:00:00Z",
+          "effective_on": null,
+          "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+          "summary": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            },
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "102667f57b6bbdff",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-09T14:00:00Z",
+          "effective_on": null,
+          "title": "In-state refineries supply most of the transportation fuels consumed in Alaska",
+          "summary": "Alaska's transportation fuel market is heavily influenced by its vast geography, subarctic climate, and rugged terrain. Jet fuel demand is particularly strong in Alaska because air travel is necessary to connect remote communities. Distillate fuel demand, which includes diesel fu",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "d16c887d1dba66c4",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-08T14:00:00Z",
+          "effective_on": null,
+          "title": "Without any operating refineries, Arizona's fuel market depends on interstate deliveries",
+          "summary": "Arizona is one of the fastest-growing states in the country by population, leading to growing demand for transportation fuel. It is also the only state in PADD 5 without any operating petroleum refineries, receiving refined products via pipeline from Southern California, New Mexi",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68604",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "76b00e417a2384a7",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-07T14:00:00Z",
+          "effective_on": null,
+          "title": "Pacific Northwest refineries supply transportation fuel across the West Coast",
+          "summary": "The Pacific Northwest (PNW) is home to one of the West Coast's most important refining centers, supplying Washington and Oregon as well as other West Coast states with transportation fuels such as gasoline, distillate fuel oil, and jet fuel. The PNW's five refineries are all loca",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "fedreg:2026-24778",
+          "platform": "Policy_Official",
+          "sub_source": "Federal Register (EO-12866 Significant Actions)",
+          "doc_type": "Proposed Rule",
+          "published_at": "2026-12-07T00:00:00Z",
+          "effective_on": "2026-10-29",
+          "title": "Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review; Extension of Comment Period",
+          "summary": "On October 29, 2026, the U.S. Environmental Protection Agency (EPA) proposed a rule titled \"Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review.\" ",
+          "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24778/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            },
+            {
+              "id": "Palm_Oil_Biofuel",
+              "label_ar": "زيت النخيل والوقود الحيوي (Palm / RFS)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "fedreg:2026-24693",
+          "platform": "Policy_Official",
+          "sub_source": "Federal Register (Energy / Trade / Biofuel / Ag Decisions)",
+          "doc_type": "Rule",
+          "published_at": "2026-12-04T00:00:00Z",
+          "effective_on": null,
+          "title": "New Source Performance Standards Review for Stationary Combustion Turbines and Stationary Gas Turbines: Final Action",
+          "summary": "The U.S. Environmental Protection Agency (EPA) is announcing the Agency's decision to deny one petition for reconsideration in full and to partially deny another petition for reconsideration of a final action under Clean Air Act (CAA) section 111: New Source Performance Standards",
+          "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24693/new-source-performance-standards-review-for-stationary-combustion-turbines-and-stationary-gas",
+          "targets": [
+            {
+              "id": "Palm_Oil_Biofuel",
+              "label_ar": "زيت النخيل والوقود الحيوي (Palm / RFS)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "3249cd6f0f5aabb1",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-03T14:00:00Z",
+          "effective_on": null,
+          "title": "Natural gas generation set summer record as renewables gained market share",
+          "summary": "U.S. electric power sector generation reached a record high this summer (June–September), in part because record-high temperatures led to increased space cooling demand. Increases in generation from natural gas and renewables met the elevated demand.",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68564",
+          "targets": [
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            },
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "7aa25b1a1ea1af7c",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-02T14:00:00Z",
+          "effective_on": null,
+          "title": "Nevada relies on neighboring states for its transport fuels",
+          "summary": "Nevada relies on neighboring states to supply its markets with transportation fuels such as gasoline and distillate fuel oil, which is primarily diesel. With only one relatively small refinery, the state's major metropolitan areas are primarily supplied with pipeline fuel shipmen",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68546",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "b3ccf1bca6a32257",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-12-01T14:00:00Z",
+          "effective_on": null,
+          "title": "Hawaii imports fuel to supplement its lone oil refinery",
+          "summary": "Hawaii has limited in-state refining capacity and is geographically isolated, making it reliant on maritime movements to import crude oil and transportation fuels, particularly jet fuel. Marine movements aren't just critical for supplying the state—they also move transportation f",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "520db79567cdc073",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-11-30T14:00:00Z",
+          "effective_on": null,
+          "title": "California is a large and changing fuel market",
+          "summary": "California is the anchor of the transportation fuels market for the West Coast of the United States—also known as Petroleum Administration for Defense District 5 (PADD 5). Our recently released study on West Coast Transportation Fuel Markets examines the market transformations on",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68544",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "cde8c8d89798dc3c",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-11-27T14:00:00Z",
+          "effective_on": null,
+          "title": "Global electricity generation more than doubled from 2000 to 2025",
+          "summary": "The world generated 31.8 trillion kilowatthours (kWh) of electricity in 2025, more than double the 15.1 trillion kWh generated in 2000, according to our recently updated International Energy Statistics data. This growth in global electricity generation is driven by increasing ele",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68525",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "17630a706998b681",
+          "platform": "Policy_Official",
+          "sub_source": "U.S. EIA Today in Energy",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-11-25T14:00:00Z",
+          "effective_on": null,
+          "title": "Almost 60% of primary energy used for electricity is lost to conversion and transmission",
+          "summary": "In 2025, the United States consumed 34 quadrillion British thermal units (quads) of primary energy to deliver 14 quads of electricity sales to end users, with nearly 60% lost. About 95% of the losses came from converting primary energy into electricity, mostly due to lost heat fr",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68504",
+          "targets": [
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            },
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "48956d398a504aef",
+          "platform": "Policy_Official",
+          "sub_source": "Federal Reserve FOMC (Monetary Policy)",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-11-24T19:00:00Z",
+          "effective_on": null,
+          "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+          "summary": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            },
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "14f95830623cca39",
+          "platform": "Policy_Official",
+          "sub_source": "Federal Reserve FOMC (Monetary Policy)",
+          "doc_type": "MONETARY_OR_ENERGY_RELEASE",
+          "published_at": "2026-11-18T19:00:00Z",
+          "effective_on": null,
+          "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+          "summary": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            },
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        }
+      ]
+    },
+    "platform_2_market_wire": {
+      "name": "Institutional Market & Commodity Wire (Yahoo Multi-Asset + BBC Business)",
+      "name_ar": "منصة الأخبار المالية والسلعية: تغطية العقود والأسواق العالمية + BBC Business",
+      "items_count": 58,
+      "sources": {
+        "yahoo_news_brent.json": {
+          "mode": "LIVE",
+          "sha256": "b7820b59dcba9609de5892609352a9b916eef52291aedb261f1f1165279038c5"
+        },
+        "yahoo_news_natgas.json": {
+          "mode": "LIVE",
+          "sha256": "8c95d98aacd344558370a469d45fa287bea7ca326ce183c25e5d51265e5e5b37"
+        },
+        "yahoo_news_gold.json": {
+          "mode": "LIVE",
+          "sha256": "7c8a50e82f56aa00512652ac9c06adc0dd896d2c0295b0585e9dff6cb7b36458"
+        },
+        "yahoo_news_sp500.json": {
+          "mode": "LIVE",
+          "sha256": "19b3ced4a8db3b7d5f301cf05d62681ef7f722ccd53ac5139d84101a71df8ae0"
+        },
+        "yahoo_news_wheat.json": {
+          "mode": "LIVE",
+          "sha256": "9c06b1ba8f21444e287e3fd8c73f75d0dd1b98b5df63c9e768d3ee2a5189108e"
+        },
+        "bbc_business_rss.xml": {
+          "mode": "LIVE",
+          "sha256": "54d570c5d050035edcae06b2846728c820fb3765d85ab906dcc3ff731af9a58a"
+        }
+      },
+      "items": [
+        {
+          "id": "4f32ec44-982c-3bbf-8d31-3fcbfb16fb56",
+          "platform": "Market_Wire",
+          "sub_source": "24/7 Wall St. (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T17:54:20Z",
+          "title": "Broadcom Rises 6% as Wells Fargo Names It a Top Chip Stock for 2027. CEO Hock Tan Said Its Next Switch ‘Will Likely Scale Even Faster’",
+          "summary": "",
+          "related_tickers": [
+            "AVGO",
+            "WFC",
+            "NVDA",
+            "MRVL",
+            "LITE",
+            "^NDX"
+          ],
+          "url": "https://finance.yahoo.com/technology/articles/broadcom-rises-6-wells-fargo-175420350.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "c55d1190-11a2-332e-9c57-28e807db662b",
+          "platform": "Market_Wire",
+          "sub_source": "Motley Fool (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T17:50:02Z",
+          "title": "Chevron vs. Enbridge: Which Energy Giant Is Seeing Better Revenue Trends?",
+          "summary": "",
+          "related_tickers": [
+            "CVX",
+            "ENB",
+            "CL=F",
+            "NG=F",
+            "HESM"
+          ],
+          "url": "https://finance.yahoo.com/energy/articles/chevron-vs-enbridge-energy-giant-175002203.html",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "2fbc3758-8307-467b-aaf6-58afc04eb68d",
+          "platform": "Market_Wire",
+          "sub_source": "Yahoo Finance (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T17:49:08Z",
+          "title": "Stock market today: Nasdaq surges over 3%, Dow and S&P 500 rally as tech stocks gallop higher",
+          "summary": "",
+          "related_tickers": [
+            "^GSPC",
+            "MU",
+            "NVDA",
+            "^IXIC",
+            "AAPL",
+            "^DJI"
+          ],
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "BULLISH_SUPPLY_TIGHTENING",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "net_score": 1,
+          "tightening_hits": 1,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "0577fa74-9531-3b3a-b208-34f61f8187e5",
+          "platform": "Market_Wire",
+          "sub_source": "ACCESS Newswire (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:47:00Z",
+          "title": "Money Metals Awards Over $10,000 in 11th Annual Sound Money Scholarship",
+          "summary": "",
+          "related_tickers": [
+            "GC=F"
+          ],
+          "url": "https://finance.yahoo.com/economy/policy/articles/money-metals-awards-over-10-174700693.html",
+          "targets": [
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "84c5029e-9bbf-370e-a125-bdeb0007ec87",
+          "platform": "Market_Wire",
+          "sub_source": "MT Newswires (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T17:43:51Z",
+          "title": "Update: US Equity Indexes Jump as Chipmakers Rebound Second Day Amid Thin Trading Volumes",
+          "summary": "",
+          "related_tickers": [
+            "^GSPC",
+            "^DJI",
+            "^IXIC"
+          ],
+          "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-jump-chipmakers-174351759.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "BULLISH_SUPPLY_TIGHTENING",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "net_score": 1,
+          "tightening_hits": 1,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "aacee9ba-9e50-3278-b3ff-75eabfdfe92b",
+          "platform": "Market_Wire",
+          "sub_source": "Motley Fool (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:42:03Z",
+          "title": "Stock Market Midday, Dec. 17: Markets Rally as Tech Megacaps Rebound on Chip Optimism",
+          "summary": "",
+          "related_tickers": [
+            "MU",
+            "NVDA",
+            "MRNA",
+            "WOLF",
+            "^GSPC",
+            "^DJI"
+          ],
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-dec-17-174203923.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            },
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "BULLISH_SUPPLY_TIGHTENING",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "net_score": 1,
+          "tightening_hits": 1,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "f04d391c-cbc8-3061-8ccc-c5417bd3f02d",
+          "platform": "Market_Wire",
+          "sub_source": "Motley Fool (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T17:35:02Z",
+          "title": "Why Bitcoin Is Up Today",
+          "summary": "",
+          "related_tickers": [
+            "BTC-USD",
+            "NVDA",
+            "^GSPC",
+            "^IXIC",
+            "DX-Y.NYB"
+          ],
+          "url": "https://finance.yahoo.com/markets/crypto/articles/why-bitcoin-today-173502805.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "49d68a97-c35c-4743-b5b9-15999034a196",
+          "platform": "Market_Wire",
+          "sub_source": "Yahoo Finance (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T17:34:37Z",
+          "title": "Oracle stock rises on OpenAI data center gas pipeline approval",
+          "summary": "",
+          "related_tickers": [
+            "ORCL",
+            "OPAI.PVT",
+            "BE",
+            "NG=F"
+          ],
+          "url": "https://finance.yahoo.com/technology/article/oracle-stock-rises-on-openai-data-center-gas-pipeline-approval-173437038.html",
+          "targets": [
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            },
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "b596015d-4524-3034-9657-a38dcf9d62e5",
+          "platform": "Market_Wire",
+          "sub_source": "The Wall Street Journal (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:27:00Z",
+          "title": "Basic Materials Roundup: Market Talk",
+          "summary": "",
+          "related_tickers": [
+            "GC=F",
+            "DX-Y.NYB",
+            "CL=F",
+            "SI=F",
+            "RIO"
+          ],
+          "url": "https://finance.yahoo.com/m/b596015d-4524-3034-9657-a38dcf9d62e5/basic-materials-roundup%3A.html",
+          "targets": [
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            },
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "83db20aa-b638-3c75-b2cc-2ce5166286b8",
+          "platform": "Market_Wire",
+          "sub_source": "TMX Newsfile (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:20:00Z",
+          "title": "Tartisan Reports Silver, Lead and Gold Results and Updates Proposed Drill Program at Sill Lake near Sault Ste. Marie, Ontario",
+          "summary": "",
+          "related_tickers": [
+            "SI=F",
+            "TN.CN",
+            "GC=F",
+            "TTSRF",
+            "8TA.F"
+          ],
+          "url": "https://finance.yahoo.com/markets/commodities/articles/tartisan-reports-silver-lead-gold-172000120.html",
+          "targets": [
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "d6759b11-d317-3b55-b326-6f74d22bffb2",
+          "platform": "Market_Wire",
+          "sub_source": "Motley Fool (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T17:19:01Z",
+          "title": "Why Advanced Micro Devices Just Jumped Again",
+          "summary": "",
+          "related_tickers": [
+            "NVDA",
+            "AMD",
+            "^GSPC",
+            "^IXIC"
+          ],
+          "url": "https://finance.yahoo.com/markets/stocks/articles/why-advanced-micro-devices-just-171901786.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "05d47c27-4ee5-3bf5-ae47-abd34d39ff5f",
+          "platform": "Market_Wire",
+          "sub_source": "Motley Fool (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T17:15:01Z",
+          "title": "Why Oracle Stock Keeps Gaining",
+          "summary": "",
+          "related_tickers": [
+            "ORCL",
+            "^GSPC",
+            "^IXIC"
+          ],
+          "url": "https://finance.yahoo.com/markets/stocks/articles/why-oracle-stock-keeps-gaining-171501127.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "d6f9be06-2624-3336-8869-bb7066323ecc",
+          "platform": "Market_Wire",
+          "sub_source": "Simply Wall St. (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:14:42Z",
+          "title": "Why Wheaton Precious Metals Risks Could Look Different In ETFs",
+          "summary": "",
+          "related_tickers": [
+            "WPM",
+            "GC=F",
+            "GDX",
+            "SIL",
+            "SILJ",
+            "WPM"
+          ],
+          "url": "https://finance.yahoo.com/markets/commodities/articles/why-wheaton-precious-metals-risks-171442796.html",
+          "targets": [
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "83cf42c3-5721-3791-bcb2-356b81199a25",
+          "platform": "Market_Wire",
+          "sub_source": "The Wall Street Journal (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:02:00Z",
+          "title": "Gold Futures Gain as U.S. Dollar Pulls Back",
+          "summary": "",
+          "related_tickers": [
+            "GC=F",
+            "DX-Y.NYB"
+          ],
+          "url": "https://finance.yahoo.com/m/83cf42c3-5721-3791-bcb2-356b81199a25/gold-futures-gain-as-u.s..html",
+          "targets": [
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "6f9bed89-a417-3cd1-b606-0f0f382821b3",
+          "platform": "Market_Wire",
+          "sub_source": "MoneyLion (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:00:42Z",
+          "title": "5 Auto Financing Mistakes That Cost Gen Z Thousands",
+          "summary": "",
+          "related_tickers": [
+            "GC=F",
+            "EXPN.L"
+          ],
+          "url": "https://finance.yahoo.com/markets/options/articles/5-auto-financing-mistakes-cost-170042907.html",
+          "targets": [
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "94208548-5295-37ce-a947-3eb808bfb6cb",
+          "platform": "Market_Wire",
+          "sub_source": "Business Wire (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T17:00:00Z",
+          "title": "ConocoPhillips to hold fourth-quarter earnings conference call on Thursday, Feb. 4",
+          "summary": "",
+          "related_tickers": [
+            "COP",
+            "NG=F"
+          ],
+          "url": "https://finance.yahoo.com/energy/articles/conocophillips-hold-fourth-quarter-earnings-170000867.html",
+          "targets": [
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "b025e67e-3090-3819-8786-865e50c1c8c1",
+          "platform": "Market_Wire",
+          "sub_source": "AFP (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T16:56:32Z",
+          "title": "Tech rally lifts stock markets after AI turbulence",
+          "summary": "",
+          "related_tickers": [
+            "^GSPC",
+            "^IXIC"
+          ],
+          "url": "https://finance.yahoo.com/technology/ai/articles/tech-firms-resume-gains-fresh-024656545.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "BULLISH_SUPPLY_TIGHTENING",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "net_score": 1,
+          "tightening_hits": 1,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "7de9c1b4-b220-363f-8a2e-2a9d3635ec9d",
+          "platform": "Market_Wire",
+          "sub_source": "GlobeNewswire (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T16:52:00Z",
+          "title": "Texas Energy Project Intelligence Report 2026: Structured Facility Records, Development Activity, Source References and An Excel Workbook for Targeted Due Diligence",
+          "summary": "",
+          "related_tickers": [
+            "NG=F"
+          ],
+          "url": "https://finance.yahoo.com/energy/articles/texas-energy-project-intelligence-report-165200981.html",
+          "targets": [
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "4da164cf-cddc-4582-b54d-4942eadf911d",
+          "platform": "Market_Wire",
+          "sub_source": "Yahoo Finance (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T16:49:32Z",
+          "title": "Nvidia stock jumps 10% as investors eye Lutnick hearing, Micron earnings",
+          "summary": "",
+          "related_tickers": [
+            "NVDA",
+            "MU",
+            "AVGO",
+            "AMD",
+            "ORCL",
+            "SKHY"
+          ],
+          "url": "https://finance.yahoo.com/markets/article/nvidia-stock-jumps-as-investors-eye-lutnick-hearing-micron-earnings-145240840.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "25a0b9d3-56a2-37c4-8abd-040f04e2c197",
+          "platform": "Market_Wire",
+          "sub_source": "Reuters (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T16:37:28Z",
+          "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus",
+          "summary": "",
+          "related_tickers": [
+            "^GSPC",
+            "NVDA",
+            "^IXIC",
+            "^VIX",
+            "^DJI",
+            "GOOGN"
+          ],
+          "url": "https://finance.yahoo.com/news/wall-st-set-rise-open-135625127.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "BULLISH_SUPPLY_TIGHTENING",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "net_score": 2,
+          "tightening_hits": 2,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "dad5fd64-0d22-3f4c-a367-c6a2ee41bed8",
+          "platform": "Market_Wire",
+          "sub_source": "TIKR (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T16:36:58Z",
+          "title": "Applied Optoelectronics Sinks 10% in a Week: “How You Finance Growth Matters Just as Much as Underlying Demand”",
+          "summary": "",
+          "related_tickers": [
+            "AAOI",
+            "NVDA",
+            "MSFT",
+            "COHR",
+            "^GSPC",
+            "CIEN"
+          ],
+          "url": "https://finance.yahoo.com/markets/stocks/articles/applied-optoelectronics-sinks-10-week-163658880.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "4df3b95e-aa85-3cf3-8e55-1f773d26d263",
+          "platform": "Market_Wire",
+          "sub_source": "Investing.com (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T16:31:21Z",
+          "title": "ECB officials weigh further rate hikes in 2027 as inflation remains sticky",
+          "summary": "",
+          "related_tickers": [
+            "NG=F"
+          ],
+          "url": "https://finance.yahoo.com/economy/policy/articles/ecb-officials-weigh-further-rate-163121955.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            },
+            {
+              "id": "Henry_Hub_Gas",
+              "label_ar": "الغاز الطبيعي (Henry Hub)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "d9fc140f-a7d5-3ba6-9f1b-f5f0cf3c5a2a",
+          "platform": "Market_Wire",
+          "sub_source": "GuruFocus.com (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T16:30:58Z",
+          "title": "Nvidia, AMD and Dell Lead Broad Market Rally as Nasdaq Climbs 3%",
+          "summary": "",
+          "related_tickers": [
+            "NVDA",
+            "AMD",
+            "DELL",
+            "^IXIC",
+            "^GSPC",
+            "^DJI"
+          ],
+          "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-amd-dell-lead-broad-163058354.html",
+          "targets": [
+            {
+              "id": "SP500_VIX",
+              "label_ar": "S&P 500 & VIX"
+            },
+            {
+              "id": "Brent_Oil",
+              "label_ar": "نفط برنت (Brent)"
+            }
+          ],
+          "polarity": "BULLISH_SUPPLY_TIGHTENING",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "net_score": 1,
+          "tightening_hits": 1,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        },
+        {
+          "id": "39086933-7d14-33de-9fd4-02af59e7e3aa",
+          "platform": "Market_Wire",
+          "sub_source": "NewMediaWire (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T16:02:00Z",
+          "title": "Greenland Mines (GRML) Signs Letter of Intent With HS Orka to Evaluate Renewable Energy for Mineral Processing in Iceland",
+          "summary": "",
+          "related_tickers": [
+            "GRML",
+            "PA=F",
+            "PL=F",
+            "GC=F"
+          ],
+          "url": "https://finance.yahoo.com/energy/articles/greenland-mines-grml-signs-letter-160200754.html",
+          "targets": [
+            {
+              "id": "Gold",
+              "label_ar": "الذهب (Gold)"
+            }
+          ],
+          "polarity": "NEUTRAL_MONITORED",
+          "polarity_ar": "رصدي محايد",
+          "net_score": 0,
+          "tightening_hits": 0,
+          "easing_hits": 0,
+          "risk_off_hits": 0
+        }
+      ]
+    }
+  },
+  "indicator_transmission": {
+    "Brent_Oil": {
+      "indicator_id": "Brent_Oil",
+      "label_ar": "نفط برنت (Brent)",
+      "matched_items": 33,
+      "bullish_count": 3,
+      "bearish_count": 5,
+      "risk_off_count": 1,
+      "net_polarity_score": -1,
+      "stance": "BALANCED",
+      "stance_ar": "إشارات متوازنة / مختلطة",
+      "top_catalysts": [
+        {
+          "platform": "Market_Wire",
+          "sub_source": "MT Newswires (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T15:14:25Z",
+          "title": "Crude Oil Prices Rally As Attacks Against Tankers Continue in The Strait of Hormuz, Arabian Gulf",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/energy/articles/crude-oil-prices-rally-attacks-151425857.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "GuruFocus.com (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T16:30:58Z",
+          "title": "Nvidia, AMD and Dell Lead Broad Market Rally as Nasdaq Climbs 3%",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-amd-dell-lead-broad-163058354.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "MT Newswires (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T15:50:05Z",
+          "title": "S&P/TSX Composite Index Rises Mid-Morning Thursday As Commodities Jump",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-rises-155005115.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Yahoo Finance (Brent Crude Wire)",
+          "published_at": "2026-11-02T17:12:01Z",
+          "title": "Gas prices likely to drop below $4 a gallon in the next week if oil prices keep declining, analyst says",
+          "polarity_ar": "ضغط هبوطي / تخفيف قيود أو تراجع طلب",
+          "url": "https://finance.yahoo.com/markets/article/gasoline-could-fall-below-4-in-the-next-week-as-oil-prices-drop-says-analyst-171201913.html"
+        }
+      ]
+    },
+    "Henry_Hub_Gas": {
+      "indicator_id": "Henry_Hub_Gas",
+      "label_ar": "الغاز الطبيعي (Henry Hub)",
+      "matched_items": 24,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "risk_off_count": 0,
+      "net_polarity_score": 0,
+      "stance": "BALANCED",
+      "stance_ar": "إشارات متوازنة / مختلطة",
+      "top_catalysts": [
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Motley Fool (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T17:50:02Z",
+          "title": "Chevron vs. Enbridge: Which Energy Giant Is Seeing Better Revenue Trends?",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://finance.yahoo.com/energy/articles/chevron-vs-enbridge-energy-giant-175002203.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Yahoo Finance (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T17:34:37Z",
+          "title": "Oracle stock rises on OpenAI data center gas pipeline approval",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://finance.yahoo.com/technology/article/oracle-stock-rises-on-openai-data-center-gas-pipeline-approval-173437038.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Business Wire (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T17:00:00Z",
+          "title": "ConocoPhillips to hold fourth-quarter earnings conference call on Thursday, Feb. 4",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://finance.yahoo.com/energy/articles/conocophillips-hold-fourth-quarter-earnings-170000867.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "GlobeNewswire (Henry Hub Gas Wire)",
+          "published_at": "2026-12-17T16:52:00Z",
+          "title": "Texas Energy Project Intelligence Report 2026: Structured Facility Records, Development Activity, Source References and An Excel Workbook for Targeted Due Diligence",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://finance.yahoo.com/energy/articles/texas-energy-project-intelligence-report-165200981.html"
+        }
+      ]
+    },
+    "Gold": {
+      "indicator_id": "Gold",
+      "label_ar": "الذهب (Gold)",
+      "matched_items": 20,
+      "bullish_count": 3,
+      "bearish_count": 0,
+      "risk_off_count": 0,
+      "net_polarity_score": 4,
+      "stance": "BULLISH_CATALYSTS",
+      "stance_ar": "زخم أخبار/قرارات داعم للصعود أو تشديد العرض",
+      "top_catalysts": [
+        {
+          "platform": "Market_Wire",
+          "sub_source": "MT Newswires (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T15:14:25Z",
+          "title": "Crude Oil Prices Rally As Attacks Against Tankers Continue in The Strait of Hormuz, Arabian Gulf",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/energy/articles/crude-oil-prices-rally-attacks-151425857.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Motley Fool (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:42:03Z",
+          "title": "Stock Market Midday, Dec. 17: Markets Rally as Tech Megacaps Rebound on Chip Optimism",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-dec-17-174203923.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "MT Newswires (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T15:50:05Z",
+          "title": "S&P/TSX Composite Index Rises Mid-Morning Thursday As Commodities Jump",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-rises-155005115.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "ACCESS Newswire (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:47:00Z",
+          "title": "Money Metals Awards Over $10,000 in 11th Annual Sound Money Scholarship",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://finance.yahoo.com/economy/policy/articles/money-metals-awards-over-10-174700693.html"
+        }
+      ]
+    },
+    "SP500_VIX": {
+      "indicator_id": "SP500_VIX",
+      "label_ar": "S&P 500 & VIX",
+      "matched_items": 32,
+      "bullish_count": 8,
+      "bearish_count": 3,
+      "risk_off_count": 0,
+      "net_polarity_score": 6,
+      "stance": "BULLISH_CATALYSTS",
+      "stance_ar": "زخم أخبار/قرارات داعم للصعود أو تشديد العرض",
+      "top_catalysts": [
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Reuters (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T16:37:28Z",
+          "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/news/wall-st-set-rise-open-135625127.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Yahoo Finance (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T17:49:08Z",
+          "title": "Stock market today: Nasdaq surges over 3%, Dow and S&P 500 rally as tech stocks gallop higher",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "MT Newswires (S&P 500 Macro Equities Wire)",
+          "published_at": "2026-12-17T17:43:51Z",
+          "title": "Update: US Equity Indexes Jump as Chipmakers Rebound Second Day Amid Thin Trading Volumes",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-jump-chipmakers-174351759.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Motley Fool (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T17:42:03Z",
+          "title": "Stock Market Midday, Dec. 17: Markets Rally as Tech Megacaps Rebound on Chip Optimism",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-dec-17-174203923.html"
+        }
+      ]
+    },
+    "Wheat_Grains": {
+      "indicator_id": "Wheat_Grains",
+      "label_ar": "القمح والحبوب (Wheat / Urea)",
+      "matched_items": 9,
+      "bullish_count": 1,
+      "bearish_count": 2,
+      "risk_off_count": 0,
+      "net_polarity_score": 0,
+      "stance": "BALANCED",
+      "stance_ar": "إشارات متوازنة / مختلطة",
+      "top_catalysts": [
+        {
+          "platform": "Market_Wire",
+          "sub_source": "MT Newswires (Gold & Safe-Haven Wire)",
+          "published_at": "2026-12-17T15:14:25Z",
+          "title": "Crude Oil Prices Rally As Attacks Against Tankers Continue in The Strait of Hormuz, Arabian Gulf",
+          "polarity_ar": "ضغط صعودي / تشديد عرض أو توتر",
+          "url": "https://finance.yahoo.com/energy/articles/crude-oil-prices-rally-attacks-151425857.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Barchart (Wheat & Agri Supply Wire)",
+          "published_at": "2026-12-16T23:12:29Z",
+          "title": "Wheat Fall on Wednesday with Dollar Pressure",
+          "polarity_ar": "ضغط هبوطي / تخفيف قيود أو تراجع طلب",
+          "url": "https://finance.yahoo.com/markets/commodities/articles/wheat-fall-wednesday-dollar-pressure-231229647.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Barchart (Wheat & Agri Supply Wire)",
+          "published_at": "2026-12-16T15:25:32Z",
+          "title": "Why You Should Sell Soybean Meal Here as Prices Fall",
+          "polarity_ar": "ضغط هبوطي / تخفيف قيود أو تراجع طلب",
+          "url": "https://finance.yahoo.com/markets/commodities/articles/why-sell-soybean-meal-prices-152532835.html"
+        },
+        {
+          "platform": "Market_Wire",
+          "sub_source": "Associated Press (Wheat & Agri Supply Wire)",
+          "published_at": "2026-12-17T15:00:30Z",
+          "title": "BC-BOT-Table",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://finance.yahoo.com/markets/commodities/articles/bc-bot-table-150030561.html"
+        }
+      ]
+    },
+    "Palm_Oil_Biofuel": {
+      "indicator_id": "Palm_Oil_Biofuel",
+      "label_ar": "زيت النخيل والوقود الحيوي (Palm / RFS)",
+      "matched_items": 3,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "risk_off_count": 0,
+      "net_polarity_score": 0,
+      "stance": "BALANCED",
+      "stance_ar": "إشارات متوازنة / مختلطة",
+      "top_catalysts": [
+        {
+          "platform": "Policy_Official",
+          "sub_source": "Federal Register (Energy / Trade / Biofuel / Ag Decisions)",
+          "published_at": "2026-12-17T00:00:00Z",
+          "title": "Partial Approval and Partial Disapproval of Air Quality State Implementation Plans; Arizona; Prevention of Significant Deterioration Infrastructure Requirements for the 2012 Fine Particulate Matter National Ambient Air Quality Standard",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25688/partial-approval-and-partial-disapproval-of-air-quality-state-implementation-plans-arizona"
+        },
+        {
+          "platform": "Policy_Official",
+          "sub_source": "Federal Register (EO-12866 Significant Actions)",
+          "published_at": "2026-12-07T00:00:00Z",
+          "title": "Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review; Extension of Comment Period",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24778/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and"
+        },
+        {
+          "platform": "Policy_Official",
+          "sub_source": "Federal Register (Energy / Trade / Biofuel / Ag Decisions)",
+          "published_at": "2026-12-04T00:00:00Z",
+          "title": "New Source Performance Standards Review for Stationary Combustion Turbines and Stationary Gas Turbines: Final Action",
+          "polarity_ar": "رصدي محايد",
+          "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24693/new-source-performance-standards-review-for-stationary-combustion-turbines-and-stationary-gas"
+        }
+      ]
+    }
+  }
+}

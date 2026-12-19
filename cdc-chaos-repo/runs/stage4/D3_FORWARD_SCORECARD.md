@@ -1,5 +1,5 @@
 # CDC-CHAOS Stage 4 — D3 Forward Prediction Maturation Scorecard
-- **Generated At**: `2026-12-18T12:56:00Z` | **Governance**: `ADR-0004` | **is_imputed**: `false`
+- **Generated At**: `2026-12-19T00:20:50Z` | **Governance**: `ADR-0004` | **is_imputed**: `false`
 - **D3 Status**: **AWAITING_FORWARD_MATURATION** | **Latest Non-Imputed WB Actual Month**: `2026-11` (`VINTAGE-WB-PINK-2026M11-d7a0549513`)
 - **Clean Logged Entries**: `4` | **Quarantined**: `0`
 
@@ -8,6 +8,10 @@
 - **Next Maturation Month**: `2027-06`
 - **Mean MAE (Causal vs Baseline)**: `None` vs `None` | **MAE Skill**: `None%`
 - **Directional Accuracy**: `None%` | **Mean Brier (prob_up)**: `None` | **D1 P10..P90 Coverage**: `None%`
+
+## Immediate 24-Month Causal Walk-Forward Replay (`2024-12..2026-11`)
+- **Approved Matured Evaluations**: `72` | **Mean MAE (Causal vs Baseline)**: `13.64%` vs `12.73%` | **MAE Skill**: `-7.18%`
+- **Directional Accuracy**: `63.89%` | **D1 P10..P90 Coverage**: `94.44%`
 
 ## Watchlist Horizon Summary (`Wheat, US HRW L6`)
 - **Evaluations**: `4` (`matured=0`, `pending=4`)

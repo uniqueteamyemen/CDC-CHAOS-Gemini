@@ -391,6 +391,27 @@ export function getUnifiedLiveState(appRoot: string) {
   const d3ForwardScorecard = safeReadJson<Record<string, unknown>>(
     path.join(stage4Dir, 'd3_forward_scorecard.json'),
   );
+  const rolling24mReplay = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'd3_rolling_24m_replay.json'),
+  );
+  const shortHorizonForecast = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'short_horizon_forecast.json'),
+  );
+  const predictiveValidityLedgers = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'predictive_validity_ledgers.json'),
+  );
+  const externalSpecialistsReport = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'external_specialists_report.json'),
+  );
+  const tacticalEnsembleReport = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'tactical_ensemble_report.json'),
+  );
+  const controlledAblationReport = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'controlled_ablation_report.json'),
+  );
+  const frozenL5DeskReport = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'frozen_l5_desk_report.json'),
+  );
   const forwardLogRaw = safeReadText(
     path.join(stage4Dir, 'forward_predictions_log.jsonl'),
   );
@@ -414,6 +435,13 @@ export function getUnifiedLiveState(appRoot: string) {
     breakAnomalyLive,
     liveBreakToForecast,
     d3ForwardScorecard,
+    rolling24mReplay,
+    shortHorizonForecast,
+    predictiveValidityLedgers,
+    externalSpecialistsReport,
+    tacticalEnsembleReport,
+    controlledAblationReport,
+    frozenL5DeskReport,
     forwardPredictionsLog,
     layer1PhysicalBridges: {
       liveDashboard,

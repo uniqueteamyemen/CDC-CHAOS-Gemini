@@ -488,6 +488,13 @@ async function createServer() {
         breakAnomalyLive: payload.breakAnomalyLive,
         liveBreakToForecast: payload.liveBreakToForecast,
         d3ForwardScorecard: payload.d3ForwardScorecard,
+        rolling24mReplay: payload.rolling24mReplay,
+        shortHorizonForecast: payload.shortHorizonForecast,
+        predictiveValidityLedgers: payload.predictiveValidityLedgers,
+        externalSpecialistsReport: payload.externalSpecialistsReport,
+        tacticalEnsembleReport: payload.tacticalEnsembleReport,
+        controlledAblationReport: payload.controlledAblationReport,
+        frozenL5DeskReport: payload.frozenL5DeskReport,
         forwardPredictionsLog: payload.forwardPredictionsLog,
         liveDashboard: payload.layer1PhysicalBridges.liveDashboard,
         refreshJob: {...liveRefreshJob},
@@ -521,6 +528,39 @@ async function createServer() {
         });
         return;
       }
+      const shortOutcome = await runPythonStep(
+        ['src/engines/run_short_horizon_forecast.py'],
+        90_000,
+      );
+      if (shortOutcome.exitCode !== 0) {
+        res.status(500).json({
+          ok: false,
+          error: shortOutcome.error || 'Failed to run run_short_horizon_forecast.py',
+        });
+        return;
+      }
+      const extOutcome = await runPythonStep(
+        ['src/engines/external_specialists_adapter.py'],
+        90_000,
+      );
+      if (extOutcome.exitCode !== 0) {
+        res.status(500).json({
+          ok: false,
+          error: extOutcome.error || 'Failed to run external_specialists_adapter.py',
+        });
+        return;
+      }
+      const frozenOutcome = await runPythonStep(
+        ['src/engines/run_frozen_l5_desk.py'],
+        60_000,
+      );
+      if (frozenOutcome.exitCode !== 0) {
+        res.status(500).json({
+          ok: false,
+          error: frozenOutcome.error || 'Failed to run run_frozen_l5_desk.py',
+        });
+        return;
+      }
       const payload = getUnifiedLiveState(__dirname);
       res.setHeader('Cache-Control', 'no-store');
       res.json({
@@ -533,6 +573,13 @@ async function createServer() {
           breakAnomalyLive: payload.breakAnomalyLive,
           liveBreakToForecast: payload.liveBreakToForecast,
           d3ForwardScorecard: payload.d3ForwardScorecard,
+          rolling24mReplay: payload.rolling24mReplay,
+          shortHorizonForecast: payload.shortHorizonForecast,
+          predictiveValidityLedgers: payload.predictiveValidityLedgers,
+          externalSpecialistsReport: payload.externalSpecialistsReport,
+          tacticalEnsembleReport: payload.tacticalEnsembleReport,
+          controlledAblationReport: payload.controlledAblationReport,
+          frozenL5DeskReport: payload.frozenL5DeskReport,
           forwardPredictionsLog: payload.forwardPredictionsLog,
           liveDashboard: payload.layer1PhysicalBridges.liveDashboard,
           refreshJob: {...liveRefreshJob},

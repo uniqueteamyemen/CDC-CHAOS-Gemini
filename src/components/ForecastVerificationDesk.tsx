@@ -7,6 +7,25 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {
+  type ExternalSpecialistsReport,
+  type PredictiveValidityLedgersPayload,
+  type Rolling24mReplayPayload,
+  type ShortHorizonForecastPayload,
+  SpecialistsAndValidityPanel,
+} from './SpecialistsAndValidityPanel.tsx';
+import {
+  type TacticalEnsembleReport,
+  TacticalEnsemblePanel,
+} from './TacticalEnsemblePanel.tsx';
+import {
+  type ControlledAblationReport,
+  ControlledAblationPanel,
+} from './ControlledAblationPanel.tsx';
+import {
+  type FrozenL5DeskReport,
+  FrozenL5DeskPanel,
+} from './FrozenL5DeskPanel.tsx';
 
 interface HorizonForecastDetail {
   target_month?: string;
@@ -228,6 +247,13 @@ interface ForecastsApiPayload {
   } | null;
   d3ForwardScorecard?: D3ForwardScorecard | null;
   forwardPredictionsLog?: ForwardLogEntry[];
+  rolling24mReplay?: Rolling24mReplayPayload | null;
+  shortHorizonForecast?: ShortHorizonForecastPayload | null;
+  predictiveValidityLedgers?: PredictiveValidityLedgersPayload | null;
+  externalSpecialistsReport?: ExternalSpecialistsReport | null;
+  tacticalEnsembleReport?: TacticalEnsembleReport | null;
+  controlledAblationReport?: ControlledAblationReport | null;
+  frozenL5DeskReport?: FrozenL5DeskReport | null;
   liveDashboard?: {
     approved_frozen_bridges?: LiveDashboardBridge[];
   } | null;
@@ -737,6 +763,19 @@ export function ForecastVerificationDesk({
           </div>
         </div>
       </section>
+
+      <FrozenL5DeskPanel report={data?.frozenL5DeskReport} />
+
+      <TacticalEnsemblePanel report={data?.tacticalEnsembleReport} />
+
+      <ControlledAblationPanel report={data?.controlledAblationReport} />
+
+      <SpecialistsAndValidityPanel
+        externalSpecialists={data?.externalSpecialistsReport}
+        shortHorizon={data?.shortHorizonForecast}
+        rolling24m={data?.rolling24mReplay}
+        ledgers={data?.predictiveValidityLedgers}
+      />
 
       {/* 2. Forecast Comparison Matrix (Clear Price + Probability + Tail Ranges) */}
       <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-5">
