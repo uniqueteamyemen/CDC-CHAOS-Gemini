@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-frozen-l5-desk-v1",
-  "generated_at": "2026-12-19T17:31:21Z",
+  "generated_at": "2026-12-19T17:48:15Z",
   "is_imputed": false,
   "production_policy": {
     "active_model_layer": "L5_SELECTIVE",

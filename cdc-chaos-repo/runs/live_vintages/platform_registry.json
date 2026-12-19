@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-live-registry-v1",
-  "updated_at": "2026-12-19T17:31:06Z",
+  "updated_at": "2026-12-19T17:47:22Z",
   "platforms": {
     "noaa_cpc": {
       "platform": "noaa_cpc",
@@ -13,8 +13,8 @@
         "RONI.ascii.txt": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c"
       },
       "published_at": "2026-12-03T19:31:56Z",
-      "fetched_at": "2026-12-19T12:18:49Z",
-      "ingested_at": "2026-12-19T12:18:49Z",
+      "fetched_at": "2026-12-19T17:44:16Z",
+      "ingested_at": "2026-12-19T17:44:16Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "source_urls": {
@@ -34,8 +34,8 @@
         "vintage_id": "VINTAGE-NOAA-2026-12-19-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
         "published_at": "2026-12-03T19:31:56Z",
-        "fetched_at": "2026-12-19T12:18:49Z",
-        "ingested_at": "2026-12-19T12:18:49Z",
+        "fetched_at": "2026-12-19T17:44:16Z",
+        "ingested_at": "2026-12-19T17:44:16Z",
         "reconstructed_at": null,
         "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-19__392084ce",
         "reading": {
@@ -46,7 +46,7 @@
           "nino34_rows": 924
         }
       },
-      "last_attempt_at": "2026-12-19T12:18:49Z",
+      "last_attempt_at": "2026-12-19T17:44:16Z",
       "last_error": null
     },
     "wb_pink_sheet": {
@@ -55,8 +55,8 @@
       "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
       "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
       "published_at": "2026-12-02T20:08:47Z",
-      "fetched_at": "2026-12-19T12:18:32Z",
-      "ingested_at": "2026-12-19T12:18:32Z",
+      "fetched_at": "2026-12-19T17:44:34Z",
+      "ingested_at": "2026-12-19T17:44:34Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "resolved_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
@@ -76,8 +76,8 @@
         "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
         "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
         "published_at": "2026-12-02T20:08:47Z",
-        "fetched_at": "2026-12-19T12:18:32Z",
-        "ingested_at": "2026-12-19T12:18:32Z",
+        "fetched_at": "2026-12-19T17:44:34Z",
+        "ingested_at": "2026-12-19T17:44:34Z",
         "reconstructed_at": null,
         "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-19__d7a05495",
         "reading": {
@@ -91,17 +91,17 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-19T12:18:32Z",
+      "last_attempt_at": "2026-12-19T17:44:34Z",
       "last_error": null
     },
     "fred": {
       "platform": "fred",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-dae816cc66",
-      "raw_sha256": "dae816cc667eb56850a4965520c235f18657bd32527ace104a58f874d5c72fae",
-      "published_at": "2026-12-19T17:30:29Z",
-      "fetched_at": "2026-12-19T17:31:06Z",
-      "ingested_at": "2026-12-19T17:31:06Z",
+      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-cbfd45d5d5",
+      "raw_sha256": "cbfd45d5d5a4b7981fd6b49267f44907fd1668ae18682c25a9f96cbdbd03ad3a",
+      "published_at": "2026-12-19T17:44:13Z",
+      "fetched_at": "2026-12-19T17:44:52Z",
+      "ingested_at": "2026-12-19T17:44:52Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "series": {
@@ -118,7 +118,7 @@
           "n_valid": 9341,
           "latest_obs_date": "2026-12-17",
           "latest_value": 20.38,
-          "raw_sha256": "91968464a3d700f7c0fead00d63094c5bcac96d6a235dc933b07363c2dfbb8df",
+          "raw_sha256": "b962184e945ed1044828fe4c9fdbe5408c4d4bc34e84dc943cd2b41c6828b107",
           "series_isolated": true
         },
         "T10Y2Y": {
@@ -126,7 +126,7 @@
           "n_valid": 12634,
           "latest_obs_date": "2026-12-18",
           "latest_value": 0.17,
-          "raw_sha256": "127d52b829e3be6c895a39cb8009edb4096b4b8d9253d91ce330d3cdb6cca9f7",
+          "raw_sha256": "4cdac8117efc204e2ce5d3ce283a20f1844a7dfa9942dfb069c4a75c83f022ec",
           "series_isolated": true
         },
         "BAA10Y": {
@@ -142,7 +142,7 @@
           "n_valid": 786,
           "latest_obs_date": "2026-12-17",
           "latest_value": 3.71,
-          "raw_sha256": "d550e2d2ed2b2488123527f3f81e6656db70e00467e18d8bb5078a6a6dc04ad0",
+          "raw_sha256": "baa65950dd92c5d7f057f1da4b54d4bc34594c96925765cf0ac33a9bc2f593ba",
           "series_isolated": true
         },
         "NFCI": {
@@ -190,14 +190,14 @@
           "n_valid": 6782,
           "latest_obs_date": "2026-12-18",
           "latest_value": 7301.330078125,
-          "raw_sha256": "d76d905ecc0b4bdaf4f55eb33646194dd31d523c87771bcbf67268e342838ed2"
+          "raw_sha256": "42b5a7537cb9219100e6a8c18679c3d4108ea675b56a1cc84f6620802d85274a"
         },
         "YAHOO_GOLD": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
           "n_valid": 6602,
           "latest_obs_date": "2026-12-18",
           "latest_value": 3677.89990234375,
-          "raw_sha256": "cd865dd94e1b76cd3441eadfa0e7df431c29e7072831701122077bc19b307e72"
+          "raw_sha256": "a4a0dd038a88d580af0800a699b48826e4d64d2364bf02143a32754fa94ff89a"
         }
       },
       "reading": {
@@ -373,15 +373,15 @@
         "baa10y_latest": 1.59,
         "bamlh0a0hym2_latest": 3.71
       },
-      "snapshot_dir": "runs/live_vintages/fred/2026-12-19__dae816cc",
+      "snapshot_dir": "runs/live_vintages/fred/2026-12-19__cbfd45d5",
       "last_good": {
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-dae816cc66",
-        "raw_sha256": "dae816cc667eb56850a4965520c235f18657bd32527ace104a58f874d5c72fae",
-        "published_at": "2026-12-19T17:30:29Z",
-        "fetched_at": "2026-12-19T17:31:06Z",
-        "ingested_at": "2026-12-19T17:31:06Z",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-cbfd45d5d5",
+        "raw_sha256": "cbfd45d5d5a4b7981fd6b49267f44907fd1668ae18682c25a9f96cbdbd03ad3a",
+        "published_at": "2026-12-19T17:44:13Z",
+        "fetched_at": "2026-12-19T17:44:52Z",
+        "ingested_at": "2026-12-19T17:44:52Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/fred/2026-12-19__dae816cc",
+        "snapshot_dir": "runs/live_vintages/fred/2026-12-19__cbfd45d5",
         "reading": {
           "reverse_miner_v11_latest": {
             "date": "2026-12-18",
@@ -556,7 +556,7 @@
           "bamlh0a0hym2_latest": 3.71
         }
       },
-      "last_attempt_at": "2026-12-19T17:31:06Z",
+      "last_attempt_at": "2026-12-19T17:44:52Z",
       "last_error": null
     },
     "federal_register": {
@@ -572,8 +572,8 @@
         "latest_relevant_docs": "fddb5de4030591d92b97ed2aa4197c9c1f1e1140f170bd0802f81231ba408e64"
       },
       "published_at": "2026-12-18T00:00:00Z",
-      "fetched_at": "2026-12-19T12:18:49Z",
-      "ingested_at": "2026-12-19T12:18:49Z",
+      "fetched_at": "2026-12-19T17:44:35Z",
+      "ingested_at": "2026-12-19T17:44:35Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -624,8 +624,8 @@
         "vintage_id": "VINTAGE-FEDREG-2026-12-18-00421c8341",
         "raw_sha256": "00421c8341935ce8ff99296f8b78190459defb0900837b66ed6e59c8353194b3",
         "published_at": "2026-12-18T00:00:00Z",
-        "fetched_at": "2026-12-19T12:18:49Z",
-        "ingested_at": "2026-12-19T12:18:49Z",
+        "fetched_at": "2026-12-19T17:44:35Z",
+        "ingested_at": "2026-12-19T17:44:35Z",
         "reconstructed_at": null,
         "snapshot_dir": "runs/live_vintages/federal_register/2026-12-19__00421c83",
         "reading": {
@@ -672,7 +672,7 @@
           ]
         }
       },
-      "last_attempt_at": "2026-12-19T12:18:49Z",
+      "last_attempt_at": "2026-12-19T17:44:35Z",
       "last_error": null
     },
     "gdelt": {
@@ -680,10 +680,10 @@
       "status": "LAST_GOOD",
       "vintage_id": "VINTAGE-GDELT-2026-12-19-5507f85e6f",
       "raw_sha256": "5507f85e6f3e5330a347ca964f071b1fe9d2823dcd7bc7fa2a2fcbd87ade9f9b",
-      "published_at": "2026-12-19T12:19:04Z",
-      "fetched_at": "2026-12-19T12:19:53Z",
-      "ingested_at": "2026-12-19T12:19:53Z",
-      "reconstructed_at": "2026-12-19T12:19:53Z",
+      "published_at": "2026-12-19T17:44:51Z",
+      "fetched_at": "2026-12-19T17:46:59Z",
+      "ingested_at": "2026-12-19T17:46:59Z",
+      "reconstructed_at": "2026-12-19T17:46:59Z",
       "is_imputed": false,
       "queries": {
         "fertwheat": {
@@ -728,10 +728,10 @@
       "last_good": {
         "vintage_id": "VINTAGE-GDELT-2026-12-19-5507f85e6f",
         "raw_sha256": "5507f85e6f3e5330a347ca964f071b1fe9d2823dcd7bc7fa2a2fcbd87ade9f9b",
-        "published_at": "2026-12-19T12:19:04Z",
-        "fetched_at": "2026-12-19T12:19:53Z",
-        "ingested_at": "2026-12-19T12:19:53Z",
-        "reconstructed_at": "2026-12-19T12:19:53Z",
+        "published_at": "2026-12-19T17:44:51Z",
+        "fetched_at": "2026-12-19T17:46:59Z",
+        "ingested_at": "2026-12-19T17:46:59Z",
+        "reconstructed_at": "2026-12-19T17:46:59Z",
         "snapshot_dir": "runs/live_vintages/gdelt/2026-12-19__5507f85e",
         "reading": {
           "succeeded_queries": 2,
@@ -754,7 +754,7 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-19T12:19:53Z",
+      "last_attempt_at": "2026-12-19T17:46:59Z",
       "last_error": null
     },
     "nasa_power": {
@@ -762,11 +762,11 @@
       "role": "PHYSICAL_WITNESS_ONLY",
       "in_ols_equation": false,
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NASA-POWER-2026-11-62ff238433",
-      "raw_sha256": "62ff238433817768d038a4e706560d5fc59d7d7974e0b32d54200845418739a4",
+      "vintage_id": "VINTAGE-NASA-POWER-2026-11-87b9c3685d",
+      "raw_sha256": "87b9c3685d8dc2f5da35a5e41b17bd3e90c23029685cb1ba7b87c26253257505",
       "published_at": "2026-12-16T00:00:00Z",
-      "fetched_at": "2026-12-19T12:19:26Z",
-      "ingested_at": "2026-12-19T12:19:26Z",
+      "fetched_at": "2026-12-19T17:44:54Z",
+      "ingested_at": "2026-12-19T17:44:54Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -779,7 +779,7 @@
         ],
         "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
         "is_imputed": false,
-        "ingested_at": "2026-12-19T12:19:26Z",
+        "ingested_at": "2026-12-19T17:44:54Z",
         "monthly_clean_belt_latest": {
           "reference_period": "2026-11",
           "precip_mm_day": 15.863,
@@ -796,15 +796,15 @@
           "mean_tmax_C": 29.85
         }
       },
-      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-19__62ff2384",
+      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-19__87b9c368",
       "last_good": {
-        "vintage_id": "VINTAGE-NASA-POWER-2026-11-62ff238433",
-        "raw_sha256": "62ff238433817768d038a4e706560d5fc59d7d7974e0b32d54200845418739a4",
+        "vintage_id": "VINTAGE-NASA-POWER-2026-11-87b9c3685d",
+        "raw_sha256": "87b9c3685d8dc2f5da35a5e41b17bd3e90c23029685cb1ba7b87c26253257505",
         "published_at": "2026-12-16T00:00:00Z",
-        "fetched_at": "2026-12-19T12:19:26Z",
-        "ingested_at": "2026-12-19T12:19:26Z",
+        "fetched_at": "2026-12-19T17:44:54Z",
+        "ingested_at": "2026-12-19T17:44:54Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-19__62ff2384",
+        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-19__87b9c368",
         "reading": {
           "role": "PHYSICAL_WITNESS_ONLY",
           "in_ols_equation": false,
@@ -815,7 +815,7 @@
           ],
           "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
           "is_imputed": false,
-          "ingested_at": "2026-12-19T12:19:26Z",
+          "ingested_at": "2026-12-19T17:44:54Z",
           "monthly_clean_belt_latest": {
             "reference_period": "2026-11",
             "precip_mm_day": 15.863,
@@ -833,7 +833,7 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-19T12:19:26Z",
+      "last_attempt_at": "2026-12-19T17:44:54Z",
       "last_error": null
     }
   },

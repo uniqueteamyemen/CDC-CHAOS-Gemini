@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-external-specialists-v1",
-  "generated_at": "2026-12-19T17:09:33Z",
+  "generated_at": "2026-12-19T17:48:13Z",
   "is_imputed": false,
   "core_principle": "CONSUME_SPECIALIST_OUTPUTS_NO_REINVENTION_NO_UNPROVEN_ASSUMPTIONS",
   "download_audit": {
@@ -228,7 +228,7 @@
       }
     },
     "5_fred_alfred_eia": {
-      "latest_dir": "2026-12-18__904c6f20",
+      "latest_dir": "2026-12-19__cbfd45d5",
       "alfred_api_key_set": false,
       "eia_api_key_set": false,
       "snapshot_files": [
