@@ -131,10 +131,25 @@ def page_hinkley_test(
 
 
 def compute_psi(values: list[float]) -> dict:
-    """Rolling Population Stability Index comparing recent half vs prior half of errors."""
+    """Rolling Population Stability Index comparing recent half vs prior half of errors.
+
+    Standard thresholds:
+      < 0.10       : STABLE
+      0.10 - 0.25  : MODERATE_SHIFT
+      0.25 - 0.50  : HIGH_SHIFT
+      >= 0.50      : SEVERE_SHIFT
+    Samples with n < 24 are flagged SMALL_SAMPLE_INDICATIVE because split-half tertiles
+    have high sampling variance and must not trigger standalone drift alarms.
+    """
     n = len(values)
     if n < 12:
-        return {"psi": None, "status": "SMALL_SAMPLE", "bins": 0}
+        return {
+            "psi": None,
+            "severity": "INSUFFICIENT_N",
+            "status": "SMALL_SAMPLE",
+            "reliable_sample": False,
+            "bins": 0,
+        }
     mid = n // 2
     base = sorted(values[:mid])
     curr = values[mid:]
@@ -160,12 +175,22 @@ def compute_psi(values: list[float]) -> dict:
     p = bucket_counts(values[:mid])
     q = bucket_counts(curr)
     psi_val = sum((qi - pi) * math.log(qi / pi) for pi, qi in zip(p, q))
-    status = "STABLE"
-    if psi_val >= 0.25:
-        status = "HIGH_SHIFT"
-    elif psi_val >= 0.12:
-        status = "MODERATE_SHIFT"
-    return {"psi": round(psi_val, 4), "status": status, "bins": 3}
+    if psi_val >= 0.50:
+        severity = "SEVERE_SHIFT"
+    elif psi_val >= 0.25:
+        severity = "HIGH_SHIFT"
+    elif psi_val >= 0.10:
+        severity = "MODERATE_SHIFT"
+    else:
+        severity = "STABLE"
+    reliable = n >= 24
+    return {
+        "psi": round(psi_val, 4),
+        "severity": severity,
+        "status": severity if reliable else "SMALL_SAMPLE_INDICATIVE",
+        "reliable_sample": reliable,
+        "bins": 3,
+    }
 
 
 def build_l5_live_monitor() -> dict:
@@ -285,6 +310,8 @@ def build_tactical_drift_monitor() -> dict:
         dirs = [bool(r["direction_correct"]) for r in rows if r.get("direction_correct") is not None]
         bands = [bool(r["in_p10_p90"]) for r in rows if r.get("in_p10_p90") is not None]
         beats = [bool(r["beat_baseline"]) for r in rows if r.get("beat_baseline") is not None]
+        observed_actuals = [r for r in rows if r.get("actual_first_release_price") is not None]
+        data_completeness_pct = (100.0 * len(observed_actuals) / len(rows)) if rows else None
 
         all_band_hits.extend(bands)
         all_dir_hits.extend(dirs)
@@ -303,7 +330,7 @@ def build_tactical_drift_monitor() -> dict:
         ph = page_hinkley_test(errs)
         psi = compute_psi(errs)
 
-        # Recent vs prior error delta (positive = worsening MAE)
+        # Recent vs prior error delta (positive = worsening MAE, negative = improving/cooling)
         mid = len(errs) // 2
         mae_prior = mean(errs[:mid]) if mid > 0 else None
         mae_recent = mean(errs[mid:]) if len(errs) - mid > 0 else None
@@ -312,6 +339,14 @@ def build_tactical_drift_monitor() -> dict:
             if (mae_prior is not None and mae_prior > 1e-6 and mae_recent is not None)
             else None
         )
+        if mae_trend_pct is None:
+            psi_direction = "UNKNOWN"
+        elif mae_trend_pct > 5.0:
+            psi_direction = "WORSENING_ERR_HIGHER"
+        elif mae_trend_pct < -5.0:
+            psi_direction = "IMPROVING_ERR_LOWER"
+        else:
+            psi_direction = "FLAT"
 
         # Pull rolling 26w OOS snapshot from short_horizon_forecast.json if mapped
         short_key = _map_series_to_short_key(series_name)
@@ -332,32 +367,50 @@ def build_tactical_drift_monitor() -> dict:
                 }
 
         n_m = len(rows)
+        reliable_worsening_psi = (
+            bool(psi.get("reliable_sample"))
+            and psi["psi"] is not None
+            and psi["psi"] >= 0.25
+            and psi_direction == "WORSENING_ERR_HIGHER"
+        )
+        reliable_moderate_psi = (
+            bool(psi.get("reliable_sample"))
+            and psi["psi"] is not None
+            and psi["psi"] >= 0.10
+            and psi_direction != "IMPROVING_ERR_LOWER"
+        )
         if n_m < 8:
             status = "COLLECTING_SAMPLE"
-        elif (
-            ph["ph_alert"]
-            or (psi["psi"] is not None and psi["psi"] >= 0.25)
-            or (band_pct is not None and band_pct < 55.0)
-        ):
+            diagnosis = "COLLECTING_SAMPLE"
+        elif data_completeness_pct is not None and data_completeness_pct < 95.0:
             status = "DRIFT_ALERT"
+            diagnosis = "DATA_COMPLETENESS_ISSUE"
+        elif ph["ph_alert"] or reliable_worsening_psi or (band_pct is not None and band_pct < 55.0):
+            status = "DRIFT_ALERT"
+            diagnosis = "MODEL_INTERVAL_TOO_NARROW" if (band_pct is not None and band_pct < 55.0) else "ERROR_DRIFT_WORSENING"
         elif (
-            (psi["psi"] is not None and psi["psi"] >= 0.12)
+            reliable_moderate_psi
             or (band_gap is not None and abs(band_gap) > 20.0)
             or (dir_pct is not None and dir_pct < 45.0)
         ):
             status = "WATCH"
+            diagnosis = "MODEL_CALIBRATION_WATCH"
         else:
             status = "STABLE"
+            diagnosis = "IMPROVING_OR_STABLE" if psi_direction == "IMPROVING_ERR_LOWER" else "STABLE"
 
         status_counts[status] += 1
         series_reports.append(
             {
                 "series": series_name,
                 "n_matured": n_m,
+                "data_completeness_pct": round_opt(data_completeness_pct, 1),
+                "missing_actual_count": len(rows) - len(observed_actuals),
                 "mean_abs_err_pct": round_opt(mae_pct, 2),
                 "mae_prior_half_pct": round_opt(mae_prior, 2),
                 "mae_recent_half_pct": round_opt(mae_recent, 2),
                 "mae_trend_pct": round_opt(mae_trend_pct, 1),
+                "psi_direction": psi_direction,
                 "dir_hit_pct": round_opt(dir_pct, 1),
                 "band_cov_pct": round_opt(band_pct, 1),
                 "band_cov_gap_vs_80_pct": round_opt(band_gap, 1),
@@ -365,6 +418,7 @@ def build_tactical_drift_monitor() -> dict:
                 "beat_baseline_pct": round_opt(beat_pct, 1),
                 "page_hinkley": ph,
                 "psi": psi,
+                "drift_diagnosis": diagnosis,
                 "rolling_26w_oos": rolling_26w,
                 "status": status,
             }
@@ -373,16 +427,29 @@ def build_tactical_drift_monitor() -> dict:
     overall_band = 100.0 * sum(all_band_hits) / len(all_band_hits) if all_band_hits else None
     overall_dir = 100.0 * sum(all_dir_hits) / len(all_dir_hits) if all_dir_hits else None
     overall_beat = 100.0 * sum(all_beat_base) / len(all_beat_base) if all_beat_base else None
+    overall_data_completeness = (
+        100.0 * sum(1 for r in matured if r.get("actual_first_release_price") is not None) / len(matured)
+        if matured
+        else None
+    )
 
     return {
         "ledgers_generated_at": ledgers.get("generated_at"),
         "short_horizon_generated_at": short_fc.get("generated_at"),
         "total_matured_rows": len(matured),
         "total_awaiting_rows": len(v_rows) - len(matured),
+        "overall_data_completeness_pct": round_opt(overall_data_completeness, 1),
         "overall_dir_hit_pct": round_opt(overall_dir, 1),
         "overall_band_cov_pct": round_opt(overall_band, 1),
         "overall_band_cov_gap_vs_80_pct": round_opt((overall_band - 80.0), 1) if overall_band is not None else None,
         "overall_beat_baseline_pct": round_opt(overall_beat, 1),
+        "psi_thresholds": {
+            "stable": "< 0.10",
+            "moderate": "0.10 - 0.25",
+            "high": "0.25 - 0.50",
+            "severe": ">= 0.50",
+            "min_reliable_n": 24,
+        },
         "status_counts": status_counts,
         "series": series_reports,
     }
@@ -509,7 +576,7 @@ def _parse_cpu_monthly() -> tuple[dict[str, dict[str, float]], dict]:
         spans[s] = {"count": len(ks), "first": ks[0] if ks else None, "last": ks[-1] if ks else None}
     return data, {
         "status": "LIVE_PARSED",
-        "source_name": "Känzig et al. — Official Climate Policy Uncertainty (CPU) Index",
+        "source_name": "Gavriilidis, Känzig, Raghavan & Stock (2026) — Official CPU Dataset",
         "source_url": "https://github.com/dkaenzig/Climate-Policy-Uncertainty-Index",
         "frequency": "MONTHLY_NATIVE",
         "disaggregated_to_weekly": False,
@@ -518,6 +585,11 @@ def _parse_cpu_monthly() -> tuple[dict[str, dict[str, float]], dict]:
         "first_month": all_months[0] if all_months else None,
         "last_month": all_months[-1] if all_months else None,
         "signal_spans": spans,
+        "source_cutoff_note": (
+            "In the official upstream cpu_2026-05.xlsx file, news indices (cpu_index_narrow/broad) run through 2026M04, "
+            "LLM/sentiment indices stop at 2020M12, and identified SVAR series (cpu_instrument/cpu_shock) are blank after 2019M12 "
+            "by upstream authors' design (not a pipeline truncation)."
+        ),
         "is_imputed": False,
     }
 

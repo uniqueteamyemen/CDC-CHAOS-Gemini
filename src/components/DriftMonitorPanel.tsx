@@ -12,17 +12,22 @@ interface PageHinkleyBlock {
 
 interface PsiBlock {
   psi: number | null;
+  severity?: string;
   status: string;
+  reliable_sample?: boolean;
   bins: number;
 }
 
 interface TacticalSeriesDrift {
   series: string;
   n_matured: number;
+  data_completeness_pct?: number | null;
+  missing_actual_count?: number;
   mean_abs_err_pct: number | null;
   mae_prior_half_pct: number | null;
   mae_recent_half_pct: number | null;
   mae_trend_pct: number | null;
+  psi_direction?: string;
   dir_hit_pct: number | null;
   band_cov_pct: number | null;
   band_cov_gap_vs_80_pct: number | null;
@@ -30,6 +35,7 @@ interface TacticalSeriesDrift {
   beat_baseline_pct: number | null;
   page_hinkley: PageHinkleyBlock;
   psi: PsiBlock;
+  drift_diagnosis?: string;
   rolling_26w_oos?: {
     horizon: string;
     oos_skill: number | null;
@@ -99,10 +105,18 @@ export interface DriftMonitorReport {
   tactical_drift_monitor?: {
     total_matured_rows: number;
     total_awaiting_rows: number;
+    overall_data_completeness_pct?: number | null;
     overall_dir_hit_pct: number | null;
     overall_band_cov_pct: number | null;
     overall_band_cov_gap_vs_80_pct: number | null;
     overall_beat_baseline_pct: number | null;
+    psi_thresholds?: {
+      stable: string;
+      moderate: string;
+      high: string;
+      severe: string;
+      min_reliable_n: number;
+    };
     status_counts: Record<string, number>;
     series: TacticalSeriesDrift[];
   };
@@ -125,6 +139,7 @@ export interface DriftMonitorReport {
       first_month?: string | null;
       last_month?: string | null;
       rows?: number;
+      source_cutoff_note?: string;
       signal_spans?: Record<string, {count: number; first: string | null; last: string | null}>;
     };
     verdict_counts?: {
@@ -271,7 +286,8 @@ export function DriftMonitorPanel({report}: Props) {
             <span className="text-red-700">{tacCounts.DRIFT_ALERT ?? 0} ALERT</span>
           </div>
           <div className="mt-0.5 text-[11px] text-slate-500">
-            تغطية P10–P90 الفعلية: {tac?.overall_band_cov_pct ?? '—'}% (الفارق عن 80%:{' '}
+            اكتمال البيانات: {tac?.overall_data_completeness_pct ?? 100}% · تغطية نطاق{' '}
+            <span dir="ltr" className="font-mono">P10–P90</span>: {tac?.overall_band_cov_pct ?? '—'}% (
             <span dir="ltr" className="font-mono">
               {fmtSigned(tac?.overall_band_cov_gap_vs_80_pct, 1, ' pts')}
             </span>
@@ -309,19 +325,19 @@ export function DriftMonitorPanel({report}: Props) {
       {/* Tab 1: Per-Series Tactical Drift Table */}
       {activeTab === 'drift' && (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-right text-xs">
+          <table className="w-full min-w-[920px] border-collapse text-right text-xs">
             <thead>
               <tr className="border-b border-slate-200 text-slate-500">
                 <th className="py-2.5 pl-3 font-semibold">السلسلة</th>
-                <th className="py-2.5 px-2.5 font-semibold">n</th>
-                <th className="py-2.5 px-2.5 font-semibold">متوسط الخطأ MAE</th>
-                <th className="py-2.5 px-2.5 font-semibold">الاتجاه%</th>
-                <th className="py-2.5 px-2.5 font-semibold">تغطية P10–P90</th>
-                <th className="py-2.5 px-2.5 font-semibold">فارق عن 80%</th>
-                <th className="py-2.5 px-2.5 font-semibold">تفوق الأساس%</th>
-                <th className="py-2.5 px-2.5 font-semibold">Page-Hinkley</th>
-                <th className="py-2.5 px-2.5 font-semibold">PSI</th>
-                <th className="py-2.5 pr-2.5 font-semibold">الحالة</th>
+                <th className="py-2.5 px-2 font-semibold">n</th>
+                <th className="py-2.5 px-2 font-semibold">اكتمال البيانات</th>
+                <th className="py-2.5 px-2 font-semibold">متوسط الخطأ MAE</th>
+                <th className="py-2.5 px-2 font-semibold">الاتجاه%</th>
+                <th className="py-2.5 px-2 font-semibold">تغطية النطاق P10–P90</th>
+                <th className="py-2.5 px-2 font-semibold">فارق عن 80%</th>
+                <th className="py-2.5 px-2 font-semibold">تفوق الأساس%</th>
+                <th className="py-2.5 px-2 font-semibold">PSI (واتجاه الخطأ)</th>
+                <th className="py-2.5 pr-2 font-semibold">الحالة والتشخيص</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -329,53 +345,86 @@ export function DriftMonitorPanel({report}: Props) {
                 const st = statusMeta(row.status);
                 const Icon = st.icon;
                 const gapLow = (row.band_cov_gap_vs_80_pct ?? 0) < -15;
+                const isImproving = row.psi_direction === 'IMPROVING_ERR_LOWER';
+                const isWorsening = row.psi_direction === 'WORSENING_ERR_HIGHER';
+                const diagLabel =
+                  row.drift_diagnosis === 'DATA_COMPLETENESS_ISSUE'
+                    ? 'نقص بيانات بالمصدر'
+                    : row.drift_diagnosis === 'MODEL_INTERVAL_TOO_NARROW'
+                      ? 'نطاق P10–P90 أضيق من التقلب'
+                      : row.drift_diagnosis === 'ERROR_DRIFT_WORSENING'
+                        ? 'تدهور الخطأ'
+                        : row.drift_diagnosis === 'MODEL_CALIBRATION_WATCH'
+                          ? 'مراقبة معايرة النموذج'
+                          : isImproving
+                            ? 'تحسّن وانخفاض الخطأ'
+                            : 'مستقر';
                 return (
                   <tr key={row.series} className="hover:bg-slate-50/70">
                     <td className="py-2.5 pl-3 font-semibold text-slate-900">{row.series}</td>
-                    <td dir="ltr" className="py-2.5 px-2.5 font-mono tabular-nums text-right text-slate-700">
+                    <td dir="ltr" className="py-2.5 px-2 font-mono tabular-nums text-right text-slate-700">
                       {row.n_matured}
                     </td>
-                    <td dir="ltr" className="py-2.5 px-2.5 font-mono tabular-nums text-right text-slate-800">
-                      {row.mean_abs_err_pct !== null ? `${row.mean_abs_err_pct.toFixed(2)}%` : '—'}
+                    <td dir="ltr" className="py-2.5 px-2 font-mono tabular-nums text-right text-emerald-700">
+                      {row.data_completeness_pct !== null && row.data_completeness_pct !== undefined
+                        ? `${row.data_completeness_pct.toFixed(0)}%`
+                        : '100%'}
                     </td>
-                    <td dir="ltr" className="py-2.5 px-2.5 font-mono tabular-nums text-right text-slate-800">
+                    <td dir="ltr" className="py-2.5 px-2 font-mono tabular-nums text-right text-slate-800">
+                      <div>{row.mean_abs_err_pct !== null ? `${row.mean_abs_err_pct.toFixed(2)}%` : '—'}</div>
+                      {row.mae_prior_half_pct !== null && row.mae_recent_half_pct !== null && (
+                        <div className="text-[10px] text-slate-400">
+                          {row.mae_prior_half_pct.toFixed(1)}→{row.mae_recent_half_pct.toFixed(1)}%
+                        </div>
+                      )}
+                    </td>
+                    <td dir="ltr" className="py-2.5 px-2 font-mono tabular-nums text-right text-slate-800">
                       {row.dir_hit_pct !== null ? `${row.dir_hit_pct.toFixed(1)}%` : '—'}
                     </td>
-                    <td dir="ltr" className="py-2.5 px-2.5 font-mono tabular-nums text-right text-slate-800">
+                    <td dir="ltr" className="py-2.5 px-2 font-mono tabular-nums text-right text-slate-800">
                       {row.band_cov_pct !== null ? `${row.band_cov_pct.toFixed(1)}%` : '—'}
                     </td>
                     <td
                       dir="ltr"
-                      className={`py-2.5 px-2.5 font-mono font-semibold tabular-nums text-right ${
+                      className={`py-2.5 px-2 font-mono font-semibold tabular-nums text-right ${
                         gapLow ? 'text-red-700' : 'text-slate-700'
                       }`}
                     >
                       {fmtSigned(row.band_cov_gap_vs_80_pct, 1, ' pts')}
                     </td>
-                    <td dir="ltr" className="py-2.5 px-2.5 font-mono tabular-nums text-right text-slate-800">
+                    <td dir="ltr" className="py-2.5 px-2 font-mono tabular-nums text-right text-slate-800">
                       {row.beat_baseline_pct !== null ? `${row.beat_baseline_pct.toFixed(1)}%` : '—'}
                     </td>
-                    <td dir="ltr" className="py-2.5 px-2.5 font-mono tabular-nums text-right text-slate-700">
-                      {row.page_hinkley.ph_stat.toFixed(2)}
-                      <span className="text-[10px] text-slate-400"> / {row.page_hinkley.ph_lambda}</span>
-                    </td>
-                    <td
-                      dir="ltr"
-                      className={`py-2.5 px-2.5 font-mono tabular-nums text-right ${
-                        row.psi.status === 'HIGH_SHIFT'
-                          ? 'font-bold text-red-700'
-                          : row.psi.status === 'MODERATE_SHIFT'
-                            ? 'font-semibold text-amber-700'
+                    <td className="py-2.5 px-2 text-right">
+                      <div
+                        dir="ltr"
+                        className={`font-mono tabular-nums ${
+                          row.psi.reliable_sample && isWorsening
+                            ? 'font-bold text-red-700'
                             : 'text-slate-600'
-                      }`}
-                    >
-                      {row.psi.psi !== null ? row.psi.psi.toFixed(2) : 'n<12'}
+                        }`}
+                      >
+                        {row.psi.psi !== null ? row.psi.psi.toFixed(2) : 'n<12'}
+                        {row.psi.psi !== null && !row.psi.reliable_sample && (
+                          <span className="text-[10px] text-slate-400"> (n&lt;24)</span>
+                        )}
+                      </div>
+                      {row.psi.psi !== null && (
+                        <div
+                          className={`text-[10px] ${
+                            isImproving ? 'text-emerald-700' : isWorsening ? 'text-red-700' : 'text-slate-400'
+                          }`}
+                        >
+                          {isImproving ? '↓ تحسّن الخطأ' : isWorsening ? '↑ تفاقم الخطأ' : 'ثابت'}
+                        </div>
+                      )}
                     </td>
-                    <td className="py-2.5 pr-2.5 whitespace-nowrap">
+                    <td className="py-2.5 pr-2 whitespace-nowrap">
                       <span className={`inline-flex items-center gap-1 font-mono font-semibold ${st.cls}`}>
                         <Icon className="h-3.5 w-3.5 shrink-0" />
                         <span dir="ltr">{st.label}</span>
                       </span>
+                      <div className="text-[10px] text-slate-500">{diagLabel}</div>
                     </td>
                   </tr>
                 );
@@ -383,9 +432,14 @@ export function DriftMonitorPanel({report}: Props) {
             </tbody>
           </table>
           <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-            قراءة عملية: عندما يهبط مؤشر تغطية <span dir="ltr" className="font-mono">P10–P90</span> دون{' '}
-            <span dir="ltr" className="font-mono">55%</span> أو يتجاوز <span dir="ltr" className="font-mono">PSI ≥ 0.25</span>،
-            فهذا يعني أن نطاق عدم اليقين يحتاج توسعة في دورة المعايرة الأسبوعية التالية يوم الجمعة.
+            تمييز منهجي: <strong>اكتمال البيانات</strong> يقيس توفر الأسعار الفعلية من المصدر (صفر قيم مفقودة)، بينما{' '}
+            <strong>تغطية نطاق P10–P90</strong> تقيس دقة اتساع هامش عدم اليقين للنموذج مقارنةً بـ{' '}
+            <span dir="ltr" className="font-mono">80%</span>. عتبات <span dir="ltr" className="font-mono">PSI</span> القياسية:{' '}
+            <span dir="ltr" className="font-mono">&lt;0.10</span> مستقر،{' '}
+            <span dir="ltr" className="font-mono">0.10–0.25</span> متوسط،{' '}
+            <span dir="ltr" className="font-mono">0.25–0.50</span> مرتفع،{' '}
+            <span dir="ltr" className="font-mono">≥0.50</span> شديد (ومؤشر استرشادي فقط عندما{' '}
+            <span dir="ltr" className="font-mono">n&lt;24</span> أو عند انخفاض الخطأ).
           </p>
         </div>
       )}
@@ -460,12 +514,12 @@ export function DriftMonitorPanel({report}: Props) {
             </div>
             <p className="text-slate-700">{cpu?.cpu_headline_ar}</p>
             <p className="text-[11px] text-slate-500">
-              تنبيه منهجي: تم فحص <span dir="ltr" className="font-mono">cpu_index_narrow</span> و{' '}
-              <span dir="ltr" className="font-mono">cpu_index_broad</span> (<span dir="ltr" className="font-mono">1985–2026</span>) و{' '}
-              <span dir="ltr" className="font-mono">cpu_shock</span> (يتوقف عند{' '}
-              <span dir="ltr" className="font-mono">2019-12</span>) عبر{' '}
-              <span dir="ltr" className="font-mono">Jordà (2005) Local Projections</span> واختبار{' '}
-              <span dir="ltr" className="font-mono">CW/DM NW HAC</span>.
+              المصدر الرسمي (<span dir="ltr" className="font-mono">Gavriilidis, Känzig, Raghavan &amp; Stock 2026</span>):
+              في ملف <span dir="ltr" className="font-mono">cpu_2026-05.xlsx</span> الأصلي، تمتد مؤشرات الأخبار{' '}
+              <span dir="ltr" className="font-mono">cpu_index_narrow / broad</span> حتى{' '}
+              <span dir="ltr" className="font-mono">2026-04</span>، بينما يتوقف عمودا{' '}
+              <span dir="ltr" className="font-mono">cpu_instrument / cpu_shock</span> عند{' '}
+              <span dir="ltr" className="font-mono">2019-12</span> من تصميم المؤلفين أنفسهم (ليست مشكلة اقتطاع لدينا).
             </p>
           </div>
 

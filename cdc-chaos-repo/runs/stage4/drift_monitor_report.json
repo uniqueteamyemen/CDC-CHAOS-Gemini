@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-drift-monitor-v1",
-  "generated_at": "2026-12-19T18:53:35Z",
+  "generated_at": "2026-12-19T19:18:44Z",
   "is_imputed": false,
   "advisory_only_on_frozen_weights": true,
   "l5_live_monitor": {
@@ -100,24 +100,35 @@
     "short_horizon_generated_at": "2026-12-19T18:10:16Z",
     "total_matured_rows": 64,
     "total_awaiting_rows": 20,
+    "overall_data_completeness_pct": 100.0,
     "overall_dir_hit_pct": 56.2,
     "overall_band_cov_pct": 70.3,
     "overall_band_cov_gap_vs_80_pct": -9.7,
     "overall_beat_baseline_pct": 59.4,
+    "psi_thresholds": {
+      "stable": "< 0.10",
+      "moderate": "0.10 - 0.25",
+      "high": "0.25 - 0.50",
+      "severe": ">= 0.50",
+      "min_reliable_n": 24
+    },
     "status_counts": {
-      "STABLE": 1,
-      "WATCH": 2,
-      "DRIFT_ALERT": 3,
+      "STABLE": 3,
+      "WATCH": 1,
+      "DRIFT_ALERT": 2,
       "COLLECTING_SAMPLE": 0
     },
     "series": [
       {
         "series": "Palm oil",
         "n_matured": 8,
+        "data_completeness_pct": 100.0,
+        "missing_actual_count": 0,
         "mean_abs_err_pct": 18.01,
         "mae_prior_half_pct": 22.54,
         "mae_recent_half_pct": 13.47,
         "mae_trend_pct": -40.2,
+        "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 25.0,
         "band_cov_pct": 100.0,
         "band_cov_gap_vs_80_pct": 20.0,
@@ -134,19 +145,25 @@
         },
         "psi": {
           "psi": null,
+          "severity": "INSUFFICIENT_N",
           "status": "SMALL_SAMPLE",
+          "reliable_sample": false,
           "bins": 0
         },
+        "drift_diagnosis": "MODEL_CALIBRATION_WATCH",
         "rolling_26w_oos": null,
         "status": "WATCH"
       },
       {
         "series": "Wheat, US HRW",
         "n_matured": 8,
+        "data_completeness_pct": 100.0,
+        "missing_actual_count": 0,
         "mean_abs_err_pct": 26.66,
         "mae_prior_half_pct": 38.37,
         "mae_recent_half_pct": 14.95,
         "mae_trend_pct": -61.0,
+        "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 50.0,
         "band_cov_pct": 87.5,
         "band_cov_gap_vs_80_pct": 7.5,
@@ -163,19 +180,25 @@
         },
         "psi": {
           "psi": null,
+          "severity": "INSUFFICIENT_N",
           "status": "SMALL_SAMPLE",
+          "reliable_sample": false,
           "bins": 0
         },
+        "drift_diagnosis": "IMPROVING_OR_STABLE",
         "rolling_26w_oos": null,
         "status": "STABLE"
       },
       {
         "series": "الذهب (Gold Futures)",
         "n_matured": 12,
+        "data_completeness_pct": 100.0,
+        "missing_actual_count": 0,
         "mean_abs_err_pct": 6.43,
         "mae_prior_half_pct": 7.93,
         "mae_recent_half_pct": 4.94,
         "mae_trend_pct": -37.8,
+        "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 16.7,
         "band_cov_pct": 41.7,
         "band_cov_gap_vs_80_pct": -38.3,
@@ -192,9 +215,12 @@
         },
         "psi": {
           "psi": 1.3648,
-          "status": "HIGH_SHIFT",
+          "severity": "SEVERE_SHIFT",
+          "status": "SMALL_SAMPLE_INDICATIVE",
+          "reliable_sample": false,
           "bins": 3
         },
+        "drift_diagnosis": "MODEL_INTERVAL_TOO_NARROW",
         "rolling_26w_oos": {
           "horizon": "2w",
           "oos_skill": -0.00803,
@@ -208,10 +234,13 @@
       {
         "series": "الغاز الطبيعي (Henry Hub)",
         "n_matured": 12,
+        "data_completeness_pct": 100.0,
+        "missing_actual_count": 0,
         "mean_abs_err_pct": 10.18,
         "mae_prior_half_pct": 12.27,
         "mae_recent_half_pct": 8.09,
         "mae_trend_pct": -34.1,
+        "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 83.3,
         "band_cov_pct": 91.7,
         "band_cov_gap_vs_80_pct": 11.7,
@@ -228,9 +257,12 @@
         },
         "psi": {
           "psi": 0.1831,
-          "status": "MODERATE_SHIFT",
+          "severity": "MODERATE_SHIFT",
+          "status": "SMALL_SAMPLE_INDICATIVE",
+          "reliable_sample": false,
           "bins": 3
         },
+        "drift_diagnosis": "IMPROVING_OR_STABLE",
         "rolling_26w_oos": {
           "horizon": "2w",
           "oos_skill": -0.00658,
@@ -239,15 +271,18 @@
           "cw_nw_hac_t": 1.1199,
           "dm_nw_hac_t": -0.4724
         },
-        "status": "WATCH"
+        "status": "STABLE"
       },
       {
         "series": "مؤشر S&P 500",
         "n_matured": 12,
+        "data_completeness_pct": 100.0,
+        "missing_actual_count": 0,
         "mean_abs_err_pct": 3.74,
         "mae_prior_half_pct": 3.85,
         "mae_recent_half_pct": 3.62,
         "mae_trend_pct": -6.0,
+        "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 83.3,
         "band_cov_pct": 66.7,
         "band_cov_gap_vs_80_pct": -13.3,
@@ -264,9 +299,12 @@
         },
         "psi": {
           "psi": 0.4621,
-          "status": "HIGH_SHIFT",
+          "severity": "HIGH_SHIFT",
+          "status": "SMALL_SAMPLE_INDICATIVE",
+          "reliable_sample": false,
           "bins": 3
         },
+        "drift_diagnosis": "IMPROVING_OR_STABLE",
         "rolling_26w_oos": {
           "horizon": "2w",
           "oos_skill": 0.0038,
@@ -275,15 +313,18 @@
           "cw_nw_hac_t": 2.4155,
           "dm_nw_hac_t": 0.2261
         },
-        "status": "DRIFT_ALERT"
+        "status": "STABLE"
       },
       {
         "series": "نفط برنت (Brent Crude)",
         "n_matured": 12,
+        "data_completeness_pct": 100.0,
+        "missing_actual_count": 0,
         "mean_abs_err_pct": 10.55,
         "mae_prior_half_pct": 14.56,
         "mae_recent_half_pct": 6.54,
         "mae_trend_pct": -55.1,
+        "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 66.7,
         "band_cov_pct": 50.0,
         "band_cov_gap_vs_80_pct": -30.0,
@@ -300,9 +341,12 @@
         },
         "psi": {
           "psi": 1.2689,
-          "status": "HIGH_SHIFT",
+          "severity": "SEVERE_SHIFT",
+          "status": "SMALL_SAMPLE_INDICATIVE",
+          "reliable_sample": false,
           "bins": 3
         },
+        "drift_diagnosis": "MODEL_INTERVAL_TOO_NARROW",
         "rolling_26w_oos": {
           "horizon": "2w",
           "oos_skill": 0.00687,
@@ -627,7 +671,7 @@
     "fred_vintage_dir": "2026-12-19__dae816cc",
     "cpu_meta": {
       "status": "LIVE_PARSED",
-      "source_name": "Känzig et al. — Official Climate Policy Uncertainty (CPU) Index",
+      "source_name": "Gavriilidis, Känzig, Raghavan & Stock (2026) — Official CPU Dataset",
       "source_url": "https://github.com/dkaenzig/Climate-Policy-Uncertainty-Index",
       "frequency": "MONTHLY_NATIVE",
       "disaggregated_to_weekly": false,
@@ -652,6 +696,7 @@
           "last": "2019-12"
         }
       },
+      "source_cutoff_note": "In the official upstream cpu_2026-05.xlsx file, news indices (cpu_index_narrow/broad) run through 2026M04, LLM/sentiment indices stop at 2020M12, and identified SVAR series (cpu_instrument/cpu_shock) are blank after 2019M12 by upstream authors' design (not a pipeline truncation).",
       "is_imputed": false
     },
     "gpr_meta": {
