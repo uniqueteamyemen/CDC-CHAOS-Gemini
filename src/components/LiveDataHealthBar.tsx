@@ -5,6 +5,7 @@ import {
   ChevronUp,
   Clock,
   Database,
+  RefreshCw,
   XCircle,
 } from 'lucide-react';
 import {useMemo, useState} from 'react';
@@ -61,6 +62,11 @@ interface LiveDataHealthBarProps {
   d3Matured?: number;
   d3Total?: number;
   d3NextMonth?: string | null;
+  autoPoll?: boolean;
+  onToggleAutoPoll?: () => void;
+  onPollNow?: () => void;
+  polling?: boolean;
+  lastPolledAt?: string | null;
 }
 
 type DetailKey = 'platforms' | 'yahoo' | 'specialists' | null;
@@ -90,6 +96,11 @@ export function LiveDataHealthBar({
   d3Matured = 0,
   d3Total = 0,
   d3NextMonth,
+  autoPoll = true,
+  onToggleAutoPoll,
+  onPollNow,
+  polling = false,
+  lastPolledAt,
 }: LiveDataHealthBarProps) {
   const [expanded, setExpanded] = useState<DetailKey>(null);
 
@@ -129,8 +140,54 @@ export function LiveDataHealthBar({
   return (
     <section
       aria-label="شريط صحة مصادر البيانات الحية والاستحقاق"
-      className="rounded-xl border border-slate-200 bg-white"
+      className="rounded-xl border border-slate-200 bg-white overflow-hidden"
     >
+      {/* Compact real-time status & polling header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-2 text-[11px]">
+        <div className="flex items-center gap-2">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              yahooFailed > 0 || specFailed > 0 || !platformsHealthy
+                ? 'bg-amber-500'
+                : 'bg-emerald-500'
+            }`}
+            aria-hidden="true"
+          />
+          <span className="font-semibold text-slate-800">
+            حالة المصادر الحية (Yahoo · FRED · Specialists)
+          </span>
+          {lastPolledAt && (
+            <span dir="ltr" className="font-mono text-[10px] text-slate-500">
+              آخر فحص: {shortUtc(lastPolledAt)}
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-3">
+          {onToggleAutoPoll && (
+            <label className="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={autoPoll}
+                onChange={onToggleAutoPoll}
+                className="h-3.5 w-3.5 rounded border-slate-300 text-blue-900 focus:ring-blue-900 cursor-pointer"
+              />
+              <span>تحديث تلقائي (60ث)</span>
+            </label>
+          )}
+          {onPollNow && (
+            <button
+              type="button"
+              disabled={polling}
+              onClick={onPollNow}
+              className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-60 cursor-pointer"
+            >
+              <RefreshCw className={`h-3 w-3 ${polling ? 'animate-spin' : ''}`} />
+              <span>{polling ? 'جارٍ الفحص...' : 'فحص الآن'}</span>
+            </button>
+          )}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 sm:divide-x sm:divide-x-reverse lg:grid-cols-4">
         {/* Core 6 Platforms */}
         <button

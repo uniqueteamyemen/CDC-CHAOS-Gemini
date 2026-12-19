@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-19T17:47:57Z",
+  "fetched_at": "2026-12-19T18:52:36Z",
   "refreshed_live": 8,
-  "preserved_last_good": 0,
+  "preserved_last_good": 1,
   "failed_no_archive": [],
   "files": {
     "usmpd.xlsx": {
@@ -28,9 +28,10 @@
     "gepu_monthly.csv": {
       "url": "https://www.policyuncertainty.com/media/Global_Policy_Uncertainty_Data.csv",
       "kind": "csv",
-      "status": "REFRESHED_LIVE",
+      "status": "PRESERVED_LAST_GOOD",
       "bytes": 7132,
-      "sha256": "60ff52616a0cacc20ae67ba9f9113314b163bfa1b2359bd745289425c4c61b85"
+      "sha256": "60ff52616a0cacc20ae67ba9f9113314b163bfa1b2359bd745289425c4c61b85",
+      "last_error": "HTML_ERROR_PAGE"
     },
     "tpu_latest.xlsx": {
       "url": "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx",
@@ -59,6 +60,13 @@
       "status": "REFRESHED_LIVE",
       "bytes": 2720256,
       "sha256": "78b4329f756fc51aed4f06371e78212aa27e05b5ed2ed4751d1a80eed1bf9c7d"
+    },
+    "cpu_index.xlsx": {
+      "url": "https://raw.githubusercontent.com/dkaenzig/Climate-Policy-Uncertainty-Index/main/cpu_2026-05.xlsx",
+      "kind": "xlsx",
+      "status": "REFRESHED_LIVE",
+      "bytes": 69330,
+      "sha256": "a1f17c668bf94daaaceaaa3c4704625dc57f7c7a5e5ff42910606ee56dc5910d"
     }
   }
 }

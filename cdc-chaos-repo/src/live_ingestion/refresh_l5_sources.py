@@ -6,7 +6,7 @@ Pure Python 3 stdlib only (zero pip dependencies, zero paid API keys).
 Safely refreshes:
   1) 9 free Yahoo Finance institutional benchmarks (^OVX, ^GVZ, DX-Y.NYB, ^TNX, BZ=F, ZW=F, TLT, HYG, XLE)
      -> runs/live_vintages/yahoo_benchmarks/<key>.json + manifest.json
-  2) 8 free public external specialist files (USMPD, EPU Daily, GEPU, TPU, NY Fed GSCPI, GPR Daily/Monthly)
+  2) 9 free public external specialist files (USMPD, EPU Daily, GEPU, TPU, NY Fed GSCPI, GPR Daily/Monthly, CPU Monthly)
      -> runs/live_vintages/external_specialists/<file> + manifest.json
 
 Non-destructive guarantees:
@@ -24,6 +24,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -55,6 +56,13 @@ YAHOO_SYMBOLS: dict[str, str] = {
     "xle": "XLE",
 }
 
+CPU_PINNED_URL = (
+    "https://raw.githubusercontent.com/dkaenzig/Climate-Policy-Uncertainty-Index/main/cpu_2026-05.xlsx"
+)
+CPU_CONTENTS_API = (
+    "https://api.github.com/repos/dkaenzig/Climate-Policy-Uncertainty-Index/contents"
+)
+
 SPECIALIST_FILES: list[tuple[str, str, str]] = [
     ("usmpd.xlsx", "https://www.frbsf.org/wp-content/uploads/USMPD.xlsx", "xlsx"),
     ("usmpd_fomc_timeseries.csv", "https://www.frbsf.org/wp-content/uploads/usmpd-chart2-time-series.csv", "csv"),
@@ -64,6 +72,7 @@ SPECIALIST_FILES: list[tuple[str, str, str]] = [
     ("gscpi_data.xlsx", "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx", "xlsx"),
     ("gpr_daily_recent.xls", "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls", "xls"),
     ("gpr_monthly.xls", "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls", "xls"),
+    ("cpu_index.xlsx", CPU_PINNED_URL, "xlsx"),
 ]
 
 
@@ -243,6 +252,33 @@ def refresh_yahoo() -> dict:
     return manifest
 
 
+def resolve_latest_cpu_url() -> str:
+    """Resolve the newest cpu_YYYY-MM.xlsx file in the official repo, falling back to CPU_PINNED_URL."""
+    try:
+        raw = http_get_bytes(
+            CPU_CONTENTS_API,
+            timeout=15,
+            retries=1,
+            user_agent=YAHOO_USER_AGENT,
+        )
+        items = json.loads(raw.decode("utf-8"))
+        candidates: list[tuple[str, str]] = []
+        if isinstance(items, list):
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                name = str(it.get("name") or "")
+                dl = str(it.get("download_url") or "")
+                if re.fullmatch(r"cpu_\d{4}-\d{2}\.xlsx", name) and dl.startswith("https://"):
+                    candidates.append((name, dl))
+        if candidates:
+            candidates.sort(key=lambda pair: pair[0])
+            return candidates[-1][1]
+    except Exception:  # noqa: BLE001
+        pass
+    return CPU_PINNED_URL
+
+
 def refresh_specialists() -> dict:
     EXT_DIR.mkdir(parents=True, exist_ok=True)
     manifest_path = EXT_DIR / "manifest.json"
@@ -253,6 +289,8 @@ def refresh_specialists() -> dict:
 
     for fname, url, kind in SPECIALIST_FILES:
         dst = EXT_DIR / fname
+        if fname == "cpu_index.xlsx":
+            url = resolve_latest_cpu_url()
         referer = None
         if "policyuncertainty.com" in url:
             referer = "https://www.policyuncertainty.com/"

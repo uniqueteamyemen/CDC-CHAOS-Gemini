@@ -497,6 +497,7 @@ async function createServer() {
         tacticalEnsembleReport: payload.tacticalEnsembleReport,
         controlledAblationReport: payload.controlledAblationReport,
         frozenL5DeskReport: payload.frozenL5DeskReport,
+        driftMonitorReport: payload.driftMonitorReport,
         forwardPredictionsLog: payload.forwardPredictionsLog,
         liveDashboard: payload.layer1PhysicalBridges.liveDashboard,
         refreshJob: {...liveRefreshJob},
@@ -563,6 +564,7 @@ async function createServer() {
         });
         return;
       }
+      await runPythonStep(['src/engines/run_drift_monitor.py'], 90_000);
       const payload = getUnifiedLiveState(__dirname);
       res.setHeader('Cache-Control', 'no-store');
       res.json({
@@ -572,6 +574,8 @@ async function createServer() {
           generatedAt: payload.generatedAt,
           lastExternalRefresh: payload.lastExternalRefresh,
           livePlatforms: payload.livePlatforms,
+          yahooBenchmarksManifest: payload.yahooBenchmarksManifest,
+          externalSpecialistsManifest: payload.externalSpecialistsManifest,
           breakAnomalyLive: payload.breakAnomalyLive,
           liveBreakToForecast: payload.liveBreakToForecast,
           d3ForwardScorecard: payload.d3ForwardScorecard,
@@ -582,6 +586,7 @@ async function createServer() {
           tacticalEnsembleReport: payload.tacticalEnsembleReport,
           controlledAblationReport: payload.controlledAblationReport,
           frozenL5DeskReport: payload.frozenL5DeskReport,
+          driftMonitorReport: payload.driftMonitorReport,
           forwardPredictionsLog: payload.forwardPredictionsLog,
           liveDashboard: payload.layer1PhysicalBridges.liveDashboard,
           refreshJob: {...liveRefreshJob},

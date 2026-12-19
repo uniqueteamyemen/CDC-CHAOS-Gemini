@@ -13,6 +13,11 @@ interface NearTermCheckpointsBarProps {
   d3NextMonth?: string | null;
 }
 
+function pctStr(hits: number, total: number): string {
+  if (total <= 0) return '—';
+  return `${((hits / total) * 100).toFixed(1)}%`;
+}
+
 export function NearTermCheckpointsBar({
   frozenL5,
   validityLedgers,
@@ -21,6 +26,7 @@ export function NearTermCheckpointsBar({
   d3Total = 0,
   d3NextMonth,
 }: NearTermCheckpointsBarProps) {
+  // 1) Frozen L5_SELECTIVE live matured rows
   const ledger = frozenL5?.immutable_live_ledger;
   const maturedL5 = (ledger?.verifications ?? []).filter(
     (v) => v.status === 'MATURED_VERIFIED',
@@ -29,18 +35,36 @@ export function NearTermCheckpointsBar({
   const l5Total = ledger?.counts.prediction_ledger ?? 0;
 
   const l5InBandHits = maturedL5.filter((v) => v.in_band === true).length;
+  const l5InBandTotal = maturedL5.filter((v) => typeof v.in_band === 'boolean').length;
   const l5DirHits = maturedL5.filter((v) => v.dir_correct === true).length;
+  const l5DirTotal = maturedL5.filter((v) => typeof v.dir_correct === 'boolean').length;
   const l5Errs = maturedL5
     .map((v) => v.abs_err_pct)
     .filter((x): x is number => typeof x === 'number' && !Number.isNaN(x));
   const l5MeanErr =
     l5Errs.length > 0 ? l5Errs.reduce((a, b) => a + b, 0) / l5Errs.length : null;
 
-  const vCounts = validityLedgers?.counts;
-  const tacMatured = vCounts?.matured_verified ?? 0;
-  const tacTotal = vCounts?.prediction_ledger ?? 0;
-  const tacAwaiting = vCounts?.awaiting_maturation ?? 0;
+  // 2) Short-horizon tactical 3-ledger matured rows (status === 'MATURED')
+  const tacRows = validityLedgers?.verification_ledger ?? [];
+  const tacMaturedRows = tacRows.filter((r) => r.status === 'MATURED');
+  const tacMatured = tacMaturedRows.length || (validityLedgers?.counts?.matured_verified ?? 0);
+  const tacTotal = tacRows.length || (validityLedgers?.counts?.prediction_ledger ?? 0);
+  const tacAwaiting = Math.max(0, tacTotal - tacMatured);
 
+  const tacDirHits = tacMaturedRows.filter((r) => r.direction_correct === true).length;
+  const tacDirTotal = tacMaturedRows.filter((r) => typeof r.direction_correct === 'boolean').length;
+  const tacBandHits = tacMaturedRows.filter((r) => r.in_p10_p90 === true).length;
+  const tacBandTotal = tacMaturedRows.filter((r) => typeof r.in_p10_p90 === 'boolean').length;
+  const tacBeatHits = tacMaturedRows.filter((r) => r.beat_baseline === true).length;
+  const tacBeatTotal = tacMaturedRows.filter((r) => typeof r.beat_baseline === 'boolean').length;
+
+  // Auto-computed combined live success rate (L5_SELECTIVE + Tactical 1w-12w)
+  const combinedDirHits = l5DirHits + tacDirHits;
+  const combinedDirTotal = l5DirTotal + tacDirTotal;
+  const combinedBandHits = l5InBandHits + tacBandHits;
+  const combinedBandTotal = l5InBandTotal + tacBandTotal;
+
+  // 3) Monthly Rolling 24m Replay
   const r24 = rolling24m?.summary?.approved_horizons;
   const r24Total = r24?.total_evaluations ?? 0;
   const r24Dir = r24?.directional_accuracy_pct;
@@ -48,26 +72,55 @@ export function NearTermCheckpointsBar({
 
   return (
     <section
-      aria-label="موازين التحكّم الزمنية القريبة قبل استحقاق D3"
-      className="rounded-xl border border-slate-200 bg-white px-5 py-4 space-y-3"
+      aria-label="نسبة نجاح التوقعات التلقائية وموازين التحكّم القريبة"
+      className="rounded-xl border border-slate-200 bg-white px-5 py-4 space-y-3.5"
     >
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-        <h2 className="text-sm font-bold text-slate-900">
-          موازين التحكّم القريبة (كيف نقيّم الأداء قبل استحقاق{' '}
-          <span dir="ltr" className="font-mono">
-            D3
-          </span>{' '}
-          في{' '}
-          <span dir="ltr" className="font-mono">
-            {d3NextMonth ?? '2027-06'}
-          </span>
-          ؟)
-        </h2>
-        <span className="text-[11px] text-slate-500">
-          4 سلالم زمنية متدرّجة · بيانات حقيقية غير مستكملة
-        </span>
+      {/* Header + Auto-updating overall success rate strip */}
+      <div className="flex flex-col gap-3 border-b border-slate-200 pb-3 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h2 className="text-sm font-bold text-slate-900">
+            نسبة نجاح التوقعات (محسوبة تلقائياً) وموازين التحكّم قبل{' '}
+            <span dir="ltr" className="font-mono">
+              {d3NextMonth ?? '2027-06'}
+            </span>
+          </h2>
+          <p className="mt-0.5 text-[11px] text-slate-500">
+            تُحدَّث تلقائياً مع كل توقع ينضج فعلياً عبر السجلات الحية غير المستكملة (دون أي تدخّل يدوي).
+          </p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 shrink-0 text-center">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <div className="text-[10px] text-slate-500">الاتجاه الكلي الحي</div>
+            <div dir="ltr" className="font-mono text-sm font-bold text-slate-900 tabular-nums">
+              {pctStr(combinedDirHits, combinedDirTotal)}
+            </div>
+            <div dir="ltr" className="font-mono text-[10px] text-slate-500 tabular-nums">
+              {combinedDirHits}/{combinedDirTotal}
+            </div>
+          </div>
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 px-3 py-1.5">
+            <div className="text-[10px] text-slate-600">إصابة النطاق</div>
+            <div dir="ltr" className="font-mono text-sm font-bold text-emerald-700 tabular-nums">
+              {pctStr(combinedBandHits, combinedBandTotal)}
+            </div>
+            <div dir="ltr" className="font-mono text-[10px] text-emerald-700/80 tabular-nums">
+              {combinedBandHits}/{combinedBandTotal}
+            </div>
+          </div>
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <div className="text-[10px] text-slate-500">تفوّق على الأساس</div>
+            <div dir="ltr" className="font-mono text-sm font-bold text-slate-900 tabular-nums">
+              {pctStr(tacBeatHits, tacBeatTotal)}
+            </div>
+            <div dir="ltr" className="font-mono text-[10px] text-slate-500 tabular-nums">
+              {tacBeatHits}/{tacBeatTotal}
+            </div>
+          </div>
+        </div>
       </div>
 
+      {/* 4 Horizon Checkpoints */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {/* 1. Weekly L5 Live */}
         <div className="rounded-lg border border-emerald-200 bg-emerald-50/40 p-3 text-xs space-y-1">
@@ -80,15 +133,15 @@ export function NearTermCheckpointsBar({
           {l5MaturedCount > 0 ? (
             <div className="text-[11px] text-slate-700 space-y-0.5">
               <div>
-                إصابة النطاق:{' '}
+                النطاق:{' '}
                 <strong dir="ltr" className="font-mono text-slate-900 tabular-nums">
-                  {l5InBandHits}/{l5MaturedCount} ({Math.round((l5InBandHits / l5MaturedCount) * 100)}%)
+                  {pctStr(l5InBandHits, l5InBandTotal)} ({l5InBandHits}/{l5InBandTotal})
                 </strong>
               </div>
               <div>
-                دقة الاتجاه:{' '}
+                الاتجاه:{' '}
                 <strong dir="ltr" className="font-mono text-slate-900 tabular-nums">
-                  {l5DirHits}/{l5MaturedCount} ({Math.round((l5DirHits / l5MaturedCount) * 100)}%)
+                  {pctStr(l5DirHits, l5DirTotal)} ({l5DirHits}/{l5DirTotal})
                 </strong>
                 {l5MeanErr !== null && (
                   <>
@@ -115,13 +168,23 @@ export function NearTermCheckpointsBar({
           </div>
           <div className="text-[11px] text-slate-700 space-y-0.5">
             <div>
-              تقييمات متحقّقة من السجل الثلاثي مع{' '}
-              <strong dir="ltr" className="font-mono text-amber-800 tabular-nums">
-                {tacAwaiting}
+              اتجاه:{' '}
+              <strong dir="ltr" className="font-mono text-slate-900 tabular-nums">
+                {pctStr(tacDirHits, tacDirTotal)}
               </strong>{' '}
-              قيد الانتظار.
+              · نطاق:{' '}
+              <strong dir="ltr" className="font-mono text-slate-900 tabular-nums">
+                {pctStr(tacBandHits, tacBandTotal)}
+              </strong>
             </div>
-            <div className="text-[10px] text-slate-500">يُحدَّث يومياً في الجدول الآلي</div>
+            <div className="text-[10px] text-slate-500">
+              تفوّق على الأساس:{' '}
+              <strong dir="ltr" className="font-mono text-slate-700">
+                {pctStr(tacBeatHits, tacBeatTotal)}
+              </strong>{' '}
+              · قيد الانتظار:{' '}
+              <span dir="ltr" className="font-mono text-amber-800">{tacAwaiting}</span>
+            </div>
           </div>
         </div>
 
@@ -167,7 +230,7 @@ export function NearTermCheckpointsBar({
           </div>
           <div className="text-[11px] text-slate-700 space-y-0.5">
             <div>
-              جسور السلع المعتمدة (L6/L9) — موعد النضج الأول:{' '}
+              جسور السلع المعتمدة (L6/L9) — النضج الأول:{' '}
               <strong dir="ltr" className="font-mono text-slate-900">
                 {d3NextMonth ?? '2027-06'}
               </strong>

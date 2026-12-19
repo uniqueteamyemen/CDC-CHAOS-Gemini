@@ -171,6 +171,7 @@ test('L5 automation workflows and live free-source manifests stay valid and non-
     assert.match(text, /external_specialists_adapter\.py/);
     assert.match(text, /run_controlled_ablation\.py/);
     assert.match(text, /run_frozen_l5_desk\.py/);
+    assert.match(text, /run_drift_monitor\.py/);
     assert.match(text, /run_ablation:/);
     assert.equal(/required:\s*true\s*\n\s+type:\s*boolean/.test(text), false);
   }
@@ -184,7 +185,49 @@ test('L5 automation workflows and live free-source manifests stay valid and non-
   const specManifest = JSON.parse(
     fs.readFileSync(path.join(repoRoot, 'runs/live_vintages/external_specialists/manifest.json'), 'utf8'),
   );
-  assert.equal(Object.keys(specManifest.files).length, 8);
+  assert.equal(Object.keys(specManifest.files).length, 9);
+  assert.ok(specManifest.files['cpu_index.xlsx']);
   assert.deepEqual(specManifest.failed_no_archive ?? [], []);
 });
 
+test('drift_monitor_report enforces zero-fabrication, advisory L5 audit, honest live readiness, and native monthly CPU / Jordà LP evaluation', () => {
+  const rep = readJson('drift_monitor_report.json');
+  assert.equal(rep.is_imputed, false);
+  assert.equal(rep.schema_version, 'cdc-chaos-drift-monitor-v1');
+  assert.equal(rep.advisory_only_on_frozen_weights, true);
+
+  // Section A: L5 live readiness honesty
+  assert.ok(rep.l5_live_monitor);
+  assert.ok(rep.l5_live_monitor.n_total >= 18);
+  if (rep.l5_live_monitor.n_matured < 10) {
+    assert.equal(rep.l5_live_monitor.drift_status, 'INSUFFICIENT_LIVE_N');
+  }
+
+  // Section B: Tactical drift monitor
+  assert.ok(rep.tactical_drift_monitor);
+  assert.ok(rep.tactical_drift_monitor.series.length >= 4);
+  const sc = rep.tactical_drift_monitor.status_counts;
+  assert.equal(
+    sc.STABLE + sc.WATCH + sc.DRIFT_ALERT + sc.COLLECTING_SAMPLE,
+    rep.tactical_drift_monitor.series.length,
+  );
+
+  // Section C: Advisory-only L5 feature advantage audit
+  assert.ok(rep.l5_feature_advantage_audit);
+  assert.equal(rep.l5_feature_advantage_audit.advisory_only, true);
+  assert.equal(rep.l5_feature_advantage_audit.auto_mutates_frozen_weights, false);
+  assert.equal(rep.l5_feature_advantage_audit.rows.length, 18);
+
+  // Section D: Official CPU monthly native + Jordà Local Projections (no fake weekly disaggregation)
+  const cpu = rep.cpu_and_local_projections;
+  assert.ok(cpu);
+  assert.equal(cpu.frequency, 'MONTHLY_NATIVE');
+  assert.equal(cpu.disaggregated_to_weekly, false);
+  assert.equal(cpu.cpu_meta.is_imputed, false);
+  assert.ok(cpu.all_tests_count >= 96);
+  const cpuVc = cpu.verdict_counts.CPU;
+  assert.equal(
+    cpuVc.PROVEN_LIFT + cpuVc.WATCHLIST + cpuVc.REJECTED,
+    cpu.results.filter((r) => r.signal_group === 'CPU').length,
+  );
+});

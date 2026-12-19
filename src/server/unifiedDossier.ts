@@ -418,6 +418,9 @@ export function getUnifiedLiveState(appRoot: string) {
   const frozenL5DeskReport = safeReadJson<Record<string, unknown>>(
     path.join(stage4Dir, 'frozen_l5_desk_report.json'),
   );
+  const driftMonitorReport = safeReadJson<Record<string, unknown>>(
+    path.join(stage4Dir, 'drift_monitor_report.json'),
+  );
   const forwardLogRaw = safeReadText(
     path.join(stage4Dir, 'forward_predictions_log.jsonl'),
   );
@@ -450,6 +453,7 @@ export function getUnifiedLiveState(appRoot: string) {
     tacticalEnsembleReport,
     controlledAblationReport,
     frozenL5DeskReport,
+    driftMonitorReport,
     forwardPredictionsLog,
     layer1PhysicalBridges: {
       liveDashboard,

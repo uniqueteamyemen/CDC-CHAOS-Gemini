@@ -27,6 +27,10 @@ import {
   FrozenL5DeskPanel,
 } from './FrozenL5DeskPanel.tsx';
 import {
+  DriftMonitorPanel,
+  type DriftMonitorReport,
+} from './DriftMonitorPanel.tsx';
+import {
   type ExternalSpecialistsManifest,
   LiveDataHealthBar,
   type LivePlatformsPayload,
@@ -264,6 +268,7 @@ interface ForecastsApiPayload {
   tacticalEnsembleReport?: TacticalEnsembleReport | null;
   controlledAblationReport?: ControlledAblationReport | null;
   frozenL5DeskReport?: FrozenL5DeskReport | null;
+  driftMonitorReport?: DriftMonitorReport | null;
   liveDashboard?: {
     approved_frozen_bridges?: LiveDashboardBridge[];
   } | null;
@@ -386,6 +391,9 @@ export function ForecastVerificationDesk({
   const [loading, setLoading] = useState(true);
   const [scoring, setScoring] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [autoPoll, setAutoPoll] = useState(true);
+  const [polling, setPolling] = useState(false);
+  const [lastPolledAt, setLastPolledAt] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [tierFilter, setTierFilter] = useState<'ALL' | 'Approved' | 'Watchlist'>('ALL');
@@ -408,7 +416,10 @@ export function ForecastVerificationDesk({
       const res = await fetch('/api/forecasts', {cache: 'no-store'});
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = (await res.json()) as ForecastsApiPayload;
-      if (isMountedRef.current) setData(json);
+      if (isMountedRef.current) {
+        setData(json);
+        setLastPolledAt(json.generatedAt ?? new Date().toISOString());
+      }
     } catch {
       if (isMountedRef.current) {
         setErrorMsg('تعذر تحميل بيانات التنبؤات وسجل التحقق D3 من الخادم.');
@@ -418,9 +429,35 @@ export function ForecastVerificationDesk({
     }
   }, []);
 
+  const pollHealth = useCallback(async () => {
+    if (!isMountedRef.current) return;
+    setPolling(true);
+    try {
+      const res = await fetch('/api/forecasts', {cache: 'no-store'});
+      if (!res.ok) return;
+      const json = (await res.json()) as ForecastsApiPayload;
+      if (isMountedRef.current) {
+        setData(json);
+        setLastPolledAt(json.generatedAt ?? new Date().toISOString());
+      }
+    } catch {
+      // Preserve last valid snapshot during transient background poll failure
+    } finally {
+      if (isMountedRef.current) setPolling(false);
+    }
+  }, []);
+
   useEffect(() => {
     void loadForecasts();
   }, [loadForecasts]);
+
+  useEffect(() => {
+    if (!autoPoll) return undefined;
+    const timer = window.setInterval(() => {
+      void pollHealth();
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, [autoPoll, pollHealth]);
 
   const handleRescoreD3 = async () => {
     setScoring(true);
@@ -794,6 +831,11 @@ export function ForecastVerificationDesk({
         d3Matured={approvedSummary?.matured_count ?? 0}
         d3Total={approvedSummary?.total_evaluations ?? 0}
         d3NextMonth={approvedSummary?.next_maturation_month ?? null}
+        autoPoll={autoPoll}
+        onToggleAutoPoll={() => setAutoPoll((v) => !v)}
+        onPollNow={() => void pollHealth()}
+        polling={polling}
+        lastPolledAt={lastPolledAt}
       />
 
       {/* Multi-Horizon Near-Term Evaluation Checkpoints */}
@@ -807,6 +849,8 @@ export function ForecastVerificationDesk({
       />
 
       <FrozenL5DeskPanel report={data?.frozenL5DeskReport} />
+
+      <DriftMonitorPanel report={data?.driftMonitorReport} />
 
       <TacticalEnsemblePanel report={data?.tacticalEnsembleReport} />
 
