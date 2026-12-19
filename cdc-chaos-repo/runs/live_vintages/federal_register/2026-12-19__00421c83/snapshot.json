@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-18-00421c8341",
+  "raw_sha256": "00421c8341935ce8ff99296f8b78190459defb0900837b66ed6e59c8353194b3",
+  "file_sha256": {
+    "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
+    "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
+    "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+    "tariff_sanction_all": "b12ccb46e8a1e002b56cb7b2f3728ab66f15e9775020a22b43f3fabe03637a3c",
+    "latest_relevant_docs": "fddb5de4030591d92b97ed2aa4197c9c1f1e1140f170bd0802f81231ba408e64"
+  },
+  "published_at": "2026-12-18T00:00:00Z",
+  "fetched_at": "2026-12-19T12:18:49Z",
+  "ingested_at": "2026-12-19T12:18:49Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-18",
+    "recent_docs_count": 20,
+    "biofuel_months": 396,
+    "tariff_sanction_months": 396,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-25962",
+        "type": "Notice",
+        "publication_date": "2026-12-21",
+        "effective_on": null,
+        "title": "Heavy-Walled Rectangular Welded Carbon Steel Pipes and Tubes From Mexico: Final Results of Antidumping Duty Changed Circumstances Review"
+      },
+      {
+        "document_number": "2026-25960",
+        "type": "Notice",
+        "publication_date": "2026-12-21",
+        "effective_on": null,
+        "title": "Certain Freight Rail Couplers and Parts Thereof From Mexico: Preliminary Results and Rescission, in Part, of Antidumping Duty Administrative Review; 2024-2025"
+      },
+      {
+        "document_number": "2026-25958",
+        "type": "Notice",
+        "publication_date": "2026-12-21",
+        "effective_on": null,
+        "title": "Potassium Phosphate Salts from China; Determinations"
+      },
+      {
+        "document_number": "2026-25957",
+        "type": "Notice",
+        "publication_date": "2026-12-21",
+        "effective_on": null,
+        "title": "Certain Wireless Communication Devices and Components Thereof; Notice of a Commission Determination to Review in Part a Final Initial Determination Finding No Violation; Commission Final Determination Finding No Violation of Section 337; Termination of the Investigation"
+      },
+      {
+        "document_number": "2026-25954",
+        "type": "Notice",
+        "publication_date": "2026-12-21",
+        "effective_on": null,
+        "title": "Paper File Folders From the People's Republic of China: Initiation of Circumvention Inquiries on the Antidumping Duty Order"
+      }
+    ]
+  }
+}

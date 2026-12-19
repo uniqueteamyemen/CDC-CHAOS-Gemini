@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-d3-rolling-24m-replay-v1",
-  "generated_at": "2026-12-19T01:28:29Z",
+  "generated_at": "2026-12-19T12:20:45Z",
   "is_imputed": false,
   "window_months": 24,
   "target_month_range": "2024-12..2026-11",
