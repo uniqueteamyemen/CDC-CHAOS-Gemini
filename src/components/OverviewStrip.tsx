@@ -76,7 +76,7 @@ export function OverviewStrip({
                 dir="ltr"
                 className="inline-flex items-center gap-1 font-mono text-slate-700 hover:text-blue-900 hover:underline"
               >
-                <span>uniqueteamyemen/CDC-CHAOS</span>
+                <span>uniqueteamyemen/CDC-CHAOS-Gemini</span>
                 <ExternalLink className="h-3 w-3" />
               </a>
             </div>

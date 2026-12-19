@@ -934,7 +934,7 @@ export function ActivitiesMatrix({
             dir="ltr"
             className="font-mono text-[11px] font-semibold text-blue-900 hover:underline shrink-0"
           >
-            uniqueteamyemen/CDC-CHAOS/actions
+            uniqueteamyemen/CDC-CHAOS-Gemini/actions
           </a>
         </div>
 

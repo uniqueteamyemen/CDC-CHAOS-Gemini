@@ -26,6 +26,13 @@ import {
   type FrozenL5DeskReport,
   FrozenL5DeskPanel,
 } from './FrozenL5DeskPanel.tsx';
+import {
+  type ExternalSpecialistsManifest,
+  LiveDataHealthBar,
+  type LivePlatformsPayload,
+  type YahooBenchmarksManifest,
+} from './LiveDataHealthBar.tsx';
+import {NearTermCheckpointsBar} from './NearTermCheckpointsBar.tsx';
 
 interface HorizonForecastDetail {
   target_month?: string;
@@ -192,6 +199,9 @@ interface LiveDashboardBridge {
 
 interface ForecastsApiPayload {
   generatedAt?: string;
+  livePlatforms?: LivePlatformsPayload | null;
+  yahooBenchmarksManifest?: YahooBenchmarksManifest | null;
+  externalSpecialistsManifest?: ExternalSpecialistsManifest | null;
   lastExternalRefresh?: {
     refreshedAt?: string;
     succeeded?: number;
@@ -763,6 +773,38 @@ export function ForecastVerificationDesk({
           </div>
         </div>
       </section>
+
+      {/* Compact Live Data Health & Maturation Bar */}
+      <LiveDataHealthBar
+        livePlatforms={data.livePlatforms}
+        yahooManifest={data.yahooBenchmarksManifest}
+        specialistsManifest={data.externalSpecialistsManifest}
+        l5Matured={data.frozenL5DeskReport?.immutable_live_ledger?.counts?.matured_verified ?? 0}
+        l5Total={data.frozenL5DeskReport?.immutable_live_ledger?.counts?.prediction_ledger ?? 0}
+        l5NextDate={(() => {
+          const l = data.frozenL5DeskReport?.immutable_live_ledger;
+          if (!l) return null;
+          const vMap = new Map(l.verifications.map((v) => [v.record_id, v.status]));
+          const pendingDates = l.predictions
+            .filter((p) => vMap.get(p.record_id) !== 'MATURED_VERIFIED')
+            .map((p) => p.target_date)
+            .sort();
+          return pendingDates[0] ?? null;
+        })()}
+        d3Matured={approvedSummary?.matured_count ?? 0}
+        d3Total={approvedSummary?.total_evaluations ?? 0}
+        d3NextMonth={approvedSummary?.next_maturation_month ?? null}
+      />
+
+      {/* Multi-Horizon Near-Term Evaluation Checkpoints */}
+      <NearTermCheckpointsBar
+        frozenL5={data?.frozenL5DeskReport}
+        validityLedgers={data?.predictiveValidityLedgers}
+        rolling24m={data?.rolling24mReplay}
+        d3Matured={approvedSummary?.matured_count ?? 0}
+        d3Total={approvedSummary?.total_evaluations ?? 0}
+        d3NextMonth={approvedSummary?.next_maturation_month ?? null}
+      />
 
       <FrozenL5DeskPanel report={data?.frozenL5DeskReport} />
 

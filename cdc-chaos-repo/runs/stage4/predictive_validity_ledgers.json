@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-three-ledgers-v2",
-  "generated_at": "2026-12-18T18:41:00Z",
+  "generated_at": "2026-12-19T18:10:16Z",
   "is_imputed": false,
   "revision_policy": "FIRST_RELEASE_SCORED_SEPARATE_REVISION_TRACKING",
   "parity_ok": true,
@@ -10,76 +10,93 @@
     "verification_ledger": 84,
     "matured_verified": 64,
     "awaiting_maturation": 20,
-    "revisions_detected": 0
+    "revisions_detected": 4
   },
   "prediction_ledger": [
     {
-      "prediction_id": "PRED:SH:brent:1w:2026-12-11->2026-12-18",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:brent:1w:2026-12-18->2026-12-25",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
       "series_id": "brent",
       "horizon": "1w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2026-12-18",
-      "predicted_value": 97.59,
-      "predicted_pct": -0.69,
-      "baseline_pct": 0.31,
-      "prob_up": 0.445,
+      "as_of_period": "2026-12-18",
+      "target_period": "2026-12-25",
+      "predicted_value": 83.84,
+      "predicted_pct": 0.04,
+      "baseline_pct": -1.32,
+      "prob_up": 0.503,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:brent:2w:2026-12-11->2026-12-25",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:brent:2w:2026-12-18->2027-01-01",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
       "series_id": "brent",
       "horizon": "2w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2026-12-25",
-      "predicted_value": 97.3,
-      "predicted_pct": -0.99,
-      "baseline_pct": 0.94,
-      "prob_up": 0.448,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-01-01",
+      "predicted_value": 83.92,
+      "predicted_pct": 0.14,
+      "baseline_pct": -1.16,
+      "prob_up": 0.507,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:brent:4w:2026-12-11->2027-01-08",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:brent:4w:2026-12-18->2027-01-15",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
       "series_id": "brent",
       "horizon": "4w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2027-01-08",
-      "predicted_value": 96.76,
-      "predicted_pct": -1.54,
-      "baseline_pct": 2.24,
-      "prob_up": 0.446,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-01-15",
+      "predicted_value": 84.12,
+      "predicted_pct": 0.38,
+      "baseline_pct": -0.58,
+      "prob_up": 0.513,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:brent:12w:2026-12-11->2027-03-05",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:brent:12w:2026-12-18->2027-03-12",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
       "series_id": "brent",
       "horizon": "12w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2027-03-05",
-      "predicted_value": 100.93,
-      "predicted_pct": 2.7,
-      "baseline_pct": 7.38,
-      "prob_up": 0.557,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-03-12",
+      "predicted_value": 90.55,
+      "predicted_pct": 8.04,
+      "baseline_pct": 7.0,
+      "prob_up": 0.661,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
+    },
+    {
+      "prediction_id": "PRED:WF:brent:2w:2026-12-04->2026-12-18",
+      "issued_at_t0": "2026-12-04T21:00:00Z",
+      "engine_version": "cdc-chaos-short-tactical-v1.0",
+      "prediction_type": "NUMERIC_AND_DIRECTION",
+      "series": "نفط برنت (Brent Crude)",
+      "series_id": "brent",
+      "horizon": "2w",
+      "as_of_period": "2026-12-04",
+      "target_period": "2026-12-18",
+      "predicted_value": 98.8,
+      "predicted_pct": -0.33,
+      "baseline_pct": 0.4,
+      "prob_up": 0.483,
+      "governance_status": "WATCHLIST",
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-27->2026-12-11",
@@ -96,7 +113,7 @@
       "baseline_pct": -2.08,
       "prob_up": 0.533,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-20->2026-12-04",
@@ -113,7 +130,7 @@
       "baseline_pct": -2.8,
       "prob_up": 0.171,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-13->2026-11-27",
@@ -130,7 +147,7 @@
       "baseline_pct": -3.93,
       "prob_up": 0.445,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-06->2026-11-20",
@@ -147,7 +164,7 @@
       "baseline_pct": -4.73,
       "prob_up": 0.288,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-10-30->2026-11-13",
@@ -164,24 +181,24 @@
       "baseline_pct": -1.37,
       "prob_up": 0.412,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:WF:brent:2w:2026-10-23->2026-11-06",
-      "issued_at_t0": "2026-10-23T21:00:00Z",
+      "prediction_id": "PRED:WF:brent:4w:2026-11-20->2026-12-18",
+      "issued_at_t0": "2026-11-20T21:00:00Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
       "series_id": "brent",
-      "horizon": "2w",
-      "as_of_period": "2026-10-23",
-      "target_period": "2026-11-06",
-      "predicted_value": 119.41,
-      "predicted_pct": -1.33,
-      "baseline_pct": -1.48,
-      "prob_up": 0.429,
-      "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "horizon": "4w",
+      "as_of_period": "2026-11-20",
+      "target_period": "2026-12-18",
+      "predicted_value": 83.85,
+      "predicted_pct": -10.16,
+      "baseline_pct": -4.59,
+      "prob_up": 0.171,
+      "governance_status": "NO_EDGE_RETURN_KILLED",
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-11-13->2026-12-11",
@@ -198,7 +215,7 @@
       "baseline_pct": -6.07,
       "prob_up": 0.422,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-11-06->2026-12-04",
@@ -215,7 +232,7 @@
       "baseline_pct": -7.46,
       "prob_up": 0.272,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-10-30->2026-11-27",
@@ -232,7 +249,7 @@
       "baseline_pct": -3.24,
       "prob_up": 0.367,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-10-23->2026-11-20",
@@ -249,7 +266,7 @@
       "baseline_pct": -3.29,
       "prob_up": 0.384,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-10-16->2026-11-13",
@@ -266,92 +283,92 @@
       "baseline_pct": -3.27,
       "prob_up": 0.334,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:WF:brent:4w:2026-10-09->2026-11-06",
-      "issued_at_t0": "2026-10-09T21:00:00Z",
-      "engine_version": "cdc-chaos-short-tactical-v1.0",
-      "prediction_type": "NUMERIC_AND_DIRECTION",
-      "series": "نفط برنت (Brent Crude)",
-      "series_id": "brent",
-      "horizon": "4w",
-      "as_of_period": "2026-10-09",
-      "target_period": "2026-11-06",
-      "predicted_value": 124.6,
-      "predicted_pct": -2.22,
-      "baseline_pct": -1.78,
-      "prob_up": 0.42,
-      "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
-    },
-    {
-      "prediction_id": "PRED:SH:hh_gas:1w:2026-12-11->2026-12-18",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:hh_gas:1w:2026-12-18->2026-12-25",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "series_id": "hh_gas",
       "horizon": "1w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2026-12-18",
-      "predicted_value": 2.81,
-      "predicted_pct": -0.26,
-      "baseline_pct": 0.29,
-      "prob_up": 0.494,
+      "as_of_period": "2026-12-18",
+      "target_period": "2026-12-25",
+      "predicted_value": 3.23,
+      "predicted_pct": 0.12,
+      "baseline_pct": -0.31,
+      "prob_up": 0.503,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:hh_gas:2w:2026-12-11->2026-12-25",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:hh_gas:2w:2026-12-18->2027-01-01",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "series_id": "hh_gas",
       "horizon": "2w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2026-12-25",
-      "predicted_value": 2.8,
-      "predicted_pct": -0.57,
-      "baseline_pct": 0.76,
-      "prob_up": 0.49,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-01-01",
+      "predicted_value": 3.23,
+      "predicted_pct": 0.16,
+      "baseline_pct": -1.75,
+      "prob_up": 0.503,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:hh_gas:4w:2026-12-11->2027-01-08",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:hh_gas:4w:2026-12-18->2027-01-15",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "series_id": "hh_gas",
       "horizon": "4w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2027-01-08",
-      "predicted_value": 2.77,
-      "predicted_pct": -1.49,
-      "baseline_pct": 0.51,
-      "prob_up": 0.478,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-01-15",
+      "predicted_value": 3.2,
+      "predicted_pct": -0.78,
+      "baseline_pct": -3.39,
+      "prob_up": 0.488,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:hh_gas:12w:2026-12-11->2027-03-05",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:hh_gas:12w:2026-12-18->2027-03-12",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "series_id": "hh_gas",
       "horizon": "12w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2027-03-05",
-      "predicted_value": 2.69,
-      "predicted_pct": -4.47,
-      "baseline_pct": -2.59,
-      "prob_up": 0.454,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-03-12",
+      "predicted_value": 3.05,
+      "predicted_pct": -5.47,
+      "baseline_pct": -6.23,
+      "prob_up": 0.444,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
+    },
+    {
+      "prediction_id": "PRED:WF:hh_gas:2w:2026-12-04->2026-12-18",
+      "issued_at_t0": "2026-12-04T21:00:00Z",
+      "engine_version": "cdc-chaos-short-tactical-v1.0",
+      "prediction_type": "NUMERIC_AND_DIRECTION",
+      "series": "الغاز الطبيعي (Henry Hub)",
+      "series_id": "hh_gas",
+      "horizon": "2w",
+      "as_of_period": "2026-12-04",
+      "target_period": "2026-12-18",
+      "predicted_value": 2.95,
+      "predicted_pct": 0.17,
+      "baseline_pct": -2.0,
+      "prob_up": 0.503,
+      "governance_status": "NO_EDGE_RETURN_KILLED",
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-27->2026-12-11",
@@ -368,7 +385,7 @@
       "baseline_pct": -4.16,
       "prob_up": 0.506,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-20->2026-12-04",
@@ -385,7 +402,7 @@
       "baseline_pct": -2.17,
       "prob_up": 0.399,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-13->2026-11-27",
@@ -402,7 +419,7 @@
       "baseline_pct": -0.52,
       "prob_up": 0.518,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-06->2026-11-20",
@@ -419,7 +436,7 @@
       "baseline_pct": 2.88,
       "prob_up": 0.521,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-10-30->2026-11-13",
@@ -436,24 +453,24 @@
       "baseline_pct": 2.92,
       "prob_up": 0.54,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:WF:hh_gas:2w:2026-10-23->2026-11-06",
-      "issued_at_t0": "2026-10-23T21:00:00Z",
+      "prediction_id": "PRED:WF:hh_gas:4w:2026-11-20->2026-12-18",
+      "issued_at_t0": "2026-11-20T21:00:00Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "series_id": "hh_gas",
-      "horizon": "2w",
-      "as_of_period": "2026-10-23",
-      "target_period": "2026-11-06",
-      "predicted_value": 3.04,
-      "predicted_pct": 0.59,
-      "baseline_pct": -0.08,
-      "prob_up": 0.51,
+      "horizon": "4w",
+      "as_of_period": "2026-11-20",
+      "target_period": "2026-12-18",
+      "predicted_value": 3.0,
+      "predicted_pct": -7.09,
+      "baseline_pct": -3.61,
+      "prob_up": 0.394,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-11-13->2026-12-11",
@@ -470,7 +487,7 @@
       "baseline_pct": -1.52,
       "prob_up": 0.501,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-11-06->2026-12-04",
@@ -487,7 +504,7 @@
       "baseline_pct": 3.68,
       "prob_up": 0.535,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-10-30->2026-11-27",
@@ -504,7 +521,7 @@
       "baseline_pct": 4.15,
       "prob_up": 0.541,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-10-23->2026-11-20",
@@ -521,7 +538,7 @@
       "baseline_pct": -0.1,
       "prob_up": 0.506,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-10-16->2026-11-13",
@@ -538,92 +555,92 @@
       "baseline_pct": -2.24,
       "prob_up": 0.473,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:WF:hh_gas:4w:2026-10-09->2026-11-06",
-      "issued_at_t0": "2026-10-09T21:00:00Z",
-      "engine_version": "cdc-chaos-short-tactical-v1.0",
-      "prediction_type": "NUMERIC_AND_DIRECTION",
-      "series": "الغاز الطبيعي (Henry Hub)",
-      "series_id": "hh_gas",
-      "horizon": "4w",
-      "as_of_period": "2026-10-09",
-      "target_period": "2026-11-06",
-      "predicted_value": 3.1,
-      "predicted_pct": 0.18,
-      "baseline_pct": -2.24,
-      "prob_up": 0.503,
-      "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
-    },
-    {
-      "prediction_id": "PRED:SH:gold:1w:2026-12-11->2026-12-18",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:gold:1w:2026-12-18->2026-12-25",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
       "series_id": "gold",
       "horizon": "1w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2026-12-18",
-      "predicted_value": 3746.59,
-      "predicted_pct": 0.08,
-      "baseline_pct": 0.56,
-      "prob_up": 0.512,
+      "as_of_period": "2026-12-18",
+      "target_period": "2026-12-25",
+      "predicted_value": 3678.51,
+      "predicted_pct": 0.02,
+      "baseline_pct": 0.49,
+      "prob_up": 0.503,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:gold:2w:2026-12-11->2026-12-25",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:gold:2w:2026-12-18->2027-01-01",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
       "series_id": "gold",
       "horizon": "2w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2026-12-25",
-      "predicted_value": 3748.73,
-      "predicted_pct": 0.13,
-      "baseline_pct": 1.05,
-      "prob_up": 0.515,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-01-01",
+      "predicted_value": 3683.85,
+      "predicted_pct": 0.16,
+      "baseline_pct": 0.88,
+      "prob_up": 0.518,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:gold:4w:2026-12-11->2027-01-08",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:gold:4w:2026-12-18->2027-01-15",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
       "series_id": "gold",
       "horizon": "4w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2027-01-08",
-      "predicted_value": 3751.95,
-      "predicted_pct": 0.22,
-      "baseline_pct": 1.91,
-      "prob_up": 0.519,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-01-15",
+      "predicted_value": 3689.44,
+      "predicted_pct": 0.31,
+      "baseline_pct": 1.65,
+      "prob_up": 0.526,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:gold:12w:2026-12-11->2027-03-05",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:gold:12w:2026-12-18->2027-03-12",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
       "series_id": "gold",
       "horizon": "12w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2027-03-05",
-      "predicted_value": 3786.04,
-      "predicted_pct": 1.13,
-      "baseline_pct": 3.85,
-      "prob_up": 0.554,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-03-12",
+      "predicted_value": 3713.28,
+      "predicted_pct": 0.96,
+      "baseline_pct": 3.11,
+      "prob_up": 0.546,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
+    },
+    {
+      "prediction_id": "PRED:WF:gold:2w:2026-12-04->2026-12-18",
+      "issued_at_t0": "2026-12-04T21:00:00Z",
+      "engine_version": "cdc-chaos-short-tactical-v1.0",
+      "prediction_type": "NUMERIC_AND_DIRECTION",
+      "series": "الذهب (Gold Futures)",
+      "series_id": "gold",
+      "horizon": "2w",
+      "as_of_period": "2026-12-04",
+      "target_period": "2026-12-18",
+      "predicted_value": 3789.28,
+      "predicted_pct": 0.16,
+      "baseline_pct": 1.02,
+      "prob_up": 0.518,
+      "governance_status": "NO_EDGE_RETURN_KILLED",
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-27->2026-12-11",
@@ -640,7 +657,7 @@
       "baseline_pct": 1.02,
       "prob_up": 0.505,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-20->2026-12-04",
@@ -657,7 +674,7 @@
       "baseline_pct": 1.39,
       "prob_up": 0.457,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-13->2026-11-27",
@@ -674,7 +691,7 @@
       "baseline_pct": 1.18,
       "prob_up": 0.52,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-06->2026-11-20",
@@ -691,7 +708,7 @@
       "baseline_pct": 0.85,
       "prob_up": 0.5,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-10-30->2026-11-13",
@@ -708,24 +725,24 @@
       "baseline_pct": 1.0,
       "prob_up": 0.535,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:WF:gold:2w:2026-10-23->2026-11-06",
-      "issued_at_t0": "2026-10-23T21:00:00Z",
+      "prediction_id": "PRED:WF:gold:4w:2026-11-20->2026-12-18",
+      "issued_at_t0": "2026-11-20T21:00:00Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
       "series_id": "gold",
-      "horizon": "2w",
-      "as_of_period": "2026-10-23",
-      "target_period": "2026-11-06",
-      "predicted_value": 4011.7,
-      "predicted_pct": 0.09,
-      "baseline_pct": 0.87,
-      "prob_up": 0.511,
+      "horizon": "4w",
+      "as_of_period": "2026-11-20",
+      "target_period": "2026-12-18",
+      "predicted_value": 3514.03,
+      "predicted_pct": -0.04,
+      "baseline_pct": 2.61,
+      "prob_up": 0.497,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-11-13->2026-12-11",
@@ -742,7 +759,7 @@
       "baseline_pct": 2.22,
       "prob_up": 0.525,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-11-06->2026-12-04",
@@ -759,7 +776,7 @@
       "baseline_pct": 1.71,
       "prob_up": 0.509,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-10-30->2026-11-27",
@@ -776,7 +793,7 @@
       "baseline_pct": 1.96,
       "prob_up": 0.543,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-10-23->2026-11-20",
@@ -793,7 +810,7 @@
       "baseline_pct": 1.75,
       "prob_up": 0.511,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:gold:4w:2026-10-16->2026-11-13",
@@ -810,92 +827,92 @@
       "baseline_pct": 1.48,
       "prob_up": 0.51,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:WF:gold:4w:2026-10-09->2026-11-06",
-      "issued_at_t0": "2026-10-09T21:00:00Z",
-      "engine_version": "cdc-chaos-short-tactical-v1.0",
-      "prediction_type": "NUMERIC_AND_DIRECTION",
-      "series": "الذهب (Gold Futures)",
-      "series_id": "gold",
-      "horizon": "4w",
-      "as_of_period": "2026-10-09",
-      "target_period": "2026-11-06",
-      "predicted_value": 4238.66,
-      "predicted_pct": 0.53,
-      "baseline_pct": 1.32,
-      "prob_up": 0.546,
-      "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
-    },
-    {
-      "prediction_id": "PRED:SH:sp500:1w:2026-12-11->2026-12-18",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:sp500:1w:2026-12-18->2026-12-25",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
       "series_id": "sp500",
       "horizon": "1w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2026-12-18",
-      "predicted_value": 7072.16,
-      "predicted_pct": 0.08,
-      "baseline_pct": 0.34,
-      "prob_up": 0.515,
+      "as_of_period": "2026-12-18",
+      "target_period": "2026-12-25",
+      "predicted_value": 7295.1,
+      "predicted_pct": -0.09,
+      "baseline_pct": 0.13,
+      "prob_up": 0.485,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:sp500:2w:2026-12-11->2026-12-25",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:sp500:2w:2026-12-18->2027-01-01",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
       "series_id": "sp500",
       "horizon": "2w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2026-12-25",
-      "predicted_value": 7075.58,
-      "predicted_pct": 0.13,
-      "baseline_pct": 0.51,
-      "prob_up": 0.517,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-01-01",
+      "predicted_value": 7302.71,
+      "predicted_pct": 0.02,
+      "baseline_pct": 0.36,
+      "prob_up": 0.502,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:sp500:4w:2026-12-11->2027-01-08",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:sp500:4w:2026-12-18->2027-01-15",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
       "series_id": "sp500",
       "horizon": "4w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2027-01-08",
-      "predicted_value": 7096.51,
-      "predicted_pct": 0.43,
-      "baseline_pct": 1.0,
-      "prob_up": 0.54,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-01-15",
+      "predicted_value": 7325.02,
+      "predicted_pct": 0.32,
+      "baseline_pct": 0.54,
+      "prob_up": 0.53,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:SH:sp500:12w:2026-12-11->2027-03-05",
-      "issued_at_t0": "2026-12-18T18:41:00Z",
+      "prediction_id": "PRED:SH:sp500:12w:2026-12-18->2027-03-12",
+      "issued_at_t0": "2026-12-19T18:10:16Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
       "series_id": "sp500",
       "horizon": "12w",
-      "as_of_period": "2026-12-11",
-      "target_period": "2027-03-05",
-      "predicted_value": 7245.73,
-      "predicted_pct": 2.54,
-      "baseline_pct": 2.2,
-      "prob_up": 0.638,
+      "as_of_period": "2026-12-18",
+      "target_period": "2027-03-12",
+      "predicted_value": 7467.14,
+      "predicted_pct": 2.27,
+      "baseline_pct": 0.98,
+      "prob_up": 0.624,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
+    },
+    {
+      "prediction_id": "PRED:WF:sp500:2w:2026-12-04->2026-12-18",
+      "issued_at_t0": "2026-12-04T21:00:00Z",
+      "engine_version": "cdc-chaos-short-tactical-v1.0",
+      "prediction_type": "NUMERIC_AND_DIRECTION",
+      "series": "مؤشر S&P 500",
+      "series_id": "sp500",
+      "horizon": "2w",
+      "as_of_period": "2026-12-04",
+      "target_period": "2026-12-18",
+      "predicted_value": 7297.54,
+      "predicted_pct": 0.01,
+      "baseline_pct": 0.41,
+      "prob_up": 0.501,
+      "governance_status": "WATCHLIST",
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-27->2026-12-11",
@@ -912,7 +929,7 @@
       "baseline_pct": 0.47,
       "prob_up": 0.544,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-20->2026-12-04",
@@ -929,7 +946,7 @@
       "baseline_pct": 0.55,
       "prob_up": 0.504,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-13->2026-11-27",
@@ -946,7 +963,7 @@
       "baseline_pct": 0.37,
       "prob_up": 0.454,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-06->2026-11-20",
@@ -963,7 +980,7 @@
       "baseline_pct": 0.46,
       "prob_up": 0.488,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-10-30->2026-11-13",
@@ -980,24 +997,24 @@
       "baseline_pct": 0.37,
       "prob_up": 0.448,
       "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
-      "prediction_id": "PRED:WF:sp500:2w:2026-10-23->2026-11-06",
-      "issued_at_t0": "2026-10-23T21:00:00Z",
+      "prediction_id": "PRED:WF:sp500:4w:2026-11-20->2026-12-18",
+      "issued_at_t0": "2026-11-20T21:00:00Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
       "series_id": "sp500",
-      "horizon": "2w",
-      "as_of_period": "2026-10-23",
-      "target_period": "2026-11-06",
-      "predicted_value": 7600.98,
-      "predicted_pct": -0.3,
-      "baseline_pct": 0.29,
-      "prob_up": 0.461,
-      "governance_status": "WATCHLIST",
-      "inputs_sha256": "c25f24ea70773b19"
+      "horizon": "4w",
+      "as_of_period": "2026-11-20",
+      "target_period": "2026-12-18",
+      "predicted_value": 6963.38,
+      "predicted_pct": 0.77,
+      "baseline_pct": 1.26,
+      "prob_up": 0.571,
+      "governance_status": "NO_EDGE_RETURN_KILLED",
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-11-13->2026-12-11",
@@ -1014,7 +1031,7 @@
       "baseline_pct": 0.65,
       "prob_up": 0.479,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-11-06->2026-12-04",
@@ -1031,7 +1048,7 @@
       "baseline_pct": 0.94,
       "prob_up": 0.53,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-10-30->2026-11-27",
@@ -1048,7 +1065,7 @@
       "baseline_pct": 0.73,
       "prob_up": 0.473,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-10-23->2026-11-20",
@@ -1065,7 +1082,7 @@
       "baseline_pct": 0.62,
       "prob_up": 0.489,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:WF:sp500:4w:2026-10-16->2026-11-13",
@@ -1082,28 +1099,11 @@
       "baseline_pct": 0.56,
       "prob_up": 0.466,
       "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
-    },
-    {
-      "prediction_id": "PRED:WF:sp500:4w:2026-10-09->2026-11-06",
-      "issued_at_t0": "2026-10-09T21:00:00Z",
-      "engine_version": "cdc-chaos-short-tactical-v1.0",
-      "prediction_type": "NUMERIC_AND_DIRECTION",
-      "series": "مؤشر S&P 500",
-      "series_id": "sp500",
-      "horizon": "4w",
-      "as_of_period": "2026-10-09",
-      "target_period": "2026-11-06",
-      "predicted_value": 7751.06,
-      "predicted_pct": -0.77,
-      "baseline_pct": 0.42,
-      "prob_up": 0.428,
-      "governance_status": "NO_EDGE_RETURN_KILLED",
-      "inputs_sha256": "c25f24ea70773b19"
+      "inputs_sha256": "dae816cc667eb568"
     },
     {
       "prediction_id": "PRED:M:ENSO_NINO34_TO_WB_PALM_OIL:L6:2026-12->2027-06",
-      "issued_at_t0": "2026-12-17T17:23:23Z",
+      "issued_at_t0": "2026-12-19T12:20:44Z",
       "engine_version": "cdc-chaos-monthly-stage4-v3",
       "prediction_type": "NUMERIC_AND_TAIL_RANGE",
       "series": "Palm oil",
@@ -1116,11 +1116,11 @@
       "baseline_pct": -0.36,
       "prob_up": 0.8,
       "governance_status": "APPROVED_ACTIVE",
-      "inputs_sha256": "c56a06eeff7a67d3"
+      "inputs_sha256": "93fd7f3bbf309d42"
     },
     {
       "prediction_id": "PRED:M:ENSO_NINO34_TO_WB_PALM_OIL:L9:2026-12->2027-09",
-      "issued_at_t0": "2026-12-17T17:23:23Z",
+      "issued_at_t0": "2026-12-19T12:20:44Z",
       "engine_version": "cdc-chaos-monthly-stage4-v3",
       "prediction_type": "NUMERIC_AND_TAIL_RANGE",
       "series": "Palm oil",
@@ -1133,11 +1133,11 @@
       "baseline_pct": -4.18,
       "prob_up": 0.83,
       "governance_status": "APPROVED_ACTIVE",
-      "inputs_sha256": "c56a06eeff7a67d3"
+      "inputs_sha256": "93fd7f3bbf309d42"
     },
     {
       "prediction_id": "PRED:M:WB_UREA_TO_WB_WHEAT_US_HRW:L6:2026-12->2027-06",
-      "issued_at_t0": "2026-12-17T17:23:23Z",
+      "issued_at_t0": "2026-12-19T12:20:44Z",
       "engine_version": "cdc-chaos-monthly-stage4-v3",
       "prediction_type": "NUMERIC_AND_TAIL_RANGE",
       "series": "Wheat, US HRW",
@@ -1150,11 +1150,11 @@
       "baseline_pct": -2.72,
       "prob_up": 0.39,
       "governance_status": "Watchlist",
-      "inputs_sha256": "c56a06eeff7a67d3"
+      "inputs_sha256": "93fd7f3bbf309d42"
     },
     {
       "prediction_id": "PRED:M:WB_UREA_TO_WB_WHEAT_US_HRW:L9:2026-12->2027-09",
-      "issued_at_t0": "2026-12-17T17:23:23Z",
+      "issued_at_t0": "2026-12-19T12:20:44Z",
       "engine_version": "cdc-chaos-monthly-stage4-v3",
       "prediction_type": "NUMERIC_AND_TAIL_RANGE",
       "series": "Wheat, US HRW",
@@ -1167,7 +1167,7 @@
       "baseline_pct": -2.12,
       "prob_up": 0.41,
       "governance_status": "Approved",
-      "inputs_sha256": "c56a06eeff7a67d3"
+      "inputs_sha256": "93fd7f3bbf309d42"
     },
     {
       "prediction_id": "PRED:R24:Wheat, US HRW:L9:2026-02->2026-11",
@@ -1444,22 +1444,47 @@
   ],
   "observation_ledger": [
     {
+      "observation_id": "OBS:FRED_YAHOO:brent:2026-12-18",
+      "series_id": "brent",
+      "target_period": "2026-12-18",
+      "first_release_value": 83.81,
+      "latest_revised_value": 83.81,
+      "revision_detected": false,
+      "revision_delta": 0.0,
+      "published_at": "2026-12-18T22:00:00Z",
+      "first_seen_at": "2026-12-19T17:31:06Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
+      "vintages_seen": [
+        {
+          "value": 83.81,
+          "seen_at": "2026-12-19T17:31:06Z",
+          "source_sha256": "dae816cc667eb568"
+        }
+      ]
+    },
+    {
       "observation_id": "OBS:FRED_YAHOO:brent:2026-12-11",
       "series_id": "brent",
       "target_period": "2026-12-11",
       "first_release_value": 98.28,
-      "latest_revised_value": 98.28,
-      "revision_detected": false,
-      "revision_delta": 0.0,
+      "latest_revised_value": 93.49,
+      "revision_detected": true,
+      "revision_delta": -4.79,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 98.28,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 93.49,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1473,13 +1498,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 99.13,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 99.13,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1493,13 +1523,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 95.43,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 95.43,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1513,13 +1548,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 93.33,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 93.33,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1533,33 +1573,38 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 92.78,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 92.78,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
     {
-      "observation_id": "OBS:FRED_YAHOO:brent:2026-11-06",
+      "observation_id": "OBS:FRED_YAHOO:brent:2026-12-18",
       "series_id": "brent",
-      "target_period": "2026-11-06",
-      "first_release_value": 100.41,
-      "latest_revised_value": 100.41,
+      "target_period": "2026-12-18",
+      "first_release_value": 83.81,
+      "latest_revised_value": 83.81,
       "revision_detected": false,
       "revision_delta": 0.0,
-      "published_at": "2026-11-06T22:00:00Z",
-      "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "published_at": "2026-12-18T22:00:00Z",
+      "first_seen_at": "2026-12-19T17:31:06Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
-          "value": 100.41,
-          "seen_at": "2026-12-16T16:17:12Z",
-          "source_sha256": "c25f24ea70773b19"
+          "value": 83.81,
+          "seen_at": "2026-12-19T17:31:06Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1568,18 +1613,23 @@
       "series_id": "brent",
       "target_period": "2026-12-11",
       "first_release_value": 98.28,
-      "latest_revised_value": 98.28,
-      "revision_detected": false,
-      "revision_delta": 0.0,
+      "latest_revised_value": 93.49,
+      "revision_detected": true,
+      "revision_delta": -4.79,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 98.28,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 93.49,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1593,13 +1643,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 99.13,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 99.13,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1613,13 +1668,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 95.43,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 95.43,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1633,13 +1693,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 93.33,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 93.33,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1653,33 +1718,38 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 92.78,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 92.78,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
     {
-      "observation_id": "OBS:FRED_YAHOO:brent:2026-11-06",
-      "series_id": "brent",
-      "target_period": "2026-11-06",
-      "first_release_value": 100.41,
-      "latest_revised_value": 100.41,
+      "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-12-18",
+      "series_id": "hh_gas",
+      "target_period": "2026-12-18",
+      "first_release_value": 3.23,
+      "latest_revised_value": 3.23,
       "revision_detected": false,
       "revision_delta": 0.0,
-      "published_at": "2026-11-06T22:00:00Z",
-      "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "published_at": "2026-12-18T22:00:00Z",
+      "first_seen_at": "2026-12-19T17:31:06Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
-          "value": 100.41,
-          "seen_at": "2026-12-16T16:17:12Z",
-          "source_sha256": "c25f24ea70773b19"
+          "value": 3.23,
+          "seen_at": "2026-12-19T17:31:06Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1688,18 +1758,23 @@
       "series_id": "hh_gas",
       "target_period": "2026-12-11",
       "first_release_value": 2.81,
-      "latest_revised_value": 2.81,
-      "revision_detected": false,
-      "revision_delta": 0.0,
+      "latest_revised_value": 2.87,
+      "revision_detected": true,
+      "revision_delta": 0.06,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 2.81,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 2.87,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1713,13 +1788,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 2.94,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 2.94,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1733,13 +1813,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3.29,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3.29,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1753,13 +1838,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3.23,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3.23,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1773,33 +1863,38 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3.03,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3.03,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
     {
-      "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-11-06",
+      "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-12-18",
       "series_id": "hh_gas",
-      "target_period": "2026-11-06",
-      "first_release_value": 2.6,
-      "latest_revised_value": 2.6,
+      "target_period": "2026-12-18",
+      "first_release_value": 3.23,
+      "latest_revised_value": 3.23,
       "revision_detected": false,
       "revision_delta": 0.0,
-      "published_at": "2026-11-06T22:00:00Z",
-      "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "published_at": "2026-12-18T22:00:00Z",
+      "first_seen_at": "2026-12-19T17:31:06Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
-          "value": 2.6,
-          "seen_at": "2026-12-16T16:17:12Z",
-          "source_sha256": "c25f24ea70773b19"
+          "value": 3.23,
+          "seen_at": "2026-12-19T17:31:06Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1808,18 +1903,23 @@
       "series_id": "hh_gas",
       "target_period": "2026-12-11",
       "first_release_value": 2.81,
-      "latest_revised_value": 2.81,
-      "revision_detected": false,
-      "revision_delta": 0.0,
+      "latest_revised_value": 2.87,
+      "revision_detected": true,
+      "revision_delta": 0.06,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 2.81,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 2.87,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1833,13 +1933,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 2.94,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 2.94,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1853,13 +1958,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3.29,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3.29,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1873,13 +1983,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3.23,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3.23,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1893,33 +2008,38 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3.03,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3.03,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
     {
-      "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-11-06",
-      "series_id": "hh_gas",
-      "target_period": "2026-11-06",
-      "first_release_value": 2.6,
-      "latest_revised_value": 2.6,
+      "observation_id": "OBS:FRED_YAHOO:gold:2026-12-18",
+      "series_id": "gold",
+      "target_period": "2026-12-18",
+      "first_release_value": 3677.9,
+      "latest_revised_value": 3677.9,
       "revision_detected": false,
       "revision_delta": 0.0,
-      "published_at": "2026-11-06T22:00:00Z",
-      "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "published_at": "2026-12-18T22:00:00Z",
+      "first_seen_at": "2026-12-19T17:31:06Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
-          "value": 2.6,
-          "seen_at": "2026-12-16T16:17:12Z",
-          "source_sha256": "c25f24ea70773b19"
+          "value": 3677.9,
+          "seen_at": "2026-12-19T17:31:06Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1933,13 +2053,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3743.7,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3743.7,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1953,13 +2078,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3783.3,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3783.3,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1973,13 +2103,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3639.6,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3639.6,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -1993,13 +2128,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3515.4,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3515.4,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2013,33 +2153,38 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3886.3,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3886.3,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
     {
-      "observation_id": "OBS:FRED_YAHOO:gold:2026-11-06",
+      "observation_id": "OBS:FRED_YAHOO:gold:2026-12-18",
       "series_id": "gold",
-      "target_period": "2026-11-06",
-      "first_release_value": 4074.9,
-      "latest_revised_value": 4074.9,
+      "target_period": "2026-12-18",
+      "first_release_value": 3677.9,
+      "latest_revised_value": 3677.9,
       "revision_detected": false,
       "revision_delta": 0.0,
-      "published_at": "2026-11-06T22:00:00Z",
-      "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "published_at": "2026-12-18T22:00:00Z",
+      "first_seen_at": "2026-12-19T17:31:06Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
-          "value": 4074.9,
-          "seen_at": "2026-12-16T16:17:12Z",
-          "source_sha256": "c25f24ea70773b19"
+          "value": 3677.9,
+          "seen_at": "2026-12-19T17:31:06Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2053,13 +2198,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3743.7,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3743.7,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2073,13 +2223,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3783.3,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3783.3,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2093,13 +2248,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3639.6,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3639.6,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2113,13 +2273,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3515.4,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3515.4,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2133,33 +2298,38 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 3886.3,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 3886.3,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
     {
-      "observation_id": "OBS:FRED_YAHOO:gold:2026-11-06",
-      "series_id": "gold",
-      "target_period": "2026-11-06",
-      "first_release_value": 4074.9,
-      "latest_revised_value": 4074.9,
+      "observation_id": "OBS:FRED_YAHOO:sp500:2026-12-18",
+      "series_id": "sp500",
+      "target_period": "2026-12-18",
+      "first_release_value": 7301.33,
+      "latest_revised_value": 7301.33,
       "revision_detected": false,
       "revision_delta": 0.0,
-      "published_at": "2026-11-06T22:00:00Z",
-      "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "published_at": "2026-12-18T22:00:00Z",
+      "first_seen_at": "2026-12-19T17:31:06Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
-          "value": 4074.9,
-          "seen_at": "2026-12-16T16:17:12Z",
-          "source_sha256": "c25f24ea70773b19"
+          "value": 7301.33,
+          "seen_at": "2026-12-19T17:31:06Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2173,13 +2343,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 7066.17,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 7066.17,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2193,13 +2368,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 7297.07,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 7297.07,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2213,13 +2393,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 7297.49,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 7297.49,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2233,13 +2418,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 6910.39,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 6910.39,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2253,33 +2443,38 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 7561.67,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 7561.67,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
     {
-      "observation_id": "OBS:FRED_YAHOO:sp500:2026-11-06",
+      "observation_id": "OBS:FRED_YAHOO:sp500:2026-12-18",
       "series_id": "sp500",
-      "target_period": "2026-11-06",
-      "first_release_value": 7376.86,
-      "latest_revised_value": 7376.86,
+      "target_period": "2026-12-18",
+      "first_release_value": 7301.33,
+      "latest_revised_value": 7301.33,
       "revision_detected": false,
       "revision_delta": 0.0,
-      "published_at": "2026-11-06T22:00:00Z",
-      "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "published_at": "2026-12-18T22:00:00Z",
+      "first_seen_at": "2026-12-19T17:31:06Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
-          "value": 7376.86,
-          "seen_at": "2026-12-16T16:17:12Z",
-          "source_sha256": "c25f24ea70773b19"
+          "value": 7301.33,
+          "seen_at": "2026-12-19T17:31:06Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2293,13 +2488,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 7066.17,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 7066.17,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2313,13 +2513,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 7297.07,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 7297.07,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2333,13 +2538,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 7297.49,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 7297.49,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2353,13 +2563,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 6910.39,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
+        },
+        {
+          "value": 6910.39,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2373,33 +2588,18 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
+      "last_checked_at": "2026-12-19T18:10:16Z",
+      "source_vintage_sha256": "dae816cc667eb568",
       "vintages_seen": [
         {
           "value": 7561.67,
           "seen_at": "2026-12-16T16:17:12Z",
           "source_sha256": "c25f24ea70773b19"
-        }
-      ]
-    },
-    {
-      "observation_id": "OBS:FRED_YAHOO:sp500:2026-11-06",
-      "series_id": "sp500",
-      "target_period": "2026-11-06",
-      "first_release_value": 7376.86,
-      "latest_revised_value": 7376.86,
-      "revision_detected": false,
-      "revision_delta": 0.0,
-      "published_at": "2026-11-06T22:00:00Z",
-      "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
-      "source_vintage_sha256": "c25f24ea70773b19",
-      "vintages_seen": [
+        },
         {
-          "value": 7376.86,
-          "seen_at": "2026-12-16T16:17:12Z",
-          "source_sha256": "c25f24ea70773b19"
+          "value": 7561.67,
+          "seen_at": "2026-12-19T18:10:16Z",
+          "source_sha256": "dae816cc667eb568"
         }
       ]
     },
@@ -2413,7 +2613,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2433,7 +2633,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2453,7 +2653,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2473,7 +2673,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2493,7 +2693,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2513,7 +2713,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2533,7 +2733,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2553,7 +2753,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2573,7 +2773,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2593,7 +2793,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2613,7 +2813,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2633,7 +2833,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2653,7 +2853,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2673,7 +2873,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2693,7 +2893,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2713,7 +2913,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-18T18:41:00Z",
+      "last_checked_at": "2026-12-19T18:10:16Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2726,13 +2926,13 @@
   ],
   "verification_ledger": [
     {
-      "prediction_id": "PRED:SH:brent:1w:2026-12-11->2026-12-18",
+      "prediction_id": "PRED:SH:brent:1w:2026-12-18->2026-12-25",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "نفط برنت (Brent Crude)",
       "horizon": "1w",
-      "target_period": "2026-12-18",
-      "predicted_price": 97.59,
+      "target_period": "2026-12-25",
+      "predicted_price": 83.84,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -2741,13 +2941,13 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:brent:2w:2026-12-11->2026-12-25",
+      "prediction_id": "PRED:SH:brent:2w:2026-12-18->2027-01-01",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "نفط برنت (Brent Crude)",
       "horizon": "2w",
-      "target_period": "2026-12-25",
-      "predicted_price": 97.3,
+      "target_period": "2027-01-01",
+      "predicted_price": 83.92,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -2756,13 +2956,13 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:brent:4w:2026-12-11->2027-01-08",
+      "prediction_id": "PRED:SH:brent:4w:2026-12-18->2027-01-15",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "نفط برنت (Brent Crude)",
       "horizon": "4w",
-      "target_period": "2027-01-08",
-      "predicted_price": 96.76,
+      "target_period": "2027-01-15",
+      "predicted_price": 84.12,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -2771,19 +2971,34 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:brent:12w:2026-12-11->2027-03-05",
+      "prediction_id": "PRED:SH:brent:12w:2026-12-18->2027-03-12",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "نفط برنت (Brent Crude)",
       "horizon": "12w",
-      "target_period": "2027-03-05",
-      "predicted_price": 100.93,
+      "target_period": "2027-03-12",
+      "predicted_price": 90.55,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
       "revision_note": null
+    },
+    {
+      "prediction_id": "PRED:WF:brent:2w:2026-12-04->2026-12-18",
+      "observation_id": "OBS:FRED_YAHOO:brent:2026-12-18",
+      "status": "MATURED",
+      "series": "نفط برنت (Brent Crude)",
+      "horizon": "2w",
+      "target_period": "2026-12-18",
+      "predicted_price": 98.8,
+      "actual_first_release_price": 83.81,
+      "abs_err_pct": 15.13,
+      "direction_correct": true,
+      "beat_baseline": true,
+      "in_p10_p90": false,
+      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-27->2026-12-11",
@@ -2794,11 +3009,11 @@
       "target_period": "2026-12-11",
       "predicted_price": 96.05,
       "actual_first_release_price": 98.28,
-      "abs_err_pct": 2.34,
-      "direction_correct": true,
-      "beat_baseline": true,
+      "abs_err_pct": 2.68,
+      "direction_correct": false,
+      "beat_baseline": false,
       "in_p10_p90": true,
-      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
+      "revision_note": "رُصدت مراجعة لاحقة (-4.7900) — التقييم مجمّد على أول إصدار"
     },
     {
       "prediction_id": "PRED:WF:brent:2w:2026-11-20->2026-12-04",
@@ -2861,18 +3076,18 @@
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
-      "prediction_id": "PRED:WF:brent:2w:2026-10-23->2026-11-06",
-      "observation_id": "OBS:FRED_YAHOO:brent:2026-11-06",
+      "prediction_id": "PRED:WF:brent:4w:2026-11-20->2026-12-18",
+      "observation_id": "OBS:FRED_YAHOO:brent:2026-12-18",
       "status": "MATURED",
       "series": "نفط برنت (Brent Crude)",
-      "horizon": "2w",
-      "target_period": "2026-11-06",
-      "predicted_price": 119.41,
-      "actual_first_release_price": 100.41,
-      "abs_err_pct": 15.7,
+      "horizon": "4w",
+      "target_period": "2026-12-18",
+      "predicted_price": 83.85,
+      "actual_first_release_price": 83.81,
+      "abs_err_pct": 0.05,
       "direction_correct": true,
-      "beat_baseline": false,
-      "in_p10_p90": false,
+      "beat_baseline": true,
+      "in_p10_p90": true,
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -2884,11 +3099,11 @@
       "target_period": "2026-12-11",
       "predicted_price": 90.77,
       "actual_first_release_price": 98.28,
-      "abs_err_pct": 8.09,
+      "abs_err_pct": 2.93,
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": true,
-      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
+      "revision_note": "رُصدت مراجعة لاحقة (-4.7900) — التقييم مجمّد على أول إصدار"
     },
     {
       "prediction_id": "PRED:WF:brent:4w:2026-11-06->2026-12-04",
@@ -2951,28 +3166,13 @@
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
-      "prediction_id": "PRED:WF:brent:4w:2026-10-09->2026-11-06",
-      "observation_id": "OBS:FRED_YAHOO:brent:2026-11-06",
-      "status": "MATURED",
-      "series": "نفط برنت (Brent Crude)",
-      "horizon": "4w",
-      "target_period": "2026-11-06",
-      "predicted_price": 124.6,
-      "actual_first_release_price": 100.41,
-      "abs_err_pct": 18.98,
-      "direction_correct": true,
-      "beat_baseline": true,
-      "in_p10_p90": false,
-      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
-    },
-    {
-      "prediction_id": "PRED:SH:hh_gas:1w:2026-12-11->2026-12-18",
+      "prediction_id": "PRED:SH:hh_gas:1w:2026-12-18->2026-12-25",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "horizon": "1w",
-      "target_period": "2026-12-18",
-      "predicted_price": 2.81,
+      "target_period": "2026-12-25",
+      "predicted_price": 3.23,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -2981,13 +3181,13 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:hh_gas:2w:2026-12-11->2026-12-25",
+      "prediction_id": "PRED:SH:hh_gas:2w:2026-12-18->2027-01-01",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "horizon": "2w",
-      "target_period": "2026-12-25",
-      "predicted_price": 2.8,
+      "target_period": "2027-01-01",
+      "predicted_price": 3.23,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -2996,13 +3196,13 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:hh_gas:4w:2026-12-11->2027-01-08",
+      "prediction_id": "PRED:SH:hh_gas:4w:2026-12-18->2027-01-15",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "horizon": "4w",
-      "target_period": "2027-01-08",
-      "predicted_price": 2.77,
+      "target_period": "2027-01-15",
+      "predicted_price": 3.2,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -3011,19 +3211,34 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:hh_gas:12w:2026-12-11->2027-03-05",
+      "prediction_id": "PRED:SH:hh_gas:12w:2026-12-18->2027-03-12",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "الغاز الطبيعي (Henry Hub)",
       "horizon": "12w",
-      "target_period": "2027-03-05",
-      "predicted_price": 2.69,
+      "target_period": "2027-03-12",
+      "predicted_price": 3.05,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
       "revision_note": null
+    },
+    {
+      "prediction_id": "PRED:WF:hh_gas:2w:2026-12-04->2026-12-18",
+      "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-12-18",
+      "status": "MATURED",
+      "series": "الغاز الطبيعي (Henry Hub)",
+      "horizon": "2w",
+      "target_period": "2026-12-18",
+      "predicted_price": 2.95,
+      "actual_first_release_price": 3.23,
+      "abs_err_pct": 9.38,
+      "direction_correct": true,
+      "beat_baseline": true,
+      "in_p10_p90": true,
+      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-27->2026-12-11",
@@ -3034,11 +3249,11 @@
       "target_period": "2026-12-11",
       "predicted_price": 3.3,
       "actual_first_release_price": 2.81,
-      "abs_err_pct": 14.78,
+      "abs_err_pct": 13.1,
       "direction_correct": false,
       "beat_baseline": false,
       "in_p10_p90": true,
-      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
+      "revision_note": "رُصدت مراجعة لاحقة (+0.0600) — التقييم مجمّد على أول إصدار"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:2w:2026-11-20->2026-12-04",
@@ -3101,16 +3316,16 @@
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
-      "prediction_id": "PRED:WF:hh_gas:2w:2026-10-23->2026-11-06",
-      "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-11-06",
+      "prediction_id": "PRED:WF:hh_gas:4w:2026-11-20->2026-12-18",
+      "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-12-18",
       "status": "MATURED",
       "series": "الغاز الطبيعي (Henry Hub)",
-      "horizon": "2w",
-      "target_period": "2026-11-06",
-      "predicted_price": 3.04,
-      "actual_first_release_price": 2.6,
-      "abs_err_pct": 14.55,
-      "direction_correct": false,
+      "horizon": "4w",
+      "target_period": "2026-12-18",
+      "predicted_price": 3.0,
+      "actual_first_release_price": 3.23,
+      "abs_err_pct": 7.0,
+      "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
@@ -3124,11 +3339,11 @@
       "target_period": "2026-12-11",
       "predicted_price": 3.03,
       "actual_first_release_price": 2.81,
-      "abs_err_pct": 7.13,
+      "abs_err_pct": 5.32,
       "direction_correct": false,
       "beat_baseline": false,
       "in_p10_p90": true,
-      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
+      "revision_note": "رُصدت مراجعة لاحقة (+0.0600) — التقييم مجمّد على أول إصدار"
     },
     {
       "prediction_id": "PRED:WF:hh_gas:4w:2026-11-06->2026-12-04",
@@ -3191,28 +3406,13 @@
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
-      "prediction_id": "PRED:WF:hh_gas:4w:2026-10-09->2026-11-06",
-      "observation_id": "OBS:FRED_YAHOO:hh_gas:2026-11-06",
-      "status": "MATURED",
-      "series": "الغاز الطبيعي (Henry Hub)",
-      "horizon": "4w",
-      "target_period": "2026-11-06",
-      "predicted_price": 3.1,
-      "actual_first_release_price": 2.6,
-      "abs_err_pct": 16.19,
-      "direction_correct": false,
-      "beat_baseline": false,
-      "in_p10_p90": true,
-      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
-    },
-    {
-      "prediction_id": "PRED:SH:gold:1w:2026-12-11->2026-12-18",
+      "prediction_id": "PRED:SH:gold:1w:2026-12-18->2026-12-25",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "الذهب (Gold Futures)",
       "horizon": "1w",
-      "target_period": "2026-12-18",
-      "predicted_price": 3746.59,
+      "target_period": "2026-12-25",
+      "predicted_price": 3678.51,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -3221,13 +3421,13 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:gold:2w:2026-12-11->2026-12-25",
+      "prediction_id": "PRED:SH:gold:2w:2026-12-18->2027-01-01",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "الذهب (Gold Futures)",
       "horizon": "2w",
-      "target_period": "2026-12-25",
-      "predicted_price": 3748.73,
+      "target_period": "2027-01-01",
+      "predicted_price": 3683.85,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -3236,13 +3436,13 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:gold:4w:2026-12-11->2027-01-08",
+      "prediction_id": "PRED:SH:gold:4w:2026-12-18->2027-01-15",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "الذهب (Gold Futures)",
       "horizon": "4w",
-      "target_period": "2027-01-08",
-      "predicted_price": 3751.95,
+      "target_period": "2027-01-15",
+      "predicted_price": 3689.44,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -3251,19 +3451,34 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:gold:12w:2026-12-11->2027-03-05",
+      "prediction_id": "PRED:SH:gold:12w:2026-12-18->2027-03-12",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "الذهب (Gold Futures)",
       "horizon": "12w",
-      "target_period": "2027-03-05",
-      "predicted_price": 3786.04,
+      "target_period": "2027-03-12",
+      "predicted_price": 3713.28,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
       "revision_note": null
+    },
+    {
+      "prediction_id": "PRED:WF:gold:2w:2026-12-04->2026-12-18",
+      "observation_id": "OBS:FRED_YAHOO:gold:2026-12-18",
+      "status": "MATURED",
+      "series": "الذهب (Gold Futures)",
+      "horizon": "2w",
+      "target_period": "2026-12-18",
+      "predicted_price": 3789.28,
+      "actual_first_release_price": 3677.9,
+      "abs_err_pct": 2.94,
+      "direction_correct": false,
+      "beat_baseline": true,
+      "in_p10_p90": true,
+      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
       "prediction_id": "PRED:WF:gold:2w:2026-11-27->2026-12-11",
@@ -3341,16 +3556,16 @@
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
-      "prediction_id": "PRED:WF:gold:2w:2026-10-23->2026-11-06",
-      "observation_id": "OBS:FRED_YAHOO:gold:2026-11-06",
+      "prediction_id": "PRED:WF:gold:4w:2026-11-20->2026-12-18",
+      "observation_id": "OBS:FRED_YAHOO:gold:2026-12-18",
       "status": "MATURED",
       "series": "الذهب (Gold Futures)",
-      "horizon": "2w",
-      "target_period": "2026-11-06",
-      "predicted_price": 4011.7,
-      "actual_first_release_price": 4074.9,
-      "abs_err_pct": 1.58,
-      "direction_correct": true,
+      "horizon": "4w",
+      "target_period": "2026-12-18",
+      "predicted_price": 3514.03,
+      "actual_first_release_price": 3677.9,
+      "abs_err_pct": 4.66,
+      "direction_correct": false,
       "beat_baseline": false,
       "in_p10_p90": true,
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
@@ -3431,28 +3646,13 @@
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
-      "prediction_id": "PRED:WF:gold:4w:2026-10-09->2026-11-06",
-      "observation_id": "OBS:FRED_YAHOO:gold:2026-11-06",
-      "status": "MATURED",
-      "series": "الذهب (Gold Futures)",
-      "horizon": "4w",
-      "target_period": "2026-11-06",
-      "predicted_price": 4238.66,
-      "actual_first_release_price": 4074.9,
-      "abs_err_pct": 3.88,
-      "direction_correct": false,
-      "beat_baseline": true,
-      "in_p10_p90": true,
-      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
-    },
-    {
-      "prediction_id": "PRED:SH:sp500:1w:2026-12-11->2026-12-18",
+      "prediction_id": "PRED:SH:sp500:1w:2026-12-18->2026-12-25",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "مؤشر S&P 500",
       "horizon": "1w",
-      "target_period": "2026-12-18",
-      "predicted_price": 7072.16,
+      "target_period": "2026-12-25",
+      "predicted_price": 7295.1,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -3461,13 +3661,13 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:sp500:2w:2026-12-11->2026-12-25",
+      "prediction_id": "PRED:SH:sp500:2w:2026-12-18->2027-01-01",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "مؤشر S&P 500",
       "horizon": "2w",
-      "target_period": "2026-12-25",
-      "predicted_price": 7075.58,
+      "target_period": "2027-01-01",
+      "predicted_price": 7302.71,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -3476,13 +3676,13 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:sp500:4w:2026-12-11->2027-01-08",
+      "prediction_id": "PRED:SH:sp500:4w:2026-12-18->2027-01-15",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "مؤشر S&P 500",
       "horizon": "4w",
-      "target_period": "2027-01-08",
-      "predicted_price": 7096.51,
+      "target_period": "2027-01-15",
+      "predicted_price": 7325.02,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
@@ -3491,19 +3691,34 @@
       "revision_note": null
     },
     {
-      "prediction_id": "PRED:SH:sp500:12w:2026-12-11->2027-03-05",
+      "prediction_id": "PRED:SH:sp500:12w:2026-12-18->2027-03-12",
       "observation_id": null,
       "status": "AWAITING_MATURATION",
       "series": "مؤشر S&P 500",
       "horizon": "12w",
-      "target_period": "2027-03-05",
-      "predicted_price": 7245.73,
+      "target_period": "2027-03-12",
+      "predicted_price": 7467.14,
       "actual_first_release_price": null,
       "abs_err_pct": null,
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
       "revision_note": null
+    },
+    {
+      "prediction_id": "PRED:WF:sp500:2w:2026-12-04->2026-12-18",
+      "observation_id": "OBS:FRED_YAHOO:sp500:2026-12-18",
+      "status": "MATURED",
+      "series": "مؤشر S&P 500",
+      "horizon": "2w",
+      "target_period": "2026-12-18",
+      "predicted_price": 7297.54,
+      "actual_first_release_price": 7301.33,
+      "abs_err_pct": 0.05,
+      "direction_correct": true,
+      "beat_baseline": true,
+      "in_p10_p90": true,
+      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
       "prediction_id": "PRED:WF:sp500:2w:2026-11-27->2026-12-11",
@@ -3581,17 +3796,17 @@
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
-      "prediction_id": "PRED:WF:sp500:2w:2026-10-23->2026-11-06",
-      "observation_id": "OBS:FRED_YAHOO:sp500:2026-11-06",
+      "prediction_id": "PRED:WF:sp500:4w:2026-11-20->2026-12-18",
+      "observation_id": "OBS:FRED_YAHOO:sp500:2026-12-18",
       "status": "MATURED",
       "series": "مؤشر S&P 500",
-      "horizon": "2w",
-      "target_period": "2026-11-06",
-      "predicted_price": 7600.98,
-      "actual_first_release_price": 7376.86,
-      "abs_err_pct": 2.94,
+      "horizon": "4w",
+      "target_period": "2026-12-18",
+      "predicted_price": 6963.38,
+      "actual_first_release_price": 7301.33,
+      "abs_err_pct": 4.89,
       "direction_correct": true,
-      "beat_baseline": true,
+      "beat_baseline": false,
       "in_p10_p90": true,
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
@@ -3665,21 +3880,6 @@
       "predicted_price": 7631.4,
       "actual_first_release_price": 7561.67,
       "abs_err_pct": 0.91,
-      "direction_correct": true,
-      "beat_baseline": true,
-      "in_p10_p90": true,
-      "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
-    },
-    {
-      "prediction_id": "PRED:WF:sp500:4w:2026-10-09->2026-11-06",
-      "observation_id": "OBS:FRED_YAHOO:sp500:2026-11-06",
-      "status": "MATURED",
-      "series": "مؤشر S&P 500",
-      "horizon": "4w",
-      "target_period": "2026-11-06",
-      "predicted_price": 7751.06,
-      "actual_first_release_price": 7376.86,
-      "abs_err_pct": 4.79,
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,

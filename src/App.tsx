@@ -1,15 +1,28 @@
-import {useCallback, useEffect, useState} from 'react';
-import {ActivitiesMatrix} from './components/ActivitiesMatrix';
-import {CharterStudio} from './components/CharterStudio';
-import {CouncilDesk} from './components/CouncilDesk';
-import {DesignStudio} from './components/DesignStudio';
-import {EnginesAndExport} from './components/EnginesAndExport';
+import {lazy, Suspense, useCallback, useEffect, useState} from 'react';
 import {ForecastVerificationDesk} from './components/ForecastVerificationDesk';
 import {OverviewStrip} from './components/OverviewStrip';
 import {TopBar} from './components/TopBar';
-import {UnifiedObservatory} from './components/UnifiedObservatory';
 import {INITIAL_WORKSPACE} from './data/initialWorkspace';
 import type {ActiveTab, WorkspaceState} from './types/workspace';
+
+const UnifiedObservatory = lazy(() =>
+  import('./components/UnifiedObservatory').then((m) => ({default: m.UnifiedObservatory})),
+);
+const CouncilDesk = lazy(() =>
+  import('./components/CouncilDesk').then((m) => ({default: m.CouncilDesk})),
+);
+const CharterStudio = lazy(() =>
+  import('./components/CharterStudio').then((m) => ({default: m.CharterStudio})),
+);
+const DesignStudio = lazy(() =>
+  import('./components/DesignStudio').then((m) => ({default: m.DesignStudio})),
+);
+const ActivitiesMatrix = lazy(() =>
+  import('./components/ActivitiesMatrix').then((m) => ({default: m.ActivitiesMatrix})),
+);
+const EnginesAndExport = lazy(() =>
+  import('./components/EnginesAndExport').then((m) => ({default: m.EnginesAndExport})),
+);
 
 export default function App() {
   const [workspace, setWorkspace] = useState<WorkspaceState | null>(null);
@@ -155,66 +168,75 @@ export default function App() {
               </div>
             )}
 
-            {activeTab === 'forecasts' && (
-              <ForecastVerificationDesk
-                onNotify={showToast}
-                onOpenObservatory={() => setActiveTab('observatory')}
-              />
-            )}
+            <Suspense
+              fallback={
+                <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-8">
+                  <div className="h-5 w-44 animate-pulse rounded bg-slate-200" />
+                  <div className="h-32 w-full animate-pulse rounded-lg bg-slate-100" />
+                </div>
+              }
+            >
+              {activeTab === 'forecasts' && (
+                <ForecastVerificationDesk
+                  onNotify={showToast}
+                  onOpenObservatory={() => setActiveTab('observatory')}
+                />
+              )}
 
-            {activeTab === 'observatory' && (
-              <UnifiedObservatory
-                onNotify={showToast}
-                onOpenForecasts={() => setActiveTab('forecasts')}
-              />
-            )}
+              {activeTab === 'observatory' && (
+                <UnifiedObservatory
+                  onNotify={showToast}
+                  onOpenForecasts={() => setActiveTab('forecasts')}
+                />
+              )}
 
-            {activeTab === 'council' && (
-              <CouncilDesk
-                workspace={workspace}
-                onUpdateWorkspace={(next) => void persistWorkspace(next)}
-                onNotify={showToast}
-              />
-            )}
+              {activeTab === 'council' && (
+                <CouncilDesk
+                  workspace={workspace}
+                  onUpdateWorkspace={(next) => void persistWorkspace(next)}
+                  onNotify={showToast}
+                />
+              )}
 
-            {activeTab === 'charter' && (
-              <CharterStudio
-                workspace={workspace}
-                onUpdateWorkspace={(next) => void persistWorkspace(next)}
-                onNotify={showToast}
-              />
-            )}
+              {activeTab === 'charter' && (
+                <CharterStudio
+                  workspace={workspace}
+                  onUpdateWorkspace={(next) => void persistWorkspace(next)}
+                  onNotify={showToast}
+                />
+              )}
 
-            {activeTab === 'design' && (
-              <DesignStudio
-                workspace={workspace}
-                onSelectTab={setActiveTab}
-                onNotify={showToast}
-              />
-            )}
+              {activeTab === 'design' && (
+                <DesignStudio
+                  workspace={workspace}
+                  onSelectTab={setActiveTab}
+                  onNotify={showToast}
+                />
+              )}
 
-            {activeTab === 'activities' && (
-              <ActivitiesMatrix
-                workspace={workspace}
-                onUpdateWorkspace={(next) => void persistWorkspace(next)}
-                onNotify={showToast}
-              />
-            )}
+              {activeTab === 'activities' && (
+                <ActivitiesMatrix
+                  workspace={workspace}
+                  onUpdateWorkspace={(next) => void persistWorkspace(next)}
+                  onNotify={showToast}
+                />
+              )}
 
-            {activeTab === 'engines' && (
-              <EnginesAndExport
-                workspace={workspace}
-                onUpdateWorkspace={(next) => void persistWorkspace(next)}
-                onNotify={showToast}
-              />
-            )}
+              {activeTab === 'engines' && (
+                <EnginesAndExport
+                  workspace={workspace}
+                  onUpdateWorkspace={(next) => void persistWorkspace(next)}
+                  onNotify={showToast}
+                />
+              )}
+            </Suspense>
           </main>
 
           <footer className="mx-auto max-w-[1360px] border-t border-slate-200 px-6 py-6 text-xs text-slate-500">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <span>CDC-CHAOS — حوكمة معمارية وتتبع زمني صارم (As-Of)</span>
               <span dir="ltr" className="font-mono">
-                uniqueteamyemen/CDC-CHAOS
+                uniqueteamyemen/CDC-CHAOS-Gemini
               </span>
             </div>
           </footer>

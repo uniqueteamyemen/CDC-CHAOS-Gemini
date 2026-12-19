@@ -358,6 +358,12 @@ export function getUnifiedLiveState(appRoot: string) {
   const platformRegistry = safeReadJson<Record<string, unknown>>(
     path.join(liveRoot, 'platform_registry.json'),
   );
+  const yahooBenchmarksManifest = safeReadJson<Record<string, unknown>>(
+    path.join(liveRoot, 'yahoo_benchmarks/manifest.json'),
+  );
+  const externalSpecialistsManifest = safeReadJson<Record<string, unknown>>(
+    path.join(liveRoot, 'external_specialists/manifest.json'),
+  );
   const reverseMinerLiveV11 = safeReadJson<Record<string, unknown>>(
     path.join(liveRoot, 'fred/reverse_miner_v11_live.json'),
   );
@@ -432,6 +438,8 @@ export function getUnifiedLiveState(appRoot: string) {
     generatedAt: new Date().toISOString(),
     lastExternalRefresh: refreshMeta,
     livePlatforms: platformRegistry,
+    yahooBenchmarksManifest,
+    externalSpecialistsManifest,
     breakAnomalyLive,
     liveBreakToForecast,
     d3ForwardScorecard,

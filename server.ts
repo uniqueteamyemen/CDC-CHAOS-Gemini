@@ -485,6 +485,8 @@ async function createServer() {
         generatedAt: payload.generatedAt,
         lastExternalRefresh: payload.lastExternalRefresh,
         livePlatforms: payload.livePlatforms,
+        yahooBenchmarksManifest: payload.yahooBenchmarksManifest,
+        externalSpecialistsManifest: payload.externalSpecialistsManifest,
         breakAnomalyLive: payload.breakAnomalyLive,
         liveBreakToForecast: payload.liveBreakToForecast,
         d3ForwardScorecard: payload.d3ForwardScorecard,

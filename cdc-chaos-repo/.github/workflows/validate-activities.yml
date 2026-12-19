@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository with history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -67,7 +67,7 @@ jobs:
         run: node scripts/write_workflow_summary.mjs --kind activities --validate-log /tmp/validate_activities.log
 
       - name: Upload Activities Validation Receipt
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: activities-validation-${{ github.run_id }}
           path: runs/ci/activities_validation_receipt.json

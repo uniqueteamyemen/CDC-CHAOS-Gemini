@@ -87,15 +87,15 @@ jobs:
         platform: ${{ fromJSON(needs.select-platforms.outputs.platforms) }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Python 3.12 (stdlib only; zero external pip packages)
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Setup Node.js 22 (for Stage 3 As-Of live gate enforcement)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -127,7 +127,7 @@ jobs:
 
       - name: Upload per-platform verification report (pass or fail)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: verify-${{ matrix.platform }}
           path: |
@@ -138,7 +138,7 @@ jobs:
 
       - name: Upload dated platform vintage artifact
         if: ${{ steps.verify.outcome == 'success' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: live-vintage-${{ matrix.platform }}-${{ github.run_id }}
           path: |
@@ -156,29 +156,29 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Python 3.12 (stdlib only; zero external pip packages)
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Download per-platform verification reports
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: verify-*
           path: /tmp/live-ingest-reports
 
       - name: Download verified platform vintage artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: live-vintage-*
@@ -214,6 +214,7 @@ jobs:
           else
             echo "Skipping heavy L0..L6 ablation rerun today (DAY_UTC=${DAY_UTC}; runs automatically Fridays UTC)."
           fi
+          python3 src/engines/run_short_horizon_forecast.py
           python3 src/engines/run_frozen_l5_desk.py
 
       - name: Persist daily vintages, forecasts, and D3 scorecard on main ([skip ci])

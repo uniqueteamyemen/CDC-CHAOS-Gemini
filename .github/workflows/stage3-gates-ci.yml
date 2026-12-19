@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout CDC-CHAOS-Gemini repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -57,15 +57,15 @@ jobs:
         working-directory: cdc-chaos-repo
     steps:
       - name: Checkout CDC-CHAOS-Gemini repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Setup Python 3.12 (stdlib only for bridge tests)
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -137,7 +137,7 @@ jobs:
         run: node scripts/write_workflow_summary.mjs --kind stage3 --test-log /tmp/stage3_tests.log
 
       - name: Upload Stage 3 CI verification artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: stage3-gates-verification-${{ github.run_id }}
           path: cdc-chaos-repo/runs/ci/stage3_ci_receipt.json

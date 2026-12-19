@@ -126,6 +126,15 @@ function fmtSigned(v: number | null | undefined, digits = 2, suffix = ''): strin
   return `${v > 0 ? '+' : ''}${v.toFixed(digits)}${suffix}`;
 }
 
+function daysUntilIso(targetIso: string): number {
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const parts = targetIso.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) return 0;
+  const targetUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+  return Math.round((targetUtc - todayUtc) / 86_400_000);
+}
+
 export function FrozenL5DeskPanel({report}: Props) {
   if (!report?.immutable_live_ledger) return null;
 
@@ -134,6 +143,25 @@ export function FrozenL5DeskPanel({report}: Props) {
   const riskAssets = report.risk_sizing_backtest_oos?.assets ?? [];
   const events = report.event_window_regimes ?? [];
   const gate = report.paid_data_gate;
+
+  const totalFrozen = ledger.counts.prediction_ledger;
+  const maturedCount = ledger.counts.matured_verified;
+  const maturedPct = totalFrozen > 0 ? Math.round((maturedCount / totalFrozen) * 100) : 0;
+
+  const cohorts = Array.from(
+    ledger.predictions.reduce((acc, rec) => {
+      const key = `${rec.target_date}__${rec.horizon}`;
+      const existing = acc.get(key) ?? {
+        key,
+        targetDate: rec.target_date,
+        horizon: rec.horizon,
+        items: [] as Array<{rec: FrozenPredictionRow; ver?: FrozenVerificationRow}>,
+      };
+      existing.items.push({rec, ver: verMap.get(rec.record_id)});
+      acc.set(key, existing);
+      return acc;
+    }, new Map<string, {key: string; targetDate: string; horizon: string; items: Array<{rec: FrozenPredictionRow; ver?: FrozenVerificationRow}>}>()).values(),
+  ).sort((a, b) => a.targetDate.localeCompare(b.targetDate) || a.horizon.localeCompare(b.horizon));
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-5">
@@ -180,6 +208,109 @@ export function FrozenL5DeskPanel({report}: Props) {
           </div>
         </div>
       </div>
+
+      {/* Visual Maturation Countdown */}
+      {cohorts.length > 0 && (
+        <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-4 space-y-3">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="text-xs font-bold text-slate-900">
+              العدّ التنازلي لاستحقاق التنبؤات المجمّدة ({maturedCount}/{totalFrozen})
+            </div>
+            <div dir="ltr" className="font-mono text-[11px] font-semibold text-slate-600 tabular-nums">
+              {maturedPct}% MATURED
+            </div>
+          </div>
+          <div
+            role="progressbar"
+            aria-valuenow={maturedPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-2 w-full overflow-hidden rounded-full bg-slate-200"
+          >
+            <div
+              className="h-full rounded-full bg-emerald-600 transition-all duration-300"
+              style={{width: `${maturedPct}%`}}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {cohorts.map((cohort) => {
+              const done = cohort.items.filter((i) => i.ver?.status === 'MATURED_VERIFIED').length;
+              const total = cohort.items.length;
+              const daysLeft = daysUntilIso(cohort.targetDate);
+              const allDone = done === total;
+              const cohortPct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+              let countdownText = '';
+              let statusTone = 'text-slate-600';
+              if (allDone) {
+                countdownText = 'مكتمل التحقق';
+                statusTone = 'text-emerald-700';
+              } else if (daysLeft <= 0) {
+                countdownText = 'استحق التاريخ · بانتظار الإغلاق';
+                statusTone = 'text-amber-800';
+              } else if (daysLeft === 1) {
+                countdownText = 'متبقٍ يوم واحد';
+                statusTone = 'text-blue-900';
+              } else if (daysLeft === 2) {
+                countdownText = 'متبقٍ يومان';
+                statusTone = 'text-blue-900';
+              } else {
+                countdownText = `متبقٍ ${daysLeft} يوماً`;
+                statusTone = 'text-slate-700';
+              }
+
+              return (
+                <div
+                  key={cohort.key}
+                  className="rounded-lg border border-slate-200 bg-white p-3 text-xs space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span dir="ltr" className="font-mono font-bold text-slate-900">
+                        {cohort.targetDate}
+                      </span>
+                      <span dir="ltr" className="font-mono text-[10px] font-semibold text-slate-500">
+                        ({cohort.horizon})
+                      </span>
+                    </div>
+                    <span dir="ltr" className="font-mono text-[11px] font-bold tabular-nums text-slate-900">
+                      {done}/{total}
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className={`h-full rounded-full ${allDone ? 'bg-emerald-600' : daysLeft <= 0 ? 'bg-amber-500' : 'bg-blue-700'}`}
+                      style={{width: `${allDone ? 100 : cohortPct}%`}}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`text-[11px] font-medium ${statusTone}`}>{countdownText}</span>
+                    <div className="flex items-center gap-1" aria-label="حالة الأصول">
+                      {cohort.items.map(({rec, ver}) => {
+                        const verified = ver?.status === 'MATURED_VERIFIED';
+                        const label = `${ASSET_LABEL[rec.asset_id] ?? rec.asset_id}: ${verified ? 'متحقق' : daysLeft <= 0 ? 'بانتظار الإغلاق' : 'مجدول'}`;
+                        return (
+                          <span
+                            key={rec.record_id}
+                            title={label}
+                            className={`h-2.5 w-2.5 rounded-full ${
+                              verified
+                                ? 'bg-emerald-500'
+                                : daysLeft <= 0
+                                  ? 'bg-amber-400'
+                                  : 'bg-slate-300'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Frozen Live Predictions Table */}
       <div className="space-y-2">
