@@ -84,16 +84,19 @@ def append_ledger_rows(path: Path, new_rows: list[dict]) -> None:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def realized_price_on_or_after(daily: dict[str, float], target_iso: str, max_days: int = 7) -> tuple[str | None, float | None]:
+def realized_price_on_or_after(daily: list[tuple[datetime.date, float]] | dict[str, float], target_iso: str, max_days: int = 7) -> tuple[str | None, float | None]:
     """Finds the first real closing price on or after target_date within max_days (strictly no interpolation)."""
     try:
         t_dt = datetime.date.fromisoformat(target_iso)
     except ValueError:
         return None, None
+    lookup: dict[str, float] = (
+        daily if isinstance(daily, dict) else {d.isoformat(): float(v) for d, v in daily if v is not None}
+    )
     for d in range(0, max_days + 1):
         cand = (t_dt + datetime.timedelta(days=d)).isoformat()
-        if cand in daily:
-            return cand, float(daily[cand])
+        if cand in lookup:
+            return cand, float(lookup[cand])
     return None, None
 
 
@@ -290,7 +293,9 @@ def run_frozen_desk() -> dict:
     # ------------------------------------------------------------------
     # 2) Volatility-Targeted Risk Sizing Backtest (2012-2026 Causal OOS)
     # ------------------------------------------------------------------
-    fridays = esa.build_weekly_fridays(datetime.date(2008, 7, 4), datetime.date(2026, 12, 11))
+    latest_dt = max((d if isinstance(d, datetime.date) else datetime.date.fromisoformat(str(d)) for d, _ in s_gspc), default=datetime.date(2026, 12, 11))
+    end_friday = latest_dt - datetime.timedelta(days=(latest_dt.weekday() - 4) % 7)
+    fridays = esa.build_weekly_fridays(datetime.date(2008, 7, 4), end_friday)
     n = len(fridays)
 
     def wk(daily: dict[str, float], lb: int = 10) -> list[float | None]:

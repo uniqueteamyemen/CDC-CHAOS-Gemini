@@ -805,7 +805,9 @@ def run_ablation() -> dict:
     gprd_daily, _, _, _ = esa.parse_gpr_daily_csv()
     tpu_daily, _, _ = esa.parse_tpu_xlsx()
 
-    fridays = esa.build_weekly_fridays(datetime.date(2008, 7, 4), datetime.date(2026, 12, 11))
+    latest_dt = max((d if isinstance(d, datetime.date) else datetime.date.fromisoformat(str(d)) for d, _ in s_gspc), default=datetime.date(2026, 12, 11))
+    end_friday = latest_dt - datetime.timedelta(days=(latest_dt.weekday() - 4) % 7)
+    fridays = esa.build_weekly_fridays(datetime.date(2008, 7, 4), end_friday)
     n = len(fridays)
     dates = [f.isoformat() for f in fridays]
 

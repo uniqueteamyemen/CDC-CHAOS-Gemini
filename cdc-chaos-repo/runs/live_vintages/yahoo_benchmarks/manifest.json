@@ -1,50 +1,71 @@
 {
-  "fetched_at": "2026-12-18T18:51:08Z",
+  "fetched_at": "2026-12-19T00:44:28Z",
+  "refreshed_live": 0,
+  "preserved_last_good": 9,
+  "failed_no_archive": [],
   "series": {
     "ovx": {
       "symbol": "^OVX",
       "bytes": 507186,
-      "sha256": "d85b00852368b82faeb9db88a31c0b8ae2e1acbf4c22223db23313c821ff7fe6"
+      "sha256": "d85b00852368b82faeb9db88a31c0b8ae2e1acbf4c22223db23313c821ff7fe6",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "gvz": {
       "symbol": "^GVZ",
       "bytes": 485498,
-      "sha256": "2572f859e571b2b3b7d64928c20d731c1b84b2003fd0bf81d3c52deba6a3693e"
+      "sha256": "2572f859e571b2b3b7d64928c20d731c1b84b2003fd0bf81d3c52deba6a3693e",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "dxy": {
       "symbol": "DX-Y.NYB",
       "bytes": 748292,
-      "sha256": "f8ddae656d0c2f1e72930ceb3ee39aedd6ee03c4bde9053bb0d289df8e28ca6f"
+      "sha256": "f8ddae656d0c2f1e72930ceb3ee39aedd6ee03c4bde9053bb0d289df8e28ca6f",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "tnx": {
       "symbol": "^TNX",
       "bytes": 708708,
-      "sha256": "17854009c60cec67d1ae9821e5de1afac7d0d92ab6af783c7df4dce56fef3ab1"
+      "sha256": "17854009c60cec67d1ae9821e5de1afac7d0d92ab6af783c7df4dce56fef3ab1",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "bzf": {
       "symbol": "BZ=F",
       "bytes": 508245,
-      "sha256": "43fb55c545561e588cb949c8a528e65acf10f4cf8bbb13e99072f600ecb7c4e4"
+      "sha256": "43fb55c545561e588cb949c8a528e65acf10f4cf8bbb13e99072f600ecb7c4e4",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "zwf": {
       "symbol": "ZW=F",
       "bytes": 325236,
-      "sha256": "a72c4ba3fad32a4b40c91388ae0f07e0d581bc40b5193983dd93c4d4ea70b4f6"
+      "sha256": "a72c4ba3fad32a4b40c91388ae0f07e0d581bc40b5193983dd93c4d4ea70b4f6",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "tlt": {
       "symbol": "TLT",
       "bytes": 665163,
-      "sha256": "64eb32e1ac7344739c205244190fa28db8b44e886ad1881ef086906ff91c9a57"
+      "sha256": "64eb32e1ac7344739c205244190fa28db8b44e886ad1881ef086906ff91c9a57",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "hyg": {
       "symbol": "HYG",
       "bytes": 524975,
-      "sha256": "eff7c489cf8d3ff40caed2ca1c12e19a8c0c68b9cad05328739b442a37e75dc1"
+      "sha256": "eff7c489cf8d3ff40caed2ca1c12e19a8c0c68b9cad05328739b442a37e75dc1",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "xle": {
       "symbol": "XLE",
       "bytes": 732447,
-      "sha256": "85705f668618552a6b3b43574ed57514e8469e1ca48be56734c8c03e32b0dd47"
+      "sha256": "85705f668618552a6b3b43574ed57514e8469e1ca48be56734c8c03e32b0dd47",
+      "status": "PRESERVED_LAST_GOOD",
+      "last_error": "HTTP Error 429: Too Many Requests"
     }
   }
 }

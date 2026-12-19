@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-frozen-l5-desk-v1",
-  "generated_at": "2026-12-19T00:20:51Z",
+  "generated_at": "2026-12-19T00:45:42Z",
   "is_imputed": false,
   "production_policy": {
     "active_model_layer": "L5_SELECTIVE",
@@ -17,8 +17,8 @@
     "counts": {
       "prediction_ledger": 18,
       "verification_ledger": 18,
-      "matured_verified": 0,
-      "awaiting_maturation": 18
+      "matured_verified": 3,
+      "awaiting_maturation": 15
     },
     "parity_ok": true,
     "predictions": [
@@ -660,16 +660,16 @@
         "horizon": "1w",
         "as_of_date": "2026-12-11",
         "target_date": "2026-12-18",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-18",
         "spot_price": 84.77,
         "projected_price": 83.95,
-        "actual_price": null,
+        "actual_price": 88.16,
         "predicted_pct": -0.97,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": 4.0,
+        "abs_err_pct": 4.97,
+        "in_band": true,
+        "dir_correct": false
       },
       {
         "record_id": "L5F:brent_bzf:2w:2026-12-11",
@@ -711,16 +711,16 @@
         "horizon": "1w",
         "as_of_date": "2026-12-11",
         "target_date": "2026-12-18",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-18",
         "spot_price": 3743.7,
         "projected_price": 3748.4,
-        "actual_price": null,
+        "actual_price": 3675.9,
         "predicted_pct": 0.13,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": -1.81,
+        "abs_err_pct": 1.94,
+        "in_band": true,
+        "dir_correct": false
       },
       {
         "record_id": "L5F:gold:2w:2026-12-11",
@@ -762,16 +762,16 @@
         "horizon": "1w",
         "as_of_date": "2026-12-11",
         "target_date": "2026-12-18",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-18",
         "spot_price": 534.75,
         "projected_price": 539.0,
-        "actual_price": null,
+        "actual_price": 554.0,
         "predicted_pct": 0.8,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": 3.6,
+        "abs_err_pct": 2.8,
+        "in_band": true,
+        "dir_correct": true
       },
       {
         "record_id": "L5F:wheat:2w:2026-12-11",

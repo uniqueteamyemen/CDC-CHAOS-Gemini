@@ -18,6 +18,11 @@ on:
           - federal_register
           - gdelt
           - nasa_power
+      run_ablation:
+        description: 'Force weekly controlled L0..L6 ablation rerun (runs automatically every Friday UTC)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -149,7 +154,7 @@ jobs:
     needs: [select-platforms, ingest-isolated]
     if: ${{ always() && needs.select-platforms.outputs.has_platforms == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -189,6 +194,32 @@ jobs:
           python3 src/engines/break_anomaly_engine.py
           python3 src/engines/run_break_to_forecast.py
           python3 src/engines/score_forward_predictions.py
+
+      - name: Refresh free Yahoo benchmarks & public external specialists (non-destructive)
+        continue-on-error: true
+        run: |
+          python3 cdc-chaos-repo/src/live_ingestion/refresh_l5_sources.py
+
+      - name: Install xlsx parser and convert specialist .xls/.xlsx files to UTF-8 CSV
+        continue-on-error: true
+        run: |
+          npm ci --no-audit --no-fund --omit=dev
+          node cdc-chaos-repo/scripts/convert_xls_to_csv.mjs
+
+      - name: Run external specialists adapter, weekly L5 ablation (Fri UTC), and daily frozen L5 desk
+        working-directory: cdc-chaos-repo
+        env:
+          INPUT_RUN_ABLATION: ${{ inputs.run_ablation }}
+        run: |
+          python3 src/engines/external_specialists_adapter.py
+          DAY_UTC="$(date -u +%u)"
+          if [ "${DAY_UTC}" = "5" ] || [ "${INPUT_RUN_ABLATION}" = "true" ]; then
+            echo "Running weekly controlled L0..L6 ablation (DAY_UTC=${DAY_UTC}, INPUT_RUN_ABLATION=${INPUT_RUN_ABLATION})"
+            python3 src/engines/run_controlled_ablation.py
+          else
+            echo "Skipping heavy L0..L6 ablation rerun today (DAY_UTC=${DAY_UTC}; runs automatically Fridays UTC)."
+          fi
+          python3 src/engines/run_frozen_l5_desk.py
 
       - name: Persist daily vintages, forecasts, and D3 scorecard on main ([skip ci])
         if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}

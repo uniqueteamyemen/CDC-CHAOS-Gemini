@@ -130,7 +130,7 @@ test('frozen_l5_desk_report enforces LAG0_ONLY_L6_EXCLUDED immutable ledger pari
   const led = rep.immutable_live_ledger;
   assert.equal(led.parity_ok, true);
   assert.equal(led.counts.prediction_ledger, led.counts.verification_ledger);
-  assert.equal(led.counts.prediction_ledger, 18);
+  assert.ok(led.counts.prediction_ledger >= 18);
   assert.equal(
     led.counts.matured_verified + led.counts.awaiting_maturation,
     led.counts.verification_ledger,
@@ -156,5 +156,35 @@ test('frozen_l5_desk_report enforces LAG0_ONLY_L6_EXCLUDED immutable ledger pari
   for (const h of rep.paid_data_gate.subscription_hurdles) {
     assert.equal(h.fabricated_data, false);
   }
+});
+
+test('L5 automation workflows and live free-source manifests stay valid and non-destructive', () => {
+  const repoRoot = path.resolve(__dirname, '..');
+  const cronPaths = [
+    path.resolve(repoRoot, '../.github/workflows/live-ingestion-cron.yml'),
+    path.join(repoRoot, '.github/workflows/live-ingestion-cron.yml'),
+  ];
+  for (const wfPath of cronPaths) {
+    const text = fs.readFileSync(wfPath, 'utf8');
+    assert.match(text, /refresh_l5_sources\.py/);
+    assert.match(text, /convert_xls_to_csv\.mjs/);
+    assert.match(text, /external_specialists_adapter\.py/);
+    assert.match(text, /run_controlled_ablation\.py/);
+    assert.match(text, /run_frozen_l5_desk\.py/);
+    assert.match(text, /run_ablation:/);
+    assert.equal(/required:\s*true\s*\n\s+type:\s*boolean/.test(text), false);
+  }
+
+  const yahooManifest = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, 'runs/live_vintages/yahoo_benchmarks/manifest.json'), 'utf8'),
+  );
+  assert.equal(Object.keys(yahooManifest.series).length, 9);
+  assert.deepEqual(yahooManifest.failed_no_archive ?? [], []);
+
+  const specManifest = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, 'runs/live_vintages/external_specialists/manifest.json'), 'utf8'),
+  );
+  assert.equal(Object.keys(specManifest.files).length, 8);
+  assert.deepEqual(specManifest.failed_no_archive ?? [], []);
 });
 

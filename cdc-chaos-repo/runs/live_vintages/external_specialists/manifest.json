@@ -1,0 +1,66 @@
+{
+  "fetched_at": "2026-12-19T00:44:29Z",
+  "refreshed_live": 6,
+  "preserved_last_good": 2,
+  "failed_no_archive": [],
+  "files": {
+    "usmpd.xlsx": {
+      "url": "https://www.frbsf.org/wp-content/uploads/USMPD.xlsx",
+      "kind": "xlsx",
+      "status": "REFRESHED_LIVE",
+      "bytes": 200339,
+      "sha256": "5feac163a18b67d403b65007df31ee17d4e99c5d05d823f828908bb74b265bae"
+    },
+    "usmpd_fomc_timeseries.csv": {
+      "url": "https://www.frbsf.org/wp-content/uploads/usmpd-chart2-time-series.csv",
+      "kind": "csv",
+      "status": "REFRESHED_LIVE",
+      "bytes": 1906,
+      "sha256": "54b418feb4d07f4e1a805dd8d4f8da52f0115bd3e2a8c541c94728ad02500162"
+    },
+    "epu_daily.csv": {
+      "url": "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv",
+      "kind": "csv",
+      "status": "REFRESHED_LIVE",
+      "bytes": 251511,
+      "sha256": "04ace4b48a899f4b6e1818e5f895d3421439b9c96b3bc02bddc00411d984a2da"
+    },
+    "gepu_monthly.csv": {
+      "url": "https://www.policyuncertainty.com/media/Global_Policy_Uncertainty_Data.csv",
+      "kind": "csv",
+      "status": "PRESERVED_LAST_GOOD",
+      "bytes": 7132,
+      "sha256": "60ff52616a0cacc20ae67ba9f9113314b163bfa1b2359bd745289425c4c61b85",
+      "last_error": "HTML_ERROR_PAGE"
+    },
+    "tpu_latest.xlsx": {
+      "url": "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx",
+      "kind": "xlsx",
+      "status": "REFRESHED_LIVE",
+      "bytes": 300200,
+      "sha256": "8be8113be12d97d9d5c672980d0fc73d2f27ec9f6f047ebbc2cb35ead5809098"
+    },
+    "gscpi_data.xlsx": {
+      "url": "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx",
+      "kind": "xlsx",
+      "status": "PRESERVED_LAST_GOOD",
+      "bytes": 278528,
+      "sha256": "53a54e8a69857a2d2e9e1043eca9d49541dea92216635c61c8113613323736bf",
+      "last_error": "BAD_XLSX_MAGIC"
+    },
+    "gpr_daily_recent.xls": {
+      "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls",
+      "kind": "xls",
+      "status": "REFRESHED_LIVE",
+      "bytes": 3284992,
+      "sha256": "9574a845c0aa434bc35b30a8e7d6142feebced84de3aa9da0a10cb9cb43dd223"
+    },
+    "gpr_monthly.xls": {
+      "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls",
+      "kind": "xls",
+      "status": "REFRESHED_LIVE",
+      "bytes": 2720256,
+      "sha256": "78b4329f756fc51aed4f06371e78212aa27e05b5ed2ed4751d1a80eed1bf9c7d"
+    }
+  }
+}
