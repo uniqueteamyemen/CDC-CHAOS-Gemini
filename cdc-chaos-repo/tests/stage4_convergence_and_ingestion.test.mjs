@@ -801,7 +801,7 @@ test('merge_registry_artifacts.py updates only verified LAST_GOOD artifact platf
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdc-chaos-merge-'));
   try {
     const pyScript = `
-import json, shutil, sys
+import datetime, json, shutil, sys
 from pathlib import Path
 repo_root = Path(${JSON.stringify(REPO_ROOT)})
 sys.path.insert(0, str(repo_root / "src" / "live_ingestion"))
@@ -812,21 +812,27 @@ fake_repo = tmp / "repo"
 (fake_repo / "runs" / "live_vintages").mkdir(parents=True, exist_ok=True)
 orig_reg = json.loads((repo_root / "runs" / "live_vintages" / "platform_registry.json").read_text(encoding="utf-8"))
 orig_wb_ingested = orig_reg["platforms"]["wb_pink_sheet"]["ingested_at"]
+orig_noaa_ingested = orig_reg["platforms"]["noaa_cpc"]["ingested_at"]
+base_dt = datetime.datetime.fromisoformat(orig_noaa_ingested.replace("Z", "+00:00"))
+future_dt = base_dt + datetime.timedelta(days=1)
+future_date = future_dt.strftime("%Y-%m-%d")
+future_ts = future_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+future_vintage = f"VINTAGE-NOAA-{future_date}-dddddddd"
 (fake_repo / "runs" / "live_vintages" / "platform_registry.json").write_text(json.dumps(orig_reg, indent=2), encoding="utf-8")
 
 art_root = tmp / "artifacts" / "live-vintage-noaa_cpc-777"
 snap_src = next((repo_root / "runs" / "live_vintages" / "noaa_cpc").iterdir())
-snap_dst = art_root / "noaa_cpc" / "2026-12-17__deadbeef"
+snap_dst = art_root / "noaa_cpc" / f"{future_date}__deadbeef"
 shutil.copytree(snap_src, snap_dst)
 snap_meta = json.loads((snap_dst / "snapshot.json").read_text(encoding="utf-8"))
 snap_meta["raw_sha256"] = "d" * 64
-snap_meta["vintage_id"] = "VINTAGE-NOAA-2026-12-17-dddddddd"
-snap_meta["ingested_at"] = "2026-12-17T10:00:00Z"
+snap_meta["vintage_id"] = future_vintage
+snap_meta["ingested_at"] = future_ts
 (snap_dst / "snapshot.json").write_text(json.dumps(snap_meta, indent=2), encoding="utf-8")
 
 art_reg = json.loads(json.dumps(orig_reg))
-art_reg["platforms"]["noaa_cpc"]["vintage_id"] = "VINTAGE-NOAA-2026-12-17-dddddddd"
-art_reg["platforms"]["noaa_cpc"]["ingested_at"] = "2026-12-17T10:00:00Z"
+art_reg["platforms"]["noaa_cpc"]["vintage_id"] = future_vintage
+art_reg["platforms"]["noaa_cpc"]["ingested_at"] = future_ts
 art_reg["platforms"]["noaa_cpc"]["status"] = "LAST_GOOD"
 # Simulate stale local value on unrelated platform inside single-job artifact (must be ignored because dir not uploaded)
 art_reg["platforms"]["wb_pink_sheet"]["ingested_at"] = "2020-01-01T00:00:00Z"
@@ -837,9 +843,10 @@ merged = json.loads((fake_repo / "runs" / "live_vintages" / "platform_registry.j
 print(json.dumps({
     "res": res,
     "noaa_vintage": merged["platforms"]["noaa_cpc"]["vintage_id"],
+    "expected_vintage": future_vintage,
     "wb_ingested": merged["platforms"]["wb_pink_sheet"]["ingested_at"],
     "orig_wb_ingested": orig_wb_ingested,
-    "copied_snap_exists": (fake_repo / "runs" / "live_vintages" / "noaa_cpc" / "2026-12-17__deadbeef" / "snapshot.json").exists(),
+    "copied_snap_exists": (fake_repo / "runs" / "live_vintages" / "noaa_cpc" / f"{future_date}__deadbeef" / "snapshot.json").exists(),
 }))
 `;
     const stdout = execFileSync('python3', ['-c', pyScript], {
@@ -849,7 +856,7 @@ print(json.dumps({
     const lines = stdout.trim().split(/\r?\n/);
     const out = JSON.parse(lines[lines.length - 1]);
     assert.deepEqual(out.res.merged_platforms, ['noaa_cpc']);
-    assert.equal(out.noaa_vintage, 'VINTAGE-NOAA-2026-12-17-dddddddd');
+    assert.equal(out.noaa_vintage, out.expected_vintage);
     assert.equal(out.wb_ingested, out.orig_wb_ingested);
     assert.equal(out.copied_snap_exists, true);
   } finally {
