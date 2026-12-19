@@ -297,6 +297,7 @@ def build_tactical_drift_monitor() -> dict:
     horizon_order = {"1w": 1, "2w": 2, "4w": 4, "12w": 12, "L6": 26, "L9": 39}
     series_reports: list[dict] = []
     all_band_hits: list[bool] = []
+    all_legacy_band_hits: list[bool] = []
     all_dir_hits: list[bool] = []
     all_beat_base: list[bool] = []
     status_counts = {"STABLE": 0, "WATCH": 0, "DRIFT_ALERT": 0, "COLLECTING_SAMPLE": 0}
@@ -309,16 +310,30 @@ def build_tactical_drift_monitor() -> dict:
         errs = [float(r["abs_err_pct"]) for r in rows if r.get("abs_err_pct") is not None]
         dirs = [bool(r["direction_correct"]) for r in rows if r.get("direction_correct") is not None]
         bands = [bool(r["in_p10_p90"]) for r in rows if r.get("in_p10_p90") is not None]
+        legacy_bands = [
+            bool(r.get("legacy_in_p10_p90", r["in_p10_p90"]))
+            for r in rows
+            if r.get("legacy_in_p10_p90", r.get("in_p10_p90")) is not None
+        ]
+        modes_seen = sorted({str(r.get("band_mode")) for r in rows if r.get("band_mode")})
+        if not modes_seen:
+            active_band_mode = "D1_MONTHLY"
+        elif len(modes_seen) == 1:
+            active_band_mode = modes_seen[0]
+        else:
+            active_band_mode = "MIXED"
         beats = [bool(r["beat_baseline"]) for r in rows if r.get("beat_baseline") is not None]
         observed_actuals = [r for r in rows if r.get("actual_first_release_price") is not None]
         data_completeness_pct = (100.0 * len(observed_actuals) / len(rows)) if rows else None
 
         all_band_hits.extend(bands)
+        all_legacy_band_hits.extend(legacy_bands)
         all_dir_hits.extend(dirs)
         all_beat_base.extend(beats)
 
         dir_pct = 100.0 * sum(dirs) / len(dirs) if dirs else None
         band_pct = 100.0 * sum(bands) / len(bands) if bands else None
+        legacy_band_pct = 100.0 * sum(legacy_bands) / len(legacy_bands) if legacy_bands else None
         beat_pct = 100.0 * sum(beats) / len(beats) if beats else None
         band_gap = (band_pct - 80.0) if band_pct is not None else None
         mae_pct = mean(errs) if errs else None
@@ -412,7 +427,9 @@ def build_tactical_drift_monitor() -> dict:
                 "mae_trend_pct": round_opt(mae_trend_pct, 1),
                 "psi_direction": psi_direction,
                 "dir_hit_pct": round_opt(dir_pct, 1),
+                "active_band_mode": active_band_mode,
                 "band_cov_pct": round_opt(band_pct, 1),
+                "legacy_band_cov_pct": round_opt(legacy_band_pct, 1),
                 "band_cov_gap_vs_80_pct": round_opt(band_gap, 1),
                 "brier_band_cov": round_opt(brier_band_cov, 4),
                 "beat_baseline_pct": round_opt(beat_pct, 1),
@@ -425,6 +442,9 @@ def build_tactical_drift_monitor() -> dict:
         )
 
     overall_band = 100.0 * sum(all_band_hits) / len(all_band_hits) if all_band_hits else None
+    overall_legacy_band = (
+        100.0 * sum(all_legacy_band_hits) / len(all_legacy_band_hits) if all_legacy_band_hits else None
+    )
     overall_dir = 100.0 * sum(all_dir_hits) / len(all_dir_hits) if all_dir_hits else None
     overall_beat = 100.0 * sum(all_beat_base) / len(all_beat_base) if all_beat_base else None
     overall_data_completeness = (
@@ -441,6 +461,7 @@ def build_tactical_drift_monitor() -> dict:
         "overall_data_completeness_pct": round_opt(overall_data_completeness, 1),
         "overall_dir_hit_pct": round_opt(overall_dir, 1),
         "overall_band_cov_pct": round_opt(overall_band, 1),
+        "overall_legacy_band_cov_pct": round_opt(overall_legacy_band, 1),
         "overall_band_cov_gap_vs_80_pct": round_opt((overall_band - 80.0), 1) if overall_band is not None else None,
         "overall_beat_baseline_pct": round_opt(overall_beat, 1),
         "psi_thresholds": {
@@ -945,6 +966,7 @@ def build_conformal_calibration_summary() -> dict:
     assets = sf.get("assets", {}) if isinstance(sf.get("assets"), dict) else {}
     rows: list[dict] = []
     conformal_recommended_count = 0
+    conformal_promoted_count = 0
     for aid in ("gold", "brent", "hh_gas", "sp500"):
         a = assets.get(aid)
         if not isinstance(a, dict):
@@ -959,8 +981,11 @@ def build_conformal_calibration_summary() -> dict:
             if not isinstance(cc, dict):
                 continue
             mode = cc.get("recommended_band_mode", "LEGACY_STATIC_260W")
+            promoted = bool(cc.get("promoted_to_active", False))
             if mode == "CONFORMAL_ADAPTIVE":
                 conformal_recommended_count += 1
+            if promoted:
+                conformal_promoted_count += 1
             rows.append(
                 {
                     "asset_id": aid,
@@ -978,13 +1003,14 @@ def build_conformal_calibration_summary() -> dict:
                     "recent_26w_conformal_winkler_pct": cc.get("recent_26w_conformal_winkler_pct"),
                     "winkler_improved_full_oos": cc.get("winkler_improved_full_oos"),
                     "winkler_improved_recent_26w": cc.get("winkler_improved_recent_26w"),
-                    "live_legacy_p10_pct": lf.get("p10_pct"),
-                    "live_legacy_p90_pct": lf.get("p90_pct"),
+                    "live_legacy_p10_pct": lf.get("legacy_p10_pct", lf.get("p10_pct")),
+                    "live_legacy_p90_pct": lf.get("legacy_p90_pct", lf.get("p90_pct")),
                     "live_conformal_p10_pct": lf.get("conformal_p10_pct"),
                     "live_conformal_p90_pct": lf.get("conformal_p90_pct"),
                     "live_conformal_p10_price": lf.get("conformal_p10_price"),
                     "live_conformal_p90_price": lf.get("conformal_p90_price"),
                     "recommended_band_mode": mode,
+                    "promoted_to_active": promoted,
                 }
             )
     return {
@@ -993,6 +1019,7 @@ def build_conformal_calibration_summary() -> dict:
         "target_coverage_pct": 80.0,
         "total_asset_horizons": len(rows),
         "conformal_recommended_count": conformal_recommended_count,
+        "conformal_promoted_count": conformal_promoted_count,
         "rows": rows,
     }
 

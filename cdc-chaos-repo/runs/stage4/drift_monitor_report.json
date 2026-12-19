@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-drift-monitor-v1",
-  "generated_at": "2026-12-19T19:33:01Z",
+  "generated_at": "2026-12-19T20:21:51Z",
   "is_imputed": false,
   "advisory_only_on_frozen_weights": true,
   "l5_live_monitor": {
@@ -96,13 +96,14 @@
     ]
   },
   "tactical_drift_monitor": {
-    "ledgers_generated_at": "2026-12-19T19:33:01Z",
-    "short_horizon_generated_at": "2026-12-19T19:33:01Z",
+    "ledgers_generated_at": "2026-12-19T20:21:50Z",
+    "short_horizon_generated_at": "2026-12-19T20:21:50Z",
     "total_matured_rows": 64,
     "total_awaiting_rows": 20,
     "overall_data_completeness_pct": 100.0,
     "overall_dir_hit_pct": 56.2,
     "overall_band_cov_pct": 70.3,
+    "overall_legacy_band_cov_pct": 70.3,
     "overall_band_cov_gap_vs_80_pct": -9.7,
     "overall_beat_baseline_pct": 59.4,
     "psi_thresholds": {
@@ -113,9 +114,9 @@
       "min_reliable_n": 24
     },
     "status_counts": {
-      "STABLE": 3,
-      "WATCH": 1,
-      "DRIFT_ALERT": 2,
+      "STABLE": 2,
+      "WATCH": 3,
+      "DRIFT_ALERT": 1,
       "COLLECTING_SAMPLE": 0
     },
     "series": [
@@ -130,7 +131,9 @@
         "mae_trend_pct": -40.2,
         "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 25.0,
+        "active_band_mode": "D1_MONTHLY",
         "band_cov_pct": 100.0,
+        "legacy_band_cov_pct": 100.0,
         "band_cov_gap_vs_80_pct": 20.0,
         "brier_band_cov": 0.04,
         "beat_baseline_pct": 0.0,
@@ -165,7 +168,9 @@
         "mae_trend_pct": -61.0,
         "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 50.0,
+        "active_band_mode": "D1_MONTHLY",
         "band_cov_pct": 87.5,
+        "legacy_band_cov_pct": 87.5,
         "band_cov_gap_vs_80_pct": 7.5,
         "brier_band_cov": 0.115,
         "beat_baseline_pct": 87.5,
@@ -200,9 +205,11 @@
         "mae_trend_pct": -37.8,
         "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 16.7,
-        "band_cov_pct": 41.7,
-        "band_cov_gap_vs_80_pct": -38.3,
-        "brier_band_cov": 0.39,
+        "active_band_mode": "CONFORMAL_ADAPTIVE",
+        "band_cov_pct": 50.0,
+        "legacy_band_cov_pct": 41.7,
+        "band_cov_gap_vs_80_pct": -30.0,
+        "brier_band_cov": 0.34,
         "beat_baseline_pct": 75.0,
         "page_hinkley": {
           "n": 12,
@@ -225,7 +232,7 @@
           "horizon": "2w",
           "oos_skill": -0.00803,
           "dir_acc_pct": 55.1,
-          "p10_p90_coverage_pct": 78.3,
+          "p10_p90_coverage_pct": 80.3,
           "cw_nw_hac_t": 0.8706,
           "dm_nw_hac_t": -0.6299
         },
@@ -242,9 +249,11 @@
         "mae_trend_pct": -34.1,
         "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 83.3,
-        "band_cov_pct": 91.7,
-        "band_cov_gap_vs_80_pct": 11.7,
-        "brier_band_cov": 0.09,
+        "active_band_mode": "MIXED",
+        "band_cov_pct": 83.3,
+        "legacy_band_cov_pct": 91.7,
+        "band_cov_gap_vs_80_pct": 3.3,
+        "brier_band_cov": 0.14,
         "beat_baseline_pct": 33.3,
         "page_hinkley": {
           "n": 12,
@@ -267,7 +276,7 @@
           "horizon": "2w",
           "oos_skill": -0.00658,
           "dir_acc_pct": 52.2,
-          "p10_p90_coverage_pct": 76.2,
+          "p10_p90_coverage_pct": 76.6,
           "cw_nw_hac_t": 1.1199,
           "dm_nw_hac_t": -0.4724
         },
@@ -284,9 +293,11 @@
         "mae_trend_pct": -6.0,
         "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 83.3,
-        "band_cov_pct": 66.7,
-        "band_cov_gap_vs_80_pct": -13.3,
-        "brier_band_cov": 0.24,
+        "active_band_mode": "MIXED",
+        "band_cov_pct": 58.3,
+        "legacy_band_cov_pct": 66.7,
+        "band_cov_gap_vs_80_pct": -21.7,
+        "brier_band_cov": 0.29,
         "beat_baseline_pct": 83.3,
         "page_hinkley": {
           "n": 12,
@@ -304,7 +315,7 @@
           "reliable_sample": false,
           "bins": 3
         },
-        "drift_diagnosis": "IMPROVING_OR_STABLE",
+        "drift_diagnosis": "MODEL_CALIBRATION_WATCH",
         "rolling_26w_oos": {
           "horizon": "2w",
           "oos_skill": 0.0038,
@@ -313,7 +324,7 @@
           "cw_nw_hac_t": 2.4155,
           "dm_nw_hac_t": 0.2261
         },
-        "status": "STABLE"
+        "status": "WATCH"
       },
       {
         "series": "نفط برنت (Brent Crude)",
@@ -326,9 +337,11 @@
         "mae_trend_pct": -55.1,
         "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 66.7,
-        "band_cov_pct": 50.0,
-        "band_cov_gap_vs_80_pct": -30.0,
-        "brier_band_cov": 0.34,
+        "active_band_mode": "CONFORMAL_ADAPTIVE",
+        "band_cov_pct": 58.3,
+        "legacy_band_cov_pct": 50.0,
+        "band_cov_gap_vs_80_pct": -21.7,
+        "brier_band_cov": 0.29,
         "beat_baseline_pct": 66.7,
         "page_hinkley": {
           "n": 12,
@@ -346,25 +359,26 @@
           "reliable_sample": false,
           "bins": 3
         },
-        "drift_diagnosis": "MODEL_INTERVAL_TOO_NARROW",
+        "drift_diagnosis": "MODEL_CALIBRATION_WATCH",
         "rolling_26w_oos": {
           "horizon": "2w",
           "oos_skill": 0.00687,
           "dir_acc_pct": 55.4,
-          "p10_p90_coverage_pct": 78.3,
+          "p10_p90_coverage_pct": 79.5,
           "cw_nw_hac_t": 2.0916,
           "dm_nw_hac_t": 0.3023
         },
-        "status": "DRIFT_ALERT"
+        "status": "WATCH"
       }
     ]
   },
   "conformal_calibration_summary": {
-    "short_horizon_generated_at": "2026-12-19T19:33:01Z",
+    "short_horizon_generated_at": "2026-12-19T20:21:50Z",
     "method": "VOL_SCALED_SPLIT_CONFORMAL_104W_RMS12W",
     "target_coverage_pct": 80.0,
     "total_asset_horizons": 16,
     "conformal_recommended_count": 9,
+    "conformal_promoted_count": 9,
     "rows": [
       {
         "asset_id": "gold",
@@ -388,7 +402,8 @@
         "live_conformal_p90_pct": 6.58,
         "live_conformal_p10_price": 3476.93,
         "live_conformal_p90_price": 3919.83,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "gold",
@@ -412,7 +427,8 @@
         "live_conformal_p90_pct": 9.42,
         "live_conformal_p10_price": 3453.44,
         "live_conformal_p90_price": 4024.24,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "gold",
@@ -436,7 +452,8 @@
         "live_conformal_p90_pct": 15.46,
         "live_conformal_p10_price": 3350.09,
         "live_conformal_p90_price": 4246.46,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "gold",
@@ -460,7 +477,8 @@
         "live_conformal_p90_pct": 31.65,
         "live_conformal_p10_price": 3117.64,
         "live_conformal_p90_price": 4842.03,
-        "recommended_band_mode": "LEGACY_STATIC_260W"
+        "recommended_band_mode": "LEGACY_STATIC_260W",
+        "promoted_to_active": false
       },
       {
         "asset_id": "brent",
@@ -484,7 +502,8 @@
         "live_conformal_p90_pct": 10.97,
         "live_conformal_p10_price": 75.75,
         "live_conformal_p90_price": 93.0,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "brent",
@@ -508,7 +527,8 @@
         "live_conformal_p90_pct": 20.38,
         "live_conformal_p10_price": 71.23,
         "live_conformal_p90_price": 100.89,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "brent",
@@ -532,7 +552,8 @@
         "live_conformal_p90_pct": 31.97,
         "live_conformal_p10_price": 66.87,
         "live_conformal_p90_price": 110.6,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "brent",
@@ -556,7 +577,8 @@
         "live_conformal_p90_pct": 106.96,
         "live_conformal_p10_price": 61.52,
         "live_conformal_p90_price": 173.45,
-        "recommended_band_mode": "LEGACY_STATIC_260W"
+        "recommended_band_mode": "LEGACY_STATIC_260W",
+        "promoted_to_active": false
       },
       {
         "asset_id": "hh_gas",
@@ -580,7 +602,8 @@
         "live_conformal_p90_pct": 14.49,
         "live_conformal_p10_price": 2.87,
         "live_conformal_p90_price": 3.69,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "hh_gas",
@@ -604,7 +627,8 @@
         "live_conformal_p90_pct": 26.21,
         "live_conformal_p10_price": 2.73,
         "live_conformal_p90_price": 4.07,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "hh_gas",
@@ -628,7 +652,8 @@
         "live_conformal_p90_pct": 26.59,
         "live_conformal_p10_price": 2.58,
         "live_conformal_p90_price": 4.08,
-        "recommended_band_mode": "LEGACY_STATIC_260W"
+        "recommended_band_mode": "LEGACY_STATIC_260W",
+        "promoted_to_active": false
       },
       {
         "asset_id": "hh_gas",
@@ -652,7 +677,8 @@
         "live_conformal_p90_pct": 74.88,
         "live_conformal_p10_price": 2.42,
         "live_conformal_p90_price": 5.64,
-        "recommended_band_mode": "LEGACY_STATIC_260W"
+        "recommended_band_mode": "LEGACY_STATIC_260W",
+        "promoted_to_active": false
       },
       {
         "asset_id": "sp500",
@@ -676,7 +702,8 @@
         "live_conformal_p90_pct": 4.47,
         "live_conformal_p10_price": 6879.84,
         "live_conformal_p90_price": 7627.71,
-        "recommended_band_mode": "LEGACY_STATIC_260W"
+        "recommended_band_mode": "LEGACY_STATIC_260W",
+        "promoted_to_active": false
       },
       {
         "asset_id": "sp500",
@@ -700,7 +727,8 @@
         "live_conformal_p90_pct": 6.73,
         "live_conformal_p10_price": 6717.11,
         "live_conformal_p90_price": 7792.72,
-        "recommended_band_mode": "LEGACY_STATIC_260W"
+        "recommended_band_mode": "LEGACY_STATIC_260W",
+        "promoted_to_active": false
       },
       {
         "asset_id": "sp500",
@@ -724,7 +752,8 @@
         "live_conformal_p90_pct": 6.84,
         "live_conformal_p10_price": 6379.02,
         "live_conformal_p90_price": 7801.0,
-        "recommended_band_mode": "CONFORMAL_ADAPTIVE"
+        "recommended_band_mode": "CONFORMAL_ADAPTIVE",
+        "promoted_to_active": true
       },
       {
         "asset_id": "sp500",
@@ -748,7 +777,8 @@
         "live_conformal_p90_pct": 19.38,
         "live_conformal_p10_price": 6103.64,
         "live_conformal_p90_price": 8716.29,
-        "recommended_band_mode": "LEGACY_STATIC_260W"
+        "recommended_band_mode": "LEGACY_STATIC_260W",
+        "promoted_to_active": false
       }
     ]
   },

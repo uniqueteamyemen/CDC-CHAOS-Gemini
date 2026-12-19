@@ -29,7 +29,9 @@ interface TacticalSeriesDrift {
   mae_trend_pct: number | null;
   psi_direction?: string;
   dir_hit_pct: number | null;
+  active_band_mode?: string;
   band_cov_pct: number | null;
+  legacy_band_cov_pct?: number | null;
   band_cov_gap_vs_80_pct: number | null;
   brier_band_cov: number | null;
   beat_baseline_pct: number | null;
@@ -107,6 +109,7 @@ interface ConformalRow {
   live_conformal_p10_price: number | null;
   live_conformal_p90_price: number | null;
   recommended_band_mode: string;
+  promoted_to_active?: boolean;
 }
 
 export interface DriftMonitorReport {
@@ -132,6 +135,7 @@ export interface DriftMonitorReport {
     overall_data_completeness_pct?: number | null;
     overall_dir_hit_pct: number | null;
     overall_band_cov_pct: number | null;
+    overall_legacy_band_cov_pct?: number | null;
     overall_band_cov_gap_vs_80_pct: number | null;
     overall_beat_baseline_pct: number | null;
     psi_thresholds?: {
@@ -149,6 +153,7 @@ export interface DriftMonitorReport {
     target_coverage_pct: number;
     total_asset_horizons: number;
     conformal_recommended_count: number;
+    conformal_promoted_count?: number;
     rows: ConformalRow[];
   };
   l5_feature_advantage_audit?: {
@@ -280,7 +285,7 @@ export function DriftMonitorPanel({report}: Props) {
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            معايرة Conformal ({conf?.conformal_recommended_count ?? 0}/{conf?.total_asset_horizons ?? 0})
+            معايرة Conformal المُفعَّلة ({conf?.conformal_promoted_count ?? conf?.conformal_recommended_count ?? 0}/{conf?.total_asset_horizons ?? 0})
           </button>
           <button
             type="button"
@@ -425,7 +430,21 @@ export function DriftMonitorPanel({report}: Props) {
                       {row.dir_hit_pct !== null ? `${row.dir_hit_pct.toFixed(1)}%` : '—'}
                     </td>
                     <td dir="ltr" className="py-2.5 px-2 font-mono tabular-nums text-right text-slate-800">
-                      {row.band_cov_pct !== null ? `${row.band_cov_pct.toFixed(1)}%` : '—'}
+                      <div>{row.band_cov_pct !== null ? `${row.band_cov_pct.toFixed(1)}%` : '—'}</div>
+                      {row.legacy_band_cov_pct !== null &&
+                        row.legacy_band_cov_pct !== undefined &&
+                        row.band_cov_pct !== null &&
+                        Math.abs(row.legacy_band_cov_pct - row.band_cov_pct) >= 0.1 && (
+                          <div className="text-[10px] text-slate-400">
+                            قديم {row.legacy_band_cov_pct.toFixed(1)}%
+                          </div>
+                        )}
+                      {row.active_band_mode === 'CONFORMAL_ADAPTIVE' && (
+                        <div className="text-[10px] text-emerald-700">Conformal</div>
+                      )}
+                      {row.active_band_mode === 'MIXED' && (
+                        <div className="text-[10px] text-slate-500">Mixed</div>
+                      )}
                     </td>
                     <td
                       dir="ltr"
@@ -548,7 +567,7 @@ export function DriftMonitorPanel({report}: Props) {
                             useConf ? 'text-emerald-700' : 'text-slate-500'
                           }`}
                         >
-                          {r.recommended_band_mode}
+                          {useConf && r.promoted_to_active ? 'ACTIVE · CONFORMAL' : r.recommended_band_mode}
                         </span>
                       </td>
                     </tr>
@@ -558,12 +577,16 @@ export function DriftMonitorPanel({report}: Props) {
             </table>
           </div>
           <p className="text-[11px] leading-relaxed text-slate-500">
-            معايرة <span dir="ltr" className="font-mono">Volatility-Scaled Split-Conformal</span> سببية بالكامل (تُطبع
-            الأخطاء بالتقلب المتحقق لآخر 12 أسبوعاً على نافذة 104 أسابيع منتهية). تُعتمد التوصية{' '}
-            <span dir="ltr" className="font-mono">CONFORMAL_ADAPTIVE</span> فقط عند تحسن{' '}
-            <span dir="ltr" className="font-mono">Winkler Score</span> في آخر 26 أسبوعاً واقتراب التغطية من{' '}
-            <span dir="ltr" className="font-mono">80%</span>، بينما يُبقى الأفق <span dir="ltr" className="font-mono">12w</span>{' '}
-            على النطاق التقليدي لمنع تضخيم الذيل الأسي.
+            تم تفعيل معايرة <span dir="ltr" className="font-mono">Volatility-Scaled Split-Conformal</span> رسمياً
+            كنطاق أساسي في الحالات الـ{' '}
+            <span dir="ltr" className="font-mono">
+              {conf?.conformal_promoted_count ?? conf?.conformal_recommended_count ?? 0}/
+              {conf?.total_asset_horizons ?? 0}
+            </span>{' '}
+            المثبتة (تحسن <span dir="ltr" className="font-mono">Winkler Score</span> في آخر 26 أسبوعاً واقتراب التغطية
+            من <span dir="ltr" className="font-mono">80%</span>)، مع الاحتفاظ بعمود النطاق التقليدي للمقارنة والتدقيق؛
+            بينما يُبقى الأفق <span dir="ltr" className="font-mono">12w</span> والحالات غير المتفوقة على{' '}
+            <span dir="ltr" className="font-mono">LEGACY_STATIC_260W</span>.
           </p>
         </div>
       )}

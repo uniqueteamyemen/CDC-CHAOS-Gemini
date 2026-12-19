@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-three-ledgers-v2",
-  "generated_at": "2026-12-19T19:33:01Z",
+  "generated_at": "2026-12-19T20:21:50Z",
   "is_imputed": false,
   "revision_policy": "FIRST_RELEASE_SCORED_SEPARATE_REVISION_TRACKING",
   "parity_ok": true,
@@ -15,7 +15,7 @@
   "prediction_ledger": [
     {
       "prediction_id": "PRED:SH:brent:1w:2026-12-18->2026-12-25",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
@@ -32,7 +32,7 @@
     },
     {
       "prediction_id": "PRED:SH:brent:2w:2026-12-18->2027-01-01",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
@@ -49,7 +49,7 @@
     },
     {
       "prediction_id": "PRED:SH:brent:4w:2026-12-18->2027-01-15",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
@@ -66,7 +66,7 @@
     },
     {
       "prediction_id": "PRED:SH:brent:12w:2026-12-18->2027-03-12",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "نفط برنت (Brent Crude)",
@@ -287,7 +287,7 @@
     },
     {
       "prediction_id": "PRED:SH:hh_gas:1w:2026-12-18->2026-12-25",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
@@ -304,7 +304,7 @@
     },
     {
       "prediction_id": "PRED:SH:hh_gas:2w:2026-12-18->2027-01-01",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
@@ -321,7 +321,7 @@
     },
     {
       "prediction_id": "PRED:SH:hh_gas:4w:2026-12-18->2027-01-15",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
@@ -338,7 +338,7 @@
     },
     {
       "prediction_id": "PRED:SH:hh_gas:12w:2026-12-18->2027-03-12",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الغاز الطبيعي (Henry Hub)",
@@ -559,7 +559,7 @@
     },
     {
       "prediction_id": "PRED:SH:gold:1w:2026-12-18->2026-12-25",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
@@ -576,7 +576,7 @@
     },
     {
       "prediction_id": "PRED:SH:gold:2w:2026-12-18->2027-01-01",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
@@ -593,7 +593,7 @@
     },
     {
       "prediction_id": "PRED:SH:gold:4w:2026-12-18->2027-01-15",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
@@ -610,7 +610,7 @@
     },
     {
       "prediction_id": "PRED:SH:gold:12w:2026-12-18->2027-03-12",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "الذهب (Gold Futures)",
@@ -831,7 +831,7 @@
     },
     {
       "prediction_id": "PRED:SH:sp500:1w:2026-12-18->2026-12-25",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
@@ -848,7 +848,7 @@
     },
     {
       "prediction_id": "PRED:SH:sp500:2w:2026-12-18->2027-01-01",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
@@ -865,7 +865,7 @@
     },
     {
       "prediction_id": "PRED:SH:sp500:4w:2026-12-18->2027-01-15",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
@@ -882,7 +882,7 @@
     },
     {
       "prediction_id": "PRED:SH:sp500:12w:2026-12-18->2027-03-12",
-      "issued_at_t0": "2026-12-19T19:33:01Z",
+      "issued_at_t0": "2026-12-19T20:21:50Z",
       "engine_version": "cdc-chaos-short-tactical-v1.0",
       "prediction_type": "NUMERIC_AND_DIRECTION",
       "series": "مؤشر S&P 500",
@@ -1453,7 +1453,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1478,7 +1478,7 @@
       "revision_delta": -4.79,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1508,7 +1508,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1538,7 +1538,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1568,7 +1568,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1598,7 +1598,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1628,7 +1628,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1653,7 +1653,7 @@
       "revision_delta": -4.79,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1683,7 +1683,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1713,7 +1713,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1743,7 +1743,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1773,7 +1773,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1803,7 +1803,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1828,7 +1828,7 @@
       "revision_delta": 0.06,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1858,7 +1858,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1888,7 +1888,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1918,7 +1918,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1948,7 +1948,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -1978,7 +1978,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2003,7 +2003,7 @@
       "revision_delta": 0.06,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2033,7 +2033,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2063,7 +2063,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2093,7 +2093,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2123,7 +2123,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2153,7 +2153,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2178,7 +2178,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2208,7 +2208,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2238,7 +2238,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2268,7 +2268,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2298,7 +2298,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2328,7 +2328,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2353,7 +2353,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2383,7 +2383,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2413,7 +2413,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2443,7 +2443,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2473,7 +2473,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2503,7 +2503,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2528,7 +2528,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2558,7 +2558,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2588,7 +2588,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2618,7 +2618,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2648,7 +2648,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2678,7 +2678,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-18T22:00:00Z",
       "first_seen_at": "2026-12-19T17:31:06Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2703,7 +2703,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-11T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2733,7 +2733,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-04T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2763,7 +2763,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-27T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2793,7 +2793,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-20T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2823,7 +2823,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-11-13T22:00:00Z",
       "first_seen_at": "2026-12-16T16:17:12Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "cbfd45d5d5a4b798",
       "vintages_seen": [
         {
@@ -2853,7 +2853,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2873,7 +2873,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2893,7 +2893,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2913,7 +2913,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2933,7 +2933,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2953,7 +2953,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2973,7 +2973,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -2993,7 +2993,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3013,7 +3013,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3033,7 +3033,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3053,7 +3053,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3073,7 +3073,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3093,7 +3093,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3113,7 +3113,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3133,7 +3133,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3153,7 +3153,7 @@
       "revision_delta": 0.0,
       "published_at": "2026-12-02T20:08:47Z",
       "first_seen_at": "2026-12-16T15:22:10Z",
-      "last_checked_at": "2026-12-19T19:33:01Z",
+      "last_checked_at": "2026-12-19T20:21:50Z",
       "source_vintage_sha256": "d7a0549513bec7dc",
       "vintages_seen": [
         {
@@ -3178,6 +3178,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3193,6 +3195,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3208,6 +3212,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3223,6 +3229,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": null
     },
     {
@@ -3238,6 +3246,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3253,6 +3263,8 @@
       "direction_correct": false,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "رُصدت مراجعة لاحقة (-4.7900) — التقييم مجمّد على أول إصدار"
     },
     {
@@ -3267,7 +3279,9 @@
       "abs_err_pct": 13.22,
       "direction_correct": false,
       "beat_baseline": false,
-      "in_p10_p90": false,
+      "in_p10_p90": true,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3283,6 +3297,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3298,6 +3314,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3313,6 +3331,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3328,6 +3348,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3343,6 +3365,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "رُصدت مراجعة لاحقة (-4.7900) — التقييم مجمّد على أول إصدار"
     },
     {
@@ -3358,6 +3382,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3373,6 +3399,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3388,6 +3416,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3403,6 +3433,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3418,6 +3450,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3433,6 +3467,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3448,6 +3484,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": null
     },
     {
@@ -3463,6 +3501,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": null
     },
     {
@@ -3478,6 +3518,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3492,7 +3534,9 @@
       "abs_err_pct": 13.1,
       "direction_correct": false,
       "beat_baseline": false,
-      "in_p10_p90": true,
+      "in_p10_p90": false,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "رُصدت مراجعة لاحقة (+0.0600) — التقييم مجمّد على أول إصدار"
     },
     {
@@ -3508,6 +3552,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3523,6 +3569,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3538,6 +3586,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3553,6 +3603,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3568,6 +3620,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3583,6 +3637,8 @@
       "direction_correct": false,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "رُصدت مراجعة لاحقة (+0.0600) — التقييم مجمّد على أول إصدار"
     },
     {
@@ -3598,6 +3654,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3613,6 +3671,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3628,6 +3688,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3643,6 +3705,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3658,6 +3722,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3673,6 +3739,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3688,6 +3756,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3703,6 +3773,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": null
     },
     {
@@ -3718,6 +3790,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3733,6 +3807,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3747,7 +3823,9 @@
       "abs_err_pct": 7.98,
       "direction_correct": false,
       "beat_baseline": false,
-      "in_p10_p90": false,
+      "in_p10_p90": true,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3763,6 +3841,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3778,6 +3858,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3793,6 +3875,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3808,6 +3892,8 @@
       "direction_correct": false,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3823,6 +3909,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3838,6 +3926,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3853,6 +3943,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3868,6 +3960,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3883,6 +3977,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3898,6 +3994,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": null
     },
     {
@@ -3913,6 +4011,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": null
     },
     {
@@ -3928,6 +4028,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": null
     },
     {
@@ -3943,6 +4045,8 @@
       "direction_correct": null,
       "beat_baseline": null,
       "in_p10_p90": null,
+      "legacy_in_p10_p90": null,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": null
     },
     {
@@ -3958,6 +4062,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3973,6 +4079,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -3988,6 +4096,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4003,6 +4113,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4018,6 +4130,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4033,6 +4147,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "LEGACY_STATIC_260W",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4048,6 +4164,8 @@
       "direction_correct": true,
       "beat_baseline": false,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4063,6 +4181,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4078,6 +4198,8 @@
       "direction_correct": false,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4092,7 +4214,9 @@
       "abs_err_pct": 3.44,
       "direction_correct": true,
       "beat_baseline": true,
-      "in_p10_p90": true,
+      "in_p10_p90": false,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4108,6 +4232,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": false,
+      "legacy_in_p10_p90": false,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {
@@ -4123,6 +4249,8 @@
       "direction_correct": true,
       "beat_baseline": true,
       "in_p10_p90": true,
+      "legacy_in_p10_p90": true,
+      "band_mode": "CONFORMAL_ADAPTIVE",
       "revision_note": "قيمة أول إصدار محفوظة (لا مراجعة مرصودة حتى الآن)"
     },
     {

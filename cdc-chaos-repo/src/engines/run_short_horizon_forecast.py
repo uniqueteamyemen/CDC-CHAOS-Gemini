@@ -465,6 +465,40 @@ def _incremental_ridge_eval(
         dir_acc = 0.0
         base_dir = 0.0
 
+    recommended_band_mode = (
+        "CONFORMAL_ADAPTIVE"
+        if (
+            h_weeks <= 4
+            and wink_conf_26 < wink_raw_26
+            and abs(cov_conf * 100.0 - 80.0) <= abs(cov * 100.0 - 80.0) + 1.5
+        )
+        else "LEGACY_STATIC_260W"
+    )
+    promote_conformal = recommended_band_mode == "CONFORMAL_ADAPTIVE"
+
+    # Promote validated conformal bands to active primary fields while retaining legacy audit columns
+    for r in oos_rows:
+        r["legacy_p10_pct"] = r["p10_pct"]
+        r["legacy_p90_pct"] = r["p90_pct"]
+        r["legacy_in_p10_p90"] = r["in_p10_p90"]
+        r["band_mode"] = recommended_band_mode
+        if promote_conformal:
+            r["p10_pct"] = r["conformal_p10_pct"]
+            r["p90_pct"] = r["conformal_p90_pct"]
+            r["in_p10_p90"] = r["in_conformal_p10_p90"]
+
+    if latest_live is not None:
+        latest_live["legacy_p10_pct"] = latest_live["p10_pct"]
+        latest_live["legacy_p90_pct"] = latest_live["p90_pct"]
+        latest_live["legacy_p10_price"] = latest_live["p10_price"]
+        latest_live["legacy_p90_price"] = latest_live["p90_price"]
+        latest_live["band_mode"] = recommended_band_mode
+        if promote_conformal:
+            latest_live["p10_pct"] = latest_live["conformal_p10_pct"]
+            latest_live["p90_pct"] = latest_live["conformal_p90_pct"]
+            latest_live["p10_price"] = latest_live["conformal_p10_price"]
+            latest_live["p90_price"] = latest_live["conformal_p90_price"]
+
     # Last 26 matured weeks for instant Predicted vs Actual verification
     recent_26 = [
         {k: v for k, v in r.items() if not k.startswith("_")}
@@ -479,6 +513,7 @@ def _incremental_ridge_eval(
     base_rate = (break_hits + break_misses) / max(1, total_brk) if total_brk > 0 else 0.0
 
     status, status_ar = classify_horizon(oos_skill, medae_skill, cw_p, dm_p, dir_acc)
+    active_cov_pct = round((cov_conf if promote_conformal else cov) * 100.0, 1)
 
     return {
         "lead_weeks": h_weeks,
@@ -496,7 +531,9 @@ def _incremental_ridge_eval(
         "cw_p_value": round(cw_p, 5),
         "dm_nw_hac_t": round(dm_t, 4),
         "dm_p_value": round(dm_p, 5),
-        "p10_p90_coverage_pct": round(cov * 100.0, 1),
+        "active_band_mode": recommended_band_mode,
+        "p10_p90_coverage_pct": active_cov_pct,
+        "legacy_p10_p90_coverage_pct": round(cov * 100.0, 1),
         "conformal_calibration": {
             "method": "VOL_SCALED_SPLIT_CONFORMAL_104W_RMS12W",
             "target_coverage_pct": 80.0,
@@ -512,15 +549,8 @@ def _incremental_ridge_eval(
             "recent_26w_conformal_winkler_pct": round(wink_conf_26, 2),
             "winkler_improved_full_oos": bool(wink_conf_mean < wink_raw_mean),
             "winkler_improved_recent_26w": bool(wink_conf_26 < wink_raw_26),
-            "recommended_band_mode": (
-                "CONFORMAL_ADAPTIVE"
-                if (
-                    h_weeks <= 4
-                    and wink_conf_26 < wink_raw_26
-                    and abs(cov_conf * 100.0 - 80.0) <= abs(cov * 100.0 - 80.0) + 1.5
-                )
-                else "LEGACY_STATIC_260W"
-            ),
+            "recommended_band_mode": recommended_band_mode,
+            "promoted_to_active": promote_conformal,
         },
         "status": status,
         "status_ar": status_ar,
@@ -768,6 +798,8 @@ def build_three_linked_ledgers(
                 "direction_correct": None,
                 "beat_baseline": None,
                 "in_p10_p90": None,
+                "legacy_in_p10_p90": None,
+                "band_mode": lf.get("band_mode") or h_obj.get("active_band_mode") or "LEGACY_STATIC_260W",
                 "revision_note": None,
             })
 
@@ -817,6 +849,8 @@ def build_three_linked_ledgers(
                     "direction_correct": row["direction_correct"],
                     "beat_baseline": row["beat_baseline"],
                     "in_p10_p90": row["in_p10_p90"],
+                    "legacy_in_p10_p90": row.get("legacy_in_p10_p90", row["in_p10_p90"]),
+                    "band_mode": row.get("band_mode") or h_obj.get("active_band_mode") or "LEGACY_STATIC_260W",
                     "revision_note": (
                         f"رُصدت مراجعة لاحقة ({obs_entry['revision_delta']:+.4f}) — التقييم مجمّد على أول إصدار"
                         if obs_entry["revision_detected"]
