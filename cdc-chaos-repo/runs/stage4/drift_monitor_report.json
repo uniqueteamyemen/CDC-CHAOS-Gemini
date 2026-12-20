@@ -1,10 +1,10 @@
 {
   "schema_version": "cdc-chaos-drift-monitor-v1",
-  "generated_at": "2026-12-19T20:21:51Z",
+  "generated_at": "2026-12-20T12:29:24Z",
   "is_imputed": false,
   "advisory_only_on_frozen_weights": true,
   "l5_live_monitor": {
-    "as_of_generated_at": "2026-12-19T17:48:15Z",
+    "as_of_generated_at": "2026-12-20T12:29:24Z",
     "active_model_layer": "L5_SELECTIVE",
     "lag_policy": "LAG0_ONLY_L6_EXCLUDED",
     "n_total": 18,
@@ -13,7 +13,7 @@
     "next_maturation_date": "2026-12-18",
     "in_band_pct": 75.0,
     "dir_acc_pct": 50.0,
-    "mean_abs_err_pct": 3.57,
+    "mean_abs_err_pct": 2.92,
     "required_min_n_for_drift": 10,
     "drift_status": "INSUFFICIENT_LIVE_N",
     "page_hinkley": {
@@ -29,7 +29,7 @@
       "1w": {
         "total": 6,
         "matured": 4,
-        "mean_abs_err_pct": 3.57,
+        "mean_abs_err_pct": 2.92,
         "in_band_pct": 75.0,
         "dir_acc_pct": 50.0
       },
@@ -55,8 +55,8 @@
         "horizon": "1w",
         "target_date": "2026-12-18",
         "predicted_pct": -0.97,
-        "actual_pct": 6.19,
-        "abs_err_pct": 7.16,
+        "actual_pct": 3.57,
+        "abs_err_pct": 4.54,
         "in_band": true,
         "dir_correct": false
       },
@@ -96,8 +96,8 @@
     ]
   },
   "tactical_drift_monitor": {
-    "ledgers_generated_at": "2026-12-19T20:21:50Z",
-    "short_horizon_generated_at": "2026-12-19T20:21:50Z",
+    "ledgers_generated_at": "2026-12-20T12:29:23Z",
+    "short_horizon_generated_at": "2026-12-20T12:29:23Z",
     "total_matured_rows": 64,
     "total_awaiting_rows": 20,
     "overall_data_completeness_pct": 100.0,
@@ -125,7 +125,7 @@
         "n_matured": 8,
         "data_completeness_pct": 100.0,
         "missing_actual_count": 0,
-        "mean_abs_err_pct": 18.01,
+        "mean_abs_err_pct": 18.0,
         "mae_prior_half_pct": 22.54,
         "mae_recent_half_pct": 13.47,
         "mae_trend_pct": -40.2,
@@ -201,7 +201,7 @@
         "missing_actual_count": 0,
         "mean_abs_err_pct": 6.43,
         "mae_prior_half_pct": 7.93,
-        "mae_recent_half_pct": 4.94,
+        "mae_recent_half_pct": 4.93,
         "mae_trend_pct": -37.8,
         "psi_direction": "IMPROVING_ERR_LOWER",
         "dir_hit_pct": 16.7,
@@ -275,7 +275,7 @@
         "rolling_26w_oos": {
           "horizon": "2w",
           "oos_skill": -0.00658,
-          "dir_acc_pct": 52.2,
+          "dir_acc_pct": 52.1,
           "p10_p90_coverage_pct": 76.6,
           "cw_nw_hac_t": 1.1199,
           "dm_nw_hac_t": -0.4724
@@ -373,7 +373,7 @@
     ]
   },
   "conformal_calibration_summary": {
-    "short_horizon_generated_at": "2026-12-19T20:21:50Z",
+    "short_horizon_generated_at": "2026-12-20T12:29:23Z",
     "method": "VOL_SCALED_SPLIT_CONFORMAL_104W_RMS12W",
     "target_coverage_pct": 80.0,
     "total_asset_horizons": 16,
@@ -1091,7 +1091,7 @@
     "status": "COMPUTED",
     "frequency": "MONTHLY_NATIVE",
     "disaggregated_to_weekly": false,
-    "fred_vintage_dir": "2026-12-19__dae816cc",
+    "fred_vintage_dir": "2026-12-20__cbfa1fc7",
     "cpu_meta": {
       "status": "LIVE_PARSED",
       "source_name": "Gavriilidis, Känzig, Raghavan & Stock (2026) — Official CPU Dataset",

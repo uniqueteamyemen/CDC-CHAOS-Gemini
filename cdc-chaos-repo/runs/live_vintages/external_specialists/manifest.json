@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-19T18:52:36Z",
-  "refreshed_live": 8,
-  "preserved_last_good": 1,
+  "fetched_at": "2026-12-20T12:28:57Z",
+  "refreshed_live": 9,
+  "preserved_last_good": 0,
   "failed_no_archive": [],
   "files": {
     "usmpd.xlsx": {
@@ -22,16 +22,15 @@
       "url": "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv",
       "kind": "csv",
       "status": "REFRESHED_LIVE",
-      "bytes": 251529,
-      "sha256": "6abcff721fdad9cd4969ca1e7e4bc3783e7d75ae1efa065928eda802e6c9d8d3"
+      "bytes": 251547,
+      "sha256": "9bcadb0ddb1638df510311e1a587618e58c894c22c99a0ea457d52d409bc6c3f"
     },
     "gepu_monthly.csv": {
       "url": "https://www.policyuncertainty.com/media/Global_Policy_Uncertainty_Data.csv",
       "kind": "csv",
-      "status": "PRESERVED_LAST_GOOD",
+      "status": "REFRESHED_LIVE",
       "bytes": 7132,
-      "sha256": "60ff52616a0cacc20ae67ba9f9113314b163bfa1b2359bd745289425c4c61b85",
-      "last_error": "HTML_ERROR_PAGE"
+      "sha256": "60ff52616a0cacc20ae67ba9f9113314b163bfa1b2359bd745289425c4c61b85"
     },
     "tpu_latest.xlsx": {
       "url": "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx",
