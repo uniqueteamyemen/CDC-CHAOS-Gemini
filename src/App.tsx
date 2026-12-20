@@ -1,4 +1,8 @@
 import {lazy, Suspense, useCallback, useEffect, useState} from 'react';
+import {
+  ChangeProposalsDrawer,
+  type ShadowChangeProposals,
+} from './components/ChangeProposalsDrawer';
 import {ForecastVerificationDesk} from './components/ForecastVerificationDesk';
 import {OverviewStrip} from './components/OverviewStrip';
 import {TopBar} from './components/TopBar';
@@ -52,12 +56,27 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [proposals, setProposals] = useState<ShadowChangeProposals | null>(null);
+  const [proposalsOpen, setProposalsOpen] = useState(false);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
     setTimeout(() => {
       setToastMsg((prev) => (prev === msg ? null : prev));
     }, 2800);
+  }, []);
+
+  const loadProposals = useCallback(async () => {
+    try {
+      const res = await fetch('/api/proposals', {cache: 'no-store'});
+      if (!res.ok) return;
+      const data = (await res.json()) as {ok?: boolean; proposals?: ShadowChangeProposals | null};
+      if (data.ok && data.proposals) {
+        setProposals(data.proposals);
+      }
+    } catch {
+      // Non-fatal; header falls back cleanly
+    }
   }, []);
 
   const loadWorkspace = useCallback(async () => {
@@ -78,7 +97,8 @@ export default function App() {
 
   useEffect(() => {
     void loadWorkspace();
-  }, [loadWorkspace]);
+    void loadProposals();
+  }, [loadWorkspace, loadProposals]);
 
   const persistWorkspace = useCallback(
     async (next: WorkspaceState) => {
@@ -127,6 +147,13 @@ export default function App() {
         onExportAction={() =>
           showToast('بدأ تنزيل الحزمة الكاملة لمحلل البيانات (chaos_full_analyst_dossier_v2.zip).')
         }
+        alertLevel={proposals?.overall_alert_level ?? null}
+        alertCount={
+          proposals?.overall_alert_level === 'CRITICAL'
+            ? proposals.counts.critical
+            : proposals?.counts.warning ?? 0
+        }
+        onOpenAlerts={() => setProposalsOpen(true)}
       />
 
       {loading || !workspace ? (
@@ -242,6 +269,12 @@ export default function App() {
           </footer>
         </>
       )}
+
+      <ChangeProposalsDrawer
+        open={proposalsOpen}
+        proposals={proposals}
+        onClose={() => setProposalsOpen(false)}
+      />
 
       {toastMsg && (
         <div

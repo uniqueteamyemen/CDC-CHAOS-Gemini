@@ -4,6 +4,9 @@ interface TopBarProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
   onExportAction: () => void;
+  alertLevel?: 'CRITICAL' | 'WARNING' | 'OK' | null;
+  alertCount?: number;
+  onOpenAlerts?: () => void;
 }
 
 const NAV_ITEMS: Array<{id: ActiveTab; label: string}> = [
@@ -15,10 +18,17 @@ const NAV_ITEMS: Array<{id: ActiveTab; label: string}> = [
   {id: 'engines', label: 'المحركات والتصدير'},
 ];
 
-export function TopBar({activeTab, onSelectTab, onExportAction}: TopBarProps) {
+export function TopBar({
+  activeTab,
+  onSelectTab,
+  onExportAction,
+  alertLevel,
+  alertCount = 0,
+  onOpenAlerts,
+}: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-6 px-6 py-4">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-6 py-4">
         {/* Zone 1: Single-element brand wordmark */}
         <button
           type="button"
@@ -59,8 +69,50 @@ export function TopBar({activeTab, onSelectTab, onExportAction}: TopBarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single primary direct ZIP download CTA */}
-        <div className="flex items-center shrink-0">
+        {/* Zone 3: Blinking drift/proposal alert beacon + primary ZIP download CTA */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          {onOpenAlerts && (
+            <button
+              type="button"
+              onClick={onOpenAlerts}
+              aria-label={
+                alertLevel === 'CRITICAL'
+                  ? `تنبيه حرج: ${alertCount} مشكلات وتقارير حلول مقترحة`
+                  : alertLevel === 'WARNING'
+                    ? `ملاحظات مراقبة: ${alertCount}`
+                    : 'تقرير صحة النظام والتجارب الصامتة'
+              }
+              className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                alertLevel === 'CRITICAL'
+                  ? 'border-red-500 bg-red-50 text-red-800 hover:bg-red-100'
+                  : alertLevel === 'WARNING'
+                    ? 'border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                {alertLevel === 'CRITICAL' && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-90" />
+                )}
+                <span
+                  className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
+                    alertLevel === 'CRITICAL'
+                      ? 'bg-red-600 animate-pulse'
+                      : alertLevel === 'WARNING'
+                        ? 'bg-amber-500'
+                        : 'bg-emerald-500'
+                  }`}
+                />
+              </span>
+              <span>
+                {alertLevel === 'CRITICAL'
+                  ? `تنبيه (${alertCount})`
+                  : alertLevel === 'WARNING'
+                    ? `مراقبة (${alertCount})`
+                    : 'مستقر'}
+              </span>
+            </button>
+          )}
           <a
             href="/api/export/analyst-dossier.zip"
             download="chaos_full_analyst_dossier_v2.zip"

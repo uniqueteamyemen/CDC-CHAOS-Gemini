@@ -172,6 +172,7 @@ test('L5 automation workflows and live free-source manifests stay valid and non-
     assert.match(text, /run_controlled_ablation\.py/);
     assert.match(text, /run_frozen_l5_desk\.py/);
     assert.match(text, /run_drift_monitor\.py/);
+    assert.match(text, /run_shadow_change_proposals\.py/);
     assert.match(text, /run_ablation:/);
     assert.equal(/required:\s*true\s*\n\s+type:\s*boolean/.test(text), false);
   }
@@ -251,5 +252,27 @@ test('drift_monitor_report enforces zero-fabrication, advisory L5 audit, honest 
   for (const s of rep.tactical_drift_monitor.series) {
     assert.ok('active_band_mode' in s);
     assert.ok('legacy_band_cov_pct' in s);
+  }
+});
+
+test('shadow_change_proposals enforces zero-fabrication, non-mutating silent experiments, and ranked candidate leaderboards', () => {
+  const rep = readJson('shadow_change_proposals.json');
+  assert.equal(rep.is_imputed, false);
+  assert.equal(rep.schema_version, 'cdc-chaos-shadow-proposals-v1');
+  assert.equal(rep.auto_mutates_production, false);
+  assert.ok(['CRITICAL', 'WARNING', 'OK'].includes(rep.overall_alert_level));
+  assert.equal(
+    rep.counts.critical + rep.counts.warning,
+    rep.issues.filter((i) => i.severity === 'CRITICAL' || i.severity === 'WARNING').length,
+  );
+  assert.equal(rep.experiments_summary.length, 16);
+  for (const iss of rep.issues) {
+    if (iss.experiment) {
+      const cands = iss.experiment.ranked_candidates;
+      assert.equal(cands.length, 5);
+      for (let i = 0; i < cands.length; i++) {
+        assert.equal(cands[i].rank, i + 1);
+      }
+    }
   }
 });

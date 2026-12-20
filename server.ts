@@ -498,12 +498,53 @@ async function createServer() {
         controlledAblationReport: payload.controlledAblationReport,
         frozenL5DeskReport: payload.frozenL5DeskReport,
         driftMonitorReport: payload.driftMonitorReport,
+        shadowChangeProposals: payload.shadowChangeProposals,
         forwardPredictionsLog: payload.forwardPredictionsLog,
         liveDashboard: payload.layer1PhysicalBridges.liveDashboard,
         refreshJob: {...liveRefreshJob},
       });
     } catch {
       res.status(500).json({error: 'Failed to load forecast verification data.'});
+    }
+  });
+
+  app.get('/api/proposals', (_req, res) => {
+    try {
+      const payload = getUnifiedLiveState(__dirname);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        ok: true,
+        proposals: payload.shadowChangeProposals ?? null,
+      });
+    } catch {
+      res.status(500).json({ok: false, error: 'Failed to load shadow change proposals.'});
+    }
+  });
+
+  app.post('/api/proposals/refresh', async (_req, res) => {
+    try {
+      const dm = await runPythonStep(['src/engines/run_drift_monitor.py'], 90_000);
+      if (dm.exitCode !== 0) {
+        res.status(500).json({ok: false, error: dm.error || 'Failed to run run_drift_monitor.py'});
+        return;
+      }
+      const sp = await runPythonStep(['src/engines/run_shadow_change_proposals.py'], 120_000);
+      if (sp.exitCode !== 0) {
+        res.status(500).json({
+          ok: false,
+          error: sp.error || 'Failed to run run_shadow_change_proposals.py',
+        });
+        return;
+      }
+      const payload = getUnifiedLiveState(__dirname);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        ok: true,
+        refreshedAt: new Date().toISOString(),
+        proposals: payload.shadowChangeProposals ?? null,
+      });
+    } catch {
+      res.status(500).json({ok: false, error: 'Failed to refresh shadow change proposals.'});
     }
   });
 
@@ -565,6 +606,7 @@ async function createServer() {
         return;
       }
       await runPythonStep(['src/engines/run_drift_monitor.py'], 90_000);
+      await runPythonStep(['src/engines/run_shadow_change_proposals.py'], 120_000);
       const payload = getUnifiedLiveState(__dirname);
       res.setHeader('Cache-Control', 'no-store');
       res.json({

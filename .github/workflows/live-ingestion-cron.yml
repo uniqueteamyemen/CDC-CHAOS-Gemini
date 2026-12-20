@@ -222,6 +222,7 @@ jobs:
           python3 src/engines/run_short_horizon_forecast.py
           python3 src/engines/run_frozen_l5_desk.py
           python3 src/engines/run_drift_monitor.py
+          python3 src/engines/run_shadow_change_proposals.py
 
       - name: Persist daily vintages, forecasts, and D3 scorecard on main ([skip ci])
         if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}

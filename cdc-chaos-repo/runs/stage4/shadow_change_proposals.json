@@ -1,0 +1,1379 @@
+{
+  "schema_version": "cdc-chaos-shadow-proposals-v1",
+  "generated_at": "2026-12-20T23:40:24Z",
+  "is_imputed": false,
+  "auto_mutates_production": false,
+  "overall_alert_level": "CRITICAL",
+  "counts": {
+    "critical": 2,
+    "warning": 4,
+    "total_issues": 6,
+    "recommended_fixes": 1
+  },
+  "l5_live_readiness": {
+    "n_matured": 4,
+    "n_total": 18,
+    "required_min_n": 10,
+    "drift_status": "INSUFFICIENT_LIVE_N"
+  },
+  "issues": [
+    {
+      "issue_id": "ISSUE:TAC:gold:MODEL_INTERVAL_TOO_NARROW",
+      "severity": "CRITICAL",
+      "category": "CALIBRATION",
+      "series_label_ar": "الذهب (Gold Futures)",
+      "asset_id": "gold",
+      "horizon": "4w",
+      "title_ar": "إنذار نطاق الذهب (Gold Futures): تغطية P10–P90 منخفضة (50.0% مقابل هدف 80%)",
+      "metric_summary_ar": "اكتمال البيانات 100.0% (لا يوجد نقص بالمصدر)، لكن التغطية الحالية 50.0% (كانت 41.7% قبل Conformal) أقل من عتبة الإنذار 55%.",
+      "data_completeness_pct": 100.0,
+      "current_cov_pct": 50.0,
+      "legacy_cov_pct": 41.7,
+      "action_recommended": false,
+      "top_solution_title_ar": "معايرة أسّية غير متماثلة EWMA (نصف عمر 26 أسبوعاً)",
+      "top_solution_verdict": "SHADOW_WATCH",
+      "experiment": {
+        "horizon": "4w",
+        "lead_weeks": 4,
+        "active_band_mode": "CONFORMAL_ADAPTIVE",
+        "best_candidate_id": "CONFORMAL_EWMA_26W",
+        "best_gate_verdict": "SHADOW_WATCH",
+        "ranked_candidates": [
+          {
+            "candidate_id": "CONFORMAL_EWMA_26W",
+            "title_ar": "معايرة أسّية غير متماثلة EWMA (نصف عمر 26 أسبوعاً)",
+            "mechanism_ar": "يعطي وزناً أكبر للأسابيع الأحدث بشكل منفصل للذيل السفلي P10 والعلوي P90 لامتصاص الانحياز الاتجاهي.",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 76.7,
+              "low_miss": 127,
+              "high_miss": 139,
+              "low_miss_pct": 11.1,
+              "high_miss_pct": 12.2,
+              "skew_gap_pts": 1.1,
+              "winkler": 18.62,
+              "mean_width_pct": 12.76
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 57.7,
+              "low_miss": 8,
+              "high_miss": 3,
+              "low_miss_pct": 30.8,
+              "high_miss_pct": 11.5,
+              "skew_gap_pts": 19.2,
+              "winkler": 27.22,
+              "mean_width_pct": 16.19
+            },
+            "live_band": {
+              "p10_pct": -10.33,
+              "p90_pct": 14.0,
+              "p10_price": 3298.11,
+              "p90_price": 4192.93
+            },
+            "delta_winkler_26w": -1.98,
+            "delta_winkler_full_oos": 0.42,
+            "delta_skew_26w_pts": -7.7,
+            "composite_penalty": 3.575,
+            "gate_verdict": "SHADOW_WATCH",
+            "rationale_ar": "تحسّن جزئي في آخر 26 أسبوعاً (Winkler -1.98) مع هامش مراقبة على كامل التاريخ (+0.42).",
+            "rank": 1
+          },
+          {
+            "candidate_id": "CONFORMAL_52W_ADAPTIVE",
+            "title_ar": "تقليص نافذة Conformal إلى 52 أسبوعاً (تكيّف أسرع)",
+            "mechanism_ar": "يستخدم آخر 52 خطأ مُطبَّعاً بالتقلب بدل 104، ليستجيب بضعف السرعة لتبدّل أنظمة التقلب.",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 75.8,
+              "low_miss": 148,
+              "high_miss": 128,
+              "low_miss_pct": 13.0,
+              "high_miss_pct": 11.2,
+              "skew_gap_pts": 1.8,
+              "winkler": 19.17,
+              "mean_width_pct": 13.05
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 61.5,
+              "low_miss": 7,
+              "high_miss": 3,
+              "low_miss_pct": 26.9,
+              "high_miss_pct": 11.5,
+              "skew_gap_pts": 15.4,
+              "winkler": 26.42,
+              "mean_width_pct": 15.98
+            },
+            "live_band": {
+              "p10_pct": -10.34,
+              "p90_pct": 13.34,
+              "p10_price": 3297.77,
+              "p90_price": 4168.46
+            },
+            "delta_winkler_26w": -2.78,
+            "delta_winkler_full_oos": 0.97,
+            "delta_skew_26w_pts": -11.5,
+            "composite_penalty": 4.305,
+            "gate_verdict": "SHADOW_WATCH",
+            "rationale_ar": "تحسّن جزئي في آخر 26 أسبوعاً (Winkler -2.78) مع هامش مراقبة على كامل التاريخ (+0.97).",
+            "rank": 2
+          },
+          {
+            "candidate_id": "CURRENT_ACTIVE",
+            "title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+            "mechanism_ar": "المقارنة المرجعية: النطاق المعتمد حالياً (Conformal 104w للمتفوق، وLegacy 260w للبقية).",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 78.6,
+              "low_miss": 128,
+              "high_miss": 116,
+              "low_miss_pct": 11.2,
+              "high_miss_pct": 10.2,
+              "skew_gap_pts": 1.1,
+              "winkler": 18.2,
+              "mean_width_pct": 12.91
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 50.0,
+              "low_miss": 10,
+              "high_miss": 3,
+              "low_miss_pct": 38.5,
+              "high_miss_pct": 11.5,
+              "skew_gap_pts": 26.9,
+              "winkler": 29.2,
+              "mean_width_pct": 15.46
+            },
+            "live_band": {
+              "p10_pct": -8.91,
+              "p90_pct": 15.51,
+              "p10_price": 3350.38,
+              "p90_price": 4248.22
+            },
+            "delta_winkler_26w": 0.0,
+            "delta_winkler_full_oos": 0.0,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 4.5,
+            "gate_verdict": "BASELINE_CURRENT",
+            "rationale_ar": "المعيار الحالي المعتمد في المنصة (خط المقارنة الأساسي).",
+            "rank": 3
+          },
+          {
+            "candidate_id": "ZERO_CENTERED_CONFORMAL",
+            "title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
+            "mechanism_ar": "يثبّت مركز P10–P90 عند العائد الصفري لتفادي رفع النطاق للأعلى وقت التصحيحات الحادة بعد الصعود.",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 77.4,
+              "low_miss": 132,
+              "high_miss": 126,
+              "low_miss_pct": 11.6,
+              "high_miss_pct": 11.0,
+              "skew_gap_pts": 0.5,
+              "winkler": 18.05,
+              "mean_width_pct": 12.69
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 42.3,
+              "low_miss": 12,
+              "high_miss": 3,
+              "low_miss_pct": 46.2,
+              "high_miss_pct": 11.5,
+              "skew_gap_pts": 34.6,
+              "winkler": 29.63,
+              "mean_width_pct": 17.06
+            },
+            "live_band": {
+              "p10_pct": -8.87,
+              "p90_pct": 18.0,
+              "p10_price": 3351.6,
+              "p90_price": 4339.95
+            },
+            "delta_winkler_26w": 0.43,
+            "delta_winkler_full_oos": -0.15,
+            "delta_skew_26w_pts": 7.7,
+            "composite_penalty": 6.685,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +0.43، تاريخي -0.15).",
+            "rank": 4
+          },
+          {
+            "candidate_id": "LEGACY_STATIC_260W",
+            "title_ar": "العودة للنطاق التقليدي الثابت (260 أسبوعاً)",
+            "mechanism_ar": "شرائح ثابتة من آخر 5 سنوات دون تطبيع بالتقلب (خط تحكم للمقارنة فقط).",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 76.3,
+              "low_miss": 129,
+              "high_miss": 142,
+              "low_miss_pct": 11.3,
+              "high_miss_pct": 12.4,
+              "skew_gap_pts": 1.1,
+              "winkler": 17.77,
+              "mean_width_pct": 11.43
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 34.6,
+              "low_miss": 13,
+              "high_miss": 4,
+              "low_miss_pct": 50.0,
+              "high_miss_pct": 15.4,
+              "skew_gap_pts": 34.6,
+              "winkler": 30.03,
+              "mean_width_pct": 11.42
+            },
+            "live_band": {
+              "p10_pct": -5.27,
+              "p90_pct": 7.25,
+              "p10_price": 3483.99,
+              "p90_price": 3944.68
+            },
+            "delta_winkler_26w": 0.83,
+            "delta_winkler_full_oos": -0.43,
+            "delta_skew_26w_pts": 7.7,
+            "composite_penalty": 8.79,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +0.83، تاريخي -0.43).",
+            "rank": 5
+          }
+        ]
+      }
+    },
+    {
+      "issue_id": "ISSUE:SKEW:brent:4w",
+      "severity": "CRITICAL",
+      "category": "TAIL_SKEW",
+      "series_label_ar": "نفط برنت (Brent Crude)",
+      "asset_id": "brent",
+      "horizon": "4w",
+      "title_ar": "انحياز ذيل نزولياً تحت P10: نفط برنت (Brent Crude) (4w)",
+      "metric_summary_ar": "في آخر 26 أسبوعاً: 7 اختراقات تحت P10 مقابل 0 فوق P90 (تغطية 73.1% مقابل هدف 80%).",
+      "data_completeness_pct": 100.0,
+      "current_cov_pct": 73.1,
+      "legacy_cov_pct": null,
+      "action_recommended": false,
+      "top_solution_title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+      "top_solution_verdict": "BASELINE_CURRENT",
+      "experiment": {
+        "horizon": "4w",
+        "lead_weeks": 4,
+        "active_band_mode": "CONFORMAL_ADAPTIVE",
+        "best_candidate_id": "CURRENT_ACTIVE",
+        "best_gate_verdict": "BASELINE_CURRENT",
+        "ranked_candidates": [
+          {
+            "candidate_id": "CURRENT_ACTIVE",
+            "title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+            "mechanism_ar": "المقارنة المرجعية: النطاق المعتمد حالياً (Conformal 104w للمتفوق، وLegacy 260w للبقية).",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 79.5,
+              "low_miss": 123,
+              "high_miss": 111,
+              "low_miss_pct": 10.8,
+              "high_miss_pct": 9.7,
+              "skew_gap_pts": 1.1,
+              "winkler": 39.83,
+              "mean_width_pct": 26.95
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 73.1,
+              "low_miss": 7,
+              "high_miss": 0,
+              "low_miss_pct": 26.9,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 26.9,
+              "winkler": 69.11,
+              "mean_width_pct": 57.37
+            },
+            "live_band": {
+              "p10_pct": -20.21,
+              "p90_pct": 31.98,
+              "p10_price": 66.87,
+              "p90_price": 110.6
+            },
+            "delta_winkler_26w": 0.0,
+            "delta_winkler_full_oos": 0.0,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 1.035,
+            "gate_verdict": "BASELINE_CURRENT",
+            "rationale_ar": "المعيار الحالي المعتمد في المنصة (خط المقارنة الأساسي).",
+            "rank": 1
+          },
+          {
+            "candidate_id": "CONFORMAL_EWMA_26W",
+            "title_ar": "معايرة أسّية غير متماثلة EWMA (نصف عمر 26 أسبوعاً)",
+            "mechanism_ar": "يعطي وزناً أكبر للأسابيع الأحدث بشكل منفصل للذيل السفلي P10 والعلوي P90 لامتصاص الانحياز الاتجاهي.",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 77.1,
+              "low_miss": 137,
+              "high_miss": 125,
+              "low_miss_pct": 12.0,
+              "high_miss_pct": 10.9,
+              "skew_gap_pts": 1.1,
+              "winkler": 40.27,
+              "mean_width_pct": 26.52
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 76.9,
+              "low_miss": 6,
+              "high_miss": 0,
+              "low_miss_pct": 23.1,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 23.1,
+              "winkler": 73.9,
+              "mean_width_pct": 62.64
+            },
+            "live_band": {
+              "p10_pct": -21.88,
+              "p90_pct": 27.6,
+              "p10_price": 65.47,
+              "p90_price": 106.94
+            },
+            "delta_winkler_26w": 4.79,
+            "delta_winkler_full_oos": 0.44,
+            "delta_skew_26w_pts": -3.8,
+            "composite_penalty": 7.775,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +4.79، تاريخي +0.44).",
+            "rank": 2
+          },
+          {
+            "candidate_id": "ZERO_CENTERED_CONFORMAL",
+            "title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
+            "mechanism_ar": "يثبّت مركز P10–P90 عند العائد الصفري لتفادي رفع النطاق للأعلى وقت التصحيحات الحادة بعد الصعود.",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 78.8,
+              "low_miss": 127,
+              "high_miss": 115,
+              "low_miss_pct": 11.1,
+              "high_miss_pct": 10.1,
+              "skew_gap_pts": 1.1,
+              "winkler": 38.5,
+              "mean_width_pct": 26.36
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 73.1,
+              "low_miss": 7,
+              "high_miss": 0,
+              "low_miss_pct": 26.9,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 26.9,
+              "winkler": 76.84,
+              "mean_width_pct": 57.1
+            },
+            "live_band": {
+              "p10_pct": -20.09,
+              "p90_pct": 32.03,
+              "p10_price": 66.97,
+              "p90_price": 110.65
+            },
+            "delta_winkler_26w": 7.73,
+            "delta_winkler_full_oos": -1.33,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 9.115,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +7.73، تاريخي -1.33).",
+            "rank": 3
+          },
+          {
+            "candidate_id": "LEGACY_STATIC_260W",
+            "title_ar": "العودة للنطاق التقليدي الثابت (260 أسبوعاً)",
+            "mechanism_ar": "شرائح ثابتة من آخر 5 سنوات دون تطبيع بالتقلب (خط تحكم للمقارنة فقط).",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 79.1,
+              "low_miss": 114,
+              "high_miss": 125,
+              "low_miss_pct": 10.0,
+              "high_miss_pct": 10.9,
+              "skew_gap_pts": 1.0,
+              "winkler": 41.68,
+              "mean_width_pct": 24.23
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 42.3,
+              "low_miss": 7,
+              "high_miss": 8,
+              "low_miss_pct": 26.9,
+              "high_miss_pct": 30.8,
+              "skew_gap_pts": 3.8,
+              "winkler": 92.3,
+              "mean_width_pct": 23.58
+            },
+            "live_band": {
+              "p10_pct": -10.55,
+              "p90_pct": 15.39,
+              "p10_price": 74.96,
+              "p90_price": 96.7
+            },
+            "delta_winkler_26w": 23.19,
+            "delta_winkler_full_oos": 1.85,
+            "delta_skew_26w_pts": -23.1,
+            "composite_penalty": 34.595,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +23.19، تاريخي +1.85).",
+            "rank": 4
+          },
+          {
+            "candidate_id": "CONFORMAL_52W_ADAPTIVE",
+            "title_ar": "تقليص نافذة Conformal إلى 52 أسبوعاً (تكيّف أسرع)",
+            "mechanism_ar": "يستخدم آخر 52 خطأ مُطبَّعاً بالتقلب بدل 104، ليستجيب بضعف السرعة لتبدّل أنظمة التقلب.",
+            "full_oos": {
+              "n": 1142,
+              "cov_pct": 76.2,
+              "low_miss": 155,
+              "high_miss": 117,
+              "low_miss_pct": 13.6,
+              "high_miss_pct": 10.2,
+              "skew_gap_pts": 3.3,
+              "winkler": 42.1,
+              "mean_width_pct": 27.29
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 76.9,
+              "low_miss": 6,
+              "high_miss": 0,
+              "low_miss_pct": 23.1,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 23.1,
+              "winkler": 97.96,
+              "mean_width_pct": 76.3
+            },
+            "live_band": {
+              "p10_pct": -20.86,
+              "p90_pct": 57.32,
+              "p10_price": 66.32,
+              "p90_price": 131.84
+            },
+            "delta_winkler_26w": 28.85,
+            "delta_winkler_full_oos": 2.27,
+            "delta_skew_26w_pts": -3.8,
+            "composite_penalty": 37.775,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +28.85، تاريخي +2.27).",
+            "rank": 5
+          }
+        ]
+      }
+    },
+    {
+      "issue_id": "ISSUE:TAC:brent:MODEL_CALIBRATION_WATCH",
+      "severity": "WARNING",
+      "category": "CALIBRATION",
+      "series_label_ar": "نفط برنت (Brent Crude)",
+      "asset_id": "brent",
+      "horizon": "12w",
+      "title_ar": "مراقبة معايرة نفط برنت (Brent Crude) (WATCH)",
+      "metric_summary_ar": "التغطية الحالية 58.3% (هدف 80%) واكتمال البيانات 100.0%.",
+      "data_completeness_pct": 100.0,
+      "current_cov_pct": 58.3,
+      "legacy_cov_pct": 50.0,
+      "action_recommended": true,
+      "top_solution_title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
+      "top_solution_verdict": "RECOMMEND_ADOPT",
+      "experiment": {
+        "horizon": "12w",
+        "lead_weeks": 12,
+        "active_band_mode": "LEGACY_STATIC_260W",
+        "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
+        "best_gate_verdict": "RECOMMEND_ADOPT",
+        "ranked_candidates": [
+          {
+            "candidate_id": "ZERO_CENTERED_CONFORMAL",
+            "title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
+            "mechanism_ar": "يثبّت مركز P10–P90 عند العائد الصفري لتفادي رفع النطاق للأعلى وقت التصحيحات الحادة بعد الصعود.",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 72.8,
+              "low_miss": 166,
+              "high_miss": 142,
+              "low_miss_pct": 14.6,
+              "high_miss_pct": 12.5,
+              "skew_gap_pts": 2.1,
+              "winkler": 84.8,
+              "mean_width_pct": 46.41
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 88.5,
+              "low_miss": 3,
+              "high_miss": 0,
+              "low_miss_pct": 11.5,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 11.5,
+              "winkler": 125.44,
+              "mean_width_pct": 115.32
+            },
+            "live_band": {
+              "p10_pct": -27.23,
+              "p90_pct": 91.55,
+              "p10_price": 60.98,
+              "p90_price": 160.53
+            },
+            "delta_winkler_26w": -40.83,
+            "delta_winkler_full_oos": -0.3,
+            "delta_skew_26w_pts": 7.7,
+            "composite_penalty": -38.705,
+            "gate_verdict": "RECOMMEND_ADOPT",
+            "rationale_ar": "تحسّن فعلي في آخر 26 أسبوعاً (Winkler -40.83، تغطية 34.6%←88.5%) دون الإضرار بمعايرة 21 سنة (72.8%).",
+            "rank": 1
+          },
+          {
+            "candidate_id": "CONFORMAL_52W_ADAPTIVE",
+            "title_ar": "تقليص نافذة Conformal إلى 52 أسبوعاً (تكيّف أسرع)",
+            "mechanism_ar": "يستخدم آخر 52 خطأ مُطبَّعاً بالتقلب بدل 104، ليستجيب بضعف السرعة لتبدّل أنظمة التقلب.",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 67.2,
+              "low_miss": 194,
+              "high_miss": 178,
+              "low_miss_pct": 17.1,
+              "high_miss_pct": 15.7,
+              "skew_gap_pts": 1.4,
+              "winkler": 92.95,
+              "mean_width_pct": 43.27
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 88.5,
+              "low_miss": 3,
+              "high_miss": 0,
+              "low_miss_pct": 11.5,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 11.5,
+              "winkler": 116.98,
+              "mean_width_pct": 114.41
+            },
+            "live_band": {
+              "p10_pct": -12.97,
+              "p90_pct": 106.91,
+              "p10_price": 72.93,
+              "p90_price": 173.4
+            },
+            "delta_winkler_26w": -49.29,
+            "delta_winkler_full_oos": 7.85,
+            "delta_skew_26w_pts": 7.7,
+            "composite_penalty": -20.815,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w -49.29، تاريخي +7.85).",
+            "rank": 2
+          },
+          {
+            "candidate_id": "CONFORMAL_EWMA_26W",
+            "title_ar": "معايرة أسّية غير متماثلة EWMA (نصف عمر 26 أسبوعاً)",
+            "mechanism_ar": "يعطي وزناً أكبر للأسابيع الأحدث بشكل منفصل للذيل السفلي P10 والعلوي P90 لامتصاص الانحياز الاتجاهي.",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 69.4,
+              "low_miss": 179,
+              "high_miss": 168,
+              "low_miss_pct": 15.8,
+              "high_miss_pct": 14.8,
+              "skew_gap_pts": 1.0,
+              "winkler": 87.03,
+              "mean_width_pct": 44.41
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 88.5,
+              "low_miss": 3,
+              "high_miss": 0,
+              "low_miss_pct": 11.5,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 11.5,
+              "winkler": 138.49,
+              "mean_width_pct": 122.62
+            },
+            "live_band": {
+              "p10_pct": -17.93,
+              "p90_pct": 106.91,
+              "p10_price": 68.78,
+              "p90_price": 173.4
+            },
+            "delta_winkler_26w": -27.78,
+            "delta_winkler_full_oos": 1.93,
+            "delta_skew_26w_pts": 7.7,
+            "composite_penalty": -18.165,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w -27.78، تاريخي +1.93).",
+            "rank": 3
+          },
+          {
+            "candidate_id": "CURRENT_ACTIVE",
+            "title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+            "mechanism_ar": "المقارنة المرجعية: النطاق المعتمد حالياً (Conformal 104w للمتفوق، وLegacy 260w للبقية).",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 74.5,
+              "low_miss": 137,
+              "high_miss": 152,
+              "low_miss_pct": 12.1,
+              "high_miss_pct": 13.4,
+              "skew_gap_pts": 1.3,
+              "winkler": 85.1,
+              "mean_width_pct": 43.76
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 34.6,
+              "low_miss": 9,
+              "high_miss": 8,
+              "low_miss_pct": 34.6,
+              "high_miss_pct": 30.8,
+              "skew_gap_pts": 3.8,
+              "winkler": 166.27,
+              "mean_width_pct": 34.47
+            },
+            "live_band": {
+              "p10_pct": -9.4,
+              "p90_pct": 42.68,
+              "p10_price": 75.93,
+              "p90_price": 119.57
+            },
+            "delta_winkler_26w": 0.0,
+            "delta_winkler_full_oos": 0.0,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 6.81,
+            "gate_verdict": "BASELINE_CURRENT",
+            "rationale_ar": "المعيار الحالي المعتمد في المنصة (خط المقارنة الأساسي).",
+            "rank": 4
+          },
+          {
+            "candidate_id": "LEGACY_STATIC_260W",
+            "title_ar": "العودة للنطاق التقليدي الثابت (260 أسبوعاً)",
+            "mechanism_ar": "شرائح ثابتة من آخر 5 سنوات دون تطبيع بالتقلب (خط تحكم للمقارنة فقط).",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 74.5,
+              "low_miss": 137,
+              "high_miss": 152,
+              "low_miss_pct": 12.1,
+              "high_miss_pct": 13.4,
+              "skew_gap_pts": 1.3,
+              "winkler": 85.1,
+              "mean_width_pct": 43.76
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 34.6,
+              "low_miss": 9,
+              "high_miss": 8,
+              "low_miss_pct": 34.6,
+              "high_miss_pct": 30.8,
+              "skew_gap_pts": 3.8,
+              "winkler": 166.27,
+              "mean_width_pct": 34.47
+            },
+            "live_band": {
+              "p10_pct": -9.4,
+              "p90_pct": 42.68,
+              "p10_price": 75.93,
+              "p90_price": 119.57
+            },
+            "delta_winkler_26w": 0.0,
+            "delta_winkler_full_oos": 0.0,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 6.81,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +0.00، تاريخي +0.00).",
+            "rank": 5
+          }
+        ]
+      }
+    },
+    {
+      "issue_id": "ISSUE:TAC:Palm oil:MODEL_CALIBRATION_WATCH",
+      "severity": "WARNING",
+      "category": "CALIBRATION",
+      "series_label_ar": "Palm oil",
+      "asset_id": null,
+      "horizon": null,
+      "title_ar": "مراقبة معايرة Palm oil (WATCH)",
+      "metric_summary_ar": "التغطية الحالية 100.0% (هدف 80%) واكتمال البيانات 100.0%.",
+      "data_completeness_pct": 100.0,
+      "current_cov_pct": 100.0,
+      "legacy_cov_pct": 100.0,
+      "action_recommended": false,
+      "top_solution_title_ar": "الاستمرار في المراقبة (عينة شهرية/قصيرة)",
+      "top_solution_verdict": "SHADOW_WATCH",
+      "experiment": null
+    },
+    {
+      "issue_id": "ISSUE:TAC:sp500:MODEL_CALIBRATION_WATCH",
+      "severity": "WARNING",
+      "category": "CALIBRATION",
+      "series_label_ar": "مؤشر S&P 500",
+      "asset_id": "sp500",
+      "horizon": "2w",
+      "title_ar": "مراقبة معايرة مؤشر S&P 500 (WATCH)",
+      "metric_summary_ar": "التغطية الحالية 58.3% (هدف 80%) واكتمال البيانات 100.0%.",
+      "data_completeness_pct": 100.0,
+      "current_cov_pct": 58.3,
+      "legacy_cov_pct": 66.7,
+      "action_recommended": false,
+      "top_solution_title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+      "top_solution_verdict": "BASELINE_CURRENT",
+      "experiment": {
+        "horizon": "2w",
+        "lead_weeks": 2,
+        "active_band_mode": "LEGACY_STATIC_260W",
+        "best_candidate_id": "CURRENT_ACTIVE",
+        "best_gate_verdict": "BASELINE_CURRENT",
+        "ranked_candidates": [
+          {
+            "candidate_id": "CURRENT_ACTIVE",
+            "title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+            "mechanism_ar": "المقارنة المرجعية: النطاق المعتمد حالياً (Conformal 104w للمتفوق، وLegacy 260w للبقية).",
+            "full_oos": {
+              "n": 1144,
+              "cov_pct": 79.0,
+              "low_miss": 125,
+              "high_miss": 115,
+              "low_miss_pct": 10.9,
+              "high_miss_pct": 10.1,
+              "skew_gap_pts": 0.9,
+              "winkler": 11.78,
+              "mean_width_pct": 6.81
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 88.5,
+              "low_miss": 1,
+              "high_miss": 2,
+              "low_miss_pct": 3.8,
+              "high_miss_pct": 7.7,
+              "skew_gap_pts": 3.8,
+              "winkler": 8.95,
+              "mean_width_pct": 6.99
+            },
+            "live_band": {
+              "p10_pct": -3.54,
+              "p90_pct": 3.49,
+              "p10_price": 7043.17,
+              "p90_price": 7555.9
+            },
+            "delta_winkler_26w": 0.0,
+            "delta_winkler_full_oos": 0.0,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 1.275,
+            "gate_verdict": "BASELINE_CURRENT",
+            "rationale_ar": "المعيار الحالي المعتمد في المنصة (خط المقارنة الأساسي).",
+            "rank": 1
+          },
+          {
+            "candidate_id": "LEGACY_STATIC_260W",
+            "title_ar": "العودة للنطاق التقليدي الثابت (260 أسبوعاً)",
+            "mechanism_ar": "شرائح ثابتة من آخر 5 سنوات دون تطبيع بالتقلب (خط تحكم للمقارنة فقط).",
+            "full_oos": {
+              "n": 1144,
+              "cov_pct": 79.0,
+              "low_miss": 125,
+              "high_miss": 115,
+              "low_miss_pct": 10.9,
+              "high_miss_pct": 10.1,
+              "skew_gap_pts": 0.9,
+              "winkler": 11.78,
+              "mean_width_pct": 6.81
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 88.5,
+              "low_miss": 1,
+              "high_miss": 2,
+              "low_miss_pct": 3.8,
+              "high_miss_pct": 7.7,
+              "skew_gap_pts": 3.8,
+              "winkler": 8.95,
+              "mean_width_pct": 6.99
+            },
+            "live_band": {
+              "p10_pct": -3.54,
+              "p90_pct": 3.49,
+              "p10_price": 7043.17,
+              "p90_price": 7555.9
+            },
+            "delta_winkler_26w": 0.0,
+            "delta_winkler_full_oos": 0.0,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 1.275,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +0.00، تاريخي +0.00).",
+            "rank": 2
+          },
+          {
+            "candidate_id": "CONFORMAL_52W_ADAPTIVE",
+            "title_ar": "تقليص نافذة Conformal إلى 52 أسبوعاً (تكيّف أسرع)",
+            "mechanism_ar": "يستخدم آخر 52 خطأ مُطبَّعاً بالتقلب بدل 104، ليستجيب بضعف السرعة لتبدّل أنظمة التقلب.",
+            "full_oos": {
+              "n": 1144,
+              "cov_pct": 78.9,
+              "low_miss": 136,
+              "high_miss": 105,
+              "low_miss_pct": 11.9,
+              "high_miss_pct": 9.2,
+              "skew_gap_pts": 2.7,
+              "winkler": 11.82,
+              "mean_width_pct": 7.99
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 76.9,
+              "low_miss": 4,
+              "high_miss": 2,
+              "low_miss_pct": 15.4,
+              "high_miss_pct": 7.7,
+              "skew_gap_pts": 7.7,
+              "winkler": 9.64,
+              "mean_width_pct": 7.18
+            },
+            "live_band": {
+              "p10_pct": -8.54,
+              "p90_pct": 8.14,
+              "p10_price": 6677.94,
+              "p90_price": 7895.5
+            },
+            "delta_winkler_26w": 0.69,
+            "delta_winkler_full_oos": 0.04,
+            "delta_skew_26w_pts": 3.9,
+            "composite_penalty": 1.325,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +0.69، تاريخي +0.04).",
+            "rank": 3
+          },
+          {
+            "candidate_id": "ZERO_CENTERED_CONFORMAL",
+            "title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
+            "mechanism_ar": "يثبّت مركز P10–P90 عند العائد الصفري لتفادي رفع النطاق للأعلى وقت التصحيحات الحادة بعد الصعود.",
+            "full_oos": {
+              "n": 1144,
+              "cov_pct": 79.1,
+              "low_miss": 126,
+              "high_miss": 113,
+              "low_miss_pct": 11.0,
+              "high_miss_pct": 9.9,
+              "skew_gap_pts": 1.1,
+              "winkler": 11.52,
+              "mean_width_pct": 8.01
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 73.1,
+              "low_miss": 4,
+              "high_miss": 3,
+              "low_miss_pct": 15.4,
+              "high_miss_pct": 11.5,
+              "skew_gap_pts": 3.8,
+              "winkler": 10.29,
+              "mean_width_pct": 6.68
+            },
+            "live_band": {
+              "p10_pct": -7.53,
+              "p90_pct": 6.91,
+              "p10_price": 6751.78,
+              "p90_price": 7805.93
+            },
+            "delta_winkler_26w": 1.34,
+            "delta_winkler_full_oos": -0.26,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 2.375,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +1.34، تاريخي -0.26).",
+            "rank": 4
+          },
+          {
+            "candidate_id": "CONFORMAL_EWMA_26W",
+            "title_ar": "معايرة أسّية غير متماثلة EWMA (نصف عمر 26 أسبوعاً)",
+            "mechanism_ar": "يعطي وزناً أكبر للأسابيع الأحدث بشكل منفصل للذيل السفلي P10 والعلوي P90 لامتصاص الانحياز الاتجاهي.",
+            "full_oos": {
+              "n": 1144,
+              "cov_pct": 77.9,
+              "low_miss": 129,
+              "high_miss": 124,
+              "low_miss_pct": 11.3,
+              "high_miss_pct": 10.8,
+              "skew_gap_pts": 0.4,
+              "winkler": 11.65,
+              "mean_width_pct": 7.85
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 76.9,
+              "low_miss": 3,
+              "high_miss": 3,
+              "low_miss_pct": 11.5,
+              "high_miss_pct": 11.5,
+              "skew_gap_pts": 0.0,
+              "winkler": 10.34,
+              "mean_width_pct": 6.68
+            },
+            "live_band": {
+              "p10_pct": -7.98,
+              "p90_pct": 6.82,
+              "p10_price": 6718.6,
+              "p90_price": 7799.11
+            },
+            "delta_winkler_26w": 1.39,
+            "delta_winkler_full_oos": -0.13,
+            "delta_skew_26w_pts": -3.8,
+            "composite_penalty": 2.405,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +1.39، تاريخي -0.13).",
+            "rank": 5
+          }
+        ]
+      }
+    },
+    {
+      "issue_id": "ISSUE:SKEW:gold:12w",
+      "severity": "WARNING",
+      "category": "TAIL_SKEW",
+      "series_label_ar": "الذهب (Gold Futures)",
+      "asset_id": "gold",
+      "horizon": "12w",
+      "title_ar": "انحياز ذيل نزولياً تحت P10: الذهب (Gold Futures) (12w)",
+      "metric_summary_ar": "في آخر 26 أسبوعاً: 14 اختراقات تحت P10 مقابل 0 فوق P90 (تغطية 46.2% مقابل هدف 80%).",
+      "data_completeness_pct": 100.0,
+      "current_cov_pct": 46.2,
+      "legacy_cov_pct": null,
+      "action_recommended": false,
+      "top_solution_title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+      "top_solution_verdict": "BASELINE_CURRENT",
+      "experiment": {
+        "horizon": "12w",
+        "lead_weeks": 12,
+        "active_band_mode": "LEGACY_STATIC_260W",
+        "best_candidate_id": "CURRENT_ACTIVE",
+        "best_gate_verdict": "BASELINE_CURRENT",
+        "ranked_candidates": [
+          {
+            "candidate_id": "CURRENT_ACTIVE",
+            "title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+            "mechanism_ar": "المقارنة المرجعية: النطاق المعتمد حالياً (Conformal 104w للمتفوق، وLegacy 260w للبقية).",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 75.2,
+              "low_miss": 134,
+              "high_miss": 147,
+              "low_miss_pct": 11.8,
+              "high_miss_pct": 13.0,
+              "skew_gap_pts": 1.1,
+              "winkler": 30.24,
+              "mean_width_pct": 18.74
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 46.2,
+              "low_miss": 14,
+              "high_miss": 0,
+              "low_miss_pct": 53.8,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 53.8,
+              "winkler": 67.47,
+              "mean_width_pct": 18.8
+            },
+            "live_band": {
+              "p10_pct": -8.55,
+              "p90_pct": 13.29,
+              "p10_price": 3363.59,
+              "p90_price": 4166.72
+            },
+            "delta_winkler_26w": 0.0,
+            "delta_winkler_full_oos": 0.0,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 5.07,
+            "gate_verdict": "BASELINE_CURRENT",
+            "rationale_ar": "المعيار الحالي المعتمد في المنصة (خط المقارنة الأساسي).",
+            "rank": 1
+          },
+          {
+            "candidate_id": "LEGACY_STATIC_260W",
+            "title_ar": "العودة للنطاق التقليدي الثابت (260 أسبوعاً)",
+            "mechanism_ar": "شرائح ثابتة من آخر 5 سنوات دون تطبيع بالتقلب (خط تحكم للمقارنة فقط).",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 75.2,
+              "low_miss": 134,
+              "high_miss": 147,
+              "low_miss_pct": 11.8,
+              "high_miss_pct": 13.0,
+              "skew_gap_pts": 1.1,
+              "winkler": 30.24,
+              "mean_width_pct": 18.74
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 46.2,
+              "low_miss": 14,
+              "high_miss": 0,
+              "low_miss_pct": 53.8,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 53.8,
+              "winkler": 67.47,
+              "mean_width_pct": 18.8
+            },
+            "live_band": {
+              "p10_pct": -8.55,
+              "p90_pct": 13.29,
+              "p10_price": 3363.59,
+              "p90_price": 4166.72
+            },
+            "delta_winkler_26w": 0.0,
+            "delta_winkler_full_oos": 0.0,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 5.07,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +0.00، تاريخي +0.00).",
+            "rank": 2
+          },
+          {
+            "candidate_id": "CONFORMAL_EWMA_26W",
+            "title_ar": "معايرة أسّية غير متماثلة EWMA (نصف عمر 26 أسبوعاً)",
+            "mechanism_ar": "يعطي وزناً أكبر للأسابيع الأحدث بشكل منفصل للذيل السفلي P10 والعلوي P90 لامتصاص الانحياز الاتجاهي.",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 70.8,
+              "low_miss": 178,
+              "high_miss": 153,
+              "low_miss_pct": 15.7,
+              "high_miss_pct": 13.5,
+              "skew_gap_pts": 2.2,
+              "winkler": 34.88,
+              "mean_width_pct": 21.5
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 46.2,
+              "low_miss": 14,
+              "high_miss": 0,
+              "low_miss_pct": 53.8,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 53.8,
+              "winkler": 74.21,
+              "mean_width_pct": 31.01
+            },
+            "live_band": {
+              "p10_pct": -21.14,
+              "p90_pct": 25.61,
+              "p10_price": 2900.25,
+              "p90_price": 4619.98
+            },
+            "delta_winkler_26w": 6.74,
+            "delta_winkler_full_oos": 4.64,
+            "delta_skew_26w_pts": 0.0,
+            "composite_penalty": 27.93,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +6.74، تاريخي +4.64).",
+            "rank": 3
+          },
+          {
+            "candidate_id": "CONFORMAL_52W_ADAPTIVE",
+            "title_ar": "تقليص نافذة Conformal إلى 52 أسبوعاً (تكيّف أسرع)",
+            "mechanism_ar": "يستخدم آخر 52 خطأ مُطبَّعاً بالتقلب بدل 104، ليستجيب بضعف السرعة لتبدّل أنظمة التقلب.",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 69.0,
+              "low_miss": 203,
+              "high_miss": 148,
+              "low_miss_pct": 17.9,
+              "high_miss_pct": 13.1,
+              "skew_gap_pts": 4.9,
+              "winkler": 37.98,
+              "mean_width_pct": 22.27
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 42.3,
+              "low_miss": 15,
+              "high_miss": 0,
+              "low_miss_pct": 57.7,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 57.7,
+              "winkler": 78.42,
+              "mean_width_pct": 30.61
+            },
+            "live_band": {
+              "p10_pct": -19.74,
+              "p90_pct": 25.82,
+              "p10_price": 2952.01,
+              "p90_price": 4627.44
+            },
+            "delta_winkler_26w": 10.95,
+            "delta_winkler_full_oos": 7.74,
+            "delta_skew_26w_pts": 3.9,
+            "composite_penalty": 42.925,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +10.95، تاريخي +7.74).",
+            "rank": 4
+          },
+          {
+            "candidate_id": "ZERO_CENTERED_CONFORMAL",
+            "title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
+            "mechanism_ar": "يثبّت مركز P10–P90 عند العائد الصفري لتفادي رفع النطاق للأعلى وقت التصحيحات الحادة بعد الصعود.",
+            "full_oos": {
+              "n": 1134,
+              "cov_pct": 73.8,
+              "low_miss": 163,
+              "high_miss": 134,
+              "low_miss_pct": 14.4,
+              "high_miss_pct": 11.8,
+              "skew_gap_pts": 2.6,
+              "winkler": 33.92,
+              "mean_width_pct": 21.96
+            },
+            "recent_26w": {
+              "n": 26,
+              "cov_pct": 38.5,
+              "low_miss": 16,
+              "high_miss": 0,
+              "low_miss_pct": 61.5,
+              "high_miss_pct": 0.0,
+              "skew_gap_pts": 61.5,
+              "winkler": 98.15,
+              "mean_width_pct": 31.58
+            },
+            "live_band": {
+              "p10_pct": -14.74,
+              "p90_pct": 37.34,
+              "p10_price": 3135.64,
+              "p90_price": 5051.08
+            },
+            "delta_winkler_26w": 30.68,
+            "delta_winkler_full_oos": 3.68,
+            "delta_skew_26w_pts": 7.7,
+            "composite_penalty": 48.645,
+            "gate_verdict": "REJECT_NO_GAIN",
+            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +30.68، تاريخي +3.68).",
+            "rank": 5
+          }
+        ]
+      }
+    }
+  ],
+  "candidate_catalog": {
+    "CURRENT_ACTIVE": {
+      "title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
+      "mechanism_ar": "المقارنة المرجعية: النطاق المعتمد حالياً (Conformal 104w للمتفوق، وLegacy 260w للبقية)."
+    },
+    "CONFORMAL_52W_ADAPTIVE": {
+      "title_ar": "تقليص نافذة Conformal إلى 52 أسبوعاً (تكيّف أسرع)",
+      "mechanism_ar": "يستخدم آخر 52 خطأ مُطبَّعاً بالتقلب بدل 104، ليستجيب بضعف السرعة لتبدّل أنظمة التقلب."
+    },
+    "CONFORMAL_EWMA_26W": {
+      "title_ar": "معايرة أسّية غير متماثلة EWMA (نصف عمر 26 أسبوعاً)",
+      "mechanism_ar": "يعطي وزناً أكبر للأسابيع الأحدث بشكل منفصل للذيل السفلي P10 والعلوي P90 لامتصاص الانحياز الاتجاهي."
+    },
+    "ZERO_CENTERED_CONFORMAL": {
+      "title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
+      "mechanism_ar": "يثبّت مركز P10–P90 عند العائد الصفري لتفادي رفع النطاق للأعلى وقت التصحيحات الحادة بعد الصعود."
+    },
+    "LEGACY_STATIC_260W": {
+      "title_ar": "العودة للنطاق التقليدي الثابت (260 أسبوعاً)",
+      "mechanism_ar": "شرائح ثابتة من آخر 5 سنوات دون تطبيع بالتقلب (خط تحكم للمقارنة فقط)."
+    }
+  },
+  "experiments_summary": [
+    {
+      "asset_id": "gold",
+      "label_ar": "الذهب (Gold Futures)",
+      "horizon": "1w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
+      "best_gate_verdict": "REJECT_NO_GAIN",
+      "current_26w_cov_pct": 69.2,
+      "best_26w_cov_pct": 73.1,
+      "current_26w_winkler": 13.24,
+      "best_26w_winkler": 13.46
+    },
+    {
+      "asset_id": "gold",
+      "label_ar": "الذهب (Gold Futures)",
+      "horizon": "2w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 69.2,
+      "best_26w_cov_pct": 69.2,
+      "current_26w_winkler": 20.03,
+      "best_26w_winkler": 20.03
+    },
+    {
+      "asset_id": "gold",
+      "label_ar": "الذهب (Gold Futures)",
+      "horizon": "4w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "CONFORMAL_EWMA_26W",
+      "best_gate_verdict": "SHADOW_WATCH",
+      "current_26w_cov_pct": 50.0,
+      "best_26w_cov_pct": 57.7,
+      "current_26w_winkler": 29.2,
+      "best_26w_winkler": 27.22
+    },
+    {
+      "asset_id": "gold",
+      "label_ar": "الذهب (Gold Futures)",
+      "horizon": "12w",
+      "active_band_mode": "LEGACY_STATIC_260W",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 46.2,
+      "best_26w_cov_pct": 46.2,
+      "current_26w_winkler": 67.47,
+      "best_26w_winkler": 67.47
+    },
+    {
+      "asset_id": "brent",
+      "label_ar": "نفط برنت (Brent Crude)",
+      "horizon": "1w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 84.6,
+      "best_26w_cov_pct": 84.6,
+      "current_26w_winkler": 27.74,
+      "best_26w_winkler": 27.74
+    },
+    {
+      "asset_id": "brent",
+      "label_ar": "نفط برنت (Brent Crude)",
+      "horizon": "2w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "CONFORMAL_52W_ADAPTIVE",
+      "best_gate_verdict": "SHADOW_WATCH",
+      "current_26w_cov_pct": 73.1,
+      "best_26w_cov_pct": 80.8,
+      "current_26w_winkler": 54.58,
+      "best_26w_winkler": 52.8
+    },
+    {
+      "asset_id": "brent",
+      "label_ar": "نفط برنت (Brent Crude)",
+      "horizon": "4w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 73.1,
+      "best_26w_cov_pct": 73.1,
+      "current_26w_winkler": 69.11,
+      "best_26w_winkler": 69.11
+    },
+    {
+      "asset_id": "brent",
+      "label_ar": "نفط برنت (Brent Crude)",
+      "horizon": "12w",
+      "active_band_mode": "LEGACY_STATIC_260W",
+      "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
+      "best_gate_verdict": "RECOMMEND_ADOPT",
+      "current_26w_cov_pct": 34.6,
+      "best_26w_cov_pct": 88.5,
+      "current_26w_winkler": 166.27,
+      "best_26w_winkler": 125.44
+    },
+    {
+      "asset_id": "hh_gas",
+      "label_ar": "الغاز الطبيعي (Henry Hub)",
+      "horizon": "1w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
+      "best_gate_verdict": "RECOMMEND_ADOPT",
+      "current_26w_cov_pct": 73.1,
+      "best_26w_cov_pct": 73.1,
+      "current_26w_winkler": 27.59,
+      "best_26w_winkler": 26.93
+    },
+    {
+      "asset_id": "hh_gas",
+      "label_ar": "الغاز الطبيعي (Henry Hub)",
+      "horizon": "2w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 76.9,
+      "best_26w_cov_pct": 76.9,
+      "current_26w_winkler": 39.2,
+      "best_26w_winkler": 39.2
+    },
+    {
+      "asset_id": "hh_gas",
+      "label_ar": "الغاز الطبيعي (Henry Hub)",
+      "horizon": "4w",
+      "active_band_mode": "LEGACY_STATIC_260W",
+      "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
+      "best_gate_verdict": "RECOMMEND_ADOPT",
+      "current_26w_cov_pct": 100.0,
+      "best_26w_cov_pct": 76.9,
+      "current_26w_winkler": 60.03,
+      "best_26w_winkler": 42.62
+    },
+    {
+      "asset_id": "hh_gas",
+      "label_ar": "الغاز الطبيعي (Henry Hub)",
+      "horizon": "12w",
+      "active_band_mode": "LEGACY_STATIC_260W",
+      "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
+      "best_gate_verdict": "REJECT_NO_GAIN",
+      "current_26w_cov_pct": 100.0,
+      "best_26w_cov_pct": 84.6,
+      "current_26w_winkler": 99.44,
+      "best_26w_winkler": 66.6
+    },
+    {
+      "asset_id": "sp500",
+      "label_ar": "مؤشر S&P 500",
+      "horizon": "1w",
+      "active_band_mode": "LEGACY_STATIC_260W",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 80.8,
+      "best_26w_cov_pct": 80.8,
+      "current_26w_winkler": 9.06,
+      "best_26w_winkler": 9.06
+    },
+    {
+      "asset_id": "sp500",
+      "label_ar": "مؤشر S&P 500",
+      "horizon": "2w",
+      "active_band_mode": "LEGACY_STATIC_260W",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 88.5,
+      "best_26w_cov_pct": 88.5,
+      "current_26w_winkler": 8.95,
+      "best_26w_winkler": 8.95
+    },
+    {
+      "asset_id": "sp500",
+      "label_ar": "مؤشر S&P 500",
+      "horizon": "4w",
+      "active_band_mode": "CONFORMAL_ADAPTIVE",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 80.8,
+      "best_26w_cov_pct": 80.8,
+      "current_26w_winkler": 12.16,
+      "best_26w_winkler": 12.16
+    },
+    {
+      "asset_id": "sp500",
+      "label_ar": "مؤشر S&P 500",
+      "horizon": "12w",
+      "active_band_mode": "LEGACY_STATIC_260W",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 92.3,
+      "best_26w_cov_pct": 92.3,
+      "current_26w_winkler": 20.69,
+      "best_26w_winkler": 20.69
+    }
+  ]
+}
