@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T12:28:57Z",
+  "fetched_at": "2026-12-21T15:35:26Z",
   "refreshed_live": 9,
   "preserved_last_good": 0,
   "failed_no_archive": [],
@@ -22,8 +22,8 @@
       "url": "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv",
       "kind": "csv",
       "status": "REFRESHED_LIVE",
-      "bytes": 251547,
-      "sha256": "9bcadb0ddb1638df510311e1a587618e58c894c22c99a0ea457d52d409bc6c3f"
+      "bytes": 251565,
+      "sha256": "bdfa179f88089cdbd9597fe9868caf92c8ae69694c09758505c96300aec0c474"
     },
     "gepu_monthly.csv": {
       "url": "https://www.policyuncertainty.com/media/Global_Policy_Uncertainty_Data.csv",
@@ -36,8 +36,8 @@
       "url": "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx",
       "kind": "xlsx",
       "status": "REFRESHED_LIVE",
-      "bytes": 300200,
-      "sha256": "8be8113be12d97d9d5c672980d0fc73d2f27ec9f6f047ebbc2cb35ead5809098"
+      "bytes": 300610,
+      "sha256": "88d11acee9e5056bbfa4dcb952c20a0febc1628e061e4e8e7597aff8b11ec23e"
     },
     "gscpi_data.xlsx": {
       "url": "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx",
@@ -50,8 +50,8 @@
       "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls",
       "kind": "xls",
       "status": "REFRESHED_LIVE",
-      "bytes": 3284992,
-      "sha256": "9574a845c0aa434bc35b30a8e7d6142feebced84de3aa9da0a10cb9cb43dd223"
+      "bytes": 3286528,
+      "sha256": "dac0727fae68f996db5eda66b33f67ba8c18ccfa28d14d716e3140dab277265e"
     },
     "gpr_monthly.xls": {
       "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls",

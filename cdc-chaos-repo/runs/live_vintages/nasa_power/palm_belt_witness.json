@@ -8,7 +8,7 @@
   ],
   "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
   "is_imputed": false,
-  "ingested_at": "2026-12-20T12:26:22Z",
+  "ingested_at": "2026-12-21T15:32:59Z",
   "monthly_clean_belt_latest": {
     "reference_period": "2026-11",
     "precip_mm_day": 15.863,
@@ -18,10 +18,10 @@
     "temp_z": 2.167
   },
   "daily_recent_10d": {
-    "window": "2026-12-08..2026-12-17",
-    "latest_day": "2026-12-17",
-    "mean_precip_mm_day": 9.028,
-    "mean_root_wetness": 0.8723,
-    "mean_tmax_C": 29.79
+    "window": "2026-12-09..2026-12-18",
+    "latest_day": "2026-12-18",
+    "mean_precip_mm_day": 9.065,
+    "mean_root_wetness": 0.871,
+    "mean_tmax_C": 29.71
   }
 }

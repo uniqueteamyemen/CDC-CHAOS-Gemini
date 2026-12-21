@@ -1,11 +1,11 @@
 {
   "schema_version": "cdc-chaos-live-registry-v1",
-  "updated_at": "2026-12-20T12:28:22Z",
+  "updated_at": "2026-12-21T15:35:00Z",
   "platforms": {
     "noaa_cpc": {
       "platform": "noaa_cpc",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NOAA-2026-12-20-392084ced3",
+      "vintage_id": "VINTAGE-NOAA-2026-12-21-392084ced3",
       "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
       "file_sha256": {
         "detrend.nino34.ascii.txt": "6d07d63d9d621906f4ec5e8fc72af354d80b4c331ae8cc6da7f0719e253c6da0",
@@ -13,8 +13,8 @@
         "RONI.ascii.txt": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c"
       },
       "published_at": "2026-12-03T19:31:56Z",
-      "fetched_at": "2026-12-20T12:25:48Z",
-      "ingested_at": "2026-12-20T12:25:48Z",
+      "fetched_at": "2026-12-21T15:32:14Z",
+      "ingested_at": "2026-12-21T15:32:14Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "source_urls": {
@@ -29,15 +29,15 @@
         "latest_roni": "SON 2026 = 2.15",
         "nino34_rows": 924
       },
-      "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-20__392084ce",
+      "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-21__392084ce",
       "last_good": {
-        "vintage_id": "VINTAGE-NOAA-2026-12-20-392084ced3",
+        "vintage_id": "VINTAGE-NOAA-2026-12-21-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
         "published_at": "2026-12-03T19:31:56Z",
-        "fetched_at": "2026-12-20T12:25:48Z",
-        "ingested_at": "2026-12-20T12:25:48Z",
+        "fetched_at": "2026-12-21T15:32:14Z",
+        "ingested_at": "2026-12-21T15:32:14Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-20__392084ce",
+        "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-21__392084ce",
         "reading": {
           "latest_nino34_ym": "2026-11",
           "nino34_total_C": 29.53,
@@ -46,7 +46,7 @@
           "nino34_rows": 924
         }
       },
-      "last_attempt_at": "2026-12-20T12:25:48Z",
+      "last_attempt_at": "2026-12-21T15:32:14Z",
       "last_error": null
     },
     "wb_pink_sheet": {
@@ -55,8 +55,8 @@
       "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
       "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
       "published_at": "2026-12-02T20:08:47Z",
-      "fetched_at": "2026-12-20T12:25:45Z",
-      "ingested_at": "2026-12-20T12:25:45Z",
+      "fetched_at": "2026-12-21T15:32:38Z",
+      "ingested_at": "2026-12-21T15:32:38Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "resolved_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
@@ -71,15 +71,15 @@
           "DAP": 779.8
         }
       },
-      "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-20__d7a05495",
+      "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-21__d7a05495",
       "last_good": {
         "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
         "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
         "published_at": "2026-12-02T20:08:47Z",
-        "fetched_at": "2026-12-20T12:25:45Z",
-        "ingested_at": "2026-12-20T12:25:45Z",
+        "fetched_at": "2026-12-21T15:32:38Z",
+        "ingested_at": "2026-12-21T15:32:38Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-20__d7a05495",
+        "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-21__d7a05495",
         "reading": {
           "latest_reference_period": "2026M11",
           "prices_usd_mt": {
@@ -91,17 +91,17 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-20T12:25:46Z",
+      "last_attempt_at": "2026-12-21T15:32:39Z",
       "last_error": null
     },
     "fred": {
       "platform": "fred",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-cbfa1fc7d3",
-      "raw_sha256": "cbfa1fc7d326d8a581525838c1f8671659de3ebc3788c26385f2cb6b20b39015",
-      "published_at": "2026-12-20T12:26:09Z",
-      "fetched_at": "2026-12-20T12:26:47Z",
-      "ingested_at": "2026-12-20T12:26:47Z",
+      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-757c61dc8b",
+      "raw_sha256": "757c61dc8bcefa435b704b8101a9e870b28f0bf39d4fe117fdad9525bb3f7dd3",
+      "published_at": "2026-12-21T15:32:35Z",
+      "fetched_at": "2026-12-21T15:33:03Z",
+      "ingested_at": "2026-12-21T15:33:03Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "series": {
@@ -110,15 +110,15 @@
           "n_valid": 9152,
           "latest_obs_date": "2026-12-15",
           "latest_value": 83.33,
-          "raw_sha256": "3026afa616487737c84dcb806987ed0a3797ed6ad726337f08d723fee849fbcd",
+          "raw_sha256": "b16b23733576dc65c71df36efd207561e9fdab89d0a0041780a59be987b4ba66",
           "series_isolated": true
         },
         "VIXCLS": {
           "role": "CBOE Volatility Index; Reverse-Miner S_03",
-          "n_valid": 9341,
-          "latest_obs_date": "2026-12-17",
-          "latest_value": 20.38,
-          "raw_sha256": "b962184e945ed1044828fe4c9fdbe5408c4d4bc34e84dc943cd2b41c6828b107",
+          "n_valid": 9342,
+          "latest_obs_date": "2026-12-18",
+          "latest_value": 17.39,
+          "raw_sha256": "a343ff0fef35ca5e9d0b84ed6d6224f1f79f5fc8f59e6fcdaf7e10552ec8d3a2",
           "series_isolated": true
         },
         "T10Y2Y": {
@@ -134,15 +134,15 @@
           "n_valid": 10240,
           "latest_obs_date": "2026-12-17",
           "latest_value": 1.59,
-          "raw_sha256": "3ea374ab8ca8d4a8e815376bb6543b364e678736e42b0ff3026a1668b7c9801b",
+          "raw_sha256": "7cf247f907108024c9f25c798b9f30962542a7713a5c904a2e35f817cf2b2022",
           "series_isolated": true
         },
         "BAMLH0A0HYM2": {
           "role": "ICE BofA HY OAS (trailing 3y FRED cap; strictly separate from BAA10Y)",
-          "n_valid": 786,
-          "latest_obs_date": "2026-12-17",
-          "latest_value": 3.71,
-          "raw_sha256": "baa65950dd92c5d7f057f1da4b54d4bc34594c96925765cf0ac33a9bc2f593ba",
+          "n_valid": 784,
+          "latest_obs_date": "2026-12-18",
+          "latest_value": 3.65,
+          "raw_sha256": "ee9076c9d881eee8ff551ee97017913a2d6ce90bfc5760fbac02a1a3d2bc375d",
           "series_isolated": true
         },
         "NFCI": {
@@ -179,25 +179,25 @@
         },
         "SP500": {
           "role": "FRED S&P 500 (trailing 10y cap; never mixed into S_01 pre-2005 cal)",
-          "n_valid": 2513,
-          "latest_obs_date": "2026-12-17",
-          "latest_value": 7196.6,
-          "raw_sha256": "5261b728eb6c80ca8cb8ed918eefd1bbb716cee791e13f652fc3e7dc5f8b731a",
+          "n_valid": 2511,
+          "latest_obs_date": "2026-12-18",
+          "latest_value": 7301.33,
+          "raw_sha256": "d34fefa27d8f37a409b3944010b08acb96603d1d1a226d6e44bc267fc2875d59",
           "series_isolated": true
         },
         "YAHOO_GSPC": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
-          "n_valid": 6782,
-          "latest_obs_date": "2026-12-18",
-          "latest_value": 7301.330078125,
-          "raw_sha256": "38ccd0b1e5c9edd0f02f4c4a26cde9e560a715031dd6f0812a6526369e695673"
+          "n_valid": 6783,
+          "latest_obs_date": "2026-12-21",
+          "latest_value": 7342.259765625,
+          "raw_sha256": "36385768b050c725164f542876766742136d8e8c05122f868b8102fa7a3eeb27"
         },
         "YAHOO_GOLD": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
-          "n_valid": 6602,
-          "latest_obs_date": "2026-12-18",
-          "latest_value": 3677.89990234375,
-          "raw_sha256": "b2aefb6b47cb946daab4c689e6144b4288b0af542ef1daf5b10badf716cf0dcb"
+          "n_valid": 6603,
+          "latest_obs_date": "2026-12-21",
+          "latest_value": 3636.300048828125,
+          "raw_sha256": "804c5e976281da5e0d76bca4be82d096d82de31be18f770ac4b2e3c977672b73"
         }
       },
       "reading": {
@@ -209,7 +209,7 @@
           "z_scores": {
             "S_01": -1.368,
             "S_02": -0.973,
-            "S_03": -1.307,
+            "S_03": -2.896,
             "S_04": -0.259,
             "S_05": -0.194,
             "S_06": -0.141,
@@ -355,7 +355,7 @@
             "z_scores": {
               "S_01": -1.368,
               "S_02": -0.973,
-              "S_03": -1.307,
+              "S_03": -2.896,
               "S_04": -0.259,
               "S_05": -0.194,
               "S_06": -0.141,
@@ -367,21 +367,21 @@
         "baa10y_vs_bamlh0a0hym2_separated": true,
         "yahoo_gspc_vs_fred_sp500_separated": true,
         "brent_latest": 83.33,
-        "vix_latest": 20.38,
+        "vix_latest": 17.39,
         "henry_hub_latest": 3.29,
         "eu_gas_latest": 28.425,
         "baa10y_latest": 1.59,
-        "bamlh0a0hym2_latest": 3.71
+        "bamlh0a0hym2_latest": 3.65
       },
-      "snapshot_dir": "runs/live_vintages/fred/2026-12-20__cbfa1fc7",
+      "snapshot_dir": "runs/live_vintages/fred/2026-12-21__757c61dc",
       "last_good": {
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-cbfa1fc7d3",
-        "raw_sha256": "cbfa1fc7d326d8a581525838c1f8671659de3ebc3788c26385f2cb6b20b39015",
-        "published_at": "2026-12-20T12:26:09Z",
-        "fetched_at": "2026-12-20T12:26:47Z",
-        "ingested_at": "2026-12-20T12:26:47Z",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-757c61dc8b",
+        "raw_sha256": "757c61dc8bcefa435b704b8101a9e870b28f0bf39d4fe117fdad9525bb3f7dd3",
+        "published_at": "2026-12-21T15:32:35Z",
+        "fetched_at": "2026-12-21T15:33:03Z",
+        "ingested_at": "2026-12-21T15:33:03Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/fred/2026-12-20__cbfa1fc7",
+        "snapshot_dir": "runs/live_vintages/fred/2026-12-21__757c61dc",
         "reading": {
           "reverse_miner_v11_latest": {
             "date": "2026-12-18",
@@ -391,7 +391,7 @@
             "z_scores": {
               "S_01": -1.368,
               "S_02": -0.973,
-              "S_03": -1.307,
+              "S_03": -2.896,
               "S_04": -0.259,
               "S_05": -0.194,
               "S_06": -0.141,
@@ -537,7 +537,7 @@
               "z_scores": {
                 "S_01": -1.368,
                 "S_02": -0.973,
-                "S_03": -1.307,
+                "S_03": -2.896,
                 "S_04": -0.259,
                 "S_05": -0.194,
                 "S_06": -0.141,
@@ -549,20 +549,20 @@
           "baa10y_vs_bamlh0a0hym2_separated": true,
           "yahoo_gspc_vs_fred_sp500_separated": true,
           "brent_latest": 83.33,
-          "vix_latest": 20.38,
+          "vix_latest": 17.39,
           "henry_hub_latest": 3.29,
           "eu_gas_latest": 28.425,
           "baa10y_latest": 1.59,
-          "bamlh0a0hym2_latest": 3.71
+          "bamlh0a0hym2_latest": 3.65
         }
       },
-      "last_attempt_at": "2026-12-20T12:26:47Z",
+      "last_attempt_at": "2026-12-21T15:33:03Z",
       "last_error": null
     },
     "federal_register": {
       "platform": "federal_register",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FEDREG-2026-12-18-00421c8341",
+      "vintage_id": "VINTAGE-FEDREG-2026-12-21-00421c8341",
       "raw_sha256": "00421c8341935ce8ff99296f8b78190459defb0900837b66ed6e59c8353194b3",
       "file_sha256": {
         "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
@@ -571,13 +571,13 @@
         "tariff_sanction_all": "b12ccb46e8a1e002b56cb7b2f3728ab66f15e9775020a22b43f3fabe03637a3c",
         "latest_relevant_docs": "fddb5de4030591d92b97ed2aa4197c9c1f1e1140f170bd0802f81231ba408e64"
       },
-      "published_at": "2026-12-18T00:00:00Z",
-      "fetched_at": "2026-12-20T12:26:05Z",
-      "ingested_at": "2026-12-20T12:26:05Z",
+      "published_at": "2026-12-21T00:00:00Z",
+      "fetched_at": "2026-12-21T15:32:34Z",
+      "ingested_at": "2026-12-21T15:32:34Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
-        "latest_publication_date": "2026-12-18",
+        "latest_publication_date": "2026-12-21",
         "recent_docs_count": 20,
         "biofuel_months": 396,
         "tariff_sanction_months": 396,
@@ -619,17 +619,17 @@
           }
         ]
       },
-      "snapshot_dir": "runs/live_vintages/federal_register/2026-12-20__00421c83",
+      "snapshot_dir": "runs/live_vintages/federal_register/2026-12-21__00421c83",
       "last_good": {
-        "vintage_id": "VINTAGE-FEDREG-2026-12-18-00421c8341",
+        "vintage_id": "VINTAGE-FEDREG-2026-12-21-00421c8341",
         "raw_sha256": "00421c8341935ce8ff99296f8b78190459defb0900837b66ed6e59c8353194b3",
-        "published_at": "2026-12-18T00:00:00Z",
-        "fetched_at": "2026-12-20T12:26:05Z",
-        "ingested_at": "2026-12-20T12:26:05Z",
+        "published_at": "2026-12-21T00:00:00Z",
+        "fetched_at": "2026-12-21T15:32:34Z",
+        "ingested_at": "2026-12-21T15:32:34Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/federal_register/2026-12-20__00421c83",
+        "snapshot_dir": "runs/live_vintages/federal_register/2026-12-21__00421c83",
         "reading": {
-          "latest_publication_date": "2026-12-18",
+          "latest_publication_date": "2026-12-21",
           "recent_docs_count": 20,
           "biofuel_months": 396,
           "tariff_sanction_months": 396,
@@ -672,34 +672,34 @@
           ]
         }
       },
-      "last_attempt_at": "2026-12-20T12:26:05Z",
+      "last_attempt_at": "2026-12-21T15:32:34Z",
       "last_error": null
     },
     "gdelt": {
       "platform": "gdelt",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-GDELT-2026-12-19-5507f85e6f",
-      "raw_sha256": "5507f85e6f3e5330a347ca964f071b1fe9d2823dcd7bc7fa2a2fcbd87ade9f9b",
-      "published_at": "2026-12-19T17:44:51Z",
-      "fetched_at": "2026-12-19T17:46:59Z",
-      "ingested_at": "2026-12-19T17:46:59Z",
-      "reconstructed_at": "2026-12-19T17:46:59Z",
+      "vintage_id": "VINTAGE-GDELT-2026-12-21-23d8a75981",
+      "raw_sha256": "23d8a75981fe097d9ec836e73b7506686ee409e647ada05c4c1c62d5fa0ac449",
+      "published_at": "2026-12-21T15:33:13Z",
+      "fetched_at": "2026-12-21T15:34:37Z",
+      "ingested_at": "2026-12-21T15:34:37Z",
+      "reconstructed_at": "2026-12-21T15:34:37Z",
       "is_imputed": false,
       "queries": {
         "fertwheat": {
           "http_status": 200,
-          "points": 44,
-          "latest_date": "20261219T000000Z",
-          "latest_value": 2,
-          "raw_sha256": "d3552c33976e21c9ed82e9afbdbbdebb0bbee2e437caa9dcd23a72b58dc57c50",
+          "points": 45,
+          "latest_date": "20261220T000000Z",
+          "latest_value": 3,
+          "raw_sha256": "eda389aa82f22d29c1c7d5d8ee780a0d009f48decaca3026d69b16f77c69cf2d",
           "cache_used": false
         },
         "palm_el_nino": {
           "http_status": 200,
-          "points": 44,
-          "latest_date": "20261219T000000Z",
-          "latest_value": 0,
-          "raw_sha256": "e66837cbf18ec6ef42d524f3956467c1b9b40b5594ec9dbc673b06b649bb508e",
+          "points": 45,
+          "latest_date": "20261220T000000Z",
+          "latest_value": 1,
+          "raw_sha256": "280405b6692e15e6929f77606f065d4bc0db5df2c87394d4c995d66f773ca41d",
           "cache_used": false
         }
       },
@@ -709,52 +709,52 @@
         "total_queries": 2,
         "fertwheat_latest": {
           "http_status": 200,
-          "points": 44,
-          "latest_date": "20261219T000000Z",
-          "latest_value": 2,
-          "raw_sha256": "d3552c33976e21c9ed82e9afbdbbdebb0bbee2e437caa9dcd23a72b58dc57c50",
+          "points": 45,
+          "latest_date": "20261220T000000Z",
+          "latest_value": 3,
+          "raw_sha256": "eda389aa82f22d29c1c7d5d8ee780a0d009f48decaca3026d69b16f77c69cf2d",
           "cache_used": false
         },
         "palm_el_nino_latest": {
           "http_status": 200,
-          "points": 44,
-          "latest_date": "20261219T000000Z",
-          "latest_value": 0,
-          "raw_sha256": "e66837cbf18ec6ef42d524f3956467c1b9b40b5594ec9dbc673b06b649bb508e",
+          "points": 45,
+          "latest_date": "20261220T000000Z",
+          "latest_value": 1,
+          "raw_sha256": "280405b6692e15e6929f77606f065d4bc0db5df2c87394d4c995d66f773ca41d",
           "cache_used": false
         }
       },
-      "snapshot_dir": "runs/live_vintages/gdelt/2026-12-19__5507f85e",
+      "snapshot_dir": "runs/live_vintages/gdelt/2026-12-21__23d8a759",
       "last_good": {
-        "vintage_id": "VINTAGE-GDELT-2026-12-19-5507f85e6f",
-        "raw_sha256": "5507f85e6f3e5330a347ca964f071b1fe9d2823dcd7bc7fa2a2fcbd87ade9f9b",
-        "published_at": "2026-12-19T17:44:51Z",
-        "fetched_at": "2026-12-19T17:46:59Z",
-        "ingested_at": "2026-12-19T17:46:59Z",
-        "reconstructed_at": "2026-12-19T17:46:59Z",
-        "snapshot_dir": "runs/live_vintages/gdelt/2026-12-19__5507f85e",
+        "vintage_id": "VINTAGE-GDELT-2026-12-21-23d8a75981",
+        "raw_sha256": "23d8a75981fe097d9ec836e73b7506686ee409e647ada05c4c1c62d5fa0ac449",
+        "published_at": "2026-12-21T15:33:13Z",
+        "fetched_at": "2026-12-21T15:34:37Z",
+        "ingested_at": "2026-12-21T15:34:37Z",
+        "reconstructed_at": "2026-12-21T15:34:37Z",
+        "snapshot_dir": "runs/live_vintages/gdelt/2026-12-21__23d8a759",
         "reading": {
           "succeeded_queries": 2,
           "total_queries": 2,
           "fertwheat_latest": {
             "http_status": 200,
-            "points": 44,
-            "latest_date": "20261219T000000Z",
-            "latest_value": 2,
-            "raw_sha256": "d3552c33976e21c9ed82e9afbdbbdebb0bbee2e437caa9dcd23a72b58dc57c50",
+            "points": 45,
+            "latest_date": "20261220T000000Z",
+            "latest_value": 3,
+            "raw_sha256": "eda389aa82f22d29c1c7d5d8ee780a0d009f48decaca3026d69b16f77c69cf2d",
             "cache_used": false
           },
           "palm_el_nino_latest": {
             "http_status": 200,
-            "points": 44,
-            "latest_date": "20261219T000000Z",
-            "latest_value": 0,
-            "raw_sha256": "e66837cbf18ec6ef42d524f3956467c1b9b40b5594ec9dbc673b06b649bb508e",
+            "points": 45,
+            "latest_date": "20261220T000000Z",
+            "latest_value": 1,
+            "raw_sha256": "280405b6692e15e6929f77606f065d4bc0db5df2c87394d4c995d66f773ca41d",
             "cache_used": false
           }
         }
       },
-      "last_attempt_at": "2026-12-19T17:46:59Z",
+      "last_attempt_at": "2026-12-21T15:34:37Z",
       "last_error": null
     },
     "nasa_power": {
@@ -762,11 +762,11 @@
       "role": "PHYSICAL_WITNESS_ONLY",
       "in_ols_equation": false,
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NASA-POWER-2026-11-cad0dbcc8c",
-      "raw_sha256": "cad0dbcc8c26d3115ef23f9b485b6848e902ab5eb1a767ff1fe528ba7239ae62",
-      "published_at": "2026-12-17T00:00:00Z",
-      "fetched_at": "2026-12-20T12:26:22Z",
-      "ingested_at": "2026-12-20T12:26:22Z",
+      "vintage_id": "VINTAGE-NASA-POWER-2026-11-6f173ac97d",
+      "raw_sha256": "6f173ac97dfd4e7f00df7b3d16770dc03bf3c258c5241346bcd6ba204c48b84a",
+      "published_at": "2026-12-18T00:00:00Z",
+      "fetched_at": "2026-12-21T15:32:59Z",
+      "ingested_at": "2026-12-21T15:32:59Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -779,7 +779,7 @@
         ],
         "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
         "is_imputed": false,
-        "ingested_at": "2026-12-20T12:26:22Z",
+        "ingested_at": "2026-12-21T15:32:59Z",
         "monthly_clean_belt_latest": {
           "reference_period": "2026-11",
           "precip_mm_day": 15.863,
@@ -789,22 +789,22 @@
           "temp_z": 2.167
         },
         "daily_recent_10d": {
-          "window": "2026-12-08..2026-12-17",
-          "latest_day": "2026-12-17",
-          "mean_precip_mm_day": 9.028,
-          "mean_root_wetness": 0.8723,
-          "mean_tmax_C": 29.79
+          "window": "2026-12-09..2026-12-18",
+          "latest_day": "2026-12-18",
+          "mean_precip_mm_day": 9.065,
+          "mean_root_wetness": 0.871,
+          "mean_tmax_C": 29.71
         }
       },
-      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-20__cad0dbcc",
+      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-21__6f173ac9",
       "last_good": {
-        "vintage_id": "VINTAGE-NASA-POWER-2026-11-cad0dbcc8c",
-        "raw_sha256": "cad0dbcc8c26d3115ef23f9b485b6848e902ab5eb1a767ff1fe528ba7239ae62",
-        "published_at": "2026-12-17T00:00:00Z",
-        "fetched_at": "2026-12-20T12:26:22Z",
-        "ingested_at": "2026-12-20T12:26:22Z",
+        "vintage_id": "VINTAGE-NASA-POWER-2026-11-6f173ac97d",
+        "raw_sha256": "6f173ac97dfd4e7f00df7b3d16770dc03bf3c258c5241346bcd6ba204c48b84a",
+        "published_at": "2026-12-18T00:00:00Z",
+        "fetched_at": "2026-12-21T15:32:59Z",
+        "ingested_at": "2026-12-21T15:32:59Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-20__cad0dbcc",
+        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-21__6f173ac9",
         "reading": {
           "role": "PHYSICAL_WITNESS_ONLY",
           "in_ols_equation": false,
@@ -815,7 +815,7 @@
           ],
           "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
           "is_imputed": false,
-          "ingested_at": "2026-12-20T12:26:22Z",
+          "ingested_at": "2026-12-21T15:32:59Z",
           "monthly_clean_belt_latest": {
             "reference_period": "2026-11",
             "precip_mm_day": 15.863,
@@ -825,15 +825,15 @@
             "temp_z": 2.167
           },
           "daily_recent_10d": {
-            "window": "2026-12-08..2026-12-17",
-            "latest_day": "2026-12-17",
-            "mean_precip_mm_day": 9.028,
-            "mean_root_wetness": 0.8723,
-            "mean_tmax_C": 29.79
+            "window": "2026-12-09..2026-12-18",
+            "latest_day": "2026-12-18",
+            "mean_precip_mm_day": 9.065,
+            "mean_root_wetness": 0.871,
+            "mean_tmax_C": 29.71
           }
         }
       },
-      "last_attempt_at": "2026-12-20T12:26:22Z",
+      "last_attempt_at": "2026-12-21T15:32:59Z",
       "last_error": null
     }
   },

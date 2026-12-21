@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-frozen-l5-desk-v1",
-  "generated_at": "2026-12-20T12:29:24Z",
+  "generated_at": "2026-12-21T15:35:41Z",
   "is_imputed": false,
   "production_policy": {
     "active_model_layer": "L5_SELECTIVE",
@@ -664,10 +664,10 @@
         "realized_date": "2026-12-18",
         "spot_price": 84.77,
         "projected_price": 83.95,
-        "actual_price": 87.8,
+        "actual_price": 90.02,
         "predicted_pct": -0.97,
-        "actual_pct": 3.57,
-        "abs_err_pct": 4.54,
+        "actual_pct": 6.19,
+        "abs_err_pct": 7.16,
         "in_band": true,
         "dir_correct": false
       },
@@ -963,10 +963,10 @@
         "target_ann_vol_pct": 28.0,
         "buy_and_hold": {
           "weeks": 755,
-          "cagr_pct": -0.75,
-          "ann_vol_pct": 37.19,
+          "cagr_pct": -0.58,
+          "ann_vol_pct": 37.21,
           "sharpe": -0.02,
-          "sortino": -0.03,
+          "sortino": -0.02,
           "max_drawdown_pct": -81.97,
           "calmar": -0.01,
           "avg_exposure": 1.0,
@@ -974,10 +974,10 @@
         },
         "rv12_vol_targeted": {
           "weeks": 755,
-          "cagr_pct": -6.04,
-          "ann_vol_pct": 32.1,
+          "cagr_pct": -5.93,
+          "ann_vol_pct": 32.11,
           "sharpe": -0.19,
-          "sortino": -0.26,
+          "sortino": -0.25,
           "max_drawdown_pct": -82.75,
           "calmar": -0.07,
           "avg_exposure": 1.01,
@@ -985,16 +985,16 @@
         },
         "l2_iv_vol_targeted": {
           "weeks": 755,
-          "cagr_pct": -4.24,
-          "ann_vol_pct": 25.57,
-          "sharpe": -0.17,
+          "cagr_pct": -4.13,
+          "ann_vol_pct": 25.59,
+          "sharpe": -0.16,
           "sortino": -0.22,
           "max_drawdown_pct": -75.31,
-          "calmar": -0.06,
+          "calmar": -0.05,
           "avg_exposure": 0.88,
           "total_cost_bps": 401.7
         },
-        "sharpe_delta_iv_vs_bh": -0.15,
+        "sharpe_delta_iv_vs_bh": -0.14,
         "drawdown_reduction_pct_pts": 6.66,
         "l5_last52_2w_paper": {
           "band_coverage_pct": 59.6,
@@ -1159,9 +1159,9 @@
           "asset_id": "brent_bzf",
           "n_shock_weeks": 155,
           "n_calm_weeks": 808,
-          "avg_abs_1w_shock_pct": 4.08,
+          "avg_abs_1w_shock_pct": 4.1,
           "avg_abs_1w_calm_pct": 3.56,
-          "shock_to_calm_ratio": 1.14
+          "shock_to_calm_ratio": 1.15
         },
         {
           "asset_id": "brent_fred",
@@ -1268,7 +1268,7 @@
           "n_shock_weeks": 82,
           "n_calm_weeks": 869,
           "avg_abs_1w_shock_pct": 4.24,
-          "avg_abs_1w_calm_pct": 3.58,
+          "avg_abs_1w_calm_pct": 3.59,
           "shock_to_calm_ratio": 1.18
         },
         {
