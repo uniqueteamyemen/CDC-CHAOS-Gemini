@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-shadow-proposals-v1",
-  "generated_at": "2026-12-21T15:35:54Z",
+  "generated_at": "2026-12-22T14:13:41Z",
   "is_imputed": false,
   "auto_mutates_production": false,
   "overall_alert_level": "CRITICAL",
@@ -66,10 +66,10 @@
               "mean_width_pct": 16.19
             },
             "live_band": {
-              "p10_pct": -10.19,
-              "p90_pct": 14.17,
-              "p10_price": 3303.07,
-              "p90_price": 4199.24
+              "p10_pct": -10.25,
+              "p90_pct": 14.1,
+              "p10_price": 3300.76,
+              "p90_price": 4196.3
             },
             "delta_winkler_26w": -1.98,
             "delta_winkler_full_oos": 0.42,
@@ -106,10 +106,10 @@
               "mean_width_pct": 15.98
             },
             "live_band": {
-              "p10_pct": -10.2,
-              "p90_pct": 13.51,
-              "p10_price": 3302.73,
-              "p90_price": 4174.73
+              "p10_pct": -10.26,
+              "p90_pct": 13.43,
+              "p10_price": 3300.43,
+              "p90_price": 4171.81
             },
             "delta_winkler_26w": -2.78,
             "delta_winkler_full_oos": 0.97,
@@ -146,10 +146,10 @@
               "mean_width_pct": 15.46
             },
             "live_band": {
-              "p10_pct": -8.77,
-              "p90_pct": 15.68,
-              "p10_price": 3355.42,
-              "p90_price": 4254.61
+              "p10_pct": -8.83,
+              "p90_pct": 15.6,
+              "p10_price": 3353.08,
+              "p90_price": 4251.64
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -226,10 +226,10 @@
               "mean_width_pct": 11.42
             },
             "live_band": {
-              "p10_pct": -5.13,
-              "p90_pct": 7.41,
-              "p10_price": 3489.23,
-              "p90_price": 3950.61
+              "p10_pct": -5.2,
+              "p90_pct": 7.34,
+              "p10_price": 3486.79,
+              "p90_price": 3947.86
             },
             "delta_winkler_26w": 0.83,
             "delta_winkler_full_oos": -0.43,
@@ -332,7 +332,7 @@
             },
             "live_band": {
               "p10_pct": -20.94,
-              "p90_pct": 29.13,
+              "p90_pct": 29.14,
               "p10_price": 66.26,
               "p90_price": 108.22
             },
@@ -411,7 +411,7 @@
               "mean_width_pct": 23.58
             },
             "live_band": {
-              "p10_pct": -9.48,
+              "p10_pct": -9.47,
               "p90_pct": 16.77,
               "p10_price": 75.86,
               "p90_price": 97.86
@@ -452,7 +452,7 @@
             },
             "live_band": {
               "p10_pct": -19.91,
-              "p90_pct": 59.2,
+              "p90_pct": 59.21,
               "p10_price": 67.12,
               "p90_price": 133.42
             },
@@ -557,9 +557,9 @@
             },
             "live_band": {
               "p10_pct": -11.42,
-              "p90_pct": 110.6,
-              "p10_price": 74.23,
-              "p90_price": 176.49
+              "p90_pct": 110.61,
+              "p10_price": 74.24,
+              "p90_price": 176.5
             },
             "delta_winkler_26w": -49.29,
             "delta_winkler_full_oos": 7.85,
@@ -596,10 +596,10 @@
               "mean_width_pct": 122.62
             },
             "live_band": {
-              "p10_pct": -16.47,
-              "p90_pct": 110.6,
+              "p10_pct": -16.46,
+              "p90_pct": 110.61,
               "p10_price": 70.01,
-              "p90_price": 176.49
+              "p90_price": 176.5
             },
             "delta_winkler_26w": -27.78,
             "delta_winkler_full_oos": 1.93,
@@ -637,9 +637,9 @@
             },
             "live_band": {
               "p10_pct": -7.78,
-              "p90_pct": 45.22,
+              "p90_pct": 45.23,
               "p10_price": 77.28,
-              "p90_price": 121.7
+              "p90_price": 121.71
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -677,9 +677,9 @@
             },
             "live_band": {
               "p10_pct": -7.78,
-              "p90_pct": 45.22,
+              "p90_pct": 45.23,
               "p10_price": 77.28,
-              "p90_price": 121.7
+              "p90_price": 121.71
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -758,10 +758,10 @@
               "mean_width_pct": 6.99
             },
             "live_band": {
-              "p10_pct": -3.65,
-              "p90_pct": 3.36,
-              "p10_price": 7034.74,
-              "p90_price": 7546.86
+              "p10_pct": -3.67,
+              "p90_pct": 3.34,
+              "p10_price": 7033.19,
+              "p90_price": 7545.2
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -798,10 +798,10 @@
               "mean_width_pct": 6.99
             },
             "live_band": {
-              "p10_pct": -3.65,
-              "p90_pct": 3.36,
-              "p10_price": 7034.74,
-              "p90_price": 7546.86
+              "p10_pct": -3.67,
+              "p90_pct": 3.34,
+              "p10_price": 7033.19,
+              "p90_price": 7545.2
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -838,10 +838,10 @@
               "mean_width_pct": 7.18
             },
             "live_band": {
-              "p10_pct": -8.65,
-              "p90_pct": 8.01,
-              "p10_price": 6669.95,
-              "p90_price": 7886.05
+              "p10_pct": -8.67,
+              "p90_pct": 7.98,
+              "p10_price": 6668.48,
+              "p90_price": 7884.31
             },
             "delta_winkler_26w": 0.69,
             "delta_winkler_full_oos": 0.04,
@@ -918,10 +918,10 @@
               "mean_width_pct": 6.68
             },
             "live_band": {
-              "p10_pct": -8.09,
-              "p90_pct": 6.69,
-              "p10_price": 6710.56,
-              "p90_price": 7789.77
+              "p10_pct": -8.11,
+              "p90_pct": 6.67,
+              "p10_price": 6709.08,
+              "p90_price": 7788.05
             },
             "delta_winkler_26w": 1.39,
             "delta_winkler_full_oos": -0.13,
@@ -983,10 +983,10 @@
               "mean_width_pct": 18.8
             },
             "live_band": {
-              "p10_pct": -8.35,
-              "p90_pct": 13.54,
-              "p10_price": 3370.85,
-              "p90_price": 4175.72
+              "p10_pct": -8.43,
+              "p90_pct": 13.44,
+              "p10_price": 3367.91,
+              "p90_price": 4172.08
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -1023,10 +1023,10 @@
               "mean_width_pct": 18.8
             },
             "live_band": {
-              "p10_pct": -8.35,
-              "p90_pct": 13.54,
-              "p10_price": 3370.85,
-              "p90_price": 4175.72
+              "p10_pct": -8.43,
+              "p90_pct": 13.44,
+              "p10_price": 3367.91,
+              "p90_price": 4172.08
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -1063,10 +1063,10 @@
               "mean_width_pct": 31.01
             },
             "live_band": {
-              "p10_pct": -20.97,
-              "p90_pct": 25.89,
-              "p10_price": 2906.52,
-              "p90_price": 4629.95
+              "p10_pct": -21.04,
+              "p90_pct": 25.78,
+              "p10_price": 2903.98,
+              "p90_price": 4625.91
             },
             "delta_winkler_26w": 6.74,
             "delta_winkler_full_oos": 4.64,
@@ -1103,10 +1103,10 @@
               "mean_width_pct": 30.61
             },
             "live_band": {
-              "p10_pct": -19.56,
-              "p90_pct": 26.09,
-              "p10_price": 2958.38,
-              "p90_price": 4637.44
+              "p10_pct": -19.63,
+              "p90_pct": 25.98,
+              "p10_price": 2955.8,
+              "p90_price": 4633.39
             },
             "delta_winkler_26w": 10.95,
             "delta_winkler_full_oos": 7.74,
