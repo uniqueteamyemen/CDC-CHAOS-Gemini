@@ -1,0 +1,50 @@
+{
+  "platform": "gdelt",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-GDELT-2026-12-24-d61178a625",
+  "raw_sha256": "d61178a6250d0903c55b3d5c04ae83ca30cfb4535eba5b7814625d696cd5fc7f",
+  "published_at": "2026-12-24T13:58:39Z",
+  "fetched_at": "2026-12-24T13:59:07Z",
+  "ingested_at": "2026-12-24T13:59:07Z",
+  "reconstructed_at": "2026-12-24T13:59:07Z",
+  "is_imputed": false,
+  "queries": {
+    "fertwheat": {
+      "http_status": 200,
+      "points": 49,
+      "latest_date": "20261224T000000Z",
+      "latest_value": 4,
+      "raw_sha256": "e0e9e015e8ea6e56d9c6ae8d8b161568eb147840d71ab767ac623f5e5d5f196a",
+      "cache_used": false
+    },
+    "palm_el_nino": {
+      "http_status": 200,
+      "points": 49,
+      "latest_date": "20261224T000000Z",
+      "latest_value": 0,
+      "raw_sha256": "ca39dbf04271ecbfaacd4e3c6a32bcd2c98b51c73602b850e16d34783b55bed7",
+      "cache_used": false
+    }
+  },
+  "errors": [],
+  "reading": {
+    "succeeded_queries": 2,
+    "total_queries": 2,
+    "fertwheat_latest": {
+      "http_status": 200,
+      "points": 49,
+      "latest_date": "20261224T000000Z",
+      "latest_value": 4,
+      "raw_sha256": "e0e9e015e8ea6e56d9c6ae8d8b161568eb147840d71ab767ac623f5e5d5f196a",
+      "cache_used": false
+    },
+    "palm_el_nino_latest": {
+      "http_status": 200,
+      "points": 49,
+      "latest_date": "20261224T000000Z",
+      "latest_value": 0,
+      "raw_sha256": "ca39dbf04271ecbfaacd4e3c6a32bcd2c98b51c73602b850e16d34783b55bed7",
+      "cache_used": false
+    }
+  }
+}

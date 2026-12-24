@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-23-3e144245e4",
+  "raw_sha256": "3e144245e49e738f886c2fc596e0a6efd0bef1476dc24c298ced5986b8c43701",
+  "file_sha256": {
+    "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
+    "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
+    "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+    "tariff_sanction_all": "32688007eb8270fc2f49a0cd2a0da943b9890d550420a9a49122bb9a0ccaadfe",
+    "latest_relevant_docs": "b5a3eeb7100fc83cd9552eeebdcd667e222da13cae27d52af549e22ad4d32fdd"
+  },
+  "published_at": "2026-12-23T00:00:00Z",
+  "fetched_at": "2026-12-24T13:58:38Z",
+  "ingested_at": "2026-12-24T13:58:38Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-23",
+    "recent_docs_count": 20,
+    "biofuel_months": 396,
+    "tariff_sanction_months": 396,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-26214",
+        "type": "Notice",
+        "publication_date": "2026-12-23",
+        "effective_on": null,
+        "title": "Combined Notice of Filings #1"
+      },
+      {
+        "document_number": "2026-26207",
+        "type": "Notice",
+        "publication_date": "2026-12-23",
+        "effective_on": null,
+        "title": "Circular Welded Non-Alloy Steel Pipe From the Republic of Korea: Preliminary Results and Rescission, in Part, of Antidumping Duty Administrative Review; 2024-2025"
+      },
+      {
+        "document_number": "2026-26205",
+        "type": "Rule",
+        "publication_date": "2026-12-23",
+        "effective_on": "2027-01-22",
+        "title": "Whistleblower Incentives and Protections"
+      },
+      {
+        "document_number": "2026-26192",
+        "type": "Proposed Rule",
+        "publication_date": "2026-12-23",
+        "effective_on": null,
+        "title": "Proposed Exemption for Relationship Banking and Brokerage"
+      },
+      {
+        "document_number": "2026-26120",
+        "type": "Notice",
+        "publication_date": "2026-12-23",
+        "effective_on": null,
+        "title": "Certain Storage Containers and Toolboxes, Organizers, Component Boxes, and Coolers; Notice of a Commission Determination Not To Review an Initial Determination Granting an Unopposed Motion To Terminate the Investigation as to the Only Remaining Patent Based Upon Withdrawal of the Complaint as to That Patent; Termination of the Investigation"
+      }
+    ]
+  }
+}

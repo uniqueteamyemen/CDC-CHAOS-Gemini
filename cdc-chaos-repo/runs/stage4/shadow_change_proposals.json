@@ -1,17 +1,17 @@
 {
   "schema_version": "cdc-chaos-shadow-proposals-v1",
-  "generated_at": "2026-12-23T13:59:16Z",
+  "generated_at": "2026-12-24T14:00:50Z",
   "is_imputed": false,
   "auto_mutates_production": false,
   "overall_alert_level": "CRITICAL",
   "counts": {
     "critical": 2,
-    "warning": 4,
-    "total_issues": 6,
-    "recommended_fixes": 1
+    "warning": 3,
+    "total_issues": 5,
+    "recommended_fixes": 0
   },
   "l5_live_readiness": {
-    "n_matured": 4,
+    "n_matured": 6,
     "n_total": 18,
     "required_min_n": 10,
     "drift_status": "INSUFFICIENT_LIVE_N"
@@ -66,10 +66,10 @@
               "mean_width_pct": 16.19
             },
             "live_band": {
-              "p10_pct": -10.24,
+              "p10_pct": -10.25,
               "p90_pct": 14.11,
-              "p10_price": 3301.2,
-              "p90_price": 4196.89
+              "p10_price": 3301.06,
+              "p90_price": 4196.71
             },
             "delta_winkler_26w": -1.99,
             "delta_winkler_full_oos": 0.42,
@@ -106,10 +106,10 @@
               "mean_width_pct": 15.98
             },
             "live_band": {
-              "p10_pct": -10.25,
+              "p10_pct": -10.26,
               "p90_pct": 13.44,
-              "p10_price": 3300.86,
-              "p90_price": 4172.39
+              "p10_price": 3300.73,
+              "p90_price": 4172.21
             },
             "delta_winkler_26w": -2.79,
             "delta_winkler_full_oos": 0.97,
@@ -147,9 +147,9 @@
             },
             "live_band": {
               "p10_pct": -8.82,
-              "p90_pct": 15.62,
-              "p10_price": 3353.52,
-              "p90_price": 4252.25
+              "p90_pct": 15.61,
+              "p10_price": 3353.38,
+              "p90_price": 4252.07
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -226,10 +226,10 @@
               "mean_width_pct": 11.42
             },
             "live_band": {
-              "p10_pct": -5.18,
-              "p90_pct": 7.36,
-              "p10_price": 3487.26,
-              "p90_price": 3948.41
+              "p10_pct": -5.19,
+              "p90_pct": 7.35,
+              "p10_price": 3487.12,
+              "p90_price": 3948.24
             },
             "delta_winkler_26w": 0.82,
             "delta_winkler_full_oos": -0.43,
@@ -291,10 +291,10 @@
               "mean_width_pct": 57.37
             },
             "live_band": {
-              "p10_pct": -19.16,
-              "p90_pct": 33.72,
-              "p10_price": 67.75,
-              "p90_price": 112.06
+              "p10_pct": -18.07,
+              "p90_pct": 31.72,
+              "p10_price": 71.44,
+              "p90_price": 114.85
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -331,10 +331,10 @@
               "mean_width_pct": 62.64
             },
             "live_band": {
-              "p10_pct": -20.85,
-              "p90_pct": 29.28,
-              "p10_price": 66.33,
-              "p90_price": 108.35
+              "p10_pct": -19.69,
+              "p90_pct": 27.59,
+              "p10_price": 70.03,
+              "p90_price": 111.25
             },
             "delta_winkler_26w": 4.79,
             "delta_winkler_full_oos": 0.44,
@@ -371,10 +371,10 @@
               "mean_width_pct": 57.1
             },
             "live_band": {
-              "p10_pct": -20.09,
-              "p90_pct": 32.03,
-              "p10_price": 66.97,
-              "p90_price": 110.65
+              "p10_pct": -19.08,
+              "p90_pct": 29.98,
+              "p10_price": 70.56,
+              "p90_price": 113.33
             },
             "delta_winkler_26w": 7.73,
             "delta_winkler_full_oos": -1.33,
@@ -411,10 +411,10 @@
               "mean_width_pct": 23.59
             },
             "live_band": {
-              "p10_pct": -9.37,
-              "p90_pct": 16.91,
-              "p10_price": 75.95,
-              "p90_price": 97.97
+              "p10_pct": -9.34,
+              "p90_pct": 16.95,
+              "p10_price": 79.06,
+              "p90_price": 101.98
             },
             "delta_winkler_26w": 23.17,
             "delta_winkler_full_oos": 1.85,
@@ -451,10 +451,10 @@
               "mean_width_pct": 76.3
             },
             "live_band": {
-              "p10_pct": -19.82,
-              "p90_pct": 59.38,
-              "p10_price": 67.19,
-              "p90_price": 133.57
+              "p10_pct": -18.71,
+              "p90_pct": 55.45,
+              "p10_price": 70.89,
+              "p90_price": 135.55
             },
             "delta_winkler_26w": 28.85,
             "delta_winkler_full_oos": 2.27,
@@ -462,231 +462,6 @@
             "composite_penalty": 37.775,
             "gate_verdict": "REJECT_NO_GAIN",
             "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +28.85، تاريخي +2.27).",
-            "rank": 5
-          }
-        ]
-      }
-    },
-    {
-      "issue_id": "ISSUE:TAC:brent:MODEL_CALIBRATION_WATCH",
-      "severity": "WARNING",
-      "category": "CALIBRATION",
-      "series_label_ar": "نفط برنت (Brent Crude)",
-      "asset_id": "brent",
-      "horizon": "12w",
-      "title_ar": "مراقبة معايرة نفط برنت (Brent Crude) (WATCH)",
-      "metric_summary_ar": "التغطية الحالية 58.3% (هدف 80%) واكتمال البيانات 100.0%.",
-      "data_completeness_pct": 100.0,
-      "current_cov_pct": 58.3,
-      "legacy_cov_pct": 50.0,
-      "action_recommended": true,
-      "top_solution_title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
-      "top_solution_verdict": "RECOMMEND_ADOPT",
-      "experiment": {
-        "horizon": "12w",
-        "lead_weeks": 12,
-        "active_band_mode": "LEGACY_STATIC_260W",
-        "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
-        "best_gate_verdict": "RECOMMEND_ADOPT",
-        "ranked_candidates": [
-          {
-            "candidate_id": "ZERO_CENTERED_CONFORMAL",
-            "title_ar": "توسيط النطاق حول الصفر (إلغاء انحراف التوقّع الخطي)",
-            "mechanism_ar": "يثبّت مركز P10–P90 عند العائد الصفري لتفادي رفع النطاق للأعلى وقت التصحيحات الحادة بعد الصعود.",
-            "full_oos": {
-              "n": 1134,
-              "cov_pct": 72.8,
-              "low_miss": 166,
-              "high_miss": 142,
-              "low_miss_pct": 14.6,
-              "high_miss_pct": 12.5,
-              "skew_gap_pts": 2.1,
-              "winkler": 84.8,
-              "mean_width_pct": 46.41
-            },
-            "recent_26w": {
-              "n": 26,
-              "cov_pct": 88.5,
-              "low_miss": 3,
-              "high_miss": 0,
-              "low_miss_pct": 11.5,
-              "high_miss_pct": 0.0,
-              "skew_gap_pts": 11.5,
-              "winkler": 125.44,
-              "mean_width_pct": 115.32
-            },
-            "live_band": {
-              "p10_pct": -27.23,
-              "p90_pct": 91.55,
-              "p10_price": 60.98,
-              "p90_price": 160.53
-            },
-            "delta_winkler_26w": -40.82,
-            "delta_winkler_full_oos": -0.3,
-            "delta_skew_26w_pts": 7.7,
-            "composite_penalty": -38.695,
-            "gate_verdict": "RECOMMEND_ADOPT",
-            "rationale_ar": "تحسّن فعلي في آخر 26 أسبوعاً (Winkler -40.82، تغطية 34.6%←88.5%) دون الإضرار بمعايرة 21 سنة (72.8%).",
-            "rank": 1
-          },
-          {
-            "candidate_id": "CONFORMAL_52W_ADAPTIVE",
-            "title_ar": "تقليص نافذة Conformal إلى 52 أسبوعاً (تكيّف أسرع)",
-            "mechanism_ar": "يستخدم آخر 52 خطأ مُطبَّعاً بالتقلب بدل 104، ليستجيب بضعف السرعة لتبدّل أنظمة التقلب.",
-            "full_oos": {
-              "n": 1134,
-              "cov_pct": 67.2,
-              "low_miss": 194,
-              "high_miss": 178,
-              "low_miss_pct": 17.1,
-              "high_miss_pct": 15.7,
-              "skew_gap_pts": 1.4,
-              "winkler": 92.96,
-              "mean_width_pct": 43.27
-            },
-            "recent_26w": {
-              "n": 26,
-              "cov_pct": 88.5,
-              "low_miss": 3,
-              "high_miss": 0,
-              "low_miss_pct": 11.5,
-              "high_miss_pct": 0.0,
-              "skew_gap_pts": 11.5,
-              "winkler": 116.98,
-              "mean_width_pct": 114.41
-            },
-            "live_band": {
-              "p10_pct": -11.4,
-              "p90_pct": 110.66,
-              "p10_price": 74.25,
-              "p90_price": 176.54
-            },
-            "delta_winkler_26w": -49.28,
-            "delta_winkler_full_oos": 7.86,
-            "delta_skew_26w_pts": 7.7,
-            "composite_penalty": -20.775,
-            "gate_verdict": "REJECT_NO_GAIN",
-            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w -49.28، تاريخي +7.86).",
-            "rank": 2
-          },
-          {
-            "candidate_id": "CONFORMAL_EWMA_26W",
-            "title_ar": "معايرة أسّية غير متماثلة EWMA (نصف عمر 26 أسبوعاً)",
-            "mechanism_ar": "يعطي وزناً أكبر للأسابيع الأحدث بشكل منفصل للذيل السفلي P10 والعلوي P90 لامتصاص الانحياز الاتجاهي.",
-            "full_oos": {
-              "n": 1134,
-              "cov_pct": 69.4,
-              "low_miss": 179,
-              "high_miss": 168,
-              "low_miss_pct": 15.8,
-              "high_miss_pct": 14.8,
-              "skew_gap_pts": 1.0,
-              "winkler": 87.03,
-              "mean_width_pct": 44.41
-            },
-            "recent_26w": {
-              "n": 26,
-              "cov_pct": 88.5,
-              "low_miss": 3,
-              "high_miss": 0,
-              "low_miss_pct": 11.5,
-              "high_miss_pct": 0.0,
-              "skew_gap_pts": 11.5,
-              "winkler": 138.49,
-              "mean_width_pct": 122.62
-            },
-            "live_band": {
-              "p10_pct": -16.44,
-              "p90_pct": 110.66,
-              "p10_price": 70.03,
-              "p90_price": 176.54
-            },
-            "delta_winkler_26w": -27.77,
-            "delta_winkler_full_oos": 1.93,
-            "delta_skew_26w_pts": 7.7,
-            "composite_penalty": -18.155,
-            "gate_verdict": "REJECT_NO_GAIN",
-            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w -27.77، تاريخي +1.93).",
-            "rank": 3
-          },
-          {
-            "candidate_id": "CURRENT_ACTIVE",
-            "title_ar": "الإبقاء على الإعداد الفعّال الحالي (خط الأساس)",
-            "mechanism_ar": "المقارنة المرجعية: النطاق المعتمد حالياً (Conformal 104w للمتفوق، وLegacy 260w للبقية).",
-            "full_oos": {
-              "n": 1134,
-              "cov_pct": 74.5,
-              "low_miss": 137,
-              "high_miss": 152,
-              "low_miss_pct": 12.1,
-              "high_miss_pct": 13.4,
-              "skew_gap_pts": 1.3,
-              "winkler": 85.1,
-              "mean_width_pct": 43.76
-            },
-            "recent_26w": {
-              "n": 26,
-              "cov_pct": 34.6,
-              "low_miss": 9,
-              "high_miss": 8,
-              "low_miss_pct": 34.6,
-              "high_miss_pct": 30.8,
-              "skew_gap_pts": 3.8,
-              "winkler": 166.26,
-              "mean_width_pct": 34.47
-            },
-            "live_band": {
-              "p10_pct": -7.76,
-              "p90_pct": 45.26,
-              "p10_price": 77.3,
-              "p90_price": 121.74
-            },
-            "delta_winkler_26w": 0.0,
-            "delta_winkler_full_oos": 0.0,
-            "delta_skew_26w_pts": 0.0,
-            "composite_penalty": 6.81,
-            "gate_verdict": "BASELINE_CURRENT",
-            "rationale_ar": "المعيار الحالي المعتمد في المنصة (خط المقارنة الأساسي).",
-            "rank": 4
-          },
-          {
-            "candidate_id": "LEGACY_STATIC_260W",
-            "title_ar": "العودة للنطاق التقليدي الثابت (260 أسبوعاً)",
-            "mechanism_ar": "شرائح ثابتة من آخر 5 سنوات دون تطبيع بالتقلب (خط تحكم للمقارنة فقط).",
-            "full_oos": {
-              "n": 1134,
-              "cov_pct": 74.5,
-              "low_miss": 137,
-              "high_miss": 152,
-              "low_miss_pct": 12.1,
-              "high_miss_pct": 13.4,
-              "skew_gap_pts": 1.3,
-              "winkler": 85.1,
-              "mean_width_pct": 43.76
-            },
-            "recent_26w": {
-              "n": 26,
-              "cov_pct": 34.6,
-              "low_miss": 9,
-              "high_miss": 8,
-              "low_miss_pct": 34.6,
-              "high_miss_pct": 30.8,
-              "skew_gap_pts": 3.8,
-              "winkler": 166.26,
-              "mean_width_pct": 34.47
-            },
-            "live_band": {
-              "p10_pct": -7.76,
-              "p90_pct": 45.26,
-              "p10_price": 77.3,
-              "p90_price": 121.74
-            },
-            "delta_winkler_26w": 0.0,
-            "delta_winkler_full_oos": 0.0,
-            "delta_skew_26w_pts": 0.0,
-            "composite_penalty": 6.81,
-            "gate_verdict": "REJECT_NO_GAIN",
-            "rationale_ar": "لا يتفوّق على الإعداد الحالي خارج العينة (Winkler 26w +0.00، تاريخي +0.00).",
             "rank": 5
           }
         ]
@@ -758,10 +533,10 @@
               "mean_width_pct": 6.99
             },
             "live_band": {
-              "p10_pct": -3.61,
-              "p90_pct": 3.4,
-              "p10_price": 7037.46,
-              "p90_price": 7549.69
+              "p10_pct": -3.64,
+              "p90_pct": 3.37,
+              "p10_price": 7035.48,
+              "p90_price": 7547.57
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -798,10 +573,10 @@
               "mean_width_pct": 6.99
             },
             "live_band": {
-              "p10_pct": -3.61,
-              "p90_pct": 3.4,
-              "p10_price": 7037.46,
-              "p90_price": 7549.69
+              "p10_pct": -3.64,
+              "p90_pct": 3.37,
+              "p10_price": 7035.48,
+              "p90_price": 7547.57
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -838,10 +613,10 @@
               "mean_width_pct": 7.18
             },
             "live_band": {
-              "p10_pct": -8.61,
-              "p90_pct": 8.05,
-              "p10_price": 6672.52,
-              "p90_price": 7888.86
+              "p10_pct": -8.64,
+              "p90_pct": 8.02,
+              "p10_price": 6670.65,
+              "p90_price": 7886.65
             },
             "delta_winkler_26w": 0.69,
             "delta_winkler_full_oos": 0.04,
@@ -918,10 +693,10 @@
               "mean_width_pct": 6.68
             },
             "live_band": {
-              "p10_pct": -8.06,
-              "p90_pct": 6.73,
-              "p10_price": 6713.05,
-              "p90_price": 7792.8
+              "p10_pct": -8.08,
+              "p90_pct": 6.7,
+              "p10_price": 6711.17,
+              "p90_price": 7790.62
             },
             "delta_winkler_26w": 1.37,
             "delta_winkler_full_oos": -0.13,
@@ -983,10 +758,10 @@
               "mean_width_pct": 18.8
             },
             "live_band": {
-              "p10_pct": -8.42,
-              "p90_pct": 13.44,
-              "p10_price": 3368.06,
-              "p90_price": 4172.3
+              "p10_pct": -8.51,
+              "p90_pct": 13.34,
+              "p10_price": 3365.03,
+              "p90_price": 4168.55
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -1023,10 +798,10 @@
               "mean_width_pct": 18.8
             },
             "live_band": {
-              "p10_pct": -8.42,
-              "p90_pct": 13.44,
-              "p10_price": 3368.06,
-              "p90_price": 4172.3
+              "p10_pct": -8.51,
+              "p90_pct": 13.34,
+              "p10_price": 3365.03,
+              "p90_price": 4168.55
             },
             "delta_winkler_26w": 0.0,
             "delta_winkler_full_oos": 0.0,
@@ -1063,10 +838,10 @@
               "mean_width_pct": 31.01
             },
             "live_band": {
-              "p10_pct": -21.04,
-              "p90_pct": 25.78,
-              "p10_price": 2904.18,
-              "p90_price": 4626.15
+              "p10_pct": -21.11,
+              "p90_pct": 25.67,
+              "p10_price": 2901.57,
+              "p90_price": 4621.99
             },
             "delta_winkler_26w": 6.74,
             "delta_winkler_full_oos": 4.63,
@@ -1103,10 +878,10 @@
               "mean_width_pct": 30.62
             },
             "live_band": {
-              "p10_pct": -19.63,
-              "p90_pct": 25.99,
-              "p10_price": 2955.94,
-              "p90_price": 4633.63
+              "p10_pct": -19.7,
+              "p90_pct": 25.87,
+              "p10_price": 2953.28,
+              "p90_price": 4629.46
             },
             "delta_winkler_26w": 10.95,
             "delta_winkler_full_oos": 7.74,
@@ -1236,24 +1011,24 @@
       "label_ar": "نفط برنت (Brent Crude)",
       "horizon": "1w",
       "active_band_mode": "CONFORMAL_ADAPTIVE",
-      "best_candidate_id": "CURRENT_ACTIVE",
-      "best_gate_verdict": "BASELINE_CURRENT",
-      "current_26w_cov_pct": 84.6,
-      "best_26w_cov_pct": 84.6,
-      "current_26w_winkler": 27.74,
-      "best_26w_winkler": 27.74
+      "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
+      "best_gate_verdict": "SHADOW_WATCH",
+      "current_26w_cov_pct": 88.5,
+      "best_26w_cov_pct": 88.5,
+      "current_26w_winkler": 27.36,
+      "best_26w_winkler": 27.12
     },
     {
       "asset_id": "brent",
       "label_ar": "نفط برنت (Brent Crude)",
       "horizon": "2w",
       "active_band_mode": "CONFORMAL_ADAPTIVE",
-      "best_candidate_id": "CONFORMAL_52W_ADAPTIVE",
+      "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
       "best_gate_verdict": "SHADOW_WATCH",
-      "current_26w_cov_pct": 73.1,
-      "best_26w_cov_pct": 80.8,
-      "current_26w_winkler": 54.59,
-      "best_26w_winkler": 52.8
+      "current_26w_cov_pct": 76.9,
+      "best_26w_cov_pct": 76.9,
+      "current_26w_winkler": 54.45,
+      "best_26w_winkler": 54.28
     },
     {
       "asset_id": "brent",
@@ -1276,20 +1051,20 @@
       "best_gate_verdict": "RECOMMEND_ADOPT",
       "current_26w_cov_pct": 34.6,
       "best_26w_cov_pct": 88.5,
-      "current_26w_winkler": 166.26,
+      "current_26w_winkler": 165.15,
       "best_26w_winkler": 125.44
     },
     {
       "asset_id": "hh_gas",
       "label_ar": "الغاز الطبيعي (Henry Hub)",
       "horizon": "1w",
-      "active_band_mode": "CONFORMAL_ADAPTIVE",
-      "best_candidate_id": "ZERO_CENTERED_CONFORMAL",
-      "best_gate_verdict": "RECOMMEND_ADOPT",
-      "current_26w_cov_pct": 73.1,
-      "best_26w_cov_pct": 73.1,
-      "current_26w_winkler": 27.59,
-      "best_26w_winkler": 26.93
+      "active_band_mode": "LEGACY_STATIC_260W",
+      "best_candidate_id": "CURRENT_ACTIVE",
+      "best_gate_verdict": "BASELINE_CURRENT",
+      "current_26w_cov_pct": 92.3,
+      "best_26w_cov_pct": 92.3,
+      "current_26w_winkler": 28.09,
+      "best_26w_winkler": 28.09
     },
     {
       "asset_id": "hh_gas",

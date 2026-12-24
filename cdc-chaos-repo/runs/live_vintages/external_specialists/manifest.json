@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T13:58:35Z",
+  "fetched_at": "2026-12-24T14:00:05Z",
   "refreshed_live": 9,
   "preserved_last_good": 0,
   "failed_no_archive": [],
@@ -22,8 +22,8 @@
       "url": "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv",
       "kind": "csv",
       "status": "REFRESHED_LIVE",
-      "bytes": 251601,
-      "sha256": "b7dd718415f934bea42089b86980a47ff76131191a152b1ad836eb46b361c7ff"
+      "bytes": 251619,
+      "sha256": "87b27d2281144cd5f5fac1a260e6309b997468eb4d3be5cb504e506dd7e30841"
     },
     "gepu_monthly.csv": {
       "url": "https://www.policyuncertainty.com/media/Global_Policy_Uncertainty_Data.csv",

@@ -1,0 +1,40 @@
+{
+  "platform": "nasa_power",
+  "role": "PHYSICAL_WITNESS_ONLY",
+  "in_ols_equation": false,
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-NASA-POWER-2026-11-f0b1b94b04",
+  "raw_sha256": "f0b1b94b04d3e360fdd6f50e6014a2184f9f9c15155d450d8ac1f90b7e21b488",
+  "published_at": "2026-12-21T00:00:00Z",
+  "fetched_at": "2026-12-24T13:58:46Z",
+  "ingested_at": "2026-12-24T13:58:46Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "role": "PHYSICAL_WITNESS_ONLY",
+    "in_ols_equation": false,
+    "stations_included": [
+      "PALM_SUMATRA_RIAU",
+      "PALM_SUMATRA_NORTH",
+      "PALM_MALAYSIA_PAHANG"
+    ],
+    "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
+    "is_imputed": false,
+    "ingested_at": "2026-12-24T13:58:46Z",
+    "monthly_clean_belt_latest": {
+      "reference_period": "2026-11",
+      "precip_mm_day": 15.863,
+      "tmax_C": 31.69,
+      "root_wetness": 0.9833,
+      "soil_deficit_z": -1.1721,
+      "temp_z": 2.167
+    },
+    "daily_recent_10d": {
+      "window": "2026-12-12..2026-12-21",
+      "latest_day": "2026-12-21",
+      "mean_precip_mm_day": 11.247,
+      "mean_root_wetness": 0.871,
+      "mean_tmax_C": 29.16
+    }
+  }
+}

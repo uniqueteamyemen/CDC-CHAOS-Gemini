@@ -1,0 +1,280 @@
+{
+  "platform": "fred",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-1f1f4153fb",
+  "raw_sha256": "1f1f4153fba2d9b284d3cc8d7981a6a0ed3244dbb6a09b28d32f2265609ee15e",
+  "published_at": "2026-12-24T13:58:24Z",
+  "fetched_at": "2026-12-24T13:58:24Z",
+  "ingested_at": "2026-12-24T13:58:24Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "series": {
+    "DCOILBRENTEU": {
+      "role": "Brent crude spot ($/bbl); Reverse-Miner S_08",
+      "n_valid": 9157,
+      "latest_obs_date": "2026-12-22",
+      "latest_value": 93.05,
+      "raw_sha256": "a56b706ca276adbeb2203cbe712d4d02fb69c78c33bb1300b2194c6b4091ca39",
+      "series_isolated": true
+    },
+    "VIXCLS": {
+      "role": "CBOE Volatility Index; Reverse-Miner S_03",
+      "n_valid": 9344,
+      "latest_obs_date": "2026-12-22",
+      "latest_value": 17.35,
+      "raw_sha256": "fc910a8e6b73f330cf85506159d46cfe489ec261c3301ca78d6120699d0bca36",
+      "series_isolated": true
+    },
+    "T10Y2Y": {
+      "role": "10Y-2Y Treasury spread; Reverse-Miner S_04",
+      "n_valid": 12637,
+      "latest_obs_date": "2026-12-23",
+      "latest_value": 0.17,
+      "raw_sha256": "2dea7a893fc060d547df055006de2d441d73e4da6d6bac69ad851a56029fbf5f",
+      "series_isolated": true
+    },
+    "BAA10Y": {
+      "role": "Moody's Baa-10Y spread (1986+); Reverse-Miner S_05",
+      "n_valid": 10243,
+      "latest_obs_date": "2026-12-22",
+      "latest_value": 1.58,
+      "raw_sha256": "1dbdc358e4cd379f9d0f052cd1b5d326e98ca393b1bec887fb465c557f37af22",
+      "series_isolated": true
+    },
+    "BAMLH0A0HYM2": {
+      "role": "ICE BofA HY OAS (trailing 3y FRED cap; strictly separate from BAA10Y)",
+      "n_valid": 785,
+      "latest_obs_date": "2026-12-22",
+      "latest_value": 3.58,
+      "raw_sha256": "acc5ff24ae3a9bb0dd27c9dee30e6ca45f5cc81fd50c5170aa542e5cbcb28f1e",
+      "series_isolated": true
+    },
+    "NFCI": {
+      "role": "Chicago Fed NFCI (+4d release lag); Reverse-Miner S_06",
+      "n_valid": 2920,
+      "latest_obs_date": "2026-12-18",
+      "latest_value": -0.438,
+      "raw_sha256": "5984b72a9bb4998be3ce5184c9d2ecd239008e524fd0378cfb8d79e09e862b7a",
+      "series_isolated": true
+    },
+    "ICSA": {
+      "role": "Initial Jobless Claims (+4d release lag); Reverse-Miner S_07",
+      "n_valid": 3129,
+      "latest_obs_date": "2026-12-19",
+      "latest_value": 181000.0,
+      "raw_sha256": "bbc3d0e775ba379ad581cbd48debecb047c65cc352bb85e9a995249321bf4df8",
+      "series_isolated": true
+    },
+    "PNGASEUUSDM": {
+      "role": "IMF EU Natural Gas ($/MMBTU)",
+      "n_valid": 419,
+      "latest_obs_date": "2026-11-01",
+      "latest_value": 28.425,
+      "raw_sha256": "803a3e1a11c4f191bebc7c4e3fa5ec99d4a47c110d109a6a7226338c98b10ddc",
+      "series_isolated": true
+    },
+    "DHHNGSP": {
+      "role": "Henry Hub Natural Gas Spot ($/MMBTU)",
+      "n_valid": 5756,
+      "latest_obs_date": "2026-12-22",
+      "latest_value": 2.7,
+      "raw_sha256": "5960a2a3fcd1c5e12437cd25f56688d12017c52af4f0f8617cb4c6f32f17c4fe",
+      "series_isolated": true
+    },
+    "SP500": {
+      "role": "FRED S&P 500 (trailing 10y cap; never mixed into S_01 pre-2005 cal)",
+      "n_valid": 2512,
+      "latest_obs_date": "2026-12-23",
+      "latest_value": 7378.44,
+      "raw_sha256": "bf73913b5dd34f084b86c4430410dca0f066621c5d7ac3f2ddbd3d309bb9f16c",
+      "series_isolated": true
+    },
+    "YAHOO_GSPC": {
+      "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
+      "n_valid": 6785,
+      "latest_obs_date": "2026-12-23",
+      "latest_value": 7378.43994140625,
+      "raw_sha256": "7ffe63df6ae027312ac544d44fd9577973f62b8495714882016e45ee90146a46"
+    },
+    "YAHOO_GOLD": {
+      "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
+      "n_valid": 6606,
+      "latest_obs_date": "2026-12-24",
+      "latest_value": 3657.60009765625,
+      "raw_sha256": "0d369efc61a35bc79259ae1515bd12cb4bb62b1a1fc68e72b0ad46721bb5544d"
+    }
+  },
+  "reading": {
+    "reverse_miner_v11_latest": {
+      "date": "2026-12-18",
+      "breadth": 0,
+      "state": "QUIET",
+      "stressed_layers": [],
+      "z_scores": {
+        "S_01": -1.368,
+        "S_02": -0.973,
+        "S_03": -2.896,
+        "S_04": -0.259,
+        "S_05": -0.696,
+        "S_06": -0.141,
+        "S_07": -1.743,
+        "S_08": 1.204
+      }
+    },
+    "reverse_miner_v11_last_8_weeks": [
+      {
+        "date": "2026-10-30",
+        "breadth": 1,
+        "state": "QUIET",
+        "stressed_layers": [
+          "S_05"
+        ],
+        "z_scores": {
+          "S_01": 0.192,
+          "S_02": -1.458,
+          "S_03": -0.003,
+          "S_04": -0.708,
+          "S_05": 1.642,
+          "S_06": 1.121,
+          "S_07": -0.003,
+          "S_08": 1.168
+        }
+      },
+      {
+        "date": "2026-11-06",
+        "breadth": 3,
+        "state": "WATCH",
+        "stressed_layers": [
+          "S_02",
+          "S_03",
+          "S_08"
+        ],
+        "z_scores": {
+          "S_01": 1.061,
+          "S_02": 2.075,
+          "S_03": 2.795,
+          "S_04": 0.415,
+          "S_05": 0.825,
+          "S_06": 0.964,
+          "S_07": -0.487,
+          "S_08": 3.635
+        }
+      },
+      {
+        "date": "2026-11-13",
+        "breadth": 0,
+        "state": "WATCH",
+        "stressed_layers": [],
+        "z_scores": {
+          "S_01": -1.044,
+          "S_02": -2.434,
+          "S_03": -2.833,
+          "S_04": 0.976,
+          "S_05": -2.303,
+          "S_06": 0.964,
+          "S_07": 1.305,
+          "S_08": 0.497
+        }
+      },
+      {
+        "date": "2026-11-20",
+        "breadth": 3,
+        "state": "WATCH",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05"
+        ],
+        "z_scores": {
+          "S_01": 3.61,
+          "S_02": -5.041,
+          "S_03": 6.0,
+          "S_04": -0.147,
+          "S_05": 3.665,
+          "S_06": 0.648,
+          "S_07": -0.003,
+          "S_08": 0.463
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "breadth": 1,
+        "state": "WATCH",
+        "stressed_layers": [
+          "S_02"
+        ],
+        "z_scores": {
+          "S_01": -2.25,
+          "S_02": 1.611,
+          "S_03": -4.119,
+          "S_04": 0.527,
+          "S_05": -1.197,
+          "S_06": 0.648,
+          "S_07": -1.311,
+          "S_08": 1.298
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "breadth": 1,
+        "state": "QUIET",
+        "stressed_layers": [
+          "S_02"
+        ],
+        "z_scores": {
+          "S_01": -0.038,
+          "S_02": 1.808,
+          "S_03": -0.91,
+          "S_04": 0.415,
+          "S_05": 0.055,
+          "S_06": 0.254,
+          "S_07": -1.259,
+          "S_08": 0.552
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "breadth": 2,
+        "state": "QUIET",
+        "stressed_layers": [
+          "S_07",
+          "S_08"
+        ],
+        "z_scores": {
+          "S_01": 1.263,
+          "S_02": -0.618,
+          "S_03": 0.717,
+          "S_04": 0.976,
+          "S_05": 1.059,
+          "S_06": -0.062,
+          "S_07": 1.738,
+          "S_08": 2.451
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "breadth": 0,
+        "state": "QUIET",
+        "stressed_layers": [],
+        "z_scores": {
+          "S_01": -1.368,
+          "S_02": -0.973,
+          "S_03": -2.896,
+          "S_04": -0.259,
+          "S_05": -0.696,
+          "S_06": -0.141,
+          "S_07": -1.743,
+          "S_08": 1.204
+        }
+      }
+    ],
+    "baa10y_vs_bamlh0a0hym2_separated": true,
+    "yahoo_gspc_vs_fred_sp500_separated": true,
+    "brent_latest": 93.05,
+    "vix_latest": 17.35,
+    "henry_hub_latest": 2.7,
+    "eu_gas_latest": 28.425,
+    "baa10y_latest": 1.58,
+    "bamlh0a0hym2_latest": 3.58
+  }
+}

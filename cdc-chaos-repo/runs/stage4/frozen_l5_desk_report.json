@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-frozen-l5-desk-v1",
-  "generated_at": "2026-12-23T13:58:56Z",
+  "generated_at": "2026-12-24T14:00:29Z",
   "is_imputed": false,
   "production_policy": {
     "active_model_layer": "L5_SELECTIVE",
@@ -17,8 +17,8 @@
     "counts": {
       "prediction_ledger": 18,
       "verification_ledger": 18,
-      "matured_verified": 4,
-      "awaiting_maturation": 14
+      "matured_verified": 6,
+      "awaiting_maturation": 12
     },
     "parity_ok": true,
     "predictions": [
@@ -609,16 +609,16 @@
         "horizon": "1w",
         "as_of_date": "2026-12-11",
         "target_date": "2026-12-18",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-18",
         "spot_price": 101.36,
         "projected_price": 100.72,
-        "actual_price": null,
+        "actual_price": 90.39,
         "predicted_pct": -0.63,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": -10.82,
+        "abs_err_pct": 10.19,
+        "in_band": false,
+        "dir_correct": true
       },
       {
         "record_id": "L5F:brent_fred:2w:2026-12-11",
@@ -813,16 +813,16 @@
         "horizon": "1w",
         "as_of_date": "2026-12-11",
         "target_date": "2026-12-18",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-18",
         "spot_price": 3.09,
         "projected_price": 3.06,
-        "actual_price": null,
+        "actual_price": 3.22,
         "predicted_pct": -1.06,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": 4.21,
+        "abs_err_pct": 5.27,
+        "in_band": true,
+        "dir_correct": false
       },
       {
         "record_id": "L5F:hh_gas:2w:2026-12-11",
@@ -917,21 +917,21 @@
         "target_ann_vol_pct": 28.0,
         "buy_and_hold": {
           "weeks": 755,
-          "cagr_pct": -0.85,
-          "ann_vol_pct": 40.49,
-          "sharpe": -0.02,
-          "sortino": -0.03,
+          "cagr_pct": -0.29,
+          "ann_vol_pct": 40.52,
+          "sharpe": -0.01,
+          "sortino": -0.01,
           "max_drawdown_pct": -86.65,
-          "calmar": -0.01,
+          "calmar": -0.0,
           "avg_exposure": 1.0,
           "total_cost_bps": 10.0
         },
         "rv12_vol_targeted": {
           "weeks": 755,
-          "cagr_pct": -6.47,
+          "cagr_pct": -6.26,
           "ann_vol_pct": 31.6,
-          "sharpe": -0.21,
-          "sortino": -0.28,
+          "sharpe": -0.2,
+          "sortino": -0.27,
           "max_drawdown_pct": -86.53,
           "calmar": -0.07,
           "avg_exposure": 0.95,
@@ -939,12 +939,12 @@
         },
         "l2_iv_vol_targeted": {
           "weeks": 755,
-          "cagr_pct": -4.44,
-          "ann_vol_pct": 26.7,
-          "sharpe": -0.17,
-          "sortino": -0.23,
+          "cagr_pct": -4.14,
+          "ann_vol_pct": 26.72,
+          "sharpe": -0.16,
+          "sortino": -0.21,
           "max_drawdown_pct": -78.17,
-          "calmar": -0.06,
+          "calmar": -0.05,
           "avg_exposure": 0.86,
           "total_cost_bps": 385.9
         },
@@ -1101,8 +1101,8 @@
         "target_ann_vol_pct": 35.0,
         "buy_and_hold": {
           "weeks": 755,
-          "cagr_pct": 1.26,
-          "ann_vol_pct": 125.44,
+          "cagr_pct": 1.11,
+          "ann_vol_pct": 125.43,
           "sharpe": 0.01,
           "sortino": 0.01,
           "max_drawdown_pct": -92.12,
@@ -1112,9 +1112,9 @@
         },
         "rv12_vol_targeted": {
           "weeks": 755,
-          "cagr_pct": 9.3,
+          "cagr_pct": 9.24,
           "ann_vol_pct": 53.82,
-          "sharpe": 0.17,
+          "sharpe": 0.16,
           "sortino": 0.26,
           "max_drawdown_pct": -70.76,
           "calmar": 0.13,
@@ -1123,16 +1123,16 @@
         },
         "l2_iv_vol_targeted": {
           "weeks": 755,
-          "cagr_pct": 14.32,
-          "ann_vol_pct": 59.31,
-          "sharpe": 0.23,
+          "cagr_pct": 14.24,
+          "ann_vol_pct": 59.3,
+          "sharpe": 0.22,
           "sortino": 0.38,
           "max_drawdown_pct": -69.49,
-          "calmar": 0.21,
+          "calmar": 0.2,
           "avg_exposure": 0.74,
           "total_cost_bps": 360.7
         },
-        "sharpe_delta_iv_vs_bh": 0.22,
+        "sharpe_delta_iv_vs_bh": 0.21,
         "drawdown_reduction_pct_pts": 22.63,
         "l5_last52_2w_paper": {
           "band_coverage_pct": 88.5,
@@ -1167,9 +1167,9 @@
           "asset_id": "brent_fred",
           "n_shock_weeks": 155,
           "n_calm_weeks": 808,
-          "avg_abs_1w_shock_pct": 4.41,
+          "avg_abs_1w_shock_pct": 4.44,
           "avg_abs_1w_calm_pct": 3.82,
-          "shock_to_calm_ratio": 1.15
+          "shock_to_calm_ratio": 1.16
         },
         {
           "asset_id": "gold",
@@ -1183,7 +1183,7 @@
           "asset_id": "hh_gas",
           "n_shock_weeks": 155,
           "n_calm_weeks": 808,
-          "avg_abs_1w_shock_pct": 7.15,
+          "avg_abs_1w_shock_pct": 7.14,
           "avg_abs_1w_calm_pct": 8.12,
           "shock_to_calm_ratio": 0.88
         },
@@ -1277,7 +1277,7 @@
           "n_calm_weeks": 869,
           "avg_abs_1w_shock_pct": 4.42,
           "avg_abs_1w_calm_pct": 3.86,
-          "shock_to_calm_ratio": 1.15
+          "shock_to_calm_ratio": 1.14
         },
         {
           "asset_id": "gold",
@@ -1330,7 +1330,7 @@
           "n_shock_weeks": 59,
           "n_calm_weeks": 531,
           "avg_abs_1w_shock_pct": 3.3,
-          "avg_abs_1w_calm_pct": 4.43,
+          "avg_abs_1w_calm_pct": 4.44,
           "shock_to_calm_ratio": 0.74
         },
         {
