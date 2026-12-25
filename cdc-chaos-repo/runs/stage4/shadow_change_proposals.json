@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-shadow-proposals-v1",
-  "generated_at": "2026-12-24T14:00:50Z",
+  "generated_at": "2026-12-25T14:00:06Z",
   "is_imputed": false,
   "auto_mutates_production": false,
   "overall_alert_level": "CRITICAL",
@@ -12,7 +12,7 @@
   },
   "l5_live_readiness": {
     "n_matured": 6,
-    "n_total": 18,
+    "n_total": 36,
     "required_min_n": 10,
     "drift_status": "INSUFFICIENT_LIVE_N"
   },
