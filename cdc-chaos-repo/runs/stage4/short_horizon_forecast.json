@@ -1,14 +1,14 @@
 {
   "schema_version": "cdc-chaos-short-horizon-v1",
   "engine_version": "cdc-chaos-short-tactical-v1.0",
-  "generated_at": "2026-12-25T13:59:45Z",
+  "generated_at": "2026-12-26T13:17:35Z",
   "is_imputed": false,
   "vintage_source": {
-    "fred_dir": "2026-12-25__81369877",
-    "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-8136987747",
-    "raw_sha256": "81369877477db84e41d99b9eebc1528e44b6ae9caf5e35f1e40f3f543773aa49",
-    "published_at": "2026-12-25T13:55:10Z",
-    "ingested_at": "2026-12-25T13:55:11Z",
+    "fred_dir": "2026-12-26__a26c3b4f",
+    "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-a26c3b4f0e",
+    "raw_sha256": "a26c3b4f0e6c004e5414eb86b68a4a7cf1892856da64d51d79c1b67e958ab6f9",
+    "published_at": "2026-12-26T13:14:00Z",
+    "ingested_at": "2026-12-26T13:14:01Z",
     "latest_friday": "2026-12-18"
   },
   "summary_counts": {

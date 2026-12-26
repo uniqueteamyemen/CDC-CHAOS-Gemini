@@ -1,32 +1,32 @@
 {
   "schema_version": "cdc-chaos-live-break-to-forecast-v3",
-  "generated_at": "2026-12-25T13:58:05Z",
+  "generated_at": "2026-12-26T13:16:58Z",
   "is_imputed": false,
   "live_sources_used": {
     "noaa_cpc": {
-      "source_dir": "runs/live_vintages/noaa_cpc/2026-12-25__392084ce",
-      "vintage_id": "VINTAGE-NOAA-2026-12-25-392084ced3",
+      "source_dir": "runs/live_vintages/noaa_cpc/2026-12-26__392084ce",
+      "vintage_id": "VINTAGE-NOAA-2026-12-26-392084ced3",
       "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
       "published_at": "2026-12-03T19:31:56Z",
-      "ingested_at": "2026-12-25T13:55:10Z",
+      "ingested_at": "2026-12-26T13:13:57Z",
       "is_imputed": false,
       "archive_fallback": false
     },
     "wb_pink_sheet": {
-      "source_dir": "runs/live_vintages/wb_pink_sheet/2026-12-25__d7a05495",
+      "source_dir": "runs/live_vintages/wb_pink_sheet/2026-12-26__d7a05495",
       "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
       "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
       "published_at": "2026-12-02T20:08:47Z",
-      "ingested_at": "2026-12-25T13:55:10Z",
+      "ingested_at": "2026-12-26T13:14:17Z",
       "is_imputed": false,
       "archive_fallback": false
     },
     "fred_yahoo": {
-      "source_dir": "runs/live_vintages/fred/2026-12-25__81369877",
-      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-8136987747",
-      "raw_sha256": "81369877477db84e41d99b9eebc1528e44b6ae9caf5e35f1e40f3f543773aa49",
-      "published_at": "2026-12-25T13:55:10Z",
-      "ingested_at": "2026-12-25T13:55:11Z",
+      "source_dir": "runs/live_vintages/fred/2026-12-26__a26c3b4f",
+      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-a26c3b4f0e",
+      "raw_sha256": "a26c3b4f0e6c004e5414eb86b68a4a7cf1892856da64d51d79c1b67e958ab6f9",
+      "published_at": "2026-12-26T13:14:00Z",
+      "ingested_at": "2026-12-26T13:14:01Z",
       "is_imputed": false,
       "archive_fallback": false
     }
@@ -35,20 +35,20 @@
     "passed": true,
     "status": "PASS",
     "mode": "live",
-    "decision_time": "2026-12-25T13:58:05Z",
+    "decision_time": "2026-12-26T13:16:58Z",
     "archive_fallback_used": false,
     "archive_fallback_sources": [],
     "stale_platforms": [],
     "failed_platforms": [],
-    "input_vintages_sha256": "c0ff488ddbba6eff781998438ccf0987258fc08b201460da8b8e3a8033100fcb",
+    "input_vintages_sha256": "1c423d8e160e217aa03116d5c2b5fab77c689242c605ebbe78384f114a99817b",
     "per_source": {
       "noaa_cpc": {
         "passed": true,
         "status": "PASS",
         "errors": [],
-        "vintage_id": "VINTAGE-NOAA-2026-12-25-392084ced3",
+        "vintage_id": "VINTAGE-NOAA-2026-12-26-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
-        "ingested_at": "2026-12-25T13:55:10Z",
+        "ingested_at": "2026-12-26T13:13:57Z",
         "published_at": "2026-12-03T19:31:56Z"
       },
       "wb_pink_sheet": {
@@ -57,44 +57,44 @@
         "errors": [],
         "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
         "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
-        "ingested_at": "2026-12-25T13:55:10Z",
+        "ingested_at": "2026-12-26T13:14:17Z",
         "published_at": "2026-12-02T20:08:47Z"
       },
       "fred": {
         "passed": true,
         "status": "PASS",
         "errors": [],
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-8136987747",
-        "raw_sha256": "81369877477db84e41d99b9eebc1528e44b6ae9caf5e35f1e40f3f543773aa49",
-        "ingested_at": "2026-12-25T13:55:11Z",
-        "published_at": "2026-12-25T13:55:10Z"
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-a26c3b4f0e",
+        "raw_sha256": "a26c3b4f0e6c004e5414eb86b68a4a7cf1892856da64d51d79c1b67e958ab6f9",
+        "ingested_at": "2026-12-26T13:14:01Z",
+        "published_at": "2026-12-26T13:14:00Z"
       }
     },
     "provenance": {
       "noaa_cpc": {
-        "source_dir": "runs/live_vintages/noaa_cpc/2026-12-25__392084ce",
-        "vintage_id": "VINTAGE-NOAA-2026-12-25-392084ced3",
+        "source_dir": "runs/live_vintages/noaa_cpc/2026-12-26__392084ce",
+        "vintage_id": "VINTAGE-NOAA-2026-12-26-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
         "published_at": "2026-12-03T19:31:56Z",
-        "ingested_at": "2026-12-25T13:55:10Z",
+        "ingested_at": "2026-12-26T13:13:57Z",
         "is_imputed": false,
         "archive_fallback": false
       },
       "wb_pink_sheet": {
-        "source_dir": "runs/live_vintages/wb_pink_sheet/2026-12-25__d7a05495",
+        "source_dir": "runs/live_vintages/wb_pink_sheet/2026-12-26__d7a05495",
         "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
         "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
         "published_at": "2026-12-02T20:08:47Z",
-        "ingested_at": "2026-12-25T13:55:10Z",
+        "ingested_at": "2026-12-26T13:14:17Z",
         "is_imputed": false,
         "archive_fallback": false
       },
       "fred": {
-        "source_dir": "runs/live_vintages/fred/2026-12-25__81369877",
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-8136987747",
-        "raw_sha256": "81369877477db84e41d99b9eebc1528e44b6ae9caf5e35f1e40f3f543773aa49",
-        "published_at": "2026-12-25T13:55:10Z",
-        "ingested_at": "2026-12-25T13:55:11Z",
+        "source_dir": "runs/live_vintages/fred/2026-12-26__a26c3b4f",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-a26c3b4f0e",
+        "raw_sha256": "a26c3b4f0e6c004e5414eb86b68a4a7cf1892856da64d51d79c1b67e958ab6f9",
+        "published_at": "2026-12-26T13:14:00Z",
+        "ingested_at": "2026-12-26T13:14:01Z",
         "is_imputed": false,
         "archive_fallback": false
       }
@@ -108,19 +108,19 @@
         "reference_period": "2026-11",
         "unit": "degC",
         "value": 2.3491,
-        "vintage_id": "VINTAGE-NOAA-2026-12-25-392084ced3",
+        "vintage_id": "VINTAGE-NOAA-2026-12-26-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
         "is_imputed": false,
         "epistemic_status": "verified",
         "source_uri": "https://www.cpc.ncep.noaa.gov/data/indices/detrend.nino34.ascii.txt",
-        "ingest_run_id": "VINTAGE-NOAA-2026-12-25-392084ced3",
+        "ingest_run_id": "VINTAGE-NOAA-2026-12-26-392084ced3",
         "time": {
           "reference_period": "2026-11",
           "event_time": "2026-11-01T00:00:00Z",
           "published_at": "2026-12-03T19:31:56Z",
-          "first_seen_at": "2026-12-25T13:55:10Z",
-          "ingested_at": "2026-12-25T13:55:10Z",
-          "decision_time": "2026-12-25T13:58:05Z",
+          "first_seen_at": "2026-12-26T13:13:57Z",
+          "ingested_at": "2026-12-26T13:13:57Z",
+          "decision_time": "2026-12-26T13:16:58Z",
           "revised_at": null
         }
       },
@@ -142,33 +142,33 @@
           "reference_period": "2026M11",
           "event_time": "2026-11-01T00:00:00Z",
           "published_at": "2026-12-02T20:08:47Z",
-          "first_seen_at": "2026-12-25T13:55:10Z",
-          "ingested_at": "2026-12-25T13:55:10Z",
-          "decision_time": "2026-12-25T13:58:05Z",
+          "first_seen_at": "2026-12-26T13:14:17Z",
+          "ingested_at": "2026-12-26T13:14:17Z",
+          "decision_time": "2026-12-26T13:16:58Z",
           "revised_at": null
         }
       },
       "fred": {
-        "record_id": "stage3:fred:2026-12-18:8136987747",
+        "record_id": "stage3:fred:2026-12-18:a26c3b4f0e",
         "source_id": "fred",
         "series_id": "REVERSE_MINER_V11_BREADTH",
         "geo_id": "US_GLOBAL_FINANCIAL",
         "reference_period": "2026-12-18",
         "unit": "layers_of_8",
         "value": 0,
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-8136987747",
-        "raw_sha256": "81369877477db84e41d99b9eebc1528e44b6ae9caf5e35f1e40f3f543773aa49",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-18-a26c3b4f0e",
+        "raw_sha256": "a26c3b4f0e6c004e5414eb86b68a4a7cf1892856da64d51d79c1b67e958ab6f9",
         "is_imputed": false,
         "epistemic_status": "verified",
         "source_uri": "https://fred.stlouisfed.org/",
-        "ingest_run_id": "VINTAGE-FRED-RMV11-2026-12-18-8136987747",
+        "ingest_run_id": "VINTAGE-FRED-RMV11-2026-12-18-a26c3b4f0e",
         "time": {
           "reference_period": "2026-12-18",
           "event_time": "2026-12-18T00:00:00Z",
-          "published_at": "2026-12-25T13:55:10Z",
-          "first_seen_at": "2026-12-25T13:55:11Z",
-          "ingested_at": "2026-12-25T13:55:11Z",
-          "decision_time": "2026-12-25T13:58:05Z",
+          "published_at": "2026-12-26T13:14:00Z",
+          "first_seen_at": "2026-12-26T13:14:01Z",
+          "ingested_at": "2026-12-26T13:14:01Z",
+          "decision_time": "2026-12-26T13:16:58Z",
           "revised_at": null
         }
       }
@@ -303,7 +303,7 @@
   "forward_prediction_log": {
     "appended": true,
     "reason": "LOGGED",
-    "entry_count": 12,
+    "entry_count": 13,
     "log_path": "runs/stage4/forward_predictions_log.jsonl"
   }
 }

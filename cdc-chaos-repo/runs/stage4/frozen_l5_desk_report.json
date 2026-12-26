@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-frozen-l5-desk-v1",
-  "generated_at": "2026-12-25T13:59:46Z",
+  "generated_at": "2026-12-26T13:17:36Z",
   "is_imputed": false,
   "production_policy": {
     "active_model_layer": "L5_SELECTIVE",
@@ -13,7 +13,7 @@
   },
   "immutable_live_ledger": {
     "path": "runs/stage4/l5_frozen_prediction_ledger.jsonl",
-    "new_rows_appended_this_run": 18,
+    "new_rows_appended_this_run": 0,
     "counts": {
       "prediction_ledger": 36,
       "verification_ledger": 36,

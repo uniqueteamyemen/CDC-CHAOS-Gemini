@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-23-4306761fff",
+  "raw_sha256": "4306761fffb0f4174ae4d14e5fa63c099b125c95ab81f792dc80078bc5659b7c",
+  "file_sha256": {
+    "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
+    "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
+    "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+    "tariff_sanction_all": "3526db1e11479b412befdde35e775e70e5df69bdfcad485252b785cfac75c207",
+    "latest_relevant_docs": "6d7415e8b9eddab1b2ee416afc494438b367d74cb284c32fe8cd02bca7a9fac5"
+  },
+  "published_at": "2026-12-23T00:00:00Z",
+  "fetched_at": "2026-12-26T13:14:15Z",
+  "ingested_at": "2026-12-26T13:14:15Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-23",
+    "recent_docs_count": 20,
+    "biofuel_months": 396,
+    "tariff_sanction_months": 396,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-26364",
+        "type": "Notice",
+        "publication_date": "2026-12-28",
+        "effective_on": null,
+        "title": "Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest"
+      },
+      {
+        "document_number": "2026-26363",
+        "type": "Notice",
+        "publication_date": "2026-12-28",
+        "effective_on": null,
+        "title": "Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest"
+      },
+      {
+        "document_number": "2026-26354",
+        "type": "Notice",
+        "publication_date": "2026-12-28",
+        "effective_on": null,
+        "title": "Certain Beverage Brewing Products and Components Thereof; Notice of Commission Determination Not To Review an Initial Determination Terminating the Investigation in Its Entirety Based on Withdrawal of the Complaint; Termination of the Investigation"
+      },
+      {
+        "document_number": "2026-26352",
+        "type": "Notice",
+        "publication_date": "2026-12-28",
+        "effective_on": null,
+        "title": "Aluminum Lithographic Printing Plates From the People's Republic of China: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+      },
+      {
+        "document_number": "2026-26351",
+        "type": "Notice",
+        "publication_date": "2026-12-28",
+        "effective_on": null,
+        "title": "Certain Aluminum Foil From the Republic of T\u00fcrkiye: Preliminary Results of Countervailing Duty Administrative Review; 2024"
+      }
+    ]
+  }
+}

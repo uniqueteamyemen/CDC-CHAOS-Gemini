@@ -1,8 +1,8 @@
 {
   "schema_version": "cdc-chaos-break-anomaly-live-v2",
-  "generated_at": "2026-12-25T13:58:05Z",
+  "generated_at": "2026-12-26T13:16:58Z",
   "is_imputed": false,
-  "fred_snapshot_dir": "runs/live_vintages/fred/2026-12-25__81369877",
+  "fred_snapshot_dir": "runs/live_vintages/fred/2026-12-26__a26c3b4f",
   "financial_co_fracture": {
     "engine": "CDC-CHAOS/blind-break-co-fracture (pure stdlib)",
     "as_of": "2026-12-24",

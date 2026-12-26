@@ -1,10 +1,10 @@
 {
   "schema_version": "cdc-chaos-drift-monitor-v1",
-  "generated_at": "2026-12-25T13:59:46Z",
+  "generated_at": "2026-12-26T13:17:36Z",
   "is_imputed": false,
   "advisory_only_on_frozen_weights": true,
   "l5_live_monitor": {
-    "as_of_generated_at": "2026-12-25T13:59:46Z",
+    "as_of_generated_at": "2026-12-26T13:17:36Z",
     "active_model_layer": "L5_SELECTIVE",
     "lag_policy": "LAG0_ONLY_L6_EXCLUDED",
     "n_total": 36,
@@ -118,8 +118,8 @@
     ]
   },
   "tactical_drift_monitor": {
-    "ledgers_generated_at": "2026-12-25T13:59:45Z",
-    "short_horizon_generated_at": "2026-12-25T13:59:45Z",
+    "ledgers_generated_at": "2026-12-26T13:17:35Z",
+    "short_horizon_generated_at": "2026-12-26T13:17:35Z",
     "total_matured_rows": 64,
     "total_awaiting_rows": 20,
     "overall_data_completeness_pct": 100.0,
@@ -395,7 +395,7 @@
     ]
   },
   "conformal_calibration_summary": {
-    "short_horizon_generated_at": "2026-12-25T13:59:45Z",
+    "short_horizon_generated_at": "2026-12-26T13:17:35Z",
     "method": "VOL_SCALED_SPLIT_CONFORMAL_104W_RMS12W",
     "target_coverage_pct": 80.0,
     "total_asset_horizons": 16,
@@ -1113,7 +1113,7 @@
     "status": "COMPUTED",
     "frequency": "MONTHLY_NATIVE",
     "disaggregated_to_weekly": false,
-    "fred_vintage_dir": "2026-12-25__81369877",
+    "fred_vintage_dir": "2026-12-26__a26c3b4f",
     "cpu_meta": {
       "status": "LIVE_PARSED",
       "source_name": "Gavriilidis, Känzig, Raghavan & Stock (2026) — Official CPU Dataset",
