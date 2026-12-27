@@ -1,8 +1,8 @@
 {
   "schema_version": "cdc-chaos-break-anomaly-live-v2",
-  "generated_at": "2026-12-26T13:16:58Z",
+  "generated_at": "2026-12-27T13:28:54Z",
   "is_imputed": false,
-  "fred_snapshot_dir": "runs/live_vintages/fred/2026-12-26__a26c3b4f",
+  "fred_snapshot_dir": "runs/live_vintages/fred/2026-12-27__5f4f07b5",
   "financial_co_fracture": {
     "engine": "CDC-CHAOS/blind-break-co-fracture (pure stdlib)",
     "as_of": "2026-12-24",
@@ -37,14 +37,14 @@
         "series": "Yahoo GC=F",
         "role": "Gold Safe-Haven Surge",
         "state": "PRE_BREAK_TENSION",
-        "level": 3646.7,
-        "ph_up": 52.1069,
-        "ph_down": 24.3369,
-        "drawdown_norm": -20.1399,
-        "trend_slope_z": -0.3736,
+        "level": 3651.5,
+        "ph_up": 56.427,
+        "ph_down": 20.0169,
+        "drawdown_norm": -20.0802,
+        "trend_slope_z": -0.3731,
         "l1_slope_break": 0.0012,
-        "up_pressure_ratio": 0.21,
-        "down_pressure_ratio": 0.095,
+        "up_pressure_ratio": 0.228,
+        "down_pressure_ratio": 0.078,
         "days_in_break_20d": 0,
         "days_tension_20d": 20
       },
@@ -167,11 +167,11 @@
         "series": "Yahoo GC=F",
         "state": "PRE_BREAK_TENSION",
         "direction": "upward",
-        "score": 1.21,
+        "score": 1.228,
         "days_in_break_20d": 0,
         "days_tension_20d": 20,
-        "up_pressure": 0.21,
-        "down_pressure": 0.095
+        "up_pressure": 0.228,
+        "down_pressure": 0.078
       },
       {
         "column": "S_06",

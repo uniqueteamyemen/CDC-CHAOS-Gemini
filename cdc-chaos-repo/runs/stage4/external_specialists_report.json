@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-external-specialists-v1",
-  "generated_at": "2026-12-26T13:17:26Z",
+  "generated_at": "2026-12-27T13:29:21Z",
   "is_imputed": false,
   "core_principle": "CONSUME_SPECIALIST_OUTPUTS_NO_REINVENTION_NO_UNPROVEN_ASSUMPTIONS",
   "download_audit": {
@@ -19,8 +19,8 @@
     "epu_daily.csv": {
       "status": "CACHED_LOCAL",
       "url": "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv",
-      "bytes": 251655,
-      "sha256": "32943eb3686943a87886335e5a3dfb8f475416903da53685f6667551a6ca79ac"
+      "bytes": 251673,
+      "sha256": "8eaf60aab74214835831d7feea8ef613c82258c2e25c84c64b6285a1bf142b05"
     },
     "gepu_monthly.csv": {
       "status": "CACHED_LOCAL",
@@ -154,11 +154,11 @@
         "status": "LIVE_PARSED",
         "source_name": "Baker, Bloom & Davis — US Daily EPU Index",
         "source_url": "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv",
-        "raw_sha256": "32943eb3686943a87886335e5a3dfb8f475416903da53685f6667551a6ca79ac",
-        "rows": 15334,
+        "raw_sha256": "8eaf60aab74214835831d7feea8ef613c82258c2e25c84c64b6285a1bf142b05",
+        "rows": 15335,
         "first_date": "1985-01-01",
-        "latest_date": "2026-12-25",
-        "latest_value": 491.21,
+        "latest_date": "2026-12-26",
+        "latest_value": 348.98,
         "is_imputed": false,
         "requires_api_key": false
       },
@@ -228,7 +228,7 @@
       }
     },
     "5_fred_alfred_eia": {
-      "latest_dir": "2026-12-26__a26c3b4f",
+      "latest_dir": "2026-12-27__5f4f07b5",
       "alfred_api_key_set": false,
       "eia_api_key_set": false,
       "snapshot_files": [
