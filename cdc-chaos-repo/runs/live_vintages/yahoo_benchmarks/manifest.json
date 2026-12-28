@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T13:29:06Z",
+  "fetched_at": "2026-12-28T16:50:39Z",
   "refreshed_live": 9,
   "preserved_last_good": 0,
   "failed_no_archive": [],
@@ -7,65 +7,65 @@
     "ovx": {
       "symbol": "^OVX",
       "status": "REFRESHED_LIVE",
-      "points": 4939,
-      "bytes": 507599,
-      "sha256": "bfc8287a2d1d929e3f8c4f830f11bebf002c6c6092a3f5b16c6b96bcd7958570"
+      "points": 4940,
+      "bytes": 507707,
+      "sha256": "0c3adb08079976349b3b22b3205c702fd10e73830b52059f3778044bfcdcbec9"
     },
     "gvz": {
       "symbol": "^GVZ",
       "status": "REFRESHED_LIVE",
-      "points": 4671,
-      "bytes": 485915,
-      "sha256": "93350621668ed1bab45d3328b06f5e924279114e5abea4a659f21c5bab0de369"
+      "points": 4672,
+      "bytes": 486026,
+      "sha256": "20855ef58f2cf4c9b3b31256f47c339e468a9cf8909f75b11897318974770bb0"
     },
     "dxy": {
       "symbol": "DX-Y.NYB",
       "status": "REFRESHED_LIVE",
-      "points": 6815,
-      "bytes": 748791,
-      "sha256": "ef974a4bc75289518518bbfd63e4d57c2d0a00e4e7a656e397d6d3b2484e9737"
+      "points": 6816,
+      "bytes": 748898,
+      "sha256": "c95c66d151dd31627978166656151e9dea58690d76eef89c9332776239412f2d"
     },
     "tnx": {
       "symbol": "^TNX",
       "status": "REFRESHED_LIVE",
-      "points": 6780,
-      "bytes": 709102,
-      "sha256": "abf65a4f25518d9078ca56402e099880dfc8cd72bf22a538322ce27af91ba114"
+      "points": 6781,
+      "bytes": 709213,
+      "sha256": "bc19e3a13b98049bbeeafb49001ab0b2536ece8aa59d896cb2fec0331014c880"
     },
     "bzf": {
       "symbol": "BZ=F",
       "status": "REFRESHED_LIVE",
-      "points": 4832,
-      "bytes": 508668,
-      "sha256": "6192380ccc7fc80e0d0302dff078f086854ccd674290f33929c2c7fd88393127"
+      "points": 4833,
+      "bytes": 508771,
+      "sha256": "8f50fbe06e8b74f871e9aeb93fea162bf2142cc1895ea189ec539456b3f396ac"
     },
     "zwf": {
       "symbol": "ZW=F",
       "status": "REFRESHED_LIVE",
-      "points": 6629,
-      "bytes": 325440,
-      "sha256": "ed1ad6f18e33c3c02d641f94cbbe4e4a4b93e54aaf62f6533aa4989eab016529"
+      "points": 6630,
+      "bytes": 325490,
+      "sha256": "4207208d98a42f18937161ddf1ef4ead8b80cbbabce6222570145d24f5d6a695"
     },
     "tlt": {
       "symbol": "TLT",
       "status": "REFRESHED_LIVE",
-      "points": 6142,
-      "bytes": 665521,
-      "sha256": "1101da13124aed5f7854b6eb13baaa99c0ad8491340d2d404b4e528f238a684f"
+      "points": 6143,
+      "bytes": 665637,
+      "sha256": "a2e51c76ab148f12b328c65e738fb98fb2793fd94b0bf8d02b2a6abc43a7a26d"
     },
     "hyg": {
       "symbol": "HYG",
       "status": "REFRESHED_LIVE",
-      "points": 4960,
-      "bytes": 525408,
-      "sha256": "4ab40893bd3a67c40046f679e37077a0696a71beb2c7c9118bfd449a6ce7eda7"
+      "points": 4961,
+      "bytes": 525473,
+      "sha256": "63f9c77dcd266d33dbf7dbdd68ad2ae1ecdde7b91339ae7b6b4a12efe22b22fc"
     },
     "xle": {
       "symbol": "XLE",
       "status": "REFRESHED_LIVE",
-      "points": 6786,
-      "bytes": 732912,
-      "sha256": "3997de7188e439fc668b2101d33d630f66becb086b17a3e2d83e0363a050ce7a"
+      "points": 6787,
+      "bytes": 732898,
+      "sha256": "758d75c587233467ae981245b06173e12b0cd347c338435d22ba036dd2ccd909"
     }
   }
 }
