@@ -1,11 +1,11 @@
 {
   "schema_version": "cdc-chaos-live-registry-v1",
-  "updated_at": "2026-12-29T15:08:24Z",
+  "updated_at": "2026-12-30T14:29:11Z",
   "platforms": {
     "noaa_cpc": {
       "platform": "noaa_cpc",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NOAA-2026-12-29-392084ced3",
+      "vintage_id": "VINTAGE-NOAA-2026-12-30-392084ced3",
       "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
       "file_sha256": {
         "detrend.nino34.ascii.txt": "6d07d63d9d621906f4ec5e8fc72af354d80b4c331ae8cc6da7f0719e253c6da0",
@@ -13,8 +13,8 @@
         "RONI.ascii.txt": "76abd371c18128cdb89e3fd2111ab112d76b0272d0b02209d1afae39769de61c"
       },
       "published_at": "2026-12-03T19:31:56Z",
-      "fetched_at": "2026-12-29T15:06:16Z",
-      "ingested_at": "2026-12-29T15:06:16Z",
+      "fetched_at": "2026-12-30T14:26:23Z",
+      "ingested_at": "2026-12-30T14:26:23Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "source_urls": {
@@ -29,15 +29,15 @@
         "latest_roni": "SON 2026 = 2.15",
         "nino34_rows": 924
       },
-      "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-29__392084ce",
+      "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-30__392084ce",
       "last_good": {
-        "vintage_id": "VINTAGE-NOAA-2026-12-29-392084ced3",
+        "vintage_id": "VINTAGE-NOAA-2026-12-30-392084ced3",
         "raw_sha256": "392084ced39762704bee81c08046722d3d1513f55391aadea0e7f1eb61db1f71",
         "published_at": "2026-12-03T19:31:56Z",
-        "fetched_at": "2026-12-29T15:06:16Z",
-        "ingested_at": "2026-12-29T15:06:16Z",
+        "fetched_at": "2026-12-30T14:26:23Z",
+        "ingested_at": "2026-12-30T14:26:23Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-29__392084ce",
+        "snapshot_dir": "runs/live_vintages/noaa_cpc/2026-12-30__392084ce",
         "reading": {
           "latest_nino34_ym": "2026-11",
           "nino34_total_C": 29.53,
@@ -46,7 +46,7 @@
           "nino34_rows": 924
         }
       },
-      "last_attempt_at": "2026-12-29T15:06:16Z",
+      "last_attempt_at": "2026-12-30T14:26:23Z",
       "last_error": null
     },
     "wb_pink_sheet": {
@@ -55,8 +55,8 @@
       "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
       "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
       "published_at": "2026-12-02T20:08:47Z",
-      "fetched_at": "2026-12-29T15:06:18Z",
-      "ingested_at": "2026-12-29T15:06:18Z",
+      "fetched_at": "2026-12-30T14:26:19Z",
+      "ingested_at": "2026-12-30T14:26:19Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "resolved_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
@@ -71,15 +71,15 @@
           "DAP": 779.8
         }
       },
-      "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-29__d7a05495",
+      "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-30__d7a05495",
       "last_good": {
         "vintage_id": "VINTAGE-WB-PINK-2026M11-d7a0549513",
         "raw_sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
         "published_at": "2026-12-02T20:08:47Z",
-        "fetched_at": "2026-12-29T15:06:18Z",
-        "ingested_at": "2026-12-29T15:06:18Z",
+        "fetched_at": "2026-12-30T14:26:19Z",
+        "ingested_at": "2026-12-30T14:26:19Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-29__d7a05495",
+        "snapshot_dir": "runs/live_vintages/wb_pink_sheet/2026-12-30__d7a05495",
         "reading": {
           "latest_reference_period": "2026M11",
           "prices_usd_mt": {
@@ -91,17 +91,17 @@
           }
         }
       },
-      "last_attempt_at": "2026-12-29T15:06:18Z",
+      "last_attempt_at": "2026-12-30T14:26:19Z",
       "last_error": null
     },
     "fred": {
       "platform": "fred",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-25-197ec322fd",
-      "raw_sha256": "197ec322fd80236b3ee0bad70cc4cdddfb5df0f170363b6bcdf5c7f7223e8e08",
-      "published_at": "2026-12-29T15:06:18Z",
-      "fetched_at": "2026-12-29T15:06:18Z",
-      "ingested_at": "2026-12-29T15:06:18Z",
+      "vintage_id": "VINTAGE-FRED-RMV11-2026-12-25-6820f8c3ee",
+      "raw_sha256": "6820f8c3eed0929188093e8eb2ae65de19380b6f122795b43d4e7c2c587b72a6",
+      "published_at": "2026-12-30T14:26:16Z",
+      "fetched_at": "2026-12-30T14:26:17Z",
+      "ingested_at": "2026-12-30T14:26:17Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "series": {
@@ -123,34 +123,34 @@
         },
         "T10Y2Y": {
           "role": "10Y-2Y Treasury spread; Reverse-Miner S_04",
-          "n_valid": 12639,
-          "latest_obs_date": "2026-12-28",
-          "latest_value": 0.19,
-          "raw_sha256": "617012a35c59729d373b66b1bdd26de09b4cc66756abf56a2b8bb48b14f52b15",
+          "n_valid": 12640,
+          "latest_obs_date": "2026-12-29",
+          "latest_value": 0.22,
+          "raw_sha256": "7d8cb6029765df0ce2cf7ce8c5fc810960d9bcc89da5bfa93b859340307797ad",
           "series_isolated": true
         },
         "BAA10Y": {
           "role": "Moody's Baa-10Y spread (1986+); Reverse-Miner S_05",
-          "n_valid": 10244,
-          "latest_obs_date": "2026-12-23",
-          "latest_value": 1.58,
-          "raw_sha256": "aed8e0ea6de417d5d35b173144c0b7b7cb84c2162e3092bf1f0d2391e4445167",
+          "n_valid": 10245,
+          "latest_obs_date": "2026-12-24",
+          "latest_value": 1.57,
+          "raw_sha256": "53b948267cd029294edab8fa4f4551ae72f44453f2472de1b8db33328e420645",
           "series_isolated": true
         },
         "BAMLH0A0HYM2": {
           "role": "ICE BofA HY OAS (trailing 3y FRED cap; strictly separate from BAA10Y)",
           "n_valid": 784,
-          "latest_obs_date": "2026-12-24",
-          "latest_value": 3.53,
-          "raw_sha256": "f7063190f8b005b8ec19947aff18bd4fe070563e4f86f23cc56617ec48d1d476",
+          "latest_obs_date": "2026-12-28",
+          "latest_value": 3.52,
+          "raw_sha256": "2b9b712e9e455ebdc6005ca00f77d7dcae495219d82eb69b737ec101b9594673",
           "series_isolated": true
         },
         "NFCI": {
           "role": "Chicago Fed NFCI (+4d release lag); Reverse-Miner S_06",
-          "n_valid": 2920,
-          "latest_obs_date": "2026-12-18",
-          "latest_value": -0.438,
-          "raw_sha256": "5984b72a9bb4998be3ce5184c9d2ecd239008e524fd0378cfb8d79e09e862b7a",
+          "n_valid": 2921,
+          "latest_obs_date": "2026-12-25",
+          "latest_value": -0.458,
+          "raw_sha256": "a9a66b23487b3c271ed077ec3f4b32f8698c755c94eaf0d2c0fd9399b4b19e8d",
           "series_isolated": true
         },
         "ICSA": {
@@ -179,25 +179,25 @@
         },
         "SP500": {
           "role": "FRED S&P 500 (trailing 10y cap; never mixed into S_01 pre-2005 cal)",
-          "n_valid": 2511,
-          "latest_obs_date": "2026-12-24",
-          "latest_value": 7430.93,
-          "raw_sha256": "3143127ded6afb99bb532e3c2bae3d35a653d6e57df32d61da3a1545fe8bf6bc",
+          "n_valid": 2512,
+          "latest_obs_date": "2026-12-29",
+          "latest_value": 7393.4,
+          "raw_sha256": "2b71f85a26dbd54ecb18a2897204745097c61b736d7387663235c6d3ff996923",
           "series_isolated": true
         },
         "YAHOO_GSPC": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
           "n_valid": 6788,
           "latest_obs_date": "2026-12-29",
-          "latest_value": 7412.33984375,
-          "raw_sha256": "e0431ab634af7e7f158b51fc0b92cdd0efb8af21935a7ddf20932356ac7790db"
+          "latest_value": 7393.39990234375,
+          "raw_sha256": "d6671993dd58906d52603725b8e492b7c5efe5dc79c4ff629d75675d8d9047c7"
         },
         "YAHOO_GOLD": {
           "role": "Pre-2005 calibrated market series (S_01 ^GSPC / S_02 Gold Futures); never blended with FRED SP500",
-          "n_valid": 6608,
-          "latest_obs_date": "2026-12-29",
-          "latest_value": 3593.199951171875,
-          "raw_sha256": "6a22f84ef0dd6e29e07143bb45e228f19c638f0f5b655bd94dee888136bdb91f"
+          "n_valid": 6609,
+          "latest_obs_date": "2026-12-30",
+          "latest_value": 3560.60009765625,
+          "raw_sha256": "6c7289cb135d542df67cfde0d7523dc74f236cb9782a4c324676d1c6e3c900e3"
         }
       },
       "reading": {
@@ -211,8 +211,8 @@
             "S_02": -0.519,
             "S_03": -1.589,
             "S_04": -0.147,
-            "S_05": 0.307,
-            "S_06": -0.22,
+            "S_05": 0.055,
+            "S_06": -0.534,
             "S_07": -0.003,
             "S_08": 0.5
           }
@@ -233,7 +233,7 @@
               "S_03": 2.795,
               "S_04": 0.415,
               "S_05": 0.825,
-              "S_06": 0.964,
+              "S_06": 1.041,
               "S_07": -0.487,
               "S_08": 3.635
             }
@@ -249,7 +249,7 @@
               "S_03": -2.833,
               "S_04": 0.976,
               "S_05": -2.303,
-              "S_06": 0.964,
+              "S_06": 0.884,
               "S_07": 1.305,
               "S_08": 0.497
             }
@@ -269,7 +269,7 @@
               "S_03": 6.0,
               "S_04": -0.147,
               "S_05": 3.665,
-              "S_06": 0.648,
+              "S_06": 0.726,
               "S_07": -0.003,
               "S_08": 0.463
             }
@@ -287,7 +287,7 @@
               "S_03": -4.119,
               "S_04": 0.527,
               "S_05": -1.197,
-              "S_06": 0.648,
+              "S_06": 0.569,
               "S_07": -1.311,
               "S_08": 1.298
             }
@@ -305,7 +305,7 @@
               "S_03": -0.91,
               "S_04": 0.415,
               "S_05": 0.055,
-              "S_06": 0.254,
+              "S_06": 0.175,
               "S_07": -1.259,
               "S_08": 0.552
             }
@@ -324,7 +324,7 @@
               "S_03": 0.717,
               "S_04": 0.976,
               "S_05": 1.059,
-              "S_06": -0.062,
+              "S_06": -0.219,
               "S_07": 1.738,
               "S_08": 2.451
             }
@@ -340,7 +340,7 @@
               "S_03": -2.896,
               "S_04": -0.259,
               "S_05": -0.696,
-              "S_06": -0.141,
+              "S_06": -0.377,
               "S_07": -1.743,
               "S_08": 1.204
             }
@@ -355,8 +355,8 @@
               "S_02": -0.519,
               "S_03": -1.589,
               "S_04": -0.147,
-              "S_05": 0.307,
-              "S_06": -0.22,
+              "S_05": 0.055,
+              "S_06": -0.534,
               "S_07": -0.003,
               "S_08": 0.5
             }
@@ -368,18 +368,18 @@
         "vix_latest": 15.43,
         "henry_hub_latest": 2.7,
         "eu_gas_latest": 28.425,
-        "baa10y_latest": 1.58,
-        "bamlh0a0hym2_latest": 3.53
+        "baa10y_latest": 1.57,
+        "bamlh0a0hym2_latest": 3.52
       },
-      "snapshot_dir": "runs/live_vintages/fred/2026-12-29__197ec322",
+      "snapshot_dir": "runs/live_vintages/fred/2026-12-30__6820f8c3",
       "last_good": {
-        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-25-197ec322fd",
-        "raw_sha256": "197ec322fd80236b3ee0bad70cc4cdddfb5df0f170363b6bcdf5c7f7223e8e08",
-        "published_at": "2026-12-29T15:06:18Z",
-        "fetched_at": "2026-12-29T15:06:18Z",
-        "ingested_at": "2026-12-29T15:06:18Z",
+        "vintage_id": "VINTAGE-FRED-RMV11-2026-12-25-6820f8c3ee",
+        "raw_sha256": "6820f8c3eed0929188093e8eb2ae65de19380b6f122795b43d4e7c2c587b72a6",
+        "published_at": "2026-12-30T14:26:16Z",
+        "fetched_at": "2026-12-30T14:26:17Z",
+        "ingested_at": "2026-12-30T14:26:17Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/fred/2026-12-29__197ec322",
+        "snapshot_dir": "runs/live_vintages/fred/2026-12-30__6820f8c3",
         "reading": {
           "reverse_miner_v11_latest": {
             "date": "2026-12-25",
@@ -391,8 +391,8 @@
               "S_02": -0.519,
               "S_03": -1.589,
               "S_04": -0.147,
-              "S_05": 0.307,
-              "S_06": -0.22,
+              "S_05": 0.055,
+              "S_06": -0.534,
               "S_07": -0.003,
               "S_08": 0.5
             }
@@ -413,7 +413,7 @@
                 "S_03": 2.795,
                 "S_04": 0.415,
                 "S_05": 0.825,
-                "S_06": 0.964,
+                "S_06": 1.041,
                 "S_07": -0.487,
                 "S_08": 3.635
               }
@@ -429,7 +429,7 @@
                 "S_03": -2.833,
                 "S_04": 0.976,
                 "S_05": -2.303,
-                "S_06": 0.964,
+                "S_06": 0.884,
                 "S_07": 1.305,
                 "S_08": 0.497
               }
@@ -449,7 +449,7 @@
                 "S_03": 6.0,
                 "S_04": -0.147,
                 "S_05": 3.665,
-                "S_06": 0.648,
+                "S_06": 0.726,
                 "S_07": -0.003,
                 "S_08": 0.463
               }
@@ -467,7 +467,7 @@
                 "S_03": -4.119,
                 "S_04": 0.527,
                 "S_05": -1.197,
-                "S_06": 0.648,
+                "S_06": 0.569,
                 "S_07": -1.311,
                 "S_08": 1.298
               }
@@ -485,7 +485,7 @@
                 "S_03": -0.91,
                 "S_04": 0.415,
                 "S_05": 0.055,
-                "S_06": 0.254,
+                "S_06": 0.175,
                 "S_07": -1.259,
                 "S_08": 0.552
               }
@@ -504,7 +504,7 @@
                 "S_03": 0.717,
                 "S_04": 0.976,
                 "S_05": 1.059,
-                "S_06": -0.062,
+                "S_06": -0.219,
                 "S_07": 1.738,
                 "S_08": 2.451
               }
@@ -520,7 +520,7 @@
                 "S_03": -2.896,
                 "S_04": -0.259,
                 "S_05": -0.696,
-                "S_06": -0.141,
+                "S_06": -0.377,
                 "S_07": -1.743,
                 "S_08": 1.204
               }
@@ -535,8 +535,8 @@
                 "S_02": -0.519,
                 "S_03": -1.589,
                 "S_04": -0.147,
-                "S_05": 0.307,
-                "S_06": -0.22,
+                "S_05": 0.055,
+                "S_06": -0.534,
                 "S_07": -0.003,
                 "S_08": 0.5
               }
@@ -548,127 +548,127 @@
           "vix_latest": 15.43,
           "henry_hub_latest": 2.7,
           "eu_gas_latest": 28.425,
-          "baa10y_latest": 1.58,
-          "bamlh0a0hym2_latest": 3.53
+          "baa10y_latest": 1.57,
+          "bamlh0a0hym2_latest": 3.52
         }
       },
-      "last_attempt_at": "2026-12-29T15:06:18Z",
+      "last_attempt_at": "2026-12-30T14:26:17Z",
       "last_error": null
     },
     "federal_register": {
       "platform": "federal_register",
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-FEDREG-2026-12-28-4306761fff",
-      "raw_sha256": "4306761fffb0f4174ae4d14e5fa63c099b125c95ab81f792dc80078bc5659b7c",
+      "vintage_id": "VINTAGE-FEDREG-2026-12-29-ca669e5ea3",
+      "raw_sha256": "ca669e5ea34b1e4ac6fcceff3aa72cc0f2080f8481319c4f54c0ef8aadd5b396",
       "file_sha256": {
         "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
         "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
         "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
-        "tariff_sanction_all": "3526db1e11479b412befdde35e775e70e5df69bdfcad485252b785cfac75c207",
-        "latest_relevant_docs": "6d7415e8b9eddab1b2ee416afc494438b367d74cb284c32fe8cd02bca7a9fac5"
+        "tariff_sanction_all": "24b3aa65f5cedbe3e877e463daba801bad987915653dd4f8b6126d022b9e3547",
+        "latest_relevant_docs": "4c82691f8d5dd75fe642f54ed44c7eb7c26617a80b74b4ab350ac3f412ba7785"
       },
-      "published_at": "2026-12-28T00:00:00Z",
-      "fetched_at": "2026-12-29T15:06:33Z",
-      "ingested_at": "2026-12-29T15:06:33Z",
+      "published_at": "2026-12-29T00:00:00Z",
+      "fetched_at": "2026-12-30T14:26:40Z",
+      "ingested_at": "2026-12-30T14:26:40Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
-        "latest_publication_date": "2026-12-28",
+        "latest_publication_date": "2026-12-29",
         "recent_docs_count": 20,
         "biofuel_months": 396,
         "tariff_sanction_months": 396,
         "latest_doc_sample": [
           {
-            "document_number": "2026-26364",
+            "document_number": "2026-26489",
             "type": "Notice",
-            "publication_date": "2026-12-28",
+            "publication_date": "2026-12-29",
             "effective_on": null,
-            "title": "Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest"
+            "title": "Cut-to-Length Carbon Steel Plate From China, Russia, and Ukraine; Determinations"
           },
           {
-            "document_number": "2026-26363",
+            "document_number": "2026-26486",
             "type": "Notice",
-            "publication_date": "2026-12-28",
+            "publication_date": "2026-12-29",
             "effective_on": null,
-            "title": "Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest"
+            "title": "Combined Notice of Filings #1"
           },
           {
-            "document_number": "2026-26354",
+            "document_number": "2026-26484",
             "type": "Notice",
-            "publication_date": "2026-12-28",
+            "publication_date": "2026-12-29",
             "effective_on": null,
-            "title": "Certain Beverage Brewing Products and Components Thereof; Notice of Commission Determination Not To Review an Initial Determination Terminating the Investigation in Its Entirety Based on Withdrawal of the Complaint; Termination of the Investigation"
+            "title": "General Index; Notice of Filing"
           },
           {
-            "document_number": "2026-26352",
+            "document_number": "2026-26480",
             "type": "Notice",
-            "publication_date": "2026-12-28",
+            "publication_date": "2026-12-29",
             "effective_on": null,
-            "title": "Aluminum Lithographic Printing Plates From the People's Republic of China: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+            "title": "Bonneville Power Administration; Notice of Filing"
           },
           {
-            "document_number": "2026-26351",
-            "type": "Notice",
-            "publication_date": "2026-12-28",
-            "effective_on": null,
-            "title": "Certain Aluminum Foil From the Republic of T\u00fcrkiye: Preliminary Results of Countervailing Duty Administrative Review; 2024"
+            "document_number": "2026-26474",
+            "type": "Proposed Rule",
+            "publication_date": "2026-12-29",
+            "effective_on": "2027-01-28",
+            "title": "Numbering Policies for Modern Communications"
           }
         ]
       },
-      "snapshot_dir": "runs/live_vintages/federal_register/2026-12-29__4306761f",
+      "snapshot_dir": "runs/live_vintages/federal_register/2026-12-30__ca669e5e",
       "last_good": {
-        "vintage_id": "VINTAGE-FEDREG-2026-12-28-4306761fff",
-        "raw_sha256": "4306761fffb0f4174ae4d14e5fa63c099b125c95ab81f792dc80078bc5659b7c",
-        "published_at": "2026-12-28T00:00:00Z",
-        "fetched_at": "2026-12-29T15:06:33Z",
-        "ingested_at": "2026-12-29T15:06:33Z",
+        "vintage_id": "VINTAGE-FEDREG-2026-12-29-ca669e5ea3",
+        "raw_sha256": "ca669e5ea34b1e4ac6fcceff3aa72cc0f2080f8481319c4f54c0ef8aadd5b396",
+        "published_at": "2026-12-29T00:00:00Z",
+        "fetched_at": "2026-12-30T14:26:40Z",
+        "ingested_at": "2026-12-30T14:26:40Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/federal_register/2026-12-29__4306761f",
+        "snapshot_dir": "runs/live_vintages/federal_register/2026-12-30__ca669e5e",
         "reading": {
-          "latest_publication_date": "2026-12-28",
+          "latest_publication_date": "2026-12-29",
           "recent_docs_count": 20,
           "biofuel_months": 396,
           "tariff_sanction_months": 396,
           "latest_doc_sample": [
             {
-              "document_number": "2026-26364",
+              "document_number": "2026-26489",
               "type": "Notice",
-              "publication_date": "2026-12-28",
+              "publication_date": "2026-12-29",
               "effective_on": null,
-              "title": "Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest"
+              "title": "Cut-to-Length Carbon Steel Plate From China, Russia, and Ukraine; Determinations"
             },
             {
-              "document_number": "2026-26363",
+              "document_number": "2026-26486",
               "type": "Notice",
-              "publication_date": "2026-12-28",
+              "publication_date": "2026-12-29",
               "effective_on": null,
-              "title": "Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest"
+              "title": "Combined Notice of Filings #1"
             },
             {
-              "document_number": "2026-26354",
+              "document_number": "2026-26484",
               "type": "Notice",
-              "publication_date": "2026-12-28",
+              "publication_date": "2026-12-29",
               "effective_on": null,
-              "title": "Certain Beverage Brewing Products and Components Thereof; Notice of Commission Determination Not To Review an Initial Determination Terminating the Investigation in Its Entirety Based on Withdrawal of the Complaint; Termination of the Investigation"
+              "title": "General Index; Notice of Filing"
             },
             {
-              "document_number": "2026-26352",
+              "document_number": "2026-26480",
               "type": "Notice",
-              "publication_date": "2026-12-28",
+              "publication_date": "2026-12-29",
               "effective_on": null,
-              "title": "Aluminum Lithographic Printing Plates From the People's Republic of China: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+              "title": "Bonneville Power Administration; Notice of Filing"
             },
             {
-              "document_number": "2026-26351",
-              "type": "Notice",
-              "publication_date": "2026-12-28",
-              "effective_on": null,
-              "title": "Certain Aluminum Foil From the Republic of T\u00fcrkiye: Preliminary Results of Countervailing Duty Administrative Review; 2024"
+              "document_number": "2026-26474",
+              "type": "Proposed Rule",
+              "publication_date": "2026-12-29",
+              "effective_on": "2027-01-28",
+              "title": "Numbering Policies for Modern Communications"
             }
           ]
         }
       },
-      "last_attempt_at": "2026-12-29T15:06:33Z",
+      "last_attempt_at": "2026-12-30T14:26:40Z",
       "last_error": null
     },
     "gdelt": {
@@ -758,11 +758,11 @@
       "role": "PHYSICAL_WITNESS_ONLY",
       "in_ols_equation": false,
       "status": "LAST_GOOD",
-      "vintage_id": "VINTAGE-NASA-POWER-2026-11-fade50bb44",
-      "raw_sha256": "fade50bb44368c9b24100d5d8145bb7ac90298f48120f148ac0560178ae42ee7",
-      "published_at": "2026-12-26T00:00:00Z",
-      "fetched_at": "2026-12-29T15:06:50Z",
-      "ingested_at": "2026-12-29T15:06:50Z",
+      "vintage_id": "VINTAGE-NASA-POWER-2026-11-c40fa7b38b",
+      "raw_sha256": "c40fa7b38bd008e51fde8f616067148eba9bca56c53352efd8d1691dd53ac910",
+      "published_at": "2026-12-27T00:00:00Z",
+      "fetched_at": "2026-12-30T14:26:43Z",
+      "ingested_at": "2026-12-30T14:26:43Z",
       "reconstructed_at": null,
       "is_imputed": false,
       "reading": {
@@ -775,7 +775,7 @@
         ],
         "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
         "is_imputed": false,
-        "ingested_at": "2026-12-29T15:06:50Z",
+        "ingested_at": "2026-12-30T14:26:43Z",
         "monthly_clean_belt_latest": {
           "reference_period": "2026-11",
           "precip_mm_day": 15.863,
@@ -785,22 +785,22 @@
           "temp_z": 2.167
         },
         "daily_recent_10d": {
-          "window": "2026-12-17..2026-12-26",
-          "latest_day": "2026-12-26",
-          "mean_precip_mm_day": 14.025,
-          "mean_root_wetness": 0.8787,
-          "mean_tmax_C": 28.46
+          "window": "2026-12-18..2026-12-27",
+          "latest_day": "2026-12-27",
+          "mean_precip_mm_day": 16.035,
+          "mean_root_wetness": 0.8823,
+          "mean_tmax_C": 28.04
         }
       },
-      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-29__fade50bb",
+      "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-30__c40fa7b3",
       "last_good": {
-        "vintage_id": "VINTAGE-NASA-POWER-2026-11-fade50bb44",
-        "raw_sha256": "fade50bb44368c9b24100d5d8145bb7ac90298f48120f148ac0560178ae42ee7",
-        "published_at": "2026-12-26T00:00:00Z",
-        "fetched_at": "2026-12-29T15:06:50Z",
-        "ingested_at": "2026-12-29T15:06:50Z",
+        "vintage_id": "VINTAGE-NASA-POWER-2026-11-c40fa7b38b",
+        "raw_sha256": "c40fa7b38bd008e51fde8f616067148eba9bca56c53352efd8d1691dd53ac910",
+        "published_at": "2026-12-27T00:00:00Z",
+        "fetched_at": "2026-12-30T14:26:43Z",
+        "ingested_at": "2026-12-30T14:26:43Z",
         "reconstructed_at": null,
-        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-29__fade50bb",
+        "snapshot_dir": "runs/live_vintages/nasa_power/2026-12-30__c40fa7b3",
         "reading": {
           "role": "PHYSICAL_WITNESS_ONLY",
           "in_ols_equation": false,
@@ -811,7 +811,7 @@
           ],
           "station_excluded_artifact": "PALM_MALAYSIA_JOHOR (2.0N, 103.3E coastal cell 2026 PRECTOTCORR artifact)",
           "is_imputed": false,
-          "ingested_at": "2026-12-29T15:06:50Z",
+          "ingested_at": "2026-12-30T14:26:43Z",
           "monthly_clean_belt_latest": {
             "reference_period": "2026-11",
             "precip_mm_day": 15.863,
@@ -821,15 +821,15 @@
             "temp_z": 2.167
           },
           "daily_recent_10d": {
-            "window": "2026-12-17..2026-12-26",
-            "latest_day": "2026-12-26",
-            "mean_precip_mm_day": 14.025,
-            "mean_root_wetness": 0.8787,
-            "mean_tmax_C": 28.46
+            "window": "2026-12-18..2026-12-27",
+            "latest_day": "2026-12-27",
+            "mean_precip_mm_day": 16.035,
+            "mean_root_wetness": 0.8823,
+            "mean_tmax_C": 28.04
           }
         }
       },
-      "last_attempt_at": "2026-12-29T15:06:50Z",
+      "last_attempt_at": "2026-12-30T14:26:43Z",
       "last_error": null
     }
   },
