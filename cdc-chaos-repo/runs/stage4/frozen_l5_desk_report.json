@@ -1,6 +1,6 @@
 {
   "schema_version": "cdc-chaos-frozen-l5-desk-v1",
-  "generated_at": "2026-12-30T14:30:04Z",
+  "generated_at": "2026-12-31T14:42:47Z",
   "is_imputed": false,
   "production_policy": {
     "active_model_layer": "L5_SELECTIVE",
@@ -17,8 +17,8 @@
     "counts": {
       "prediction_ledger": 36,
       "verification_ledger": 36,
-      "matured_verified": 14,
-      "awaiting_maturation": 22
+      "matured_verified": 18,
+      "awaiting_maturation": 18
     },
     "parity_ok": true,
     "predictions": [
@@ -1154,16 +1154,16 @@
         "horizon": "2w",
         "as_of_date": "2026-12-11",
         "target_date": "2026-12-25",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-29",
         "spot_price": 101.36,
         "projected_price": 99.86,
-        "actual_price": null,
+        "actual_price": 88.09,
         "predicted_pct": -1.48,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": -13.09,
+        "abs_err_pct": 11.61,
+        "in_band": false,
+        "dir_correct": true
       },
       {
         "record_id": "L5F:brent_fred:4w:2026-12-11",
@@ -1358,16 +1358,16 @@
         "horizon": "2w",
         "as_of_date": "2026-12-11",
         "target_date": "2026-12-25",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-28",
         "spot_price": 3.09,
         "projected_price": 3.02,
-        "actual_price": null,
+        "actual_price": 2.7,
         "predicted_pct": -2.33,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": -12.62,
+        "abs_err_pct": 10.29,
+        "in_band": true,
+        "dir_correct": true
       },
       {
         "record_id": "L5F:hh_gas:4w:2026-12-11",
@@ -1443,16 +1443,16 @@
         "horizon": "1w",
         "as_of_date": "2026-12-18",
         "target_date": "2026-12-25",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-29",
         "spot_price": 90.39,
         "projected_price": 89.93,
-        "actual_price": null,
+        "actual_price": 88.09,
         "predicted_pct": -0.51,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": -2.54,
+        "abs_err_pct": 2.03,
+        "in_band": true,
+        "dir_correct": true
       },
       {
         "record_id": "L5F:brent_fred:2w:2026-12-18",
@@ -1647,16 +1647,16 @@
         "horizon": "1w",
         "as_of_date": "2026-12-18",
         "target_date": "2026-12-25",
-        "status": "AWAITING_MATURATION",
-        "realized_date": null,
+        "status": "MATURED_VERIFIED",
+        "realized_date": "2026-12-28",
         "spot_price": 3.22,
         "projected_price": 3.19,
-        "actual_price": null,
+        "actual_price": 2.7,
         "predicted_pct": -0.82,
-        "actual_pct": null,
-        "abs_err_pct": null,
-        "in_band": null,
-        "dir_correct": null
+        "actual_pct": -16.15,
+        "abs_err_pct": 15.33,
+        "in_band": true,
+        "dir_correct": true
       },
       {
         "record_id": "L5F:hh_gas:2w:2026-12-18",
@@ -1751,10 +1751,10 @@
         "target_ann_vol_pct": 28.0,
         "buy_and_hold": {
           "weeks": 756,
-          "cagr_pct": -0.09,
-          "ann_vol_pct": 40.51,
-          "sharpe": -0.0,
-          "sortino": -0.0,
+          "cagr_pct": -0.31,
+          "ann_vol_pct": 40.5,
+          "sharpe": -0.01,
+          "sortino": -0.01,
           "max_drawdown_pct": -86.65,
           "calmar": -0.0,
           "avg_exposure": 1.0,
@@ -1762,7 +1762,7 @@
         },
         "rv12_vol_targeted": {
           "weeks": 756,
-          "cagr_pct": -6.19,
+          "cagr_pct": -6.26,
           "ann_vol_pct": 31.58,
           "sharpe": -0.2,
           "sortino": -0.27,
@@ -1773,9 +1773,9 @@
         },
         "l2_iv_vol_targeted": {
           "weeks": 756,
-          "cagr_pct": -4.03,
+          "cagr_pct": -4.15,
           "ann_vol_pct": 26.7,
-          "sharpe": -0.15,
+          "sharpe": -0.16,
           "sortino": -0.21,
           "max_drawdown_pct": -78.17,
           "calmar": -0.05,
@@ -1935,32 +1935,32 @@
         "target_ann_vol_pct": 35.0,
         "buy_and_hold": {
           "weeks": 756,
-          "cagr_pct": -0.11,
-          "ann_vol_pct": 125.43,
-          "sharpe": -0.0,
-          "sortino": -0.0,
+          "cagr_pct": 0.6,
+          "ann_vol_pct": 125.36,
+          "sharpe": 0.0,
+          "sortino": 0.01,
           "max_drawdown_pct": -92.12,
-          "calmar": -0.0,
+          "calmar": 0.01,
           "avg_exposure": 1.0,
           "total_cost_bps": 10.0
         },
         "rv12_vol_targeted": {
           "weeks": 756,
-          "cagr_pct": 8.76,
-          "ann_vol_pct": 53.81,
+          "cagr_pct": 9.03,
+          "ann_vol_pct": 53.79,
           "sharpe": 0.16,
-          "sortino": 0.25,
+          "sortino": 0.26,
           "max_drawdown_pct": -70.76,
-          "calmar": 0.12,
+          "calmar": 0.13,
           "avg_exposure": 0.7,
           "total_cost_bps": 420.1
         },
         "l2_iv_vol_targeted": {
           "weeks": 756,
-          "cagr_pct": 13.61,
-          "ann_vol_pct": 59.3,
+          "cagr_pct": 13.96,
+          "ann_vol_pct": 59.27,
           "sharpe": 0.22,
-          "sortino": 0.36,
+          "sortino": 0.37,
           "max_drawdown_pct": -69.49,
           "calmar": 0.2,
           "avg_exposure": 0.74,
@@ -2018,7 +2018,7 @@
           "n_shock_weeks": 155,
           "n_calm_weeks": 809,
           "avg_abs_1w_shock_pct": 7.14,
-          "avg_abs_1w_calm_pct": 8.13,
+          "avg_abs_1w_calm_pct": 8.12,
           "shock_to_calm_ratio": 0.88
         },
         {
@@ -2072,7 +2072,7 @@
           "n_shock_weeks": 79,
           "n_calm_weeks": 873,
           "avg_abs_1w_shock_pct": 8.47,
-          "avg_abs_1w_calm_pct": 7.94,
+          "avg_abs_1w_calm_pct": 7.93,
           "shock_to_calm_ratio": 1.07
         },
         {
@@ -2126,7 +2126,7 @@
           "n_shock_weeks": 82,
           "n_calm_weeks": 870,
           "avg_abs_1w_shock_pct": 6.65,
-          "avg_abs_1w_calm_pct": 8.11,
+          "avg_abs_1w_calm_pct": 8.1,
           "shock_to_calm_ratio": 0.82
         },
         {
@@ -2180,7 +2180,7 @@
           "n_shock_weeks": 59,
           "n_calm_weeks": 532,
           "avg_abs_1w_shock_pct": 11.95,
-          "avg_abs_1w_calm_pct": 8.77,
+          "avg_abs_1w_calm_pct": 8.76,
           "shock_to_calm_ratio": 1.36
         },
         {

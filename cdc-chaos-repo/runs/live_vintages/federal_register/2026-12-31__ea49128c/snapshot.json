@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-31-ea49128c37",
+  "raw_sha256": "ea49128c3759973d56843a28fe7d549080ae4952698efdd6f42cb19f6e1fffb4",
+  "file_sha256": {
+    "biofuel_all": "3b52f2cc183325e3bc57ea6c95c1835923d79d26f22e63c244b3a52ea5128c74",
+    "biofuel_prorule": "ae2c000cb0adb284428b92751f87dd374fbef228259476c1fed787d7b852e7f1",
+    "biofuel_presdocu": "b3e885d453961f58273ba854d78cbd68f02d2fb57631e38d8708de63163249e6",
+    "tariff_sanction_all": "9a3d45e584048e075e73c5045c48bd8ff27539ba57807341a29af65e72f43ae2",
+    "latest_relevant_docs": "23a33c41d2085cabd9c660595355ba1d4099411707627e60348fc5c2d869d3f5"
+  },
+  "published_at": "2026-12-31T00:00:00Z",
+  "fetched_at": "2026-12-31T14:38:59Z",
+  "ingested_at": "2026-12-31T14:38:59Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-31",
+    "recent_docs_count": 20,
+    "biofuel_months": 396,
+    "tariff_sanction_months": 396,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-26658",
+        "type": "Notice",
+        "publication_date": "2026-12-31",
+        "effective_on": null,
+        "title": "Strontium Chromate From France: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+      },
+      {
+        "document_number": "2026-26624",
+        "type": "Notice",
+        "publication_date": "2026-12-31",
+        "effective_on": null,
+        "title": "Combined Notice of Filings #2"
+      },
+      {
+        "document_number": "2026-26623",
+        "type": "Notice",
+        "publication_date": "2026-12-31",
+        "effective_on": null,
+        "title": "Combined Notice of Filings #1"
+      },
+      {
+        "document_number": "2026-26608",
+        "type": "Notice",
+        "publication_date": "2026-12-31",
+        "effective_on": null,
+        "title": "Certain Semiconductor Devices, Products Containing Same, and Components Thereof II; Notice of Institution of Investigation"
+      },
+      {
+        "document_number": "2026-26590",
+        "type": "Notice",
+        "publication_date": "2026-12-31",
+        "effective_on": null,
+        "title": "Aluminum Lithographic Printing Plates From the People's Republic of China: Preliminary Results of Countervailing Duty Administrative Review; 2024"
+      }
+    ]
+  }
+}
