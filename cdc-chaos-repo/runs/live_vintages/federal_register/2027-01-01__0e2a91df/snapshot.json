@@ -1,0 +1,61 @@
+{
+  "platform": "federal_register",
+  "status": "LAST_GOOD",
+  "vintage_id": "VINTAGE-FEDREG-2026-12-31-0e2a91dfb9",
+  "raw_sha256": "0e2a91dfb9b81af98a120afa392934ae374441c66d3442652c269a926b4cd840",
+  "file_sha256": {
+    "biofuel_all": "8d008181b05d0b1cc8c2ef968b41f9c4a06622fe3849869979db1cbc40792a9d",
+    "biofuel_prorule": "af450d8573f253f45d20ba464b679fcc6b271f73f972bacdd3dc39a89b019365",
+    "biofuel_presdocu": "9f711ea16bdb74f01ea04d53a2936c557ee4aaf99c1df3af9ae3adcf7869161f",
+    "tariff_sanction_all": "dde755858d3a06bd58cdb01e01c788025e3d613daf441a7ae4b481fa53d68c54",
+    "latest_relevant_docs": "c17ec2e4c046fd678b9b275de5f6b047ae3922f51f1fa66194a3f015773e32f5"
+  },
+  "published_at": "2026-12-31T00:00:00Z",
+  "fetched_at": "2027-01-01T15:01:42Z",
+  "ingested_at": "2027-01-01T15:01:42Z",
+  "reconstructed_at": null,
+  "is_imputed": false,
+  "reading": {
+    "latest_publication_date": "2026-12-31",
+    "recent_docs_count": 20,
+    "biofuel_months": 397,
+    "tariff_sanction_months": 397,
+    "latest_doc_sample": [
+      {
+        "document_number": "2026-26702",
+        "type": "Notice",
+        "publication_date": "2027-01-04",
+        "effective_on": null,
+        "title": "Certain Quick Disconnect Devices, Products Containing the Same, and Components Thereof; Notice of Institution of Investigation"
+      },
+      {
+        "document_number": "2026-26696",
+        "type": "Notice",
+        "publication_date": "2027-01-04",
+        "effective_on": null,
+        "title": "Antidumping or Countervailing Duty Order, Finding, or Suspended Investigation; Opportunity To Request Administrative Review and Join Annual Inquiry Service List; Note Regarding Format of Review Requests"
+      },
+      {
+        "document_number": "2026-26695",
+        "type": "Notice",
+        "publication_date": "2027-01-04",
+        "effective_on": null,
+        "title": "Carbon Steel Butt-Weld Pipe Fittings From Brazil, China, Japan, Taiwan, and Thailand; Institution of Five-Year Reviews"
+      },
+      {
+        "document_number": "2026-26694",
+        "type": "Notice",
+        "publication_date": "2027-01-04",
+        "effective_on": null,
+        "title": "Hydrofluorocarbon Blends From China; Institution of a Five-Year Review"
+      },
+      {
+        "document_number": "2026-26693",
+        "type": "Notice",
+        "publication_date": "2027-01-04",
+        "effective_on": null,
+        "title": "Certain Uncoated Paper From Australia, Brazil, China, Indonesia, and Portugal; Institution of Five-Year Reviews"
+      }
+    ]
+  }
+}
